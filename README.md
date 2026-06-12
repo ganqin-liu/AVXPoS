@@ -1,0 +1,210 @@
+# AVXPoS Artifact
+
+This repository is the implementation artifact for AVXPoS. It contains an
+AVX/AVX-512 BLS12-381 backend, a cgo bridge, and a Prysm BLS integration that
+routes selected Ethereum proof-of-stake verification paths through the AVX
+backend instead of the default blst-only path.
+
+The artifact is organized to support the paper's system-level claim: SIMD
+primitive acceleration must be exposed through client-level batching and
+scheduling before it becomes useful to production consensus workloads.
+
+## What This Artifact Contains
+
+- `src/`: C and AVX/AVX-512 kernels for BLS12-381 field arithmetic, G1/G2
+  point operations, hash-to-curve support, subgroup checks, Miller loops,
+  pairings, accumulation, and batch verification.
+- `bindings/`: C headers and shared type declarations used by both the root C
+  tests and the Prysm Go bridge.
+- `src_blst/`: local blst reference/imported code used for compatibility,
+  correctness checks, and baseline comparisons.
+- `prysm-develop/crypto/bls/blst/`: modified Prysm BLS package. This is where
+  backend selection, Go-side batching, worker scheduling, and benchmark entry
+  points live.
+- `prysm-develop/crypto/bls/blst/avxbridge/`: cgo boundary between Prysm and
+  the AVX backend. See the directory README for the bridge-level call paths.
+- `test_*.c`: root-level C correctness tests and cycle benchmarks for the
+  low-level and mid-level kernels.
+- `scripts/`: helper scripts for Prysm BLS tests, Go benchmarks, beacon-style
+  rate sweeps, scalar-window tuning, static branch auditing, and dudect-style
+  timing checks.
+
+## Artifact Claims Supported
+
+This repository supports four implementation and evaluation claims:
+
+1. AVX/AVX-512 BLS12-381 kernels can accelerate the primitive operations used
+   by BLS verification.
+2. The backend provides width-adaptive 8/4/2/1 dispatch, plus range splitting
+   policies for batch sizes that are not naturally SIMD-friendly.
+3. Prysm can use the optimized backend through a software layer that preserves
+   the existing Go-facing BLS APIs while reorganizing work into larger native
+   batches.
+4. End-to-end Go benchmarks can compare the modified AVX backend with Prysm's
+   blst backend on the same verification paths.
+
+## Hardware and Software Requirements
+
+Use a Linux x86-64 host with AVX-512 support for the optimized paths. The paper
+measurements were taken on an AMD Zen 5 platform. The AVX backend is compiled
+with `-march=native`; it is not intended to run on CPUs without the required
+instructions.
+
+The root `makefile` defaults to:
+
+```sh
+CC=/opt/gcc-13.3/bin/gcc
+CFLAGS=-O3 -fomit-frame-pointer -m64 -mbmi2 -fwrapv -mtune=native -march=native -z noexecstack -w
+```
+
+If GCC is installed elsewhere, pass `CC` explicitly:
+
+```sh
+make CC=/path/to/gcc
+```
+
+Prysm tests and benchmarks use `/usr/local/go/bin/go` when present and
+otherwise fall back to `go` from `PATH`. The helper scripts also set
+`CGO_CFLAGS_ALLOW='.*'`, which is required because the AVX bridge passes native
+compiler flags through cgo.
+
+Build the local blst dependency before compiling the artifact:
+
+```sh
+./build.sh
+```
+
+## Quick Start
+
+From the repository root:
+
+```sh
+./build.sh
+make -j
+./test_avx8x1
+./test_e1_2x
+./test_e2_2x
+./test_lowlevel_bench
+./midlevelbench
+./millerloopbench
+./coreverifyalignbench
+TRACES=2000 WARMUP=100 OUT=out/mav_dudect_smoke.md scripts/run_mav_dudect.sh
+```
+
+Run the Prysm BLS tests with the AVX backend:
+
+```sh
+scripts/run_prysm_go_bls_tests.sh
+```
+
+Compare the AVX and blst backends on the Go benchmark suite:
+
+```sh
+BACKENDS='avx blst' BENCHTIME=3s COUNT=3 scripts/run_prysm_go_bls_benchmarks.sh
+```
+
+Benchmark logs are written under `out/`, which is ignored by git.
+
+## Mapping to Paper Experiments
+
+- Low-level SIMD kernel measurements: build with `make` and run
+  `./test_lowlevel_bench`.
+- Mid-level BLS operation measurements: run `./midlevelbench` and
+  `./millerloopbench`.
+- Native verification-path diagnostics: run `./coreverifyalignbench`.
+- Static constant-time branch audit: run `scripts/audit_avx_branches.sh`.
+- Dudect-style timing check for the fused MAV path: run
+  `TRACES=100000 WARMUP=1000 N=8 scripts/run_mav_dudect.sh`.
+- Prysm correctness checks: run `scripts/run_prysm_go_bls_tests.sh`.
+- Prysm end-to-end backend comparison: run
+  `BACKENDS='avx blst' scripts/run_prysm_go_bls_benchmarks.sh`.
+- Beacon-style rate sweeps: run
+  `BACKENDS='avx blst' scripts/run_prysm_beacon_rate_sweeps.sh`.
+
+The most relevant Go benchmark for the paper's integrated verification paths is
+`BenchmarkRealVerifyPath_BackendCompare`. It times the public Prysm BLS APIs,
+not only the native C kernels, so its measurements include Go dispatch,
+copying, cgo boundary costs, worker scheduling, and the AVX or blst backend.
+
+## Backend Selection and Tuning Knobs
+
+Prysm backend selection is controlled by `PRYSM_BLS_BACKEND`:
+
+```sh
+cd prysm-develop
+CGO_CFLAGS_ALLOW='.*' PRYSM_BLS_BACKEND=avx  go test ./crypto/bls/blst -run 'TestMultipleSignatureVerification$' -count=1 -v
+CGO_CFLAGS_ALLOW='.*' PRYSM_BLS_BACKEND=blst go test ./crypto/bls/blst -run 'TestMultipleSignatureVerification$' -count=1 -v
+```
+
+Useful benchmark environment variables:
+
+- `BACKENDS='avx blst'`: run scripts once per backend.
+- `BENCH_REGEX='BenchmarkRealVerifyPath_BackendCompare$'`: select one Go
+  benchmark.
+- `BENCHTIME=3s` and `COUNT=3`: control Go benchmark duration and repetitions.
+- `GOMAXPROCS=N`: set Go scheduler parallelism for benchmark runs.
+- `PRYSM_AVX_BATCH_WORKERS=N`: override worker count for pairing batch ranges.
+- `PRYSM_AVX_AFFINE_AGG_WORKERS=N`: override worker count for affine
+  aggregation paths.
+- `PRYSM_AVX_P2_UNCOMPRESS_FAST=1`: select the alternate P2 batch-uncompress
+  path used for local experiments.
+
+## Interpreting Results
+
+Root C benchmarks report native-cycle or native-time costs for isolated
+kernels. Go benchmarks report the cost of Prysm-level verification calls. These
+numbers answer different questions and should not be mixed directly.
+
+Single-signature verification is a diagnostic path. It crosses the Go/C
+boundary but has no batch to amortize scheduling and conversion costs, so it is
+expected to show a smaller speedup than FastAggregateVerify or
+VerifyMultipleSignatures.
+
+For fair backend comparisons, run both `avx` and `blst` on the same host, with
+the same `GOMAXPROCS`, benchmark regex, benchmark time, and repetition count.
+
+## Constant-Time Audit Helpers
+
+The static audit script compiles the main AVX verification objects, extracts
+selected functions with `objdump -d -Mintel`, and writes:
+
+```sh
+scripts/audit_avx_branches.sh
+```
+
+Outputs are generated under `out/ct_audit/` and
+`docs/constant_time_branch_audit.md`. Branches controlled by public values
+such as batch size, fixed loop counters, parsing validity, and error handling
+must be reviewed separately from secret-dependent control flow.
+
+The dudect-style helper measures the fused MultipleAggregateVerify C path:
+
+```sh
+TRACES=100000 WARMUP=1000 N=8 scripts/run_mav_dudect.sh
+```
+
+It compares fixed versus randomized `scalars64` inputs while keeping public
+PKs, compressed signatures, messages, DST, batch size, and groupcheck flags
+fixed. The generated report is `docs/mav_dudect_report.md`; use a smaller
+`TRACES` value only for smoke tests.
+
+## Troubleshooting
+
+- `illegal instruction`: the CPU does not support the native AVX-512 code that
+  was compiled with `-march=native`; use a compatible host for AVX results.
+- cgo rejects compiler flags: export `CGO_CFLAGS_ALLOW='.*'`, or use the helper
+  scripts, which set it automatically.
+- Go results do not change after editing included C files: run
+  `cd prysm-develop && go clean -cache` before re-running Go tests.
+- GCC is not at `/opt/gcc-13.3/bin/gcc`: run `make CC=/path/to/gcc`.
+
+## Cleanup
+
+Remove generated root binaries and object files:
+
+```sh
+make clean
+```
+
+Generated logs under `out/` may be removed separately when no longer needed.
+Generated reports under `docs/` are also local artifacts.

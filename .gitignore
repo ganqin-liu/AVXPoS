@@ -1,0 +1,22 @@
+# Local build products
+*.o
+/test_avx8x1
+/midlevelbench
+/millerloopbench
+/test_lowlevel_bench
+/coreverifyalignbench
+/mavdudect
+/test_e1_2x
+/test_e1_4x
+/test_e2_2x
+/test_e2_4x
+
+# Generated reports and benchmark logs
+/out/
+/docs/
+
+# Local editor and OS files
+*.swp
+*.swo
+*~
+.DS_Store
