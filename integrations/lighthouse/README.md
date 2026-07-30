@@ -1,0 +1,76 @@
+# Lighthouse feasibility integration
+
+This directory contains a feature-gated AVXPoS integration for Lighthouse
+v8.2.1 (`b263df596671a2bd42bf1034e1cdc8188ba8a9b0`). It is intended to
+demonstrate that client-aware batching transfers across a Go/C boundary
+(Prysm) and a Rust/C boundary (Lighthouse), without changing either client's
+consensus batching policy.
+
+## What is integrated
+
+Lighthouse already collects `SignatureSet` values before its final randomized
+multi-aggregate verification. The patch replaces only that final backend call:
+
+| Client concept | Normalized AVXPoS input |
+| --- | --- |
+| Aggregate signature in one `SignatureSet` | one compressed 96-byte signature |
+| One or more signing keys | one aggregated compressed 48-byte public key |
+| Signing root | one contiguous 32-byte message |
+| Lighthouse random coefficient | one non-zero little-endian 64-bit scalar |
+
+The native adapter decompresses the public keys, decompresses and
+subgroup-checks the signatures, then invokes the same width-adaptive
+`8n/8/4/2/1` multiple-signature pairing path used by the Prysm integration.
+
+The integration does not introduce a new queue or wait for a larger batch.
+Consequently, it adds no batching latency. Invalid batches return `false` to
+the existing Lighthouse caller, whose current per-item fallback and error
+handling remain unchanged.
+
+## Deployment behavior
+
+The `avxpos` Cargo feature is opt-in. Even when it is compiled in,
+`avxpos_backend::available()` checks AVX-512F/DQ/BW/VL/IFMA at runtime. On ARM,
+older x86, or a heterogeneous fleet member without these features,
+`verify_multiple` returns `None` and Lighthouse executes its unmodified `blst`
+path. This avoids turning a build-time optimization choice into an illegal
+instruction failure.
+
+## Prepare a Lighthouse tree
+
+Clone or check out the pinned Lighthouse revision, then run:
+
+```console
+./scripts/prepare_lighthouse_integration.sh /path/to/lighthouse
+```
+
+This copies `avxpos_backend` into `crypto/`, adds it to the workspace, and
+applies the small `crypto/bls` patch.
+
+To compile and run Lighthouse's existing valid/invalid `SignatureSet` test
+matrix:
+
+```console
+./scripts/test_lighthouse_integration.sh /path/to/lighthouse
+```
+
+For a full Lighthouse binary, enable the dependency feature from the workspace:
+
+```console
+AVXPOS_ROOT=/path/to/AVXPoS \
+  cargo build --release -p lighthouse --features bls/avxpos
+```
+
+## Scope of the evidence
+
+This prototype establishes interface and semantic portability:
+
+- the client boundary can be Rust/C rather than Go/C;
+- Lighthouse's existing batch representation maps without changing its
+  scheduling or consensus logic;
+- the same native VMS kernel can consume both clients' normalized inputs;
+- unsupported CPUs retain a portable runtime fallback.
+
+It is not yet a Lighthouse performance result. End-to-end throughput, batch
+shape traces, Intel frequency behavior, and production-node slot-budget impact
+should be measured separately before making quantitative Lighthouse claims.

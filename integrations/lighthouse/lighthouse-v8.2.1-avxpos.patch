@@ -1,0 +1,63 @@
+diff --git a/Cargo.toml b/Cargo.toml
+index 6db3800..69f04cb 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -56,0 +57 @@ members = [
++    "crypto/avxpos_backend",
+diff --git a/crypto/bls/Cargo.toml b/crypto/bls/Cargo.toml
+index ac04e1f..637d410 100644
+--- a/crypto/bls/Cargo.toml
++++ b/crypto/bls/Cargo.toml
+@@ -8,0 +9 @@ arbitrary = ["dep:arbitrary"]
++avxpos = ["supranational", "dep:avxpos_backend"]
+@@ -17,0 +19 @@ arbitrary = { workspace = true, optional = true }
++avxpos_backend = { path = "../avxpos_backend", optional = true }
+diff --git a/crypto/bls/src/impls/blst.rs b/crypto/bls/src/impls/blst.rs
+index c1ed2c7..3e8b263 100644
+--- a/crypto/bls/src/impls/blst.rs
++++ b/crypto/bls/src/impls/blst.rs
+@@ -51,0 +52,9 @@ pub fn verify_signature_sets<'a>(
++    #[cfg(feature = "avxpos")]
++    let mut avxpos_scalars = Vec::with_capacity(sets.len());
++    #[cfg(feature = "avxpos")]
++    let mut avxpos_messages = Vec::with_capacity(sets.len());
++    #[cfg(feature = "avxpos")]
++    let mut avxpos_signatures = Vec::with_capacity(sets.len());
++    #[cfg(feature = "avxpos")]
++    let mut avxpos_public_keys = Vec::with_capacity(sets.len());
++
+@@ -58,0 +68,2 @@ pub fn verify_signature_sets<'a>(
++        #[cfg(feature = "avxpos")]
++        avxpos_scalars.push(vals[0].to_le_bytes());
+@@ -70,0 +82,6 @@ pub fn verify_signature_sets<'a>(
++        #[cfg(feature = "avxpos")]
++        {
++            let mut message = [0u8; 32];
++            message.copy_from_slice(set.message.as_slice());
++            avxpos_messages.push(message);
++        }
+@@ -77,2 +94,5 @@ pub fn verify_signature_sets<'a>(
+-            // Convert the aggregate signature into a signature.
+-            sigs.push(point.0.to_signature())
++            let signature = point.0.to_signature();
++            #[cfg(feature = "avxpos")]
++            avxpos_signatures.push(signature.compress());
++            // Convert the aggregate signature into a signature for the fallback.
++            sigs.push(signature)
+@@ -105 +125,15 @@ pub fn verify_signature_sets<'a>(
+-        pks.push(agg_pk.to_public_key());
++        let public_key = agg_pk.to_public_key();
++        #[cfg(feature = "avxpos")]
++        avxpos_public_keys.push(public_key.compress());
++        pks.push(public_key);
++    }
++
++    #[cfg(feature = "avxpos")]
++    if let Some(valid) = avxpos_backend::verify_multiple(
++        &avxpos_signatures,
++        &avxpos_public_keys,
++        &avxpos_messages,
++        &avxpos_scalars,
++        DST,
++    ) {
++        return valid;

@@ -23,6 +23,8 @@ scheduling before it becomes useful to production consensus workloads.
   points live.
 - `prysm-develop/crypto/bls/blst/avxbridge/`: cgo boundary between Prysm and
   the AVX backend. See the directory README for the bridge-level call paths.
+- `integrations/lighthouse/`: feature-gated Rust/C integration for Lighthouse
+  v8.2.1, including a runtime CPU gate and portable `blst` fallback.
 - `test_*.c`: root-level C correctness tests and cycle benchmarks for the
   low-level and mid-level kernels.
 - `scripts/`: helper scripts for Prysm BLS tests, Go benchmarks, beacon-style
@@ -31,7 +33,7 @@ scheduling before it becomes useful to production consensus workloads.
 
 ## Artifact Claims Supported
 
-This repository supports four implementation and evaluation claims:
+This repository supports five implementation and evaluation claims:
 
 1. AVX/AVX-512 BLS12-381 kernels can accelerate the primitive operations used
    by BLS verification.
@@ -42,6 +44,9 @@ This repository supports four implementation and evaluation claims:
    batches.
 4. End-to-end Go benchmarks can compare the modified AVX backend with Prysm's
    blst backend on the same verification paths.
+5. Lighthouse's existing `SignatureSet` batches can cross a Rust/C boundary
+   into the same native VMS kernel without changing Lighthouse's queueing,
+   batching latency, consensus semantics, or failure isolation.
 
 ## Hardware and Software Requirements
 
@@ -104,6 +109,15 @@ BACKENDS='avx blst' BENCHTIME=3s COUNT=3 scripts/run_prysm_go_bls_benchmarks.sh
 ```
 
 Benchmark logs are written under `out/`, which is ignored by git.
+
+Prepare the pinned Lighthouse feasibility integration with:
+
+```sh
+scripts/prepare_lighthouse_integration.sh /path/to/lighthouse
+```
+
+See `integrations/lighthouse/README.md` for the exact mapping, runtime fallback,
+and validation command.
 
 ## Mapping to Paper Experiments
 
