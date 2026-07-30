@@ -13,6 +13,8 @@ expected_commit="b263df596671a2bd42bf1034e1cdc8188ba8a9b0"
 patch_file="${avxpos_root}/integrations/lighthouse/lighthouse-v8.2.1-avxpos.patch"
 adapter_src="${avxpos_root}/integrations/lighthouse/avxpos_backend"
 adapter_dst="${lighthouse_dir}/crypto/avxpos_backend"
+bench_src="${avxpos_root}/integrations/lighthouse/signature_set_bench.rs"
+bench_dst="${lighthouse_dir}/crypto/bls/examples/signature_set_bench.rs"
 
 actual_commit="$(git -C "${lighthouse_dir}" rev-parse HEAD)"
 if [[ "${actual_commit}" != "${expected_commit}" ]]; then
@@ -20,13 +22,15 @@ if [[ "${actual_commit}" != "${expected_commit}" ]]; then
   exit 1
 fi
 
-if grep -q '^avxpos = ' "${lighthouse_dir}/crypto/bls/Cargo.toml"; then
-  echo "Lighthouse AVXPoS patch is already present"
-  exit 0
-fi
-
 mkdir -p "${adapter_dst}"
 cp -R "${adapter_src}/." "${adapter_dst}/"
+mkdir -p "$(dirname -- "${bench_dst}")"
+cp "${bench_src}" "${bench_dst}"
+
+if grep -q '^avxpos = ' "${lighthouse_dir}/crypto/bls/Cargo.toml"; then
+  echo "Lighthouse AVXPoS patch is already present; refreshed adapter and benchmark"
+  exit 0
+fi
 git -C "${lighthouse_dir}" apply --unidiff-zero --check "${patch_file}"
 git -C "${lighthouse_dir}" apply --unidiff-zero "${patch_file}"
 

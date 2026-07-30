@@ -61,6 +61,7 @@ fn main() {
         .flag_if_supported("-fwrapv")
         .flag_if_supported("-march=native")
         .flag_if_supported("-mtune=native")
+        .flag_if_supported("-w")
         .warnings(false);
 
     for source in AVX_SOURCES {

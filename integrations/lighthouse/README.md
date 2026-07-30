@@ -18,9 +18,11 @@ multi-aggregate verification. The patch replaces only that final backend call:
 | Signing root | one contiguous 32-byte message |
 | Lighthouse random coefficient | one non-zero little-endian 64-bit scalar |
 
-The native adapter decompresses the public keys, decompresses and
-subgroup-checks the signatures, then invokes the same width-adaptive
-`8n/8/4/2/1` multiple-signature pairing path used by the Prysm integration.
+Lighthouse retains its existing signature subgroup checks. The native adapter
+decompresses the normalized public keys and signatures without repeating that
+check, then invokes the same width-adaptive `8n/8/4/2/1` multiple-signature
+pairing path used by the Prysm integration. Larger batches are partitioned
+across native pairing contexts and merged before one final verification.
 
 The integration does not introduce a new queue or wait for a larger batch.
 Consequently, it adds no batching latency. Invalid batches return `false` to
@@ -53,6 +55,17 @@ matrix:
 ```console
 ./scripts/test_lighthouse_integration.sh /path/to/lighthouse
 ```
+
+Run the release-mode blst/AVXPoS comparison with:
+
+```console
+REPETITIONS=3 BENCH_MS=1500 \
+  ./scripts/run_lighthouse_bls_benchmarks.sh /path/to/lighthouse
+```
+
+`SIZES`, `SIGNERS`, and `OUTPUT_DIR` customize the batch matrix. Preliminary
+results from a two-core Intel Ice Lake laptop are in
+`RESULTS-intel-i3-1005g1.md`.
 
 For a full Lighthouse binary, enable the dependency feature from the workspace:
 

@@ -117,7 +117,7 @@ scripts/prepare_lighthouse_integration.sh /path/to/lighthouse
 ```
 
 See `integrations/lighthouse/README.md` for the exact mapping, runtime fallback,
-and validation command.
+validation command, benchmark runner, and preliminary Intel Ice Lake results.
 
 ## Mapping to Paper Experiments
 

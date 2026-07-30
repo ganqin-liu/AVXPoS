@@ -4,6 +4,21 @@ index 6db3800..69f04cb 100644
 +++ b/Cargo.toml
 @@ -56,0 +57 @@ members = [
 +    "crypto/avxpos_backend",
+diff --git a/Cargo.lock b/Cargo.lock
+index 3a486bc..04ff300 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -1116,0 +1117,8 @@ checksum = "c08606f8c3cbf4ce6ec8e28fb0014a2c086708fe954eaa885384a6165172e7e8"
++[[package]]
++name = "avxpos_backend"
++version = "0.1.0"
++dependencies = [
++ "blst",
++ "cc",
++]
++
+@@ -1498,0 +1507 @@ dependencies = [
++ "avxpos_backend",
 diff --git a/crypto/bls/Cargo.toml b/crypto/bls/Cargo.toml
 index ac04e1f..637d410 100644
 --- a/crypto/bls/Cargo.toml
