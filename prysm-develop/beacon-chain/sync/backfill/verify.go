@@ -1,6 +1,8 @@
 package backfill
 
 import (
+	"time"
+
 	"github.com/OffchainLabs/prysm/v7/beacon-chain/core/signing"
 	"github.com/OffchainLabs/prysm/v7/beacon-chain/das"
 	fieldparams "github.com/OffchainLabs/prysm/v7/config/fieldparams"
@@ -8,6 +10,7 @@ import (
 	"github.com/OffchainLabs/prysm/v7/consensus-types/blocks"
 	"github.com/OffchainLabs/prysm/v7/consensus-types/primitives"
 	"github.com/OffchainLabs/prysm/v7/crypto/bls"
+	blstrace "github.com/OffchainLabs/prysm/v7/crypto/bls/trace"
 	"github.com/OffchainLabs/prysm/v7/encoding/bytesutil"
 	"github.com/OffchainLabs/prysm/v7/time/slots"
 	"github.com/pkg/errors"
@@ -61,11 +64,33 @@ type verifier struct {
 	domain *domainCache
 }
 
-func (vr verifier) verify(blks []blocks.ROBlock) (verifiedROBlocks, error) {
+func (vr verifier) verify(blks []blocks.ROBlock) (verified verifiedROBlocks, err error) {
 	if len(blks) == 0 {
 		// Returning an error here simplifies handling in the caller.
 		// errEmptyVerificationSet should not cause the peer to be downscored.
 		return nil, errEmptyVerificationSet
+	}
+	traceEnabled := blstrace.Enabled()
+	started := time.Time{}
+	if traceEnabled {
+		started = time.Now()
+		defer func() {
+			outcome, errorClass := backfillTraceOutcome(err)
+			duration := time.Since(started)
+			blstrace.Emit(blstrace.Event{
+				Kind:              "backfill_batch",
+				API:               "verify_multiple_signatures",
+				Source:            "checkpoint_backfill",
+				Items:             len(blks),
+				PublicKeys:        len(blks),
+				UniqueMessages:    len(blks),
+				DurationNS:        duration.Nanoseconds(),
+				VerificationNS:    duration.Nanoseconds(),
+				Outcome:           outcome,
+				ErrorClass:        errorClass,
+				DescriptionCounts: map[string]int{"block": len(blks)},
+			})
+		}()
 	}
 	sigSet := bls.NewSet()
 	for i := range blks {
@@ -92,6 +117,17 @@ func (vr verifier) verify(blks []blocks.ROBlock) (verifiedROBlocks, error) {
 		return nil, errBatchSignatureFailed
 	}
 	return blks, nil
+}
+
+func backfillTraceOutcome(err error) (string, string) {
+	switch {
+	case err == nil:
+		return "valid", ""
+	case errors.Is(err, errBatchSignatureFailed):
+		return "invalid", ""
+	default:
+		return "error", blstrace.ErrorClass(err)
+	}
 }
 
 func (vr verifier) blockSignatureBatch(b blocks.ROBlock) (*bls.SignatureBatch, error) {

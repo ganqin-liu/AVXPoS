@@ -56,6 +56,19 @@ class AnalyzeBLSTraceTest(unittest.TestCase):
             {
                 "schema": 1,
                 "time_unix_ns": (MODULE.MAINNET_GENESIS_TIME + 27) * 1_000_000_000,
+                "kind": "backfill_batch",
+                "api": "verify_multiple_signatures",
+                "backend": "blst",
+                "source": "checkpoint_backfill",
+                "items": 32,
+                "public_keys": 32,
+                "unique_messages": 32,
+                "duration_ns": 8000,
+                "outcome": "valid",
+            },
+            {
+                "schema": 1,
+                "time_unix_ns": (MODULE.MAINNET_GENESIS_TIME + 28) * 1_000_000_000,
                 "kind": "tracer_stats",
                 "backend": "blst",
                 "dropped_events": 2,
@@ -64,7 +77,7 @@ class AnalyzeBLSTraceTest(unittest.TestCase):
         summary, series, slots = MODULE.summarize(
             events, malformed=1, genesis_time=MODULE.MAINNET_GENESIS_TIME
         )
-        self.assertEqual(summary["events"], 4)
+        self.assertEqual(summary["events"], 5)
         self.assertEqual(summary["malformed_lines"], 1)
         self.assertEqual(summary["dropped_events"], 2)
         self.assertEqual(summary["gossip"]["after_aggregation"]["p50"], 50)
@@ -75,6 +88,11 @@ class AnalyzeBLSTraceTest(unittest.TestCase):
         self.assertAlmostEqual(api["thresholds"]["1000"]["item_fraction"], 1000 / 1050)
         self.assertEqual(series["gossip:before_dedup"], [60])
         self.assertEqual(slots[2]["calls"], 2)
+        self.assertEqual(summary["backfill"]["batches"], 1)
+        self.assertEqual(summary["backfill"]["blocks"], 32)
+        self.assertEqual(summary["backfill"]["batch_sizes"]["p50"], 32)
+        self.assertEqual(summary["backfill"]["total_duration_ns"], 8000)
+        self.assertEqual(series["backfill:batch_size"], [32])
 
     def test_load_events_skips_malformed_lines(self):
         with tempfile.TemporaryDirectory() as temp_dir:

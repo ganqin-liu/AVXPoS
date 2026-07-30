@@ -163,6 +163,24 @@ def summarize(
         int(event.get("after_aggregation", 0)) for event in gossip_events
     ]
 
+    backfill_events = [event for event in events if event.get("kind") == "backfill_batch"]
+    backfill_sizes = [int(event.get("items", 0)) for event in backfill_events]
+    backfill_durations = [int(event.get("duration_ns", 0)) for event in backfill_events]
+    backfill = {
+        "batches": len(backfill_events),
+        "blocks": sum(backfill_sizes),
+        "batch_sizes": distribution(backfill_sizes),
+        "duration_ns": distribution(backfill_durations),
+        "total_duration_ns": sum(backfill_durations),
+        "outcomes": dict(
+            Counter(str(event.get("outcome", "unknown")) for event in backfill_events)
+        ),
+        "sources": dict(
+            Counter(str(event.get("source", "unknown")) for event in backfill_events)
+        ),
+    }
+    cdf_series["backfill:batch_size"] = backfill_sizes
+
     api_summary: dict[str, Any] = {}
     for api, group in sorted(api_groups.items()):
         api_summary[api] = {
@@ -171,6 +189,7 @@ def summarize(
             "sizes": distribution(group["sizes"]),
             "public_keys": distribution(group["public_keys"]),
             "duration_ns": distribution(group["durations_ns"]),
+            "total_duration_ns": sum(group["durations_ns"]),
             "outcomes": dict(group["outcomes"]),
         }
         if api == "verify_multiple_signatures":
@@ -201,6 +220,7 @@ def summarize(
         "backends": dict(backends),
         "outcomes": dict(outcomes),
         "gossip": gossip,
+        "backfill": backfill,
         "apis": api_summary,
         "fallback": fallback,
     }
@@ -252,6 +272,38 @@ def write_slots(path: Path, slots: dict[int, dict[str, int]], genesis_time: int)
             )
 
 
+def write_backfill_batches(path: Path, events: list[dict[str, Any]]) -> None:
+    with path.open("w", encoding="utf-8", newline="") as output:
+        writer = csv.writer(output)
+        writer.writerow(
+            [
+                "time_unix_ns",
+                "backend",
+                "source",
+                "blocks",
+                "unique_messages",
+                "duration_ns",
+                "outcome",
+                "error_class",
+            ]
+        )
+        for event in events:
+            if event.get("kind") != "backfill_batch":
+                continue
+            writer.writerow(
+                [
+                    int(event.get("time_unix_ns", 0)),
+                    str(event.get("backend", "")),
+                    str(event.get("source", "")),
+                    int(event.get("items", 0)),
+                    int(event.get("unique_messages", 0)),
+                    int(event.get("duration_ns", 0)),
+                    str(event.get("outcome", "")),
+                    str(event.get("error_class", "")),
+                ]
+            )
+
+
 def write_markdown(path: Path, summary: dict[str, Any]) -> None:
     lines = [
         "# Prysm BLS Trace Summary",
@@ -268,6 +320,14 @@ def write_markdown(path: Path, summary: dict[str, Any]) -> None:
         f"- Outcomes: `{json.dumps(summary['gossip']['outcomes'], sort_keys=True)}`",
         f"- Before dedup: `{json.dumps(summary['gossip']['before_dedup'], sort_keys=True)}`",
         f"- After aggregation: `{json.dumps(summary['gossip']['after_aggregation'], sort_keys=True)}`",
+        "",
+        "## Checkpoint backfill",
+        "",
+        f"- Batches: {summary['backfill']['batches']}",
+        f"- Blocks: {summary['backfill']['blocks']}",
+        f"- Outcomes: `{json.dumps(summary['backfill']['outcomes'], sort_keys=True)}`",
+        f"- Batch sizes: `{json.dumps(summary['backfill']['batch_sizes'], sort_keys=True)}`",
+        f"- Total verification time: {summary['backfill']['total_duration_ns'] / 1_000_000_000:.6f} s",
         "",
         "## BLS APIs",
         "",
@@ -335,6 +395,7 @@ def main() -> int:
     write_markdown(args.output_dir / "summary.md", summary)
     write_cdf(args.output_dir / "batch_size_cdf.csv", cdf_series)
     write_slots(args.output_dir / "slot_timeseries.csv", slots, args.genesis_time)
+    write_backfill_batches(args.output_dir / "backfill_batches.csv", events)
     print(f"wrote trace summary to {args.output_dir}")
     return 0
 

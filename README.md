@@ -142,6 +142,8 @@ The tracer covers:
 - timer- versus limit-triggered gossip flushes and queue-wait quantiles;
 - `Verify`, `FastAggregateVerify`, and `VerifyMultipleSignatures`;
 - `SignatureBatch` composition and verbose or gossip fallback costs; and
+- checkpoint-backfill proposer-signature batches, which contain one distinct
+  signing root per returned block; and
 - dropped-event accounting when the non-blocking trace channel is full.
 
 Prepare an isolated deployment directory and build the instrumented beacon
@@ -197,8 +199,47 @@ python3 scripts/analyze_bls_trace.py \
 ```
 
 The analyzer writes `summary.json`, `summary.md`, `batch_size_cdf.csv`, and
-`slot_timeseries.csv`. Malformed or partial final lines are counted and skipped
-unless `--strict` is used.
+`slot_timeseries.csv`. When checkpoint-backfill events are present it also
+writes `backfill_batches.csv`. Malformed or partial final lines are counted and
+skipped unless `--strict` is used.
+
+### Checkpoint-backfill matrix
+
+Checkpoint backfill provides a production distinct-message
+`VerifyMultipleSignatures` workload: Prysm joins each returned block's proposer
+signature into one `SignatureBatch`, and every block has a different signing
+root. The backfill matrix freezes a checkpoint-synced Prysm datadir and clones
+that same snapshot for every backend and configured batch size. This prevents
+an earlier run from advancing the database seen by a later run.
+
+Stop any beacon node using `BASE_PRYSM_DATADIR`, then run:
+
+```sh
+export TRACE_ROOT=/home/lgq/mainnet-trace
+export CHECKPOINT_SYNC_URL=https://mainnet.checkpoint.sigp.io
+
+RUN_SECONDS=900 \
+BACKENDS='blst avx' \
+BACKFILL_BATCH_SIZES='32 64 128 512 1000' \
+BACKFILL_WORKERS=2 \
+scripts/run_backfill_trace_matrix.sh
+```
+
+By default the runner starts Geth, briefly starts Prysm without backfill to
+confirm the source datadir is at the consensus head, freezes the source, and
+then runs each configuration sequentially with `--enable-backfill`. Set
+`START_GETH=0` when an execution client is already running. Set
+`BACKFILL_BASE_SNAPSHOT` to reuse an existing frozen snapshot and skip the
+warmup copy. Per-configuration working datadirs are removed after a successful
+run unless `KEEP_DATADIRS=1`; the frozen base snapshot and all traces, logs,
+metrics, summaries, `comparison.csv`, and `comparison.md` remain under
+`$TRACE_ROOT/runs/<matrix label>`.
+
+The configured batch size is a requested slot range, so missed proposal slots
+make the actual VMS batch slightly smaller. The comparison therefore reports
+both configured and observed batch sizes. Network throughput and peer behavior
+remain uncontrolled; use the recorded batch verification time for backend
+comparisons and treat verified blocks/s as a deployment observation.
 
 ## Backend Selection and Tuning Knobs
 

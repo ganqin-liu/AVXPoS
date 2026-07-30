@@ -1,0 +1,14 @@
+load("@prysm//tools/go:def.bzl", "go_library", "go_test")
+
+go_library(
+    name = "go_default_library",
+    srcs = ["trace.go"],
+    importpath = "github.com/OffchainLabs/prysm/v7/crypto/bls/trace",
+    visibility = ["//visibility:public"],
+)
+
+go_test(
+    name = "go_default_test",
+    srcs = ["trace_test.go"],
+    embed = [":go_default_library"],
+)

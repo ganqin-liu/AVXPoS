@@ -118,3 +118,17 @@ func TestVerify(t *testing.T) {
 	require.NoError(t, err)
 	require.Equal(t, len(blks), len(vbs))
 }
+
+func TestBackfillTraceOutcome(t *testing.T) {
+	outcome, errorClass := backfillTraceOutcome(nil)
+	require.Equal(t, "valid", outcome)
+	require.Equal(t, "", errorClass)
+
+	outcome, errorClass = backfillTraceOutcome(errBatchSignatureFailed)
+	require.Equal(t, "invalid", outcome)
+	require.Equal(t, "", errorClass)
+
+	outcome, errorClass = backfillTraceOutcome(errInvalidBatchChain)
+	require.Equal(t, "error", outcome)
+	require.Equal(t, "verification_error", errorClass)
+}
