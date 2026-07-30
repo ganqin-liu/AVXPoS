@@ -4,7 +4,9 @@ import (
 	"encoding/hex"
 	"fmt"
 	"strings"
+	"time"
 
+	blstrace "github.com/OffchainLabs/prysm/v7/crypto/bls/trace"
 	"github.com/pkg/errors"
 )
 
@@ -41,8 +43,25 @@ func (s *SignatureBatch) Join(set *SignatureBatch) *SignatureBatch {
 }
 
 // Verify the current signature batch using the batch verify algorithm.
-func (s *SignatureBatch) Verify() (bool, error) {
-	return VerifyMultipleSignatures(s.Signatures, s.Messages, s.PublicKeys)
+func (s *SignatureBatch) Verify() (valid bool, err error) {
+	if !blstrace.Enabled() {
+		return VerifyMultipleSignatures(s.Signatures, s.Messages, s.PublicKeys)
+	}
+	started := time.Now()
+	valid, err = VerifyMultipleSignatures(s.Signatures, s.Messages, s.PublicKeys)
+	blstrace.Emit(blstrace.Event{
+		Kind:              "signature_batch",
+		API:               "verify",
+		Source:            "prysm_signature_batch",
+		Items:             len(s.Signatures),
+		PublicKeys:        len(s.PublicKeys),
+		UniqueMessages:    countUniqueMessages(s.Messages),
+		DurationNS:        time.Since(started).Nanoseconds(),
+		Outcome:           blstrace.Outcome(valid, err),
+		ErrorClass:        blstrace.ErrorClass(err),
+		DescriptionCounts: blstrace.DescriptionCounts(s.Descriptions),
+	})
+	return valid, err
 }
 
 // VerifyVerbosely verifies signatures as a whole at first, if fails, fallback
@@ -54,9 +73,15 @@ func (s *SignatureBatch) VerifyVerbosely() (bool, error) {
 	}
 
 	// if signature batch is invalid, we then verify signatures one by one.
+	traceEnabled := blstrace.Enabled()
+	fallbackStarted := time.Time{}
+	if traceEnabled {
+		fallbackStarted = time.Now()
+	}
 
 	var errmsg strings.Builder
 	errmsg.WriteString("some signatures are invalid. details:")
+	invalidItems := 0
 	for i := 0; i < len(s.Signatures); i++ {
 		sig := s.Signatures[i]
 		msg := s.Messages[i]
@@ -64,6 +89,7 @@ func (s *SignatureBatch) VerifyVerbosely() (bool, error) {
 
 		valid, err := VerifySignature(sig, msg, pubKey)
 		if !valid {
+			invalidItems++
 			desc := s.Descriptions[i]
 			if err != nil {
 				errmsg.WriteString(fmt.Sprintf("\nsignature '%s' is invalid."+
@@ -78,8 +104,32 @@ func (s *SignatureBatch) VerifyVerbosely() (bool, error) {
 			}
 		}
 	}
+	if traceEnabled {
+		blstrace.Emit(blstrace.Event{
+			Kind:              "fallback",
+			API:               "verify_verbose",
+			Source:            "prysm_signature_batch",
+			Outcome:           "invalid",
+			Items:             len(s.Signatures),
+			FallbackChecks:    len(s.Signatures),
+			InvalidItems:      invalidItems,
+			DurationNS:        time.Since(fallbackStarted).Nanoseconds(),
+			DescriptionCounts: blstrace.DescriptionCounts(s.Descriptions),
+		})
+	}
 
 	return false, errors.New(errmsg.String())
+}
+
+func countUniqueMessages(messages [][32]byte) int {
+	if len(messages) == 0 {
+		return 0
+	}
+	unique := make(map[[32]byte]struct{}, len(messages))
+	for _, message := range messages {
+		unique[message] = struct{}{}
+	}
+	return len(unique)
 }
 
 // Copy the attached signature batch and return it

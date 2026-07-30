@@ -20,3 +20,7 @@
 *.swo
 *~
 .DS_Store
+
+# Python analysis caches
+__pycache__/
+*.pyc

@@ -126,6 +126,69 @@ The most relevant Go benchmark for the paper's integrated verification paths is
 not only the native C kernels, so its measurements include Go dispatch,
 copying, cgo boundary costs, worker scheduling, and the AVX or blst backend.
 
+## Mainnet Workload Tracing
+
+The Prysm integration includes an opt-in anonymous JSONL tracer for measuring
+real BLS batch shapes and verification costs. Tracing is disabled unless
+`PRYSM_BLS_TRACE_FILE` is set. Events contain counts, fixed signature
+categories, timings, backend selection, and outcomes. They never contain
+signatures, public keys, messages, peer IDs, validator IDs, IP addresses, or
+error strings.
+
+The tracer covers:
+
+- gossip batches before deduplication, after deduplication, and after
+  same-message aggregation;
+- timer- versus limit-triggered gossip flushes and queue-wait quantiles;
+- `Verify`, `FastAggregateVerify`, and `VerifyMultipleSignatures`;
+- `SignatureBatch` composition and verbose or gossip fallback costs; and
+- dropped-event accounting when the non-blocking trace channel is full.
+
+Prepare an isolated deployment directory and build the instrumented beacon
+node:
+
+```sh
+export TRACE_ROOT=/home/lgq/mainnet-trace
+scripts/prepare_mainnet_trace.sh
+scripts/build_prysm_trace.sh
+```
+
+The build script prefers `/opt/gcc-13.3/bin/gcc` when present and otherwise
+uses `gcc` from `PATH`. Set `CC_BIN` explicitly to override this selection.
+
+Copy a verified Geth binary to `$TRACE_ROOT/bin/geth`, select and independently
+verify a current mainnet checkpoint provider, then start Geth and Prysm in
+separate terminals:
+
+```sh
+source scripts/mainnet_trace.env.example
+scripts/run_geth_mainnet.sh
+scripts/run_prysm_mainnet_trace.sh
+```
+
+The primary workload trace must use Prysm's default subnet policy. A separate,
+clearly labeled stress run may pass `--subscribe-all-subnets` after the script,
+but it must not be presented as a normal-node workload.
+
+Check synchronization and trace progress:
+
+```sh
+scripts/check_mainnet_trace.sh
+```
+
+Analyze one or more completed JSONL files with the dependency-free analysis
+script:
+
+```sh
+python3 scripts/analyze_bls_trace.py \
+  --output-dir out/mainnet_trace \
+  /home/lgq/mainnet-trace/traces/*.jsonl
+```
+
+The analyzer writes `summary.json`, `summary.md`, `batch_size_cdf.csv`, and
+`slot_timeseries.csv`. Malformed or partial final lines are counted and skipped
+unless `--strict` is used.
+
 ## Backend Selection and Tuning Knobs
 
 Prysm backend selection is controlled by `PRYSM_BLS_BACKEND`:

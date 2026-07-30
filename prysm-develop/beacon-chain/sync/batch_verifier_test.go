@@ -3,6 +3,7 @@ package sync
 import (
 	"context"
 	"testing"
+	"time"
 
 	"github.com/OffchainLabs/prysm/v7/beacon-chain/core/signing"
 	"github.com/OffchainLabs/prysm/v7/crypto/bls"
@@ -10,6 +11,24 @@ import (
 	"github.com/OffchainLabs/prysm/v7/testing/util"
 	pubsub "github.com/libp2p/go-libp2p-pubsub"
 )
+
+func TestQueueWaitQuantiles(t *testing.T) {
+	p50, p95, maxWait := queueWaitQuantiles([]int64{
+		int64(9 * time.Millisecond),
+		int64(1 * time.Millisecond),
+		int64(3 * time.Millisecond),
+		int64(2 * time.Millisecond),
+	})
+	if p50 != int64(2*time.Millisecond) {
+		t.Fatalf("p50 = %d, want %d", p50, 2*time.Millisecond)
+	}
+	if p95 != int64(9*time.Millisecond) {
+		t.Fatalf("p95 = %d, want %d", p95, 9*time.Millisecond)
+	}
+	if maxWait != int64(9*time.Millisecond) {
+		t.Fatalf("max = %d, want %d", maxWait, 9*time.Millisecond)
+	}
+}
 
 func TestValidateWithBatchVerifier(t *testing.T) {
 	_, keys, err := util.DeterministicDepositsAndKeys(10)

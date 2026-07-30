@@ -118,7 +118,11 @@ func MultipleSignaturesFromBytes(multiSigs [][]byte) ([]common.Signature, error)
 //
 // In the Ethereum proof of stake specification:
 // def Verify(PK: BLSPubkey, message: Bytes, signature: BLSSignature) -> bool
-func (s *Signature) Verify(pubKey common.PublicKey, msg []byte) bool {
+func (s *Signature) Verify(pubKey common.PublicKey, msg []byte) (valid bool) {
+	finishTrace := beginBLSAPICall("single_verify", 1, 1)
+	if finishTrace != nil {
+		defer func() { finishTrace(valid, nil) }()
+	}
 	if valid, handled := verifyWithAVXMinPk(s, pubKey, msg); handled {
 		return valid
 	}
@@ -144,7 +148,11 @@ func (s *Signature) Verify(pubKey common.PublicKey, msg []byte) bool {
 // def AggregateVerify(pairs: Sequence[PK: BLSPubkey, message: Bytes], signature: BLSSignature) -> bool
 //
 // Deprecated: Use FastAggregateVerify or use this method in spectests only.
-func (s *Signature) AggregateVerify(pubKeys []common.PublicKey, msgs [][32]byte) bool {
+func (s *Signature) AggregateVerify(pubKeys []common.PublicKey, msgs [][32]byte) (valid bool) {
+	finishTrace := beginBLSAPICall("aggregate_verify", len(msgs), len(pubKeys))
+	if finishTrace != nil {
+		defer func() { finishTrace(valid, nil) }()
+	}
 	size := len(pubKeys)
 	if size == 0 {
 		return false
@@ -176,7 +184,11 @@ func (s *Signature) AggregateVerify(pubKeys []common.PublicKey, msgs [][32]byte)
 //
 // In the Ethereum proof of stake specification:
 // def FastAggregateVerify(PKs: Sequence[BLSPubkey], message: Bytes, signature: BLSSignature) -> bool
-func (s *Signature) FastAggregateVerify(pubKeys []common.PublicKey, msg [32]byte) bool {
+func (s *Signature) FastAggregateVerify(pubKeys []common.PublicKey, msg [32]byte) (valid bool) {
+	finishTrace := beginBLSAPICall("fast_aggregate_verify", len(pubKeys), len(pubKeys))
+	if finishTrace != nil {
+		defer func() { finishTrace(valid, nil) }()
+	}
 	if len(pubKeys) == 0 {
 		return false
 	}
@@ -254,7 +266,11 @@ func VerifySignature(sig []byte, msg [32]byte, pubKey common.PublicKey) (bool, e
 // P'_{i,j} = P_{i,j} * r_i
 // e(S*, G) = \prod_{i=1}^n \prod_{j=1}^{m_i} e(P'_{i,j}, M_{i,j})
 // Using this we can verify multiple signatures safely.
-func VerifyMultipleSignatures(sigs [][]byte, msgs [][32]byte, pubKeys []common.PublicKey) (bool, error) {
+func VerifyMultipleSignatures(sigs [][]byte, msgs [][32]byte, pubKeys []common.PublicKey) (valid bool, err error) {
+	finishTrace := beginBLSAPICall("verify_multiple_signatures", len(sigs), len(pubKeys))
+	if finishTrace != nil {
+		defer func() { finishTrace(valid, err) }()
+	}
 	if len(sigs) == 0 || len(pubKeys) == 0 {
 		return false, nil
 	}
