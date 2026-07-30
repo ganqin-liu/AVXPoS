@@ -176,6 +176,17 @@ Check synchronization and trace progress:
 scripts/check_mainnet_trace.sh
 ```
 
+To collect the four one-hour baseline/stress configurations after an
+unmeasured checkpoint-sync warmup, run:
+
+```sh
+RUN_SECONDS=3600 scripts/run_mainnet_trace_matrix.sh
+```
+
+The matrix runs `blst` and `avx` with Prysm's default subnet policy first,
+then repeats both backends with `--subscribe-all-subnets`. It writes separate
+traces and logs plus a `manifest.tsv` under `$TRACE_ROOT/runs/<UTC timestamp>`.
+
 Analyze one or more completed JSONL files with the dependency-free analysis
 script:
 
