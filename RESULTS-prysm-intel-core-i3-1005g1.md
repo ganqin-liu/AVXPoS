@@ -42,5 +42,32 @@ whereas VMS gains 2.21x because each worker owns independent pairing work.
 | `FastAggregateVerify` | 512 | 2.577 | 4.201 | 1.63x |
 | `VerifyMultipleSignatures` | 1000 | 276.073 | 998.638 | 3.62x |
 
+## Why AVXPoS remains faster
+
+Intel documents that sustained AVX-512 can select a lower turbo-frequency
+power level. This experiment disabled turbo, so that possible advantage was
+removed before comparing the backends. A supplementary 10-second `perf stat`
+run of VMS at n=1000 measured:
+
+| Backend | ns/op | cycles / task-clock | Allocations/op |
+|---|---:|---:|---:|
+| AVXPoS | 276,960,692 | 1.190 GHz | 1,170 |
+| Prysm/blst | 995,688,144 | 1.187 GHz | 5,606 |
+
+The two backends therefore ran at effectively the same average frequency in
+this no-turbo configuration. The gain instead comes from:
+
+- `SingleVerify`: the Ice Lake build uses the width-one vector formula and
+  avoids the baseline's Go-side allocation path.
+- `FastAggregateVerify`: width-8 affine kernels aggregate 512 public keys, but
+  the final pairing remains serial, limiting the gain.
+- `VerifyMultipleSignatures`: decompression, subgroup checks, hash-to-curve,
+  scalar multiplication, and Miller loops are distributed across SIMD lanes
+  and four worker-local pairing contexts.
+
+The wall-clock benchmark already includes any frequency transition or
+throttling cost. Turbo-enabled Intel systems, or SKUs with larger AVX frequency
+offsets, may obtain a smaller net gain and should be measured separately.
+
 Raw logs are generated under `out/prysm-intel-i3-main/` and are intentionally
 excluded from version control.
