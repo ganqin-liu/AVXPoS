@@ -206,7 +206,7 @@ run_configuration() {
   local metrics_file="$ANALYSIS_ROOT/$name.metrics"
   local summary_dir="$ANALYSIS_ROOT/$name"
   local summary_file="$summary_dir/summary.json"
-  local start_unix end_unix deadline status
+  local process_start_unix start_unix end_unix deadline status
 
   clone_datadir "$BACKFILL_BASE_SNAPSHOT" "$datadir"
   start_prysm "$backend" "$datadir" "$trace_file" "$log_file" \
@@ -214,12 +214,18 @@ run_configuration() {
     --backfill-batch-size "$batch_size" \
     --backfill-worker-count "$BACKFILL_WORKERS"
 
-  start_unix="$(date +%s)"
-  deadline=$((start_unix + RUN_SECONDS))
+  process_start_unix="$(date +%s)"
+  start_unix="$process_start_unix"
+  deadline="$process_start_unix"
   status=complete
-  echo "Running $name from frozen checkpoint snapshot for ${RUN_SECONDS}s pid=$PRYSM_PID"
+  echo "Starting $name from frozen checkpoint snapshot pid=$PRYSM_PID"
   if ! wait_for_consensus_head; then
     status=sync_failed
+  fi
+  if [[ "$status" == complete ]]; then
+    start_unix="$(date +%s)"
+    deadline=$((start_unix + RUN_SECONDS))
+    echo "Measuring $name for ${RUN_SECONDS}s after consensus-head readiness"
   fi
 
   while [[ "$status" == complete ]] && (($(date +%s) < deadline)); do

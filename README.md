@@ -248,6 +248,9 @@ warmup copy. Per-configuration working datadirs are removed after a successful
 run unless `KEEP_DATADIRS=1`; the frozen base snapshot and all traces, logs,
 metrics, summaries, `comparison.csv`, and `comparison.md` remain under
 `$TRACE_ROOT/runs/<matrix label>`.
+The `RUN_SECONDS` measurement window starts only after the cloned node reaches
+the configured consensus-head readiness condition, so peer discovery and
+initial catch-up do not shorten later configurations.
 
 The runner normally requires the beacon API to report `is_syncing=false`.
 For a backfill-only host whose execution client is still snap-syncing,
