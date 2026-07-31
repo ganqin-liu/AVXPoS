@@ -5,7 +5,8 @@
 - CPU: Intel Core i3-1005G1 (Ice Lake), 2 physical cores / 4 hardware threads
 - OS: Ubuntu 22.04.5 LTS, Linux 6.8.0-124-generic
 - Toolchain: GCC 11.4.0, Go 1.25.8
-- CPU policy: Intel P-state `powersave`; turbo disabled
+- CPU policy: Intel P-state `powersave`; turbo disabled for the controlled
+  comparison and enabled for the sensitivity experiment
 - Affinity: logical CPUs 0--3
 - Prysm concurrency: `GOMAXPROCS=4`
 - AVXPoS workers: 4 for affine aggregation and multi-signature verification
@@ -65,9 +66,34 @@ this no-turbo configuration. The gain instead comes from:
   scalar multiplication, and Miller loops are distributed across SIMD lanes
   and four worker-local pairing contexts.
 
-The wall-clock benchmark already includes any frequency transition or
-throttling cost. Turbo-enabled Intel systems, or SKUs with larger AVX frequency
-offsets, may obtain a smaller net gain and should be measured separately.
+## Turbo-enabled sensitivity
+
+To expose Intel's possible AVX-512 turbo-frequency behavior, the three
+main-path measurements were repeated with turbo enabled. All other settings
+were unchanged. The backend that ran first was alternated across five rounds;
+each entry remains the median of five 3-second repetitions.
+
+| Prysm API | Inputs | AVXPoS (ms) | Prysm/blst (ms) | Speedup |
+|---|---:|---:|---:|---:|
+| `SingleVerify` | 1 | 0.809 | 1.157 | 1.43x |
+| `FastAggregateVerify` | 512 | 0.949 | 1.438 | 1.51x |
+| `VerifyMultipleSignatures` | 1000 | 101.278 | 340.388 | 3.36x |
+
+A 10-second turbo-enabled `perf stat` run of VMS at n=1000 measured:
+
+| Backend | ns/op | cycles / task-clock | Allocations/op |
+|---|---:|---:|---:|
+| AVXPoS | 101,189,293 | 3.191 GHz | 1,169 |
+| Prysm/blst | 341,651,299 | 3.377 GHz | 5,605 |
+
+The AVXPoS instruction mix ran at a 5.5% lower effective frequency. This is
+consistent with Intel's documented AVX-512 turbo behavior, although the
+backends execute different instruction mixes and this is not a causal
+microbenchmark of the frequency offset. Relative speedups narrowed from
+1.48x/1.63x/3.62x without turbo to 1.43x/1.51x/3.36x with turbo, but remained
+positive on all three paths. The experiment therefore shows both that the
+wall-clock result survives an observable Intel frequency difference and that
+deployment power policy should be reported.
 
 Raw logs are generated under `out/prysm-intel-i3-main/` and are intentionally
 excluded from version control.
