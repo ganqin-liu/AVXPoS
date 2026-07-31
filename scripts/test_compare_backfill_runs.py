@@ -26,6 +26,7 @@ class CompareBackfillRunsTest(unittest.TestCase):
                             "blocks": 64,
                             "batch_sizes": {"max": 32},
                             "duration_ns": {"p50": 4_000_000, "p95": 6_000_000},
+                            "duration_ns_per_block": {"p50": 125_000, "p95": 187_500},
                             "total_duration_ns": 10_000_000,
                         }
                     }
@@ -48,6 +49,7 @@ class CompareBackfillRunsTest(unittest.TestCase):
         self.assertEqual(row["batches"], 2)
         self.assertEqual(row["verified_blocks_per_second"], 6.4)
         self.assertAlmostEqual(row["verification_us_per_block"], 156.25)
+        self.assertEqual(row["verification_p50_us_per_block"], 125)
         self.assertEqual(row["batch_p95_ms"], 6)
 
     def test_pair_backend_rows(self):
@@ -58,6 +60,7 @@ class CompareBackfillRunsTest(unittest.TestCase):
             "blocks": 96,
             "batch_max": 32,
             "batch_p95_ms": 6.0,
+            "verification_p50_us_per_block": 100.0,
         }
         paired = MODULE.pair_backend_rows(
             [
@@ -70,6 +73,7 @@ class CompareBackfillRunsTest(unittest.TestCase):
                     **common,
                     "backend": "avx",
                     "verification_us_per_block": 50.0,
+                    "verification_p50_us_per_block": 40.0,
                     "batch_p95_ms": 2.0,
                 },
             ]
@@ -77,6 +81,7 @@ class CompareBackfillRunsTest(unittest.TestCase):
         self.assertEqual(len(paired), 1)
         self.assertEqual(paired[0]["batch_size"], 32)
         self.assertEqual(paired[0]["verification_speedup"], 3.0)
+        self.assertEqual(paired[0]["p50_verification_speedup"], 2.5)
         self.assertEqual(paired[0]["avx_p95_batch_ms"], 2.0)
 
 

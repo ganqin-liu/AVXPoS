@@ -95,6 +95,7 @@ the cost for larger batches. Thread creation is included in every timed call.
 
 This is a BLS-boundary microbenchmark, not an end-to-end Lighthouse node
 throughput result. It demonstrates that the Rust client boundary transfers,
-the existing semantic tests continue to pass, unsupported hosts retain a
+the existing semantic tests continue to pass, incompatible x86 hosts retain a
 runtime fallback, and the integrated path obtains a measured benefit once
-Lighthouse's existing batch is large enough.
+Lighthouse's existing batch is large enough. ARM builds use Lighthouse's
+ordinary `blst` feature rather than compiling this x86-only adapter.

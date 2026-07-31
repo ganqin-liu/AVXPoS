@@ -31,12 +31,13 @@ handling remain unchanged.
 
 ## Deployment behavior
 
-The `avxpos` Cargo feature is opt-in. Even when it is compiled in,
-`avxpos_backend::available()` checks AVX-512F/DQ/BW/VL/IFMA at runtime. On ARM,
-older x86, or a heterogeneous fleet member without these features,
+The `avxpos` Cargo feature is opt-in. Even when it is compiled into an x86
+binary, `avxpos_backend::available()` checks AVX-512F/DQ/BW/VL/IFMA at
+runtime. On an older or otherwise incompatible x86 fleet member,
 `verify_multiple` returns `None` and Lighthouse executes its unmodified `blst`
-path. This avoids turning a build-time optimization choice into an illegal
-instruction failure.
+path. ARM builds omit this x86-only feature and use `blst`. This avoids
+turning an x86 build-time optimization choice into an illegal-instruction
+failure on heterogeneous x86 fleets.
 
 ## Prepare a Lighthouse tree
 

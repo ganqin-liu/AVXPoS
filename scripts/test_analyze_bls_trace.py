@@ -88,9 +88,13 @@ class AnalyzeBLSTraceTest(unittest.TestCase):
         self.assertAlmostEqual(api["thresholds"]["1000"]["item_fraction"], 1000 / 1050)
         self.assertEqual(series["gossip:before_dedup"], [60])
         self.assertEqual(slots[2]["calls"], 2)
+        self.assertEqual(summary["slots"]["slots"], 1)
+        self.assertEqual(summary["slots"]["duration_ns"]["p50"], 6000)
+        self.assertEqual(summary["slots"]["total_duration_ns"], 6000)
         self.assertEqual(summary["backfill"]["batches"], 1)
         self.assertEqual(summary["backfill"]["blocks"], 32)
         self.assertEqual(summary["backfill"]["batch_sizes"]["p50"], 32)
+        self.assertEqual(summary["backfill"]["duration_ns_per_block"]["p50"], 250)
         self.assertEqual(summary["backfill"]["total_duration_ns"], 8000)
         self.assertEqual(series["backfill:batch_size"], [32])
 

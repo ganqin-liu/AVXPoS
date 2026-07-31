@@ -23,6 +23,7 @@ def summarize_row(row: dict[str, str]) -> dict[str, Any]:
     elapsed_seconds = max(0, int(row["end_unix"]) - int(row["start_unix"]))
     blocks = int(backfill["blocks"])
     verification_ns = int(backfill["total_duration_ns"])
+    duration_ns_per_block = backfill.get("duration_ns_per_block", {})
     return {
         "configuration": row["configuration"],
         "backend": row["backend"],
@@ -34,6 +35,8 @@ def summarize_row(row: dict[str, str]) -> dict[str, Any]:
         "verified_blocks_per_second": blocks / elapsed_seconds if elapsed_seconds else 0.0,
         "verification_seconds": verification_ns / 1_000_000_000,
         "verification_us_per_block": verification_ns / blocks / 1000 if blocks else 0.0,
+        "verification_p50_us_per_block": int(duration_ns_per_block.get("p50", 0)) / 1000,
+        "verification_p95_us_per_block": int(duration_ns_per_block.get("p95", 0)) / 1000,
         "batch_p50_ms": int(backfill["duration_ns"]["p50"]) / 1_000_000,
         "batch_p95_ms": int(backfill["duration_ns"]["p95"]) / 1_000_000,
         "batch_max": int(backfill["batch_sizes"]["max"]),
@@ -55,6 +58,8 @@ def pair_backend_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
         avx = backends["avx"]
         blst_us = float(blst["verification_us_per_block"])
         avx_us = float(avx["verification_us_per_block"])
+        blst_p50_us = float(blst["verification_p50_us_per_block"])
+        avx_p50_us = float(avx["verification_p50_us_per_block"])
         paired.append(
             {
                 "batch_size": batch_size,
@@ -68,6 +73,11 @@ def pair_backend_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
                 "blst_verification_us_per_block": blst_us,
                 "avx_verification_us_per_block": avx_us,
                 "verification_speedup": blst_us / avx_us if avx_us else 0.0,
+                "blst_p50_verification_us_per_block": blst_p50_us,
+                "avx_p50_verification_us_per_block": avx_p50_us,
+                "p50_verification_speedup": (
+                    blst_p50_us / avx_p50_us if avx_p50_us else 0.0
+                ),
                 "blst_p95_batch_ms": float(blst["batch_p95_ms"]),
                 "avx_p95_batch_ms": float(avx["batch_p95_ms"]),
             }
@@ -92,14 +102,15 @@ def write_markdown(path: Path, rows: list[dict[str, Any]]) -> None:
         "Verified blocks/s includes successfully verified responses and should be interpreted",
         "together with batch counts and peer/network variability.",
         "",
-        "| Configuration | Backend | Configured batch | Workers | Batches | Blocks | Blocks/s | Verify us/block | p95 batch ms | Max actual batch | Status |",
-        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---|",
+        "| Configuration | Backend | Configured batch | Workers | Batches | Blocks | Blocks/s | Mean verify us/block | p50 verify us/block | p95 batch ms | Max actual batch | Status |",
+        "|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---|",
     ]
     for row in rows:
         lines.append(
             "| {configuration} | {backend} | {batch_size} | {workers} | "
             "{batches} | {blocks} | {verified_blocks_per_second:.2f} | "
-            "{verification_us_per_block:.2f} | {batch_p95_ms:.3f} | "
+            "{verification_us_per_block:.2f} | "
+            "{verification_p50_us_per_block:.2f} | {batch_p95_ms:.3f} | "
             "{batch_max} | {status} |".format(**row)
         )
     paired = pair_backend_rows(rows)
@@ -109,17 +120,20 @@ def write_markdown(path: Path, rows: list[dict[str, Any]]) -> None:
                 "",
                 "## Paired backend comparison",
                 "",
-                "| Configured batch | Workers | blst batches/blocks | AVX batches/blocks | blst us/block | AVX us/block | Verify speedup | blst/AVX p95 batch ms |",
-                "|---:|---:|---:|---:|---:|---:|---:|---:|",
+                "| Configured batch | Workers | blst batches/blocks | AVX batches/blocks | blst/AVX mean us/block | Mean speedup | blst/AVX p50 us/block | p50 speedup | blst/AVX p95 batch ms |",
+                "|---:|---:|---:|---:|---:|---:|---:|---:|---:|",
             ]
         )
         for row in paired:
             lines.append(
                 "| {batch_size} | {workers} | {blst_batches}/{blst_blocks} | "
                 "{avx_batches}/{avx_blocks} | "
-                "{blst_verification_us_per_block:.2f} | "
+                "{blst_verification_us_per_block:.2f}/"
                 "{avx_verification_us_per_block:.2f} | "
                 "{verification_speedup:.2f}x | "
+                "{blst_p50_verification_us_per_block:.2f}/"
+                "{avx_p50_verification_us_per_block:.2f} | "
+                "{p50_verification_speedup:.2f}x | "
                 "{blst_p95_batch_ms:.3f}/{avx_p95_batch_ms:.3f} |".format(**row)
             )
     lines.append("")

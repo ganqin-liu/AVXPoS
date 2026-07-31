@@ -166,11 +166,17 @@ def summarize(
     backfill_events = [event for event in events if event.get("kind") == "backfill_batch"]
     backfill_sizes = [int(event.get("items", 0)) for event in backfill_events]
     backfill_durations = [int(event.get("duration_ns", 0)) for event in backfill_events]
+    backfill_duration_per_block = [
+        duration // size
+        for duration, size in zip(backfill_durations, backfill_sizes)
+        if size > 0
+    ]
     backfill = {
         "batches": len(backfill_events),
         "blocks": sum(backfill_sizes),
         "batch_sizes": distribution(backfill_sizes),
         "duration_ns": distribution(backfill_durations),
+        "duration_ns_per_block": distribution(backfill_duration_per_block),
         "total_duration_ns": sum(backfill_durations),
         "outcomes": dict(
             Counter(str(event.get("outcome", "unknown")) for event in backfill_events)
@@ -209,6 +215,14 @@ def summarize(
         "outcomes": dict(Counter(str(event.get("outcome", "")) for event in fallback_events)),
     }
 
+    slot_durations = [values["duration_ns"] for values in slots.values()]
+    slot_summary = {
+        "slots": len(slots),
+        "duration_ns": distribution(slot_durations),
+        "total_duration_ns": sum(slot_durations),
+        "slot_interval_ns": SLOT_SECONDS * 1_000_000_000,
+    }
+
     summary = {
         "schema": 1,
         "events": len(events),
@@ -222,6 +236,7 @@ def summarize(
         "gossip": gossip,
         "backfill": backfill,
         "apis": api_summary,
+        "slots": slot_summary,
         "fallback": fallback,
     }
     return summary, dict(cdf_series), dict(slots)
@@ -312,6 +327,16 @@ def write_markdown(path: Path, summary: dict[str, Any]) -> None:
         f"- Malformed lines: {summary['malformed_lines']}",
         f"- Dropped events: {summary['dropped_events']}",
         f"- Backends: `{json.dumps(summary['backends'], sort_keys=True)}`",
+        "",
+        "## Per-slot BLS API time",
+        "",
+        f"- Slots: {summary['slots']['slots']}",
+        f"- Duration p50: {summary['slots']['duration_ns']['p50'] / 1_000_000:.3f} ms "
+        f"({summary['slots']['duration_ns']['p50'] / summary['slots']['slot_interval_ns']:.3%} of a slot)",
+        f"- Duration p95: {summary['slots']['duration_ns']['p95'] / 1_000_000:.3f} ms "
+        f"({summary['slots']['duration_ns']['p95'] / summary['slots']['slot_interval_ns']:.3%} of a slot)",
+        f"- Duration p99: {summary['slots']['duration_ns']['p99'] / 1_000_000:.3f} ms "
+        f"({summary['slots']['duration_ns']['p99'] / summary['slots']['slot_interval_ns']:.3%} of a slot)",
         "",
         "## Gossip batches",
         "",
