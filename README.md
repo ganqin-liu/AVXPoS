@@ -249,6 +249,12 @@ run unless `KEEP_DATADIRS=1`; the frozen base snapshot and all traces, logs,
 metrics, summaries, `comparison.csv`, and `comparison.md` remain under
 `$TRACE_ROOT/runs/<matrix label>`.
 
+The runner normally requires the beacon API to report `is_syncing=false`.
+For a backfill-only host whose execution client is still snap-syncing,
+`MAX_SYNC_DISTANCE` may admit a small, explicitly logged distance from the
+live head (for example, `MAX_SYNC_DISTANCE=64`). This does not change the
+frozen historical snapshot shared by the backend comparisons.
+
 The configured batch size is a requested slot range, so missed proposal slots
 make the actual VMS batch slightly smaller. The comparison therefore reports
 both configured and observed batch sizes. Network throughput and peer behavior

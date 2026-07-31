@@ -6,6 +6,7 @@ TRACE_ROOT="${TRACE_ROOT:?set TRACE_ROOT to the mainnet-trace deployment directo
 CHECKPOINT_SYNC_URL="${CHECKPOINT_SYNC_URL:?set CHECKPOINT_SYNC_URL to a verified mainnet checkpoint provider}"
 RUN_SECONDS="${RUN_SECONDS:-900}"
 WAIT_SYNC_TIMEOUT_SECONDS="${WAIT_SYNC_TIMEOUT_SECONDS:-600}"
+MAX_SYNC_DISTANCE="${MAX_SYNC_DISTANCE:-0}"
 BACKENDS="${BACKENDS:-blst avx}"
 BACKFILL_BATCH_SIZES="${BACKFILL_BATCH_SIZES:-32 64 128 512 1000}"
 BACKFILL_WORKERS="${BACKFILL_WORKERS:-2}"
@@ -46,6 +47,10 @@ case "$KEEP_DATADIRS" in
 esac
 if ! [[ "$RUN_SECONDS" =~ ^[1-9][0-9]*$ ]]; then
   echo "RUN_SECONDS must be a positive integer" >&2
+  exit 2
+fi
+if ! [[ "$MAX_SYNC_DISTANCE" =~ ^[0-9]+$ ]]; then
+  echo "MAX_SYNC_DISTANCE must be a non-negative integer" >&2
   exit 2
 fi
 if ! [[ "$BACKFILL_WORKERS" =~ ^[1-9][0-9]*$ ]]; then
@@ -112,7 +117,7 @@ start_prysm() {
 
 wait_for_consensus_head() {
   local deadline=$((SECONDS + WAIT_SYNC_TIMEOUT_SECONDS))
-  local response
+  local response sync_distance
   while ((SECONDS < deadline)); do
     if [[ -z "$PRYSM_PID" ]] || ! kill -0 "$PRYSM_PID" 2>/dev/null; then
       echo "Prysm exited before reaching the consensus head" >&2
@@ -121,6 +126,13 @@ wait_for_consensus_head() {
     response="$(curl --fail --silent --max-time 5 "$BEACON_API/eth/v1/node/syncing" || true)"
     if [[ "$response" == *'"is_syncing":false'* ]]; then
       return 0
+    fi
+    if [[ "$response" =~ \"sync_distance\":\"([0-9]+)\" ]]; then
+      sync_distance="${BASH_REMATCH[1]}"
+      if ((sync_distance <= MAX_SYNC_DISTANCE)); then
+        echo "Prysm is within configured head tolerance: sync_distance=$sync_distance max=$MAX_SYNC_DISTANCE"
+        return 0
+      fi
     fi
     sleep 5
   done
