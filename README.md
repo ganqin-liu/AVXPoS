@@ -234,7 +234,7 @@ export CHECKPOINT_SYNC_URL=https://mainnet.checkpoint.sigp.io
 
 RUN_SECONDS=900 \
 BACKENDS='blst avx' \
-BACKFILL_BATCH_SIZES='32 64 128 512 1000' \
+BACKFILL_BATCH_SIZES='32 64 128' \
 BACKFILL_WORKERS=2 \
 scripts/run_backfill_trace_matrix.sh
 ```
@@ -262,7 +262,13 @@ The configured batch size is a requested slot range, so missed proposal slots
 make the actual VMS batch slightly smaller. The comparison therefore reports
 both configured and observed batch sizes. Network throughput and peer behavior
 remain uncontrolled; use the recorded batch verification time for backend
-comparisons and treat verified blocks/s as a deployment observation.
+comparisons and treat verified blocks/s as a deployment observation. The
+runner rejects ranges above mainnet's Deneb `MAX_REQUEST_BLOCKS_DENEB=128`
+limit instead of generating peer retry traffic.
+
+Our AMD Ryzen 9 9950X3D mainnet results and the Deneb request-range limitation
+are recorded in
+[`RESULTS-backfill-amd-ryzen-9-9950x3d.md`](RESULTS-backfill-amd-ryzen-9-9950x3d.md).
 
 ## Backend Selection and Tuning Knobs
 
