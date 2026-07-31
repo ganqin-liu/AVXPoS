@@ -84,6 +84,29 @@ class CompareBackfillRunsTest(unittest.TestCase):
         self.assertEqual(paired[0]["p50_verification_speedup"], 2.5)
         self.assertEqual(paired[0]["avx_p95_batch_ms"], 2.0)
 
+    def test_load_rows_preserves_status_for_filtering(self):
+        with tempfile.TemporaryDirectory() as temp_dir:
+            manifest = Path(temp_dir) / "manifest.tsv"
+            manifest.write_text(
+                "configuration\tstatus\n"
+                "blst-b32-w2\tcomplete\n"
+                "avx-b32-w2\tno_backfill_events\n",
+                encoding="utf-8",
+            )
+            rows = MODULE.load_rows(manifest)
+        self.assertEqual([row["status"] for row in rows], ["complete", "no_backfill_events"])
+
+    def test_deduplicate_configurations_keeps_last_observation(self):
+        rows = MODULE.deduplicate_configurations(
+            [
+                {"configuration": "avx-b64-w2", "blocks": 64},
+                {"configuration": "blst-b64-w2", "blocks": 128},
+                {"configuration": "avx-b64-w2", "blocks": 192},
+            ]
+        )
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(rows[0]["blocks"], 192)
+
 
 if __name__ == "__main__":
     unittest.main()

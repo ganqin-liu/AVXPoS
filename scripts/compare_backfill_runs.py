@@ -85,6 +85,14 @@ def pair_backend_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
     return paired
 
 
+def deduplicate_configurations(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Keep the last completed observation for each configuration name."""
+    by_configuration: dict[str, dict[str, Any]] = {}
+    for row in rows:
+        by_configuration[str(row["configuration"])] = row
+    return list(by_configuration.values())
+
+
 def write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
     if not rows:
         return
@@ -142,26 +150,42 @@ def write_markdown(path: Path, rows: list[dict[str, Any]]) -> None:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("run_root", type=Path, help="backfill matrix run directory")
+    parser.add_argument(
+        "run_roots",
+        nargs="+",
+        type=Path,
+        help="one or more backfill matrix run directories",
+    )
+    parser.add_argument(
+        "--output-dir",
+        type=Path,
+        help="output directory (defaults to the first run directory)",
+    )
     return parser.parse_args()
 
 
 def main() -> int:
     args = parse_args()
-    manifest = args.run_root / "manifest.tsv"
-    if not manifest.is_file():
-        print(f"missing manifest: {manifest}", file=sys.stderr)
-        return 2
+    output_dir = args.output_dir or args.run_roots[0]
     rows = []
-    for manifest_row in load_rows(manifest):
-        summary_path = Path(manifest_row.get("summary_file", ""))
-        if not summary_path.is_file():
-            continue
-        rows.append(summarize_row(manifest_row))
-    write_csv(args.run_root / "comparison.csv", rows)
-    write_csv(args.run_root / "backend_speedups.csv", pair_backend_rows(rows))
-    write_markdown(args.run_root / "comparison.md", rows)
-    print(f"wrote backfill comparison for {len(rows)} configurations to {args.run_root}")
+    for run_root in args.run_roots:
+        manifest = run_root / "manifest.tsv"
+        if not manifest.is_file():
+            print(f"missing manifest: {manifest}", file=sys.stderr)
+            return 2
+        for manifest_row in load_rows(manifest):
+            if manifest_row.get("status") != "complete":
+                continue
+            summary_path = Path(manifest_row.get("summary_file", ""))
+            if not summary_path.is_file():
+                continue
+            rows.append(summarize_row(manifest_row))
+    rows = deduplicate_configurations(rows)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    write_csv(output_dir / "comparison.csv", rows)
+    write_csv(output_dir / "backend_speedups.csv", pair_backend_rows(rows))
+    write_markdown(output_dir / "comparison.md", rows)
+    print(f"wrote backfill comparison for {len(rows)} configurations to {output_dir}")
     return 0
 
 
