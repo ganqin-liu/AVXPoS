@@ -41,6 +41,40 @@ def summarize_row(row: dict[str, str]) -> dict[str, Any]:
     }
 
 
+def pair_backend_rows(rows: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    grouped: dict[tuple[int, int], dict[str, dict[str, Any]]] = {}
+    for row in rows:
+        key = (int(row["batch_size"]), int(row["workers"]))
+        grouped.setdefault(key, {})[str(row["backend"])] = row
+
+    paired = []
+    for (batch_size, workers), backends in sorted(grouped.items()):
+        if "blst" not in backends or "avx" not in backends:
+            continue
+        blst = backends["blst"]
+        avx = backends["avx"]
+        blst_us = float(blst["verification_us_per_block"])
+        avx_us = float(avx["verification_us_per_block"])
+        paired.append(
+            {
+                "batch_size": batch_size,
+                "workers": workers,
+                "blst_batches": int(blst["batches"]),
+                "avx_batches": int(avx["batches"]),
+                "blst_blocks": int(blst["blocks"]),
+                "avx_blocks": int(avx["blocks"]),
+                "blst_max_actual_batch": int(blst["batch_max"]),
+                "avx_max_actual_batch": int(avx["batch_max"]),
+                "blst_verification_us_per_block": blst_us,
+                "avx_verification_us_per_block": avx_us,
+                "verification_speedup": blst_us / avx_us if avx_us else 0.0,
+                "blst_p95_batch_ms": float(blst["batch_p95_ms"]),
+                "avx_p95_batch_ms": float(avx["batch_p95_ms"]),
+            }
+        )
+    return paired
+
+
 def write_csv(path: Path, rows: list[dict[str, Any]]) -> None:
     if not rows:
         return
@@ -68,6 +102,26 @@ def write_markdown(path: Path, rows: list[dict[str, Any]]) -> None:
             "{verification_us_per_block:.2f} | {batch_p95_ms:.3f} | "
             "{batch_max} | {status} |".format(**row)
         )
+    paired = pair_backend_rows(rows)
+    if paired:
+        lines.extend(
+            [
+                "",
+                "## Paired backend comparison",
+                "",
+                "| Configured batch | Workers | blst batches/blocks | AVX batches/blocks | blst us/block | AVX us/block | Verify speedup | blst/AVX p95 batch ms |",
+                "|---:|---:|---:|---:|---:|---:|---:|---:|",
+            ]
+        )
+        for row in paired:
+            lines.append(
+                "| {batch_size} | {workers} | {blst_batches}/{blst_blocks} | "
+                "{avx_batches}/{avx_blocks} | "
+                "{blst_verification_us_per_block:.2f} | "
+                "{avx_verification_us_per_block:.2f} | "
+                "{verification_speedup:.2f}x | "
+                "{blst_p95_batch_ms:.3f}/{avx_p95_batch_ms:.3f} |".format(**row)
+            )
     lines.append("")
     path.write_text("\n".join(lines), encoding="utf-8")
 
@@ -91,6 +145,7 @@ def main() -> int:
             continue
         rows.append(summarize_row(manifest_row))
     write_csv(args.run_root / "comparison.csv", rows)
+    write_csv(args.run_root / "backend_speedups.csv", pair_backend_rows(rows))
     write_markdown(args.run_root / "comparison.md", rows)
     print(f"wrote backfill comparison for {len(rows)} configurations to {args.run_root}")
     return 0

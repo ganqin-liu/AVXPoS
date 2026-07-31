@@ -65,7 +65,9 @@ REPETITIONS=3 BENCH_MS=1500 \
 
 `SIZES`, `SIGNERS`, and `OUTPUT_DIR` customize the batch matrix. Preliminary
 results from a two-core Intel Ice Lake laptop are in
-`RESULTS-intel-i3-1005g1.md`.
+`RESULTS-intel-i3-1005g1.md`; five-run results and a worker sweep on the
+Ryzen 9 9950X3D evaluation host are in
+`RESULTS-amd-ryzen-9-9950x3d.md`.
 
 For a full Lighthouse binary, enable the dependency feature from the workspace:
 
@@ -84,6 +86,7 @@ This prototype establishes interface and semantic portability:
 - the same native VMS kernel can consume both clients' normalized inputs;
 - unsupported CPUs retain a portable runtime fallback.
 
-It is not yet a Lighthouse performance result. End-to-end throughput, batch
-shape traces, Intel frequency behavior, and production-node slot-budget impact
-should be measured separately before making quantitative Lighthouse claims.
+The included measurements are BLS-boundary microbenchmarks, not end-to-end
+Lighthouse node results. End-to-end throughput, batch-shape traces, Intel
+frequency behavior, and production-node slot-budget impact should be measured
+separately before making node-level quantitative claims.

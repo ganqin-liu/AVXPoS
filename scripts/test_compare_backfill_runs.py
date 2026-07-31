@@ -50,6 +50,35 @@ class CompareBackfillRunsTest(unittest.TestCase):
         self.assertAlmostEqual(row["verification_us_per_block"], 156.25)
         self.assertEqual(row["batch_p95_ms"], 6)
 
+    def test_pair_backend_rows(self):
+        common = {
+            "batch_size": 32,
+            "workers": 2,
+            "batches": 3,
+            "blocks": 96,
+            "batch_max": 32,
+            "batch_p95_ms": 6.0,
+        }
+        paired = MODULE.pair_backend_rows(
+            [
+                {
+                    **common,
+                    "backend": "blst",
+                    "verification_us_per_block": 150.0,
+                },
+                {
+                    **common,
+                    "backend": "avx",
+                    "verification_us_per_block": 50.0,
+                    "batch_p95_ms": 2.0,
+                },
+            ]
+        )
+        self.assertEqual(len(paired), 1)
+        self.assertEqual(paired[0]["batch_size"], 32)
+        self.assertEqual(paired[0]["verification_speedup"], 3.0)
+        self.assertEqual(paired[0]["avx_p95_batch_ms"], 2.0)
+
 
 if __name__ == "__main__":
     unittest.main()
