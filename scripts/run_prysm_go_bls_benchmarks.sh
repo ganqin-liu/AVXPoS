@@ -34,10 +34,18 @@ CLEAN_CACHE="${CLEAN_CACHE:-1}"
 COMPILE_FIRST="${COMPILE_FIRST:-1}"
 TIMESTAMP="$(date +%Y%m%d-%H%M%S)"
 TEST_BIN="${TEST_BIN:-$OUT_DIR/blst-bench.test}"
+P1_DBLVEC="${P1_DBLVEC:-}"
 
 mkdir -p "$OUT_DIR"
 
 export CGO_CFLAGS_ALLOW="${CGO_CFLAGS_ALLOW:-.*}"
+if [[ -n "$P1_DBLVEC" ]]; then
+  if [[ "$P1_DBLVEC" != "0" && "$P1_DBLVEC" != "1" ]]; then
+    echo "P1_DBLVEC must be 0 or 1" >&2
+    exit 1
+  fi
+  export CGO_CFLAGS="${CGO_CFLAGS:-} -DPOINTE1_1X_DBLVEC=$P1_DBLVEC"
+fi
 
 if command -v nproc >/dev/null 2>&1; then
   DEFAULT_PROCS="$(nproc)"
@@ -52,6 +60,7 @@ echo "go: $("$GO_BIN" version)"
 echo "package: $PKG"
 echo "backends: $BACKENDS"
 echo "gomaxprocs: $GOMAXPROCS"
+echo "p1 width-one vector doubling: ${P1_DBLVEC:-default}"
 
 cd "$PRYSM_DIR"
 

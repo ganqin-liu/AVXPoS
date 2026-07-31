@@ -35,7 +35,12 @@
 #endif
 
 #define POINTE2_8X_WBITS 4
-#define POINTE1_1X_DBLVEC 1
+// Width-one G1 doubling is platform-sensitive. The Zen 5 reference build
+// keeps the scalar blst path, while secondary-platform experiments can select
+// the vector formula with -DPOINTE1_1X_DBLVEC=1.
+#ifndef POINTE1_1X_DBLVEC
+#define POINTE1_1X_DBLVEC 0
+#endif
 
 // Fp element
 typedef __m512i fp_8x1w[NWORDS];

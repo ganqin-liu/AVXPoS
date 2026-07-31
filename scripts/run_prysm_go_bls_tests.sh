@@ -30,10 +30,18 @@ OUT_DIR="${OUT_DIR:-$ROOT_DIR/out/go-test}"
 TEST_BIN="${TEST_BIN:-$OUT_DIR/blst.test}"
 CLEAN_CACHE="${CLEAN_CACHE:-1}"
 COMPILE_ONLY="${COMPILE_ONLY:-0}"
+P1_DBLVEC="${P1_DBLVEC:-}"
 
 mkdir -p "$OUT_DIR"
 
 export CGO_CFLAGS_ALLOW="${CGO_CFLAGS_ALLOW:-.*}"
+if [[ -n "$P1_DBLVEC" ]]; then
+  if [[ "$P1_DBLVEC" != "0" && "$P1_DBLVEC" != "1" ]]; then
+    echo "P1_DBLVEC must be 0 or 1" >&2
+    exit 1
+  fi
+  export CGO_CFLAGS="${CGO_CFLAGS:-} -DPOINTE1_1X_DBLVEC=$P1_DBLVEC"
+fi
 export PRYSM_BLS_BACKEND="$BACKEND"
 
 echo "root: $ROOT_DIR"
@@ -41,6 +49,7 @@ echo "prysm: $PRYSM_DIR"
 echo "go: $("$GO_BIN" version)"
 echo "package: $PKG"
 echo "backend: $PRYSM_BLS_BACKEND"
+echo "p1 width-one vector doubling: ${P1_DBLVEC:-default}"
 echo "test bin: $TEST_BIN"
 
 cd "$PRYSM_DIR"
