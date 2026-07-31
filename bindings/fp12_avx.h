@@ -35,7 +35,7 @@
 #endif
 
 #define POINTE2_8X_WBITS 4
-#define POINTE1_1X_DBLVEC 0
+#define POINTE1_1X_DBLVEC 1
 
 // Fp element
 typedef __m512i fp_8x1w[NWORDS];
