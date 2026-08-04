@@ -29,13 +29,21 @@ var (
 	pendingRecoveryConfigOnce sync.Once
 	pendingRecoveryExperiment pendingRecoveryConfig
 	pendingRecoveryTriggered  atomic.Bool
+	pendingRecoveryGate       struct {
+		sync.RWMutex
+		root      [32]byte
+		releaseAt time.Time
+		active    bool
+	}
 )
 
 // delayBlockForPendingRecovery implements an opt-in, one-shot fault injection
 // for mainnet tracing. It delays only the first gossip block subscriber invoked
 // after triggerUnix. Attestation gossip remains active, allowing Prysm's real
-// missing-block path to populate and later drain blkRootToPendingAtts.
-func delayBlockForPendingRecovery(ctx context.Context, slot primitives.Slot) {
+// missing-block path to populate and later drain blkRootToPendingAtts. The
+// matching req/resp import path observes the same gate, so it cannot make the
+// target block available before the configured release time.
+func delayBlockForPendingRecovery(ctx context.Context, slot primitives.Slot, root [32]byte) {
 	pendingRecoveryConfigOnce.Do(loadPendingRecoveryConfig)
 	cfg := pendingRecoveryExperiment
 	if cfg.triggerUnix <= 0 || cfg.delaySlots == 0 || time.Now().Unix() < cfg.triggerUnix {
@@ -47,6 +55,11 @@ func delayBlockForPendingRecovery(ctx context.Context, slot primitives.Slot) {
 
 	delay := time.Duration(cfg.delaySlots*params.BeaconConfig().SecondsPerSlot) * time.Second
 	started := time.Now()
+	pendingRecoveryGate.Lock()
+	pendingRecoveryGate.root = root
+	pendingRecoveryGate.releaseAt = started.Add(delay)
+	pendingRecoveryGate.active = true
+	pendingRecoveryGate.Unlock()
 	log.WithFields(logrus.Fields{
 		"slot":       slot,
 		"delaySlots": cfg.delaySlots,
@@ -54,14 +67,8 @@ func delayBlockForPendingRecovery(ctx context.Context, slot primitives.Slot) {
 	}).Warn("Delaying beacon block import for pending-attestation recovery experiment")
 
 	outcome := "released"
-	timer := time.NewTimer(delay)
-	select {
-	case <-timer.C:
-	case <-ctx.Done():
+	if !waitForPendingRecoveryBlock(ctx, root) {
 		outcome = "canceled"
-		if !timer.Stop() {
-			<-timer.C
-		}
 	}
 
 	blstrace.Emit(blstrace.Event{
@@ -71,6 +78,31 @@ func delayBlockForPendingRecovery(ctx context.Context, slot primitives.Slot) {
 		Items:      int(cfg.delaySlots),
 		DurationNS: time.Since(started).Nanoseconds(),
 	})
+}
+
+// waitForPendingRecoveryBlock applies the active one-shot gate to every block
+// ingress path. It returns false only when the caller's context is canceled.
+func waitForPendingRecoveryBlock(ctx context.Context, root [32]byte) bool {
+	pendingRecoveryGate.RLock()
+	active := pendingRecoveryGate.active && pendingRecoveryGate.root == root
+	releaseAt := pendingRecoveryGate.releaseAt
+	pendingRecoveryGate.RUnlock()
+	if !active {
+		return true
+	}
+
+	delay := time.Until(releaseAt)
+	if delay <= 0 {
+		return true
+	}
+	timer := time.NewTimer(delay)
+	defer timer.Stop()
+	select {
+	case <-timer.C:
+		return true
+	case <-ctx.Done():
+		return false
+	}
 }
 
 func loadPendingRecoveryConfig() {

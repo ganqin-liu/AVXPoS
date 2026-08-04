@@ -291,6 +291,9 @@ func (s *Service) processBlock(ctx context.Context, b interfaces.ReadOnlySignedB
 }
 
 func (s *Service) receiveAndBroadCastBlock(ctx context.Context, b interfaces.ReadOnlySignedBeaconBlock, blkRoot [fieldparams.RootLength]byte, blockSlot primitives.Slot) error {
+	if !waitForPendingRecoveryBlock(ctx, blkRoot) {
+		return ctx.Err()
+	}
 	if err := s.cfg.chain.ReceiveBlock(ctx, b, blkRoot, nil); err != nil {
 		return errors.Wrap(err, "receive block")
 	}

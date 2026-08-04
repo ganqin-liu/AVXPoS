@@ -51,7 +51,7 @@ func (s *Service) beaconBlockSubscriber(ctx context.Context, msg proto.Message) 
 	// A trace-only recovery experiment can hold the first block observed after
 	// a configured wall-clock time while gossip attestations continue to arrive.
 	// The feature is disabled unless both recovery environment variables are set.
-	delayBlockForPendingRecovery(s.ctx, block.Slot())
+	delayBlockForPendingRecovery(s.ctx, block.Slot(), root)
 
 	go func() {
 		if err := s.processSidecarsFromExecutionFromBlock(ctx, roBlock); err != nil {
