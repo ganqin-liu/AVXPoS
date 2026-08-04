@@ -16,6 +16,8 @@ import (
 	"github.com/OffchainLabs/prysm/v7/config/features"
 	"github.com/OffchainLabs/prysm/v7/config/params"
 	"github.com/OffchainLabs/prysm/v7/consensus-types/primitives"
+	"github.com/OffchainLabs/prysm/v7/crypto/bls"
+	blstrace "github.com/OffchainLabs/prysm/v7/crypto/bls/trace"
 	"github.com/OffchainLabs/prysm/v7/crypto/rand"
 	"github.com/OffchainLabs/prysm/v7/encoding/bytesutil"
 	"github.com/OffchainLabs/prysm/v7/monitoring/tracing/trace"
@@ -241,15 +243,22 @@ func (s *Service) batchVerifyAttestationSignatures(
 	preState state.ReadOnlyBeaconState,
 ) []ethpb.Att {
 	const fallbackMsg = "batch verification failed, using individual checks"
+	traceEnabled := blstrace.Enabled()
+	started := time.Time{}
+	if traceEnabled {
+		started = time.Now()
+	}
 
 	set, err := blocks.AttestationSignatureBatch(ctx, preState, attestations)
 	if err != nil {
+		emitPendingAttestationBatchTrace(set, len(attestations), started, "construction_error", err)
 		log.WithError(err).Debug(fallbackMsg)
 		return s.fallbackToIndividualVerification(ctx, attestations, preState)
 	}
 
 	ok, err := set.Verify()
 	if err != nil || !ok {
+		emitPendingAttestationBatchTrace(set, len(attestations), started, blstrace.Outcome(ok, err), err)
 		if err != nil {
 			log.WithError(err).Debug(fallbackMsg)
 		} else {
@@ -257,8 +266,36 @@ func (s *Service) batchVerifyAttestationSignatures(
 		}
 		return s.fallbackToIndividualVerification(ctx, attestations, preState)
 	}
+	emitPendingAttestationBatchTrace(set, len(attestations), started, "valid", nil)
 
 	return attestations
+}
+
+func emitPendingAttestationBatchTrace(
+	set *bls.SignatureBatch,
+	requests int,
+	started time.Time,
+	outcome string,
+	err error,
+) {
+	if started.IsZero() {
+		return
+	}
+	event := blstrace.Event{
+		Kind:       "pending_attestation_batch",
+		API:        "verify_multiple_signatures",
+		Source:     "pending_attestation",
+		Outcome:    outcome,
+		ErrorClass: blstrace.ErrorClass(err),
+		Requests:   requests,
+		DurationNS: time.Since(started).Nanoseconds(),
+	}
+	if set != nil {
+		event.Items = len(set.Signatures)
+		event.PublicKeys = len(set.PublicKeys)
+		event.UniqueMessages = countUniqueBatchMessages(set.Messages)
+	}
+	blstrace.Emit(event)
 }
 
 // fallbackToIndividualVerification verifies each attestation individually if batch verification fails.
