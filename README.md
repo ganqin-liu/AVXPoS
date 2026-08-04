@@ -186,6 +186,36 @@ The primary workload trace must use Prysm's default subnet policy. A separate,
 clearly labeled stress run may pass `--subscribe-all-subnets` after the script,
 but it must not be presented as a normal-node workload.
 
+### Controlled transient recovery
+
+The trace build also contains a disabled-by-default, one-shot recovery
+experiment. It holds the first block observed after a configured trigger at
+both gossip and request--response import paths while normal attestation
+processing continues. The hold is limited to four slots. No queueing,
+batching, validation, or backend policy is changed.
+
+Choose a trigger far enough in the future for the restarted node to reach the
+live head, then run with Prysm's default subnet policy:
+
+```sh
+export PRYSM_PENDING_RECOVERY_TRIGGER_UNIX=$(($(date +%s) + 600))
+export PRYSM_PENDING_RECOVERY_DELAY_SLOTS=4
+export TRACE_LABEL=pending-recovery-run1
+scripts/run_prysm_mainnet_trace.sh --min-sync-peers=1
+```
+
+Repeat with a fresh trace filename for each episode. Summarize completed runs
+over the 30-second post-release observation window with:
+
+```sh
+python3 scripts/analyze_pending_recovery.py \
+  --output-dir out/pending_recovery \
+  /home/lgq/mainnet-trace/traces/*pending-recovery-*.jsonl
+```
+
+The measured five-run result is recorded in
+[`RESULTS-pending-recovery-amd-ryzen-9-9950x3d.md`](RESULTS-pending-recovery-amd-ryzen-9-9950x3d.md).
+
 Check synchronization and trace progress:
 
 ```sh
