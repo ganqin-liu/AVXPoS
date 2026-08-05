@@ -50,10 +50,16 @@ This repository supports five implementation and evaluation claims:
 
 ## Hardware and Software Requirements
 
-Use a Linux x86-64 host with AVX-512 support for the optimized paths. The paper
-measurements were taken on an AMD Zen 5 platform. The AVX backend is compiled
-with `-march=native`; it is not intended to run on CPUs without the required
-instructions.
+Use a Linux x86-64 host with AVX, AVX2, BMI2, ADX, and AVX-512F/DQ/BW/VL/IFMA
+for the optimized paths. The paper measurements were taken on an AMD Zen 5
+platform. The Prysm bridge is compiled for this explicit ISA set and checks
+CPUID plus OS-managed vector state at runtime. A binary deployed on a host that
+lacks any required feature remains safe: its requested AVX backend resolves to
+the portable `blst` backend before any AVXPoS native entry point is called.
+
+The root C microbenchmark `makefile` intentionally retains `-march=native` for
+host-specific benchmarking. Those standalone binaries are not deployment
+artifacts and must be run only on a compatible host.
 
 The root `makefile` defaults to:
 
@@ -310,6 +316,14 @@ CGO_CFLAGS_ALLOW='.*' PRYSM_BLS_BACKEND=avx  go test ./crypto/bls/blst -run 'Tes
 CGO_CFLAGS_ALLOW='.*' PRYSM_BLS_BACKEND=blst go test ./crypto/bls/blst -run 'TestMultipleSignatureVerification$' -count=1 -v
 ```
 
+`PRYSM_BLS_BACKEND=avx` is a request, not an unsafe force switch.  At process
+startup the bridge checks CPUID plus OS-managed vector state for AVX, AVX2,
+BMI2, ADX, and AVX-512F/DQ/BW/VL/IFMA.  A binary built with the AVX bridge and
+deployed on a host that lacks any required feature automatically selects
+`blst`; no AVXPoS native entry point is invoked.  The bridge uses an explicit
+AVX-512IFMA compiler target rather than `-march=native`, so this runtime
+contract also matches the emitted native instruction set.
+
 Useful benchmark environment variables:
 
 - `BACKENDS='avx blst'`: run scripts once per backend.
@@ -364,8 +378,10 @@ fixed. The generated report is `docs/mav_dudect_report.md`; use a smaller
 
 ## Troubleshooting
 
-- `illegal instruction`: the CPU does not support the native AVX-512 code that
-  was compiled with `-march=native`; use a compatible host for AVX results.
+- `illegal instruction`: standalone C benchmark binaries are built with
+  `-march=native` and must run on a compatible host. The Prysm bridge itself
+  performs runtime feature detection and selects `blst` when AVXPoS is
+  unavailable.
 - cgo rejects compiler flags: export `CGO_CFLAGS_ALLOW='.*'`, or use the helper
   scripts, which set it automatically.
 - Go results do not change after editing included C files: run

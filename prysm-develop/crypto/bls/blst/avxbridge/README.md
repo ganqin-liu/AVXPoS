@@ -43,6 +43,16 @@ contexts and P1/P2 accumulators returned by the bridge constructors. Every
 native context or accumulator created by `bridge.go` is freed after the range
 has been merged or after an error path returns.
 
+## Runtime Availability
+
+The bridge is compiled for an explicit AVX-512IFMA feature set rather than for
+the build host's complete `-march=native` target. At process startup, Prysm
+checks CPUID and the operating system's enabled vector state for AVX, AVX2,
+BMI2, ADX, and AVX-512F/DQ/BW/VL/IFMA. If any feature is unavailable, an
+`avx` backend request resolves to `blst` before a function in this package is
+called. This makes one bridge-enabled binary safe to deploy across a
+heterogeneous x86-64 fleet; only compatible hosts enter the native backend.
+
 ## Diagnostics
 
 `BatchPlanForTesting` and `MAVBatchPlanForTesting` expose the range split logic

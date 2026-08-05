@@ -3,7 +3,7 @@
 package avxbridge
 
 /*
-#cgo CFLAGS: -O3 -fomit-frame-pointer -m64 -mbmi2 -fwrapv -mtune=native -march=native -z noexecstack -w
+#cgo CFLAGS: -O3 -fomit-frame-pointer -m64 -mavx2 -mbmi2 -madx -mavx512f -mavx512dq -mavx512bw -mavx512vl -mavx512ifma -fwrapv -mtune=native -z noexecstack -w
 #cgo CFLAGS: -I${SRCDIR}/../../../../../bindings -I${SRCDIR}/../../../../../src -I${SRCDIR}/../../../../../src_blst
 #include "bridge.h"
 */
@@ -17,6 +17,8 @@ import (
 	"sync"
 	"sync/atomic"
 	"unsafe"
+
+	"github.com/klauspost/cpuid/v2"
 )
 
 // targetItemsPerWorker is the default amortization target for range-based
@@ -28,12 +30,39 @@ const (
 	p2CompressedBytes = 96
 )
 
+// requiredAVX512Features is both the runtime deployment contract and the
+// explicit compiler target above. cpuid reports AVX-512 features only when the
+// operating system has enabled the necessary XCR0 state, so this prevents a
+// binary built on an AVX-512 host from entering native code on an incompatible
+// host or virtual machine.
+var requiredAVX512Features = [...]cpuid.FeatureID{
+	cpuid.AVX,
+	cpuid.AVX2,
+	cpuid.BMI2,
+	cpuid.ADX,
+	cpuid.AVX512F,
+	cpuid.AVX512DQ,
+	cpuid.AVX512BW,
+	cpuid.AVX512VL,
+	cpuid.AVX512IFMA,
+}
+
+func supportsRequiredAVX512(has func(cpuid.FeatureID) bool) bool {
+	for _, feature := range requiredAVX512Features {
+		if !has(feature) {
+			return false
+		}
+	}
+	return true
+}
+
 // Available is checked by blst.useAVXBackend and all AVX-enabled call paths.
+// It is deliberately a runtime gate, not a build-host assumption.
 // Go callers:
 //   - crypto/bls/blst/backend_avx_enabled.go:useAVXBackend
 //   - crypto/bls/blst/aggregate_avx_enabled.go aggregate helpers
 func Available() bool {
-	return true
+	return supportsRequiredAVX512(cpuid.CPU.Has)
 }
 
 // CgoNoop is used by package benchmarks to measure cgo call overhead.

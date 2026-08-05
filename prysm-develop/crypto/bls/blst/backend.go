@@ -17,11 +17,14 @@ const (
 var activeBackend = detectBackend()
 
 func detectBackend() string {
-	backend := strings.ToLower(strings.TrimSpace(os.Getenv(backendEnv)))
-	if backend != backendAVX {
-		return backendBLST
-	}
-	if !avxBackendAvailable() {
+	return selectBackend(os.Getenv(backendEnv), avxBackendAvailable())
+}
+
+// selectBackend keeps backend choice safe when a binary built with the native
+// AVX bridge is deployed on a host without its required CPU or OS support.
+func selectBackend(requested string, avxAvailable bool) string {
+	backend := strings.ToLower(strings.TrimSpace(requested))
+	if backend != backendAVX || !avxAvailable {
 		return backendBLST
 	}
 	return backendAVX
