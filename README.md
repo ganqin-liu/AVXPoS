@@ -337,6 +337,24 @@ Useful benchmark environment variables:
 - `PRYSM_AVX_P2_UNCOMPRESS_FAST=1`: select the alternate P2 batch-uncompress
   path used for local experiments.
 
+Prysm's inherited invalid-batch isolation path can be reproduced without
+injecting invalid traffic into a network. The benchmark replaces one signature
+with a correctly encoded signature over the wrong message, then measures the
+initial batch rejection and the complete `VerifyVerbosely` diagnostic scan:
+
+```sh
+PKG=./crypto/bls \
+BACKENDS='avx blst' \
+BENCH_REGEX='^BenchmarkSignatureBatchFailurePath$' \
+BENCHTIME=3s COUNT=5 \
+./scripts/run_prysm_go_bls_benchmarks.sh
+```
+
+The `one-invalid-total` cases always perform exactly `n` fallback checks. A
+malformed-encoding case is already covered by
+`TestVerifyVerbosely_VerificationThrowsError`; it returns a decoding error and
+does not represent the full cryptographic-rejection isolation path.
+
 ## Interpreting Results
 
 Root C benchmarks report native-cycle or native-time costs for isolated
