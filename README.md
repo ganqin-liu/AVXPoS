@@ -354,6 +354,8 @@ The `one-invalid-total` cases always perform exactly `n` fallback checks. A
 malformed-encoding case is already covered by
 `TestVerifyVerbosely_VerificationThrowsError`; it returns a decoding error and
 does not represent the full cryptographic-rejection isolation path.
+The AMD Ryzen 9 9950X3D measurements and raw benchmark logs are recorded in
+[`RESULTS-invalid-batch-amd-ryzen-9-9950x3d.md`](RESULTS-invalid-batch-amd-ryzen-9-9950x3d.md).
 
 ## Interpreting Results
 
