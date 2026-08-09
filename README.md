@@ -156,7 +156,7 @@ Prepare an isolated deployment directory and build the instrumented beacon
 node:
 
 ```sh
-export TRACE_ROOT=/home/lgq/mainnet-trace
+export TRACE_ROOT=/path/to/mainnet-trace
 scripts/prepare_mainnet_trace.sh
 scripts/build_prysm_trace.sh
 ```
@@ -202,7 +202,7 @@ over the 30-second post-release observation window with:
 ```sh
 python3 scripts/analyze_pending_recovery.py \
   --output-dir out/pending_recovery \
-  /home/lgq/mainnet-trace/traces/*pending-recovery-*.jsonl
+  "$TRACE_ROOT"/traces/*pending-recovery-*.jsonl
 ```
 
 Check synchronization and trace progress:
@@ -228,7 +228,7 @@ script:
 ```sh
 python3 scripts/analyze_bls_trace.py \
   --output-dir out/mainnet_trace \
-  /home/lgq/mainnet-trace/traces/*.jsonl
+  "$TRACE_ROOT"/traces/*.jsonl
 ```
 
 The analyzer writes `summary.json`, `summary.md`, `batch_size_cdf.csv`, and
@@ -248,7 +248,7 @@ an earlier run from advancing the database seen by a later run.
 Stop any beacon node using `BASE_PRYSM_DATADIR`, then run:
 
 ```sh
-export TRACE_ROOT=/home/lgq/mainnet-trace
+export TRACE_ROOT=/path/to/mainnet-trace
 export CHECKPOINT_SYNC_URL=https://mainnet.checkpoint.sigp.io
 
 RUN_SECONDS=900 \
