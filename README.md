@@ -23,11 +23,6 @@ scheduling before it becomes useful to production consensus workloads.
   points live.
 - `prysm-develop/crypto/bls/blst/avxbridge/`: cgo boundary between Prysm and
   the AVX backend. See the directory README for the bridge-level call paths.
-- `integrations/lighthouse/`: feature-gated Rust/C integration for Lighthouse
-  v8.2.1, included as an appendix feasibility study rather than a primary
-  implementation claim.
-- `results/`: concise result summaries grouped by evaluation platform; raw
-  traces and benchmark logs are intentionally excluded.
 - `test_*.c`: root-level C correctness tests and cycle benchmarks for the
   low-level and mid-level kernels.
 - `scripts/`: helper scripts for Prysm BLS tests, Go benchmarks, beacon-style
@@ -47,11 +42,6 @@ The primary artifact supports four implementation and evaluation claims:
    batches.
 4. End-to-end Go benchmarks can compare the modified AVX backend with Prysm's
    blst backend on the same verification paths.
-
-The Lighthouse material separately maps its existing `SignatureSet` batches
-to the native VMS interface. It is provided to make the Rust/C integration
-point concrete, not as a second full-system contribution or performance
-claim.
 
 ## Hardware and Software Requirements
 
@@ -120,15 +110,6 @@ BACKENDS='avx blst' BENCHTIME=3s COUNT=3 scripts/run_prysm_go_bls_benchmarks.sh
 ```
 
 Benchmark logs are written under `out/`, which is ignored by git.
-
-Prepare the pinned Lighthouse feasibility integration with:
-
-```sh
-scripts/prepare_lighthouse_integration.sh /path/to/lighthouse
-```
-
-See `integrations/lighthouse/README.md` for the exact mapping, runtime fallback,
-validation command, benchmark runner, and preliminary Intel Ice Lake results.
 
 ## Mapping to Paper Experiments
 
@@ -224,9 +205,6 @@ python3 scripts/analyze_pending_recovery.py \
   /home/lgq/mainnet-trace/traces/*pending-recovery-*.jsonl
 ```
 
-The measured five-run result is recorded in
-[`results/amd-ryzen-9-9950x3d/pending-recovery.md`](results/amd-ryzen-9-9950x3d/pending-recovery.md).
-
 Check synchronization and trace progress:
 
 ```sh
@@ -307,10 +285,6 @@ comparisons and treat verified blocks/s as a deployment observation. The
 runner rejects ranges above mainnet's Deneb `MAX_REQUEST_BLOCKS_DENEB=128`
 limit instead of generating peer retry traffic.
 
-Our AMD Ryzen 9 9950X3D mainnet results and the Deneb request-range limitation
-are recorded in
-[`results/amd-ryzen-9-9950x3d/backfill.md`](results/amd-ryzen-9-9950x3d/backfill.md).
-
 ## Backend Selection and Tuning Knobs
 
 Prysm backend selection is controlled by `PRYSM_BLS_BACKEND`:
@@ -359,9 +333,6 @@ The `one-invalid-total` cases always perform exactly `n` fallback checks. A
 malformed-encoding case is already covered by
 `TestVerifyVerbosely_VerificationThrowsError`; it returns a decoding error and
 does not represent the full cryptographic-rejection isolation path.
-The AMD Ryzen 9 9950X3D measurement summary is recorded in
-[`results/amd-ryzen-9-9950x3d/invalid-batch.md`](results/amd-ryzen-9-9950x3d/invalid-batch.md).
-
 ## Interpreting Results
 
 Root C benchmarks report native-cycle or native-time costs for isolated
