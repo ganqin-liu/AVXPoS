@@ -14,6 +14,7 @@
 # Generated reports and benchmark logs
 /out/
 /docs/
+*.log
 
 # Local editor and OS files
 *.swp
