@@ -178,6 +178,45 @@ func BenchmarkVerifyMultipleSignatures_Scale50To500(b *testing.B) {
 	}
 }
 
+// BenchmarkVerifyMultipleSignatures_SmallBatches covers the small VMS sizes
+// reported in the paper. These sizes bracket the distribution observed in the
+// steady-state mainnet trace while exercising the same public Prysm API as the
+// larger scale sweep.
+func BenchmarkVerifyMultipleSignatures_SmallBatches(b *testing.B) {
+	sizes := []int{1, 2, 3, 4, 6, 8, 12, 16, 24, 32}
+	const maxN = 32
+
+	sigs := make([][]byte, 0, maxN)
+	pks := make([]common.PublicKey, 0, maxN)
+	msgs := make([][32]byte, 0, maxN)
+	for i := 0; i < maxN; i++ {
+		msg := [32]byte{
+			's', 'm', 'a', 'l', 'l', '-', 'v', 'm', 's',
+			byte(i), byte(i >> 8),
+		}
+		sk, err := blst.RandKey()
+		require.NoError(b, err)
+		sigs = append(sigs, sk.Sign(msg[:]).Marshal())
+		pks = append(pks, sk.PublicKey())
+		msgs = append(msgs, msg)
+	}
+
+	for _, n := range sizes {
+		n := n
+		b.Run(fmt.Sprintf("n=%d", n), func(b *testing.B) {
+			b.ReportAllocs()
+			b.ResetTimer()
+			for b.Loop() {
+				ok, err := blst.VerifyMultipleSignatures(sigs[:n], msgs[:n], pks[:n])
+				if err != nil || !ok {
+					b.Fatalf("could not verify signature batch: ok=%v err=%v", ok, err)
+				}
+			}
+			b.ReportMetric(float64(n), "inputs/op")
+		})
+	}
+}
+
 func BenchmarkFastAggregateVerify_GOMAXPROCS1To32_N512(b *testing.B) {
 	skipUnlessBackend(b, "blst")
 

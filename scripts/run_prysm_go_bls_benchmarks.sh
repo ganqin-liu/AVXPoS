@@ -25,7 +25,7 @@ fi
 PKG="${PKG:-./crypto/bls/blst}"
 BACKEND="${PRYSM_BLS_BACKEND:-avx}"
 BACKENDS="${BACKENDS:-$BACKEND}"
-BENCH_REGEX="${BENCH_REGEX:-Benchmark(FastAggregateVerify_Scale50To500|VerifyMultipleSignatures_Scale50To500|FastAggregateVerify_GOMAXPROCS1To32_N512|VerifyMultipleSignatures_GOMAXPROCS1To32_N256|FastAggregateVerify_AVXWorkers1To32_N512|VerifyMultipleSignatures_AVXWorkers1To32_N256|RealVerifyPath_BackendCompare|SingleVerifyAligned)$}"
+BENCH_REGEX="${BENCH_REGEX:-Benchmark(FastAggregateVerify_Scale50To500|VerifyMultipleSignatures_Scale50To500|VerifyMultipleSignatures_SmallBatches|FastAggregateVerify_GOMAXPROCS1To32_N512|VerifyMultipleSignatures_GOMAXPROCS1To32_N256|FastAggregateVerify_AVXWorkers1To32_N512|VerifyMultipleSignatures_AVXWorkers1To32_N256|RealVerifyPath_BackendCompare|SingleVerifyAligned)$}"
 BENCHTIME="${BENCHTIME:-3s}"
 COUNT="${COUNT:-3}"
 RUN_REGEX="${RUN_REGEX:-^$}"

@@ -109,6 +109,10 @@ Compare the AVX and blst backends on the Go benchmark suite:
 BACKENDS='avx blst' BENCHTIME=3s COUNT=3 scripts/run_prysm_go_bls_benchmarks.sh
 ```
 
+The dedicated small-batch VMS sweep used for the cross-platform comparison is
+`BenchmarkVerifyMultipleSignatures_SmallBatches`; it covers
+`n=1,2,3,4,6,8,12,16,24,32` through Prysm's public verification API.
+
 Benchmark logs are written under `out/`, which is ignored by git.
 
 ## Mapping to Paper Experiments
