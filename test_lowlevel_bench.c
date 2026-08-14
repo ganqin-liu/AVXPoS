@@ -677,11 +677,8 @@ static void bench_misc_ops(int iter)
     MEASURE_CYCLES(do { for (i = 0; i < 4; i++) blst_fp12_sqr(&s4[i], &a4[i]); bench_sink ^= s4[0].fp6[0].fp2[0].fp[0].l[0]; } while (0), iter, r);
     PRINT_BENCH("fp12_sqr_4x", 4, c, r);
 
-    LOAD_CACHE(sqr_fp12_2x(r2v, a2v), warm);
-    MEASURE_CYCLES(do { sqr_fp12_2x(r2v, a2v); bench_sink ^= r2v[0][0][0][0][0]; } while (0), iter, c);
-    LOAD_CACHE(for (i = 0; i < 2; i++) blst_fp12_sqr(&s2b[i], &a2b[i]), warm);
-    MEASURE_CYCLES(do { for (i = 0; i < 2; i++) blst_fp12_sqr(&s2b[i], &a2b[i]); bench_sink ^= s2b[0].fp6[0].fp2[0].fp[0].l[0]; } while (0), iter, r);
-    PRINT_BENCH("fp12_sqr_2x", 2, c, r);
+    /* The width-2 Fp12 sparse multiplication and squaring reuse the width-1
+     * path (see fp12_2x_avx.c), so they are not benchmarked separately. */
 
     LOAD_CACHE(fp12_sqr_vector_wrap(&r1b, &a1b), warm);
     MEASURE_CYCLES(do { fp12_sqr_vector_wrap(&r1b, &a1b); bench_sink ^= r1b.fp6[0].fp2[0].fp[0].l[0]; } while (0), iter, c);
@@ -700,12 +697,6 @@ static void bench_misc_ops(int iter)
     LOAD_CACHE(for (i = 0; i < 4; i++) fp12_sparsemul_scalar_wrap(&s4[i], &a4[i], line4[i]), warm);
     MEASURE_CYCLES(do { for (i = 0; i < 4; i++) fp12_sparsemul_scalar_wrap(&s4[i], &a4[i], line4[i]); bench_sink ^= s4[0].fp6[0].fp2[0].fp[0].l[0]; } while (0), iter, r);
     PRINT_BENCH("fp12_sparsemul_4x", 4, c, r);
-
-    LOAD_CACHE(fp12_mul_by_line_2x(r2b, a2b, line2), warm);
-    MEASURE_CYCLES(do { fp12_mul_by_line_2x(r2b, a2b, line2); bench_sink ^= r2b[0].fp6[0].fp2[0].fp[0].l[0]; } while (0), iter, c);
-    LOAD_CACHE(for (i = 0; i < 2; i++) fp12_sparsemul_scalar_wrap(&s2b[i], &a2b[i], line2[i]), warm);
-    MEASURE_CYCLES(do { for (i = 0; i < 2; i++) fp12_sparsemul_scalar_wrap(&s2b[i], &a2b[i], line2[i]); bench_sink ^= s2b[0].fp6[0].fp2[0].fp[0].l[0]; } while (0), iter, r);
-    PRINT_BENCH("fp12_sparsemul_2x", 2, c, r);
 
     LOAD_CACHE(fp12_sparsemul_vector_wrap(&r1b, &a1b, line1), warm);
     MEASURE_CYCLES(do { fp12_sparsemul_vector_wrap(&r1b, &a1b, line1); bench_sink ^= r1b.fp6[0].fp2[0].fp[0].l[0]; } while (0), iter, c);

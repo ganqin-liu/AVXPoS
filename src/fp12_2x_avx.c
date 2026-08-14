@@ -456,17 +456,18 @@ static void pack_concat_fp2_4x2x1_to_8x1x1_local(fp2_8x1x1w out,
                                                  const fp2_4x2x1w a,
                                                  const fp2_4x2x1w b)
 {
-    const __m512i idx_re = _mm512_set_epi64(6, 4, 2, 0, 6, 4, 2, 0);
-    const __m512i idx_im = _mm512_set_epi64(7, 5, 3, 1, 7, 5, 3, 1);
-    const __mmask8 mask_hi = 0xF0;
+    /* vpermt2q reads both source registers, so gathering the real parts of a
+     * into lanes 0-3 and of b into lanes 4-7 is one instruction rather than
+     * two permutes and a blend.  Indices >= 8 select the second source.
+     * The inverse helper (unpack_concat) already uses this form. */
+    const __m512i idx_re = _mm512_set_epi64(14, 12, 10, 8, 6, 4, 2, 0);
+    const __m512i idx_im = _mm512_set_epi64(15, 13, 11, 9, 7, 5, 3, 1);
     int j;
 
     for (j = 0; j < NWORDS; j++)
     {
-        out[0][j] = _mm512_permutexvar_epi64(idx_re, a[j]);
-        out[0][j] = _mm512_mask_blend_epi64(mask_hi, out[0][j], _mm512_permutexvar_epi64(idx_re, b[j]));
-        out[1][j] = _mm512_permutexvar_epi64(idx_im, a[j]);
-        out[1][j] = _mm512_mask_blend_epi64(mask_hi, out[1][j], _mm512_permutexvar_epi64(idx_im, b[j]));
+        out[0][j] = _mm512_permutex2var_epi64(a[j], idx_re, b[j]);
+        out[1][j] = _mm512_permutex2var_epi64(a[j], idx_im, b[j]);
     }
 }
 
@@ -795,63 +796,14 @@ void line_dbl_2x(vec384fp6 line[2], POINTonE23 T[2], const POINTonE23 Q[2])
 
 void sqr_fp12_2x(vec384fp12 ret[2], const vec384fp12 a[2])
 {
-    fp2_4x2x1w a0[2], a1[2], s0[2], s1[2], s2[2], t0[2], t1[2], r0, r1;
-    fp2_8x1x1w ab0, ab1, ab2, p01, p2;
-    fp2x2_8x1x1w tt01, tt2;
-    __m512i t[2][SWORDS];
+    /* A single Fp12 already occupies all eight lanes in the width-1 layout, so
+     * a two-instance packing buys no extra arithmetic parallelism and only adds
+     * inter-layout permutation. Measured on both evaluation platforms the
+     * width-1 schedule wins, so this width dispatches to it twice. */
     int i;
 
     for (i = 0; i < 2; i++)
-    {
-        int j;
-        for (j = 0; j < SWORDS; j++)
-        {
-            t[0][j] = VSET(a[i][1][2][0][j], a[i][1][2][0][j],
-                           a[i][0][2][1][j], a[i][0][2][0][j],
-                           a[i][0][1][1][j], a[i][0][1][0][j],
-                           a[i][0][0][1][j], a[i][0][0][0][j]);
-            t[1][j] = VSET(a[i][1][2][1][j], a[i][1][2][1][j],
-                           a[i][1][2][1][j], a[i][1][2][0][j],
-                           a[i][1][1][1][j], a[i][1][1][0][j],
-                           a[i][1][0][1][j], a[i][1][0][0][j]);
-        }
-        conv_64to48_fp_8x1w(a0[i], t[0]);
-        conv_64to48_fp_8x1w(a1[i], t[1]);
-        sqr_fp12_vec_v1_prepare_local(s0[i], s1[i], s2[i], a0[i], a1[i]);
-    }
-
-    pack_mul_fp6_sqrx2_8x1x1w_local(ab0, ab1, ab2, s0[0], s1[0], s2[0], s0[1], s1[1], s2[1]);
-    mul_fp6x2_4x2x1x1w(tt01, tt2, ab0, ab1, ab2);
-    redc_fpx2_8x1w(p01[0], tt01[0]);
-    redc_fpx2_8x1w(p01[1], tt01[1]);
-    redc_fpx2_8x1w(p2[0], tt2[0]);
-    redc_fpx2_8x1w(p2[1], tt2[1]);
-    unpack_mul_fp6_sqrx2_to_t_local(t0[0], t1[0], t0[1], t1[1], p01, p2);
-
-    for (i = 0; i < 2; i++)
-    {
-        __m512i out_t[2][SWORDS];
-
-        sqr_fp12_vec_v1_finish_local(r0, r1, t0[i], t1[i]);
-        conv_48to64_fp_8x1w(out_t[0], r0);
-        conv_48to64_fp_8x1w(out_t[1], r1);
-
-        for (int j = 0; j < SWORDS; j++)
-        {
-            ret[i][0][0][0][j] = ((uint64_t *)&out_t[0][j])[0];
-            ret[i][0][0][1][j] = ((uint64_t *)&out_t[0][j])[1];
-            ret[i][0][1][0][j] = ((uint64_t *)&out_t[0][j])[2];
-            ret[i][0][1][1][j] = ((uint64_t *)&out_t[0][j])[3];
-            ret[i][0][2][0][j] = ((uint64_t *)&out_t[0][j])[4];
-            ret[i][0][2][1][j] = ((uint64_t *)&out_t[0][j])[5];
-            ret[i][1][0][0][j] = ((uint64_t *)&out_t[1][j])[0];
-            ret[i][1][0][1][j] = ((uint64_t *)&out_t[1][j])[1];
-            ret[i][1][1][0][j] = ((uint64_t *)&out_t[1][j])[2];
-            ret[i][1][1][1][j] = ((uint64_t *)&out_t[1][j])[3];
-            ret[i][1][2][0][j] = ((uint64_t *)&out_t[1][j])[4];
-            ret[i][1][2][1][j] = ((uint64_t *)&out_t[1][j])[5];
-        }
-    }
+        sqr_fp12_vector(ret[i], a[i]);
 }
 
 void mul_by_xy00z0_fp12_2x(fp2_4x2x1w r0[2], fp2_2x2x2w r1[2],
@@ -1140,15 +1092,15 @@ static void unpack_mul_by_xy00z0_outputs_2x_local(vec384fp12 ret[2],
 void fp12_mul_by_line_2x(blst_fp12 ret[2], const blst_fp12 a[2],
                          const vec384fp6 line[2])
 {
-    fp2_4x2x1w a01[2], a2[2], b01[2], b4[2];
-    fp2_4x2x1w r0[2];
-    fp2_2x2x2w r1[2];
+    /* Same reasoning as sqr_fp12_2x: the width-1 sparse multiplication already
+     * fills the vector, so this width reuses it rather than carrying a separate
+     * two-instance kernel. */
     vec384fp12 in_v[2], out_v[2];
+    int i;
 
     memcpy(in_v, a, sizeof(in_v));
-    pack_mul_by_xy00z0_inputs_2x_local(a01, a2, b01, b4, in_v, line);
-    mul_by_xy00z0_fp12_2x(r0, r1, a01, a2, b01, b4);
-    unpack_mul_by_xy00z0_outputs_2x_local(out_v, r0, r1);
+    for (i = 0; i < 2; i++)
+        mul_by_xy00z0_fp12_vector(out_v[i], in_v[i], line[i]);
     memcpy(ret, out_v, sizeof(out_v));
 }
 
@@ -1180,15 +1132,18 @@ static void sparse_acc_to_sqr_inputs_local(fp2_4x2x1w a0, fp2_4x2x1w a1,
 static void dense_acc_to_mul_inputs_local(fp2_4x2x1w a01, fp2_4x2x1w a2,
                                           const fp2_4x2x1w r0, const fp2_4x2x1w r1)
 {
-    fp2_4x2x1w t0, t1;
-    const __m512i m2 = VSET(3, 2, 1, 0, 7, 6, 5, 4);
-    const __m512i m10 = VSET(5, 4, 5, 4, 5, 4, 5, 4);
+    /* a01 = r0[0..3] | r1[0..3] and a2 = r0[4,5] twice | r1[4,5] twice.  Both
+     * read from two sources, so one vpermt2q replaces the permute-and-blend
+     * pairs; indices >= 8 select r1. */
+    const __m512i idx_a01 = _mm512_set_epi64(11, 10, 9, 8, 3, 2, 1, 0);
+    const __m512i idx_a2 = _mm512_set_epi64(13, 12, 13, 12, 5, 4, 5, 4);
+    int j;
 
-    perm_var(a01, r1, m2);
-    blend_0x0F(a01, a01, r0);
-    perm_var(t0, r0, m10);
-    perm_var(t1, r1, m10);
-    blend_0x0F(a2, t1, t0);
+    for (j = 0; j < NWORDS; j++)
+    {
+        a01[j] = _mm512_permutex2var_epi64(r0[j], idx_a01, r1[j]);
+        a2[j] = _mm512_permutex2var_epi64(r0[j], idx_a2, r1[j]);
+    }
 }
 
 static void sparse_acc_to_mul_inputs_local(fp2_4x2x1w a01, fp2_4x2x1w a2,
