@@ -34,7 +34,12 @@
 #define WINDOWSIZEGLS_1X WINDOWSIZEGLS
 #endif
 
+// Width-8 E2 scalar-multiplication window. Guarded so that the window
+// tuning script can override it with -DPOINTE2_8X_WBITS=<w>; the default
+// is the measured selection.
+#ifndef POINTE2_8X_WBITS
 #define POINTE2_8X_WBITS 4
+#endif
 // Width-one G1 doubling is platform-sensitive. The Zen 5 reference build
 // keeps the scalar blst path, while secondary-platform experiments can select
 // the vector formula with -DPOINTE1_1X_DBLVEC=1.
