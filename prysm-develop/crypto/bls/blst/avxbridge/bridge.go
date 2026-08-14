@@ -358,12 +358,44 @@ func chooseBatchWorkers(n int) int {
 // round each worker range to sizes supported efficiently by the native
 // MultipleAggregateVerify selector. This differs from AggregateVerify, where
 // the splitter preserves 8-aligned ranges and assigns only the final tail.
+// batchAwareMAVWorkers keeps at least two items in every worker range.
+//
+// The default policy below hands one item to each thread whenever n is smaller
+// than twice the thread budget. splitMAVBatchRanges then rounds those ranges to
+// width one, so the native path runs scalar lanes and the vector unit idles
+// while the Go side still pays for the extra workers. Capping the worker count
+// instead recovered 7-13% at the sizes we measured (n = 2, 3, 4 on a four-thread
+// host and n = 8, 32 on a 32-thread host).
+//
+// This is a demonstration at those measured sizes rather than a tuned policy: a
+// production rule needs a per-platform sweep of batch size against worker count,
+// so it is opt-in via PRYSM_AVX_BATCH_WORKERS=auto and the default is unchanged.
+func batchAwareMAVWorkers(n int) int {
+	workers := runtime.GOMAXPROCS(0)
+	if workers > n {
+		workers = n
+	}
+	if workers < 1 {
+		return 1
+	}
+	if n < 2*workers {
+		workers = (n + 1) / 2
+	}
+	if workers < 1 {
+		workers = 1
+	}
+	return workers
+}
+
 func chooseMAVBatchWorkers(n int) int {
 	if n <= 0 {
 		return 1
 	}
 
 	if s := os.Getenv("PRYSM_AVX_BATCH_WORKERS"); s != "" {
+		if s == "auto" {
+			return batchAwareMAVWorkers(n)
+		}
 		if v, err := strconv.Atoi(s); err == nil {
 			if v < 1 {
 				return 1
