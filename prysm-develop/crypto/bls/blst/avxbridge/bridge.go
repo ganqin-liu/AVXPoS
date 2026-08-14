@@ -360,12 +360,12 @@ func chooseBatchWorkers(n int) int {
 // the splitter preserves 8-aligned ranges and assigns only the final tail.
 // batchAwareMAVWorkers keeps at least two items in every worker range.
 //
-// The default policy below hands one item to each thread whenever n is smaller
-// than twice the thread budget. splitMAVBatchRanges then rounds those ranges to
-// width one, so the native path runs scalar lanes and the vector unit idles
-// while the Go side still pays for the extra workers. Capping the worker count
-// instead recovered 7-13% at the sizes we measured (n = 2, 3, 4 on a four-thread
-// host and n = 8, 32 on a 32-thread host).
+// The default policy below gives every range a single item whenever n is at most
+// the thread budget, since it takes min(GOMAXPROCS, n) workers. The native path
+// then runs width one and the vector unit idles while the Go side still pays for
+// the extra workers. Capping the worker count instead recovered 6.9-13.3% at the
+// sizes we measured (n = 2, 3, 4 on a four-thread host and n = 8, 32 on a
+// 32-thread host).
 //
 // This is a demonstration at those measured sizes rather than a tuned policy: a
 // production rule needs a per-platform sweep of batch size against worker count,
