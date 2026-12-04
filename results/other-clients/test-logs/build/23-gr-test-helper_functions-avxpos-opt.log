@@ -1,0 +1,20 @@
+# date: 2026-11-16T09:07:09Z
+# env: AVXPOS_LIB=opt AVXPOS_OPT_LIB=$WORK/clients-bench-r52/port/native/libavxpos4_opt.a
++ cargo test --config http.ssl-version.max="tlsv1.2" --config http.ssl-version.min="tlsv1.2" --offline -p helper_functions --features bls/blst,bls/avxpos multi_verifier
+   Compiling bls-blst v0.0.0 ($WORK/clients-bench-r52/src/grandine/bls/bls-blst)
+   Compiling bls v0.0.0 ($WORK/clients-bench-r52/src/grandine/bls)
+   Compiling types v0.0.0 ($WORK/clients-bench-r52/src/grandine/types)
+   Compiling prometheus_metrics v0.1.0 ($WORK/clients-bench-r52/src/grandine/prometheus_metrics)
+   Compiling shuffling v0.0.0 ($WORK/clients-bench-r52/src/grandine/shuffling)
+   Compiling pubkey_cache v0.0.0 ($WORK/clients-bench-r52/src/grandine/pubkey_cache)
+   Compiling helper_functions v0.0.0 ($WORK/clients-bench-r52/src/grandine/helper_functions)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 6.77s
+     Running unittests src/lib.rs (target/debug/deps/helper_functions-67309fe2dc1c6d58)
+
+running 2 tests
+test verifier::tests::multi_verifier_finalize_succeeds_with_0_signatures ... ok
+test verifier::tests::multi_verifier_finalize_succeeds_with_1_signature ... ok
+
+test result: ok. 2 passed; 0 failed; 0 ignored; 0 measured; 86 filtered out; finished in 0.00s
+
+EXIT_CODE=0

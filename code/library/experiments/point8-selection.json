@@ -1,0 +1,60 @@
+{
+  "platform": "Intel Ice Lake Core i3-1005G1",
+  "compiler": "GCC 13.3.0",
+  "evidence": "results/icl-gcc13-point8-focus-20261003.json",
+  "criterion": "Lowest median dependent complete point operation among tested SOP candidates; overlapping OS/Comba distributions are not a unique-winner claim.",
+  "preferred_radix_by_group": {
+    "g1": 52,
+    "g2": 52
+  },
+  "selections": [
+    {
+      "group": 1,
+      "radix": 51,
+      "operation": "add",
+      "kernel": "r51_g1_8_add_product_kc_separate"
+    },
+    {
+      "group": 1,
+      "radix": 51,
+      "operation": "double",
+      "kernel": "r51_g1_8_double_product_kc_separate"
+    },
+    {
+      "group": 1,
+      "radix": 52,
+      "operation": "add",
+      "kernel": "r52_g1_8_add_product_comba_separate"
+    },
+    {
+      "group": 1,
+      "radix": 52,
+      "operation": "double",
+      "kernel": "r52_g1_8_double_product_os_interleaved"
+    },
+    {
+      "group": 2,
+      "radix": 51,
+      "operation": "add",
+      "kernel": "r51_g2_8_add_outer_karatsuba_comba_separate"
+    },
+    {
+      "group": 2,
+      "radix": 51,
+      "operation": "double",
+      "kernel": "r51_g2_8_double_outer_karatsuba_kc_separate"
+    },
+    {
+      "group": 2,
+      "radix": 52,
+      "operation": "add",
+      "kernel": "r52_g2_8_add_outer_karatsuba_comba_separate"
+    },
+    {
+      "group": 2,
+      "radix": 52,
+      "operation": "double",
+      "kernel": "r52_g2_8_double_outer_karatsuba_os_separate"
+    }
+  ]
+}

@@ -1,0 +1,474 @@
+{
+  "schema_version": 1,
+  "status": "planned",
+  "field": "BLS12-381 Fp and Fp2, i^2=-1",
+  "limbs": 8,
+  "radices": [
+    51,
+    52
+  ],
+  "reducers": [
+    "inverse_radix"
+  ],
+  "input_multiples": [
+    2,
+    4,
+    8,
+    16
+  ],
+  "output_multiple": 2,
+  "digit_contract": "normalized radix digits on entry; internal redundancy must be proved per kernel",
+  "layouts": {
+    "fp_8x1": {
+      "field": "fp",
+      "vector_bits": 512,
+      "instances": 8
+    },
+    "fp_4x1": {
+      "field": "fp",
+      "vector_bits": 256,
+      "instances": 4
+    },
+    "fp_2x1": {
+      "field": "fp",
+      "vector_bits": 128,
+      "instances": 2
+    },
+    "fp_4x2": {
+      "field": "fp",
+      "vector_bits": 512,
+      "instances": 4
+    },
+    "fp_2x2": {
+      "field": "fp",
+      "vector_bits": 256,
+      "instances": 2
+    },
+    "fp2_8x1x1": {
+      "field": "fp2",
+      "vector_bits": 512,
+      "instances": 8
+    },
+    "fp2_4x2x1": {
+      "field": "fp2",
+      "vector_bits": 512,
+      "instances": 4
+    },
+    "fp2_2x2x1": {
+      "field": "fp2",
+      "vector_bits": 256,
+      "instances": 2
+    },
+    "fp2_2x4x1": {
+      "field": "fp2",
+      "vector_bits": 512,
+      "instances": 2
+    },
+    "fp2_2x2x2": {
+      "field": "fp2",
+      "vector_bits": 512,
+      "instances": 2
+    },
+    "fp2_1x4x2": {
+      "field": "fp2",
+      "vector_bits": 512,
+      "instances": 1
+    }
+  },
+  "groups": [
+    {
+      "name": "fp_products",
+      "layouts": [
+        "fp_8x1",
+        "fp_4x1",
+        "fp_2x1",
+        "fp_4x2",
+        "fp_2x2"
+      ],
+      "operation": "mul",
+      "organizations": [
+        "base"
+      ],
+      "inner_schedules": [
+        "os",
+        "comba",
+        "lk",
+        "kc"
+      ],
+      "placements": [
+        "separate"
+      ],
+      "implementation_kinds": [
+        "native"
+      ]
+    },
+    {
+      "name": "fp_interleaved",
+      "layouts": [
+        "fp_8x1",
+        "fp_4x1",
+        "fp_2x1",
+        "fp_4x2",
+        "fp_2x2"
+      ],
+      "operation": "mul",
+      "organizations": [
+        "base"
+      ],
+      "inner_schedules": [
+        "os",
+        "comba"
+      ],
+      "placements": [
+        "interleaved"
+      ],
+      "implementation_kinds": [
+        "native"
+      ]
+    },
+    {
+      "name": "fp_square_controls",
+      "layouts": [
+        "fp_8x1",
+        "fp_4x1",
+        "fp_2x1",
+        "fp_4x2",
+        "fp_2x2"
+      ],
+      "operation": "sqr",
+      "organizations": [
+        "mul_reuse"
+      ],
+      "inner_schedules": [
+        "os",
+        "comba",
+        "lk",
+        "kc"
+      ],
+      "placements": [
+        "separate"
+      ],
+      "implementation_kinds": [
+        "native"
+      ]
+    },
+    {
+      "name": "fp_symmetric_squares",
+      "layouts": [
+        "fp_8x1",
+        "fp_4x1",
+        "fp_2x1",
+        "fp_4x2",
+        "fp_2x2"
+      ],
+      "operation": "sqr",
+      "organizations": [
+        "symmetric"
+      ],
+      "inner_schedules": [
+        "comba"
+      ],
+      "placements": [
+        "separate",
+        "interleaved"
+      ],
+      "implementation_kinds": [
+        "native"
+      ]
+    },
+    {
+      "name": "fp_carry_products",
+      "radices": [
+        52
+      ],
+      "layouts": [
+        "fp_8x1",
+        "fp_4x1",
+        "fp_2x1",
+        "fp_4x2",
+        "fp_2x2"
+      ],
+      "operation": "mul",
+      "organizations": [
+        "base"
+      ],
+      "inner_schedules": [
+        "lk_carry",
+        "kc_carry"
+      ],
+      "placements": [
+        "separate"
+      ],
+      "implementation_kinds": [
+        "native"
+      ]
+    },
+    {
+      "name": "fp_carry_square_controls",
+      "radices": [
+        52
+      ],
+      "layouts": [
+        "fp_8x1",
+        "fp_4x1",
+        "fp_2x1",
+        "fp_4x2",
+        "fp_2x2"
+      ],
+      "operation": "sqr",
+      "organizations": [
+        "mul_reuse"
+      ],
+      "inner_schedules": [
+        "lk_carry",
+        "kc_carry"
+      ],
+      "placements": [
+        "separate"
+      ],
+      "implementation_kinds": [
+        "native"
+      ]
+    },
+    {
+      "name": "fp2_split_component",
+      "layouts": [
+        "fp2_8x1x1"
+      ],
+      "operation": "mul",
+      "organizations": [
+        "outer_karatsuba",
+        "longa_fused"
+      ],
+      "inner_schedules": [
+        "os",
+        "comba",
+        "lk",
+        "kc"
+      ],
+      "placements": [
+        "separate"
+      ],
+      "implementation_kinds": [
+        "native"
+      ]
+    },
+    {
+      "name": "fp2_paired_component",
+      "layouts": [
+        "fp2_4x2x1",
+        "fp2_2x2x1"
+      ],
+      "operation": "mul",
+      "organizations": [
+        "signed_four_product",
+        "longa_fused"
+      ],
+      "inner_schedules": [
+        "os",
+        "comba",
+        "lk",
+        "kc"
+      ],
+      "placements": [
+        "separate"
+      ],
+      "implementation_kinds": [
+        "native"
+      ]
+    },
+    {
+      "name": "fp2_fused_interleaved",
+      "layouts": [
+        "fp2_8x1x1",
+        "fp2_4x2x1",
+        "fp2_2x2x1"
+      ],
+      "operation": "mul",
+      "organizations": [
+        "longa_fused"
+      ],
+      "inner_schedules": [
+        "os",
+        "comba"
+      ],
+      "placements": [
+        "interleaved"
+      ],
+      "implementation_kinds": [
+        "native"
+      ]
+    },
+    {
+      "name": "fp2_squares",
+      "layouts": [
+        "fp2_8x1x1",
+        "fp2_4x2x1",
+        "fp2_2x2x1"
+      ],
+      "operation": "sqr",
+      "organizations": [
+        "two_product_input_double",
+        "two_product_accumulator_double"
+      ],
+      "inner_schedules": [
+        "os",
+        "comba",
+        "lk",
+        "kc"
+      ],
+      "placements": [
+        "separate"
+      ],
+      "implementation_kinds": [
+        "native"
+      ]
+    },
+    {
+      "name": "fp2_square_interleaved",
+      "layouts": [
+        "fp2_8x1x1",
+        "fp2_4x2x1",
+        "fp2_2x2x1"
+      ],
+      "operation": "sqr",
+      "organizations": [
+        "two_product_input_double",
+        "two_product_accumulator_double"
+      ],
+      "inner_schedules": [
+        "os",
+        "comba"
+      ],
+      "placements": [
+        "interleaved"
+      ],
+      "implementation_kinds": [
+        "native"
+      ]
+    },
+    {
+      "name": "fp2_split_limb",
+      "layouts": [
+        "fp2_2x2x2"
+      ],
+      "operation": "mul",
+      "organizations": [
+        "longa_fused"
+      ],
+      "inner_schedules": [
+        "os",
+        "comba",
+        "lk",
+        "kc"
+      ],
+      "placements": [
+        "separate"
+      ],
+      "implementation_kinds": [
+        "native",
+        "adapter"
+      ]
+    },
+    {
+      "name": "fp2_split_limb_interleaved",
+      "layouts": [
+        "fp2_2x2x2"
+      ],
+      "operation": "mul",
+      "organizations": [
+        "longa_fused"
+      ],
+      "inner_schedules": [
+        "os",
+        "comba"
+      ],
+      "placements": [
+        "interleaved"
+      ],
+      "implementation_kinds": [
+        "native"
+      ]
+    },
+    {
+      "name": "fp2_split_limb_squares",
+      "layouts": [
+        "fp2_2x2x2"
+      ],
+      "operation": "sqr",
+      "organizations": [
+        "two_product_input_double",
+        "two_product_accumulator_double"
+      ],
+      "inner_schedules": [
+        "os",
+        "comba",
+        "lk",
+        "kc"
+      ],
+      "placements": [
+        "separate"
+      ],
+      "implementation_kinds": [
+        "native",
+        "adapter"
+      ]
+    },
+    {
+      "name": "fp2_four_product_controls",
+      "layouts": [
+        "fp2_2x4x1",
+        "fp2_1x4x2"
+      ],
+      "operation": "mul",
+      "organizations": [
+        "post_reduction_four_product"
+      ],
+      "inner_schedules": [
+        "os",
+        "comba",
+        "lk",
+        "kc"
+      ],
+      "placements": [
+        "separate"
+      ],
+      "implementation_kinds": [
+        "native"
+      ]
+    },
+    {
+      "name": "fp2_four_product_square_controls",
+      "layouts": [
+        "fp2_2x4x1",
+        "fp2_1x4x2"
+      ],
+      "operation": "sqr",
+      "organizations": [
+        "mul_reuse"
+      ],
+      "inner_schedules": [
+        "os",
+        "comba",
+        "lk",
+        "kc"
+      ],
+      "placements": [
+        "separate"
+      ],
+      "implementation_kinds": [
+        "native"
+      ]
+    }
+  ],
+  "notes": [
+    "This is a design-space manifest, not an implementation registry or benchmark result.",
+    "Lazy input tiers are contract cases; identical implementations need not become duplicate timed symbols.",
+    "Native and adapter refer to intended implementations; see implemented.json and checked evidence for actual status.",
+    "R52 LK/KC must preserve the extra half-sum limb; R51 nested sums must be normalized as required.",
+    "Signed recombination with inverse_radix needs a nonnegative modular offset or a separate signed proof.",
+    "LK/KC plus interleaved reduction is a later exploratory group, not silently treated as implemented.",
+    "User decision 2026-10-03: do not implement or time standard Montgomery SIMD candidates; its integer model remains an independent reference.",
+    "R52-only lk_carry/kc_carry preserve the binary fifth half-sum digit using masked-add cross terms; original 5x5 schedules remain controls."
+  ]
+}

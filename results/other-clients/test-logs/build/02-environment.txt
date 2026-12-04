@@ -1,0 +1,12 @@
+date: 2026-11-15T08:09:25Z
+host: i3-host 6.8.0-138-generic
+model name	: Intel(R) Core(TM) i3-1005G1 CPU @ 1.20GHz
+gcc (system cc): cc (Ubuntu 11.4.0-1ubuntu1~22.04.3) 11.4.0
+rustc lighthouse: rustc 1.97.1 (8bab26f4f 2026-07-14) / cargo 1.97.1 (c980f4866 2026-06-30)
+rustc grandine: rustc 1.95.0 (59807616e 2026-04-14)
+base-backend HEAD: 7ed04c48779f9c5431836854b2484f7b2adc281e status: []
+opt-lib/fi HEAD: c7c073734c179d9b3a7b3cb511cdbf5386442f49
+3b24c15a9ad02a015e5b5d948c140104f11174064ea887310d6ac279774d0a60  libavxpos4_vms8.a
+795b333193356193fb1f43623a0ce20ed74ff1180225b51ae8ad584130942ef8  libavxpos4_opt.a
+144fc73ece127a2fa6cdb7451e6ad980e30f31ea49ad30c1c8bac4333144f0ec  include/avxpos4_vms8.h
+1951ca200be33f3a6d74ca8a367c1f30c2fe794123a1e00072c3d421158e343e  native-profile.json

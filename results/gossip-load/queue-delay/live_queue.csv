@@ -1,0 +1,5 @@
+label,batches,requests,limit_flushes,w_median_of_batch_p50_ms,w_p99_of_batch_p50_ms,batch_max_p50_ms,batch_max_p99_ms
+blst-default,94744,277198,0,2.883,13.298,3.529,10.849
+opt-default-window,74409,271433,0,2.776,5.625,3.447,5.749
+blst-all,120979,7303276,3560,63.062,1193.516,4.333,667.650
+opt-all,199221,7420657,32,2.715,24.588,4.555,16.184

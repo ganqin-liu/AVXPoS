@@ -1,0 +1,160 @@
+diff -ru --exclude __pycache__ src/analyze_replay.py $WORK/replay-harness/src/analyze_replay.py
+--- src/analyze_replay.py
++++ $WORK/replay-harness/src/analyze_replay.py
+@@ -216,6 +216,40 @@
+         for m in cross['mismatches'][:50]:
+             L.append(f"- {m}")
+     (out / 'summary.md').write_text('\n'.join(L) + '\n')
++    write_identity(out, runs)
++
++
++def write_identity(out, runs):
++    """Per-(rep, index) identity table across runs: acceptance, post-state root, head root, head slot,
++    justified/finalized epochs; one line per block, 'identical' column per row (identity.md + identity.json)."""
++    keyed = {(r['label'], b['rep'], b['index']): b for r in runs for b in r['_blocks']}
++    labels = [r['label'] for r in runs]
++    keys = sorted({(b['rep'], b['index']) for r in runs for b in r['_blocks']})
++    rows, L = [], []
++    L.append('# Per-block identity across runs: ' + ', '.join(labels) + '\n')
++    L.append('| rep | index | slot | expected state root (block.state_root) | ' + ' | '.join(f'{l} accepted/post-state==expected/head slot' for l in labels)
++             + ' | post-state roots identical | head roots identical | justified/finalized identical | identical |')
++    L.append('|' + '---|' * (6 + len(labels)))
++    n_ident = 0
++    for rep, idx in keys:
++        bs = [keyed.get((l, rep, idx)) for l in labels]
++        if any(b is None for b in bs):
++            continue
++        psr = {b.get('post_state_root') for b in bs}
++        hr = {b['head_root'] for b in bs}
++        jf = {(b.get('fc_justified_epoch'), b.get('fc_finalized_epoch')) for b in bs}
++        acc = {b['accepted'] for b in bs}
++        ident = len(psr) == 1 and len(hr) == 1 and len(jf) == 1 and len(acc) == 1 and all(b.get('post_state_match') for b in bs)
++        n_ident += ident
++        rows.append({'rep': rep, 'index': idx, 'slot': bs[0]['slot'], 'expected_state_root': bs[0]['expected_state_root'],
++                     'post_state_roots': {l: b.get('post_state_root') for l, b in zip(labels, bs)},
++                     'head_roots': {l: b['head_root'] for l, b in zip(labels, bs)}, 'identical': ident})
++        L.append(f"| {rep} | {idx} | {bs[0]['slot']} | {bs[0]['expected_state_root'][:18]}... | "
++                 + ' | '.join(f"{b['accepted']}/{b.get('post_state_match')}/{b['head_slot']}" for b in bs)
++                 + f" | {len(psr) == 1} | {len(hr) == 1} | {len(jf) == 1} | {ident} |")
++    L.insert(1, f'Rows (rep, index) present in all runs: {len(rows)}; identical in every column: {n_ident}; differing: {len(rows) - n_ident}\n')
++    (out / 'identity.md').write_text('\n'.join(L) + '\n')
++    (out / 'identity.json').write_text(json.dumps({'rows': rows, 'identical': n_ident, 'total': len(rows)}, indent=1) + '\n')
+ 
+ 
+ def main():
+diff -ru --exclude __pycache__ src/apply_hooks.py $WORK/replay-harness/src/apply_hooks.py
+--- src/apply_hooks.py
++++ $WORK/replay-harness/src/apply_hooks.py
+@@ -61,6 +61,11 @@
+          "\tstart := time.Now()\n\tcfg.headRoot, err = s.cfg.ForkChoiceStore.Head(ctx)\n\tif err != nil {\n\t\tlog.WithError(err).Warn(\"Could not update head\")\n\t}\n\tnewBlockHeadElapsedTime.Observe(float64(time.Since(start).Milliseconds()))\n\treplayObserve(\"forkchoice_head\", start)\n"),
+         ("\tif cfg.roblock.Version() < version.Gloas {\n\t\ts.sendFCU(cfg)\n\t} else if s.isNewHead(cfg.headRoot) {\n",
+          "\tif cfg.roblock.Version() < version.Gloas {\n\t\tfcuStart := time.Now()\n\t\ts.sendFCU(cfg)\n\t\treplayObserve(\"send_fcu_and_save_head\", fcuStart)\n\t} else if s.isNewHead(cfg.headRoot) {\n"),
++        # v3: batch import path (onBlockBatch -> areSidecarsAvailable) ignores the caller's
++        # AvailabilityChecker for Fulu blocks and waits on the data-column storage; let the
++        # harness route that check through its mocked checker (nil in production).
++        ("\t\tif len(kzgCommitments) == 0 {\n\t\t\treturn nil\n\t\t}\n\t\tif err := s.areDataColumnsAvailable(ctx, roBlock.Root(), slot); err != nil {\n",
++         "\t\tif len(kzgCommitments) == 0 {\n\t\t\treturn nil\n\t\t}\n\t\tif f := replayDataColumnCheck; f != nil {\n\t\t\treturn f(ctx, avs, roBlock)\n\t\t}\n\t\tif err := s.areDataColumnsAvailable(ctx, roBlock.Root(), slot); err != nil {\n"),
+     ],
+ }
+ changed = 0
+diff -ru --exclude __pycache__ src/blockchain/replay_harness_test.go $WORK/replay-harness/src/blockchain/replay_harness_test.go
+--- src/blockchain/replay_harness_test.go
++++ $WORK/replay-harness/src/blockchain/replay_harness_test.go
+@@ -408,6 +408,18 @@
+ 	collector := &stageCollector{}
+ 	replayStageObserver = collector.observe
+ 	defer func() { replayStageObserver = nil }()
++	// v3: the batch (initial-sync) import path checks Fulu data-column
++	// availability against the node's column storage instead of the caller's
++	// AvailabilityChecker and would wait forever here (no gossip, no column
++	// fetching: the v2 128-block run stalled in areDataColumnsAvailable during
++	// the warm-up). Route it through the same mocked checker ReceiveBlock uses.
++	replayDataColumnCheck = func(ctx context.Context, avs das.AvailabilityChecker, b consensusblocks.ROBlock) error {
++		if avs == nil {
++			return nil
++		}
++		return avs.IsDataAvailable(ctx, s.CurrentSlot(), b)
++	}
++	defer func() { replayDataColumnCheck = nil }()
+ 
+ 	hostname, _ := os.Hostname()
+ 	setupNS := time.Since(setupStart).Nanoseconds()
+@@ -423,7 +435,11 @@
+ 			ro = append(ro, r)
+ 		}
+ 		wStart := time.Now()
+-		require.NoError(t, s.ReceiveBlockBatch(ctx, ro, &das.MockAvailabilityStore{}))
++		// Bounded so that a stall in the batch path fails the run instead of hanging it.
++		wctx, wcancel := context.WithTimeout(ctx, 20*time.Minute)
++		err = s.ReceiveBlockBatch(wctx, ro, &das.MockAvailabilityStore{})
++		wcancel()
++		require.NoError(t, err, "warm-up batch import")
+ 		last := blocks[warmup-1]
+ 		settleAfterBlock(ctx, s, last.block, last.root)
+ 		warmupNS = time.Since(wStart).Nanoseconds()
+diff -ru --exclude __pycache__ src/blockchain/replay_hooks.go $WORK/replay-harness/src/blockchain/replay_hooks.go
+--- src/blockchain/replay_hooks.go
++++ $WORK/replay-harness/src/blockchain/replay_hooks.go
+@@ -1,6 +1,12 @@
+ package blockchain
+ 
+-import "time"
++import (
++	"context"
++	"time"
++
++	"github.com/OffchainLabs/prysm/v7/beacon-chain/das"
++	consensusblocks "github.com/OffchainLabs/prysm/v7/consensus-types/blocks"
++)
+ 
+ // replayStageObserver, when non-nil, receives the wall-clock duration of the
+ // named stages inside ReceiveBlock (state transition, execution-engine call,
+@@ -17,3 +23,13 @@
+ 		f(stage, time.Since(start))
+ 	}
+ }
++
++// replayDataColumnCheck, when non-nil, replaces the Fulu data-column
++// availability wait of the batch (initial-sync) import path
++// (onBlockBatch -> areSidecarsAvailable -> areDataColumnsAvailable). Unlike
++// ReceiveBlock (handleDA), that path ignores the das.AvailabilityChecker passed
++// by the caller and blocks until the node's data-column storage holds the
++// custody columns of the block, which never happens in the harness (no gossip,
++// no column fetching). The harness routes the check through the same mocked
++// checker it uses for ReceiveBlock. nil in production (one nil check).
++var replayDataColumnCheck func(ctx context.Context, avs das.AvailabilityChecker, b consensusblocks.ROBlock) error
+diff -ru --exclude __pycache__ src/i3_prepare.sh $WORK/replay-harness/src/i3_prepare.sh
+--- src/i3_prepare.sh
++++ $WORK/replay-harness/src/i3_prepare.sh
+@@ -16,10 +16,11 @@
+ #    and ARTIFACT=$ARTIFACT, which exist on the i3 (read-only use).
+ test -x /opt/gcc-13.3/bin/gcc && test -x /usr/local/go/bin/go
+ # 3. replay hooks + harness + extractor
+-for f in beacon-chain/blockchain/receive_block.go beacon-chain/blockchain/process_block.go; do mkdir -p $W/orig/$(dirname $f); cp -p $P/$f $W/orig/$f; done
++for f in beacon-chain/blockchain/receive_block.go beacon-chain/blockchain/process_block.go beacon-chain/blockchain/forkchoice_update_execution.go beacon-chain/blockchain/head.go; do mkdir -p $W/orig/$(dirname $f); cp -p $P/$f $W/orig/$f; done
+ python3 $SRC/apply_hooks.py $P
+ : > $W/patches/0002-replay-hooks.patch
+-for f in beacon-chain/blockchain/receive_block.go beacon-chain/blockchain/process_block.go; do diff -u $W/orig/$f $P/$f >> $W/patches/0002-replay-hooks.patch || true; done
++for f in beacon-chain/blockchain/receive_block.go beacon-chain/blockchain/process_block.go beacon-chain/blockchain/forkchoice_update_execution.go beacon-chain/blockchain/head.go; do diff -u $W/orig/$f $P/$f >> $W/patches/0002-replay-hooks.patch || true; done
++diff -u /dev/null $P/beacon-chain/blockchain/replay_hooks.go >> $W/patches/0002-replay-hooks.patch || true
+ cp $SRC/blockchain/replay_harness_test.go $P/beacon-chain/blockchain/
+ mkdir -p $P/cmd/replay-extract && cp $SRC/replay-extract/main.go $P/cmd/replay-extract/main.go
+ # 4. fixed inputs (same bytes as validated on Zen 5; verify the manifest hash afterwards)
+diff -ru --exclude __pycache__ src/zen5_setup.sh $WORK/replay-harness/src/zen5_setup.sh
+--- src/zen5_setup.sh
++++ $WORK/replay-harness/src/zen5_setup.sh
+@@ -18,12 +18,12 @@
+   for f in Makefile scripts/build_prysm4.py scripts/validate_avxpos4.py; do diff -u $W/orig/$f $A/$f >> $W/patches/0001-zen5-paths.patch || true; done
+ fi
+ # replay hooks (idempotent) + record the diff against the pristine files
+-for f in beacon-chain/blockchain/receive_block.go beacon-chain/blockchain/process_block.go; do
++for f in beacon-chain/blockchain/receive_block.go beacon-chain/blockchain/process_block.go beacon-chain/blockchain/forkchoice_update_execution.go beacon-chain/blockchain/head.go; do
+   [ -f $W/orig/$f ] || { mkdir -p $W/orig/$(dirname $f); cp -p $P/$f $W/orig/$f; }
+ done
+ python3 $S/apply_hooks.py $P
+ : > $W/patches/0002-replay-hooks.patch
+-for f in beacon-chain/blockchain/receive_block.go beacon-chain/blockchain/process_block.go; do diff -u $W/orig/$f $P/$f >> $W/patches/0002-replay-hooks.patch || true; done
++for f in beacon-chain/blockchain/receive_block.go beacon-chain/blockchain/process_block.go beacon-chain/blockchain/forkchoice_update_execution.go beacon-chain/blockchain/head.go; do diff -u $W/orig/$f $P/$f >> $W/patches/0002-replay-hooks.patch || true; done
+ diff -u /dev/null $P/beacon-chain/blockchain/replay_hooks.go >> $W/patches/0002-replay-hooks.patch || true
+ cp $S/blockchain/replay_harness_test.go $P/beacon-chain/blockchain/
+ mkdir -p $P/cmd/replay-extract && cp $S/replay-extract/main.go $P/cmd/replay-extract/main.go

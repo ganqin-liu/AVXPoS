@@ -1,0 +1,61 @@
+goos: linux
+goarch: amd64
+pkg: github.com/OffchainLabs/prysm/v7/crypto/bls
+cpu: Intel(R) Core(TM) i3-1005G1 CPU @ 1.20GHz
+BenchmarkSignatureBatchFailurePath
+    signature_batch_benchmark_test.go:17: active backend: blst
+BenchmarkSignatureBatchFailurePath/backend=blst/n=32/valid-total
+BenchmarkSignatureBatchFailurePath/backend=blst/n=32/valid-total-4         	     312	  11530958 ns/op	        32.00 inputs/op	   22492 B/op	     211 allocs/op
+BenchmarkSignatureBatchFailurePath/backend=blst/n=32/valid-total-4         	     312	  11522007 ns/op	        32.00 inputs/op	   22351 B/op	     211 allocs/op
+BenchmarkSignatureBatchFailurePath/backend=blst/n=32/valid-total-4         	     312	  11508404 ns/op	        32.00 inputs/op	   22374 B/op	     211 allocs/op
+BenchmarkSignatureBatchFailurePath/backend=blst/n=32/valid-total-4         	     312	  11524637 ns/op	        32.00 inputs/op	   22335 B/op	     211 allocs/op
+BenchmarkSignatureBatchFailurePath/backend=blst/n=32/valid-total-4         	     310	  11539006 ns/op	        32.00 inputs/op	   22322 B/op	     211 allocs/op
+BenchmarkSignatureBatchFailurePath/backend=blst/n=32/one-invalid-initial
+BenchmarkSignatureBatchFailurePath/backend=blst/n=32/one-invalid-initial-4 	     312	  11522164 ns/op	        32.00 inputs/op	   22322 B/op	     211 allocs/op
+BenchmarkSignatureBatchFailurePath/backend=blst/n=32/one-invalid-initial-4 	     312	  11523366 ns/op	        32.00 inputs/op	   22320 B/op	     211 allocs/op
+BenchmarkSignatureBatchFailurePath/backend=blst/n=32/one-invalid-initial-4 	     312	  11522571 ns/op	        32.00 inputs/op	   22320 B/op	     211 allocs/op
+BenchmarkSignatureBatchFailurePath/backend=blst/n=32/one-invalid-initial-4 	     313	  11506848 ns/op	        32.00 inputs/op	   22320 B/op	     211 allocs/op
+BenchmarkSignatureBatchFailurePath/backend=blst/n=32/one-invalid-initial-4 	     312	  11536155 ns/op	        32.00 inputs/op	   22320 B/op	     211 allocs/op
+BenchmarkSignatureBatchFailurePath/backend=blst/n=32/one-invalid-total
+BenchmarkSignatureBatchFailurePath/backend=blst/n=32/one-invalid-total-4   	      78	  46843994 ns/op	        32.00 fallback-checks/op	        32.00 inputs/op	         1.000 invalid-items/op	  177380 B/op	     708 allocs/op
+BenchmarkSignatureBatchFailurePath/backend=blst/n=32/one-invalid-total-4   	      76	  46452909 ns/op	        32.00 fallback-checks/op	        32.00 inputs/op	         1.000 invalid-items/op	  177324 B/op	     708 allocs/op
+BenchmarkSignatureBatchFailurePath/backend=blst/n=32/one-invalid-total-4   	      69	  46646637 ns/op	        32.00 fallback-checks/op	        32.00 inputs/op	         1.000 invalid-items/op	  177327 B/op	     708 allocs/op
+BenchmarkSignatureBatchFailurePath/backend=blst/n=32/one-invalid-total-4   	      76	  46705807 ns/op	        32.00 fallback-checks/op	        32.00 inputs/op	         1.000 invalid-items/op	  177355 B/op	     708 allocs/op
+BenchmarkSignatureBatchFailurePath/backend=blst/n=32/one-invalid-total-4   	      78	  46517509 ns/op	        32.00 fallback-checks/op	        32.00 inputs/op	         1.000 invalid-items/op	  177329 B/op	     708 allocs/op
+BenchmarkSignatureBatchFailurePath/backend=blst/n=128/valid-total
+BenchmarkSignatureBatchFailurePath/backend=blst/n=128/valid-total-4        	      87	  41092981 ns/op	       128.0 inputs/op	   51432 B/op	     746 allocs/op
+BenchmarkSignatureBatchFailurePath/backend=blst/n=128/valid-total-4        	      86	  41166858 ns/op	       128.0 inputs/op	   51432 B/op	     746 allocs/op
+BenchmarkSignatureBatchFailurePath/backend=blst/n=128/valid-total-4        	      86	  41114213 ns/op	       128.0 inputs/op	   51432 B/op	     746 allocs/op
+BenchmarkSignatureBatchFailurePath/backend=blst/n=128/valid-total-4        	      86	  41116308 ns/op	       128.0 inputs/op	   51432 B/op	     746 allocs/op
+BenchmarkSignatureBatchFailurePath/backend=blst/n=128/valid-total-4        	      87	  41141268 ns/op	       128.0 inputs/op	   51454 B/op	     746 allocs/op
+BenchmarkSignatureBatchFailurePath/backend=blst/n=128/one-invalid-initial
+BenchmarkSignatureBatchFailurePath/backend=blst/n=128/one-invalid-initial-4         	      86	  41094031 ns/op	       128.0 inputs/op	   51432 B/op	     746 allocs/op
+BenchmarkSignatureBatchFailurePath/backend=blst/n=128/one-invalid-initial-4         	      86	  41109186 ns/op	       128.0 inputs/op	   51436 B/op	     746 allocs/op
+BenchmarkSignatureBatchFailurePath/backend=blst/n=128/one-invalid-initial-4         	      87	  41126611 ns/op	       128.0 inputs/op	   51432 B/op	     746 allocs/op
+BenchmarkSignatureBatchFailurePath/backend=blst/n=128/one-invalid-initial-4         	      87	  41071879 ns/op	       128.0 inputs/op	   51432 B/op	     746 allocs/op
+BenchmarkSignatureBatchFailurePath/backend=blst/n=128/one-invalid-initial-4         	      85	  41169519 ns/op	       128.0 inputs/op	   51432 B/op	     746 allocs/op
+BenchmarkSignatureBatchFailurePath/backend=blst/n=128/one-invalid-total
+BenchmarkSignatureBatchFailurePath/backend=blst/n=128/one-invalid-total-4           	      19	 186710682 ns/op	       128.0 fallback-checks/op	       128.0 inputs/op	         1.000 invalid-items/op	  665878 B/op	    2687 allocs/op
+BenchmarkSignatureBatchFailurePath/backend=blst/n=128/one-invalid-total-4           	      18	 187829336 ns/op	       128.0 fallback-checks/op	       128.0 inputs/op	         1.000 invalid-items/op	  665581 B/op	    2685 allocs/op
+BenchmarkSignatureBatchFailurePath/backend=blst/n=128/one-invalid-total-4           	      19	 185643085 ns/op	       128.0 fallback-checks/op	       128.0 inputs/op	         1.000 invalid-items/op	  665600 B/op	    2685 allocs/op
+BenchmarkSignatureBatchFailurePath/backend=blst/n=128/one-invalid-total-4           	      19	 184964406 ns/op	       128.0 fallback-checks/op	       128.0 inputs/op	         1.000 invalid-items/op	  665579 B/op	    2685 allocs/op
+BenchmarkSignatureBatchFailurePath/backend=blst/n=128/one-invalid-total-4           	      18	 187212696 ns/op	       128.0 fallback-checks/op	       128.0 inputs/op	         1.000 invalid-items/op	  665516 B/op	    2685 allocs/op
+BenchmarkSignatureBatchFailurePath/backend=blst/n=780/valid-total
+BenchmarkSignatureBatchFailurePath/backend=blst/n=780/valid-total-4                 	      14	 243361865 ns/op	       780.0 inputs/op	  253834 B/op	    4378 allocs/op
+BenchmarkSignatureBatchFailurePath/backend=blst/n=780/valid-total-4                 	      14	 243375310 ns/op	       780.0 inputs/op	  253835 B/op	    4378 allocs/op
+BenchmarkSignatureBatchFailurePath/backend=blst/n=780/valid-total-4                 	      14	 243293470 ns/op	       780.0 inputs/op	  253834 B/op	    4378 allocs/op
+BenchmarkSignatureBatchFailurePath/backend=blst/n=780/valid-total-4                 	      14	 243433910 ns/op	       780.0 inputs/op	  253833 B/op	    4378 allocs/op
+BenchmarkSignatureBatchFailurePath/backend=blst/n=780/valid-total-4                 	      14	 243179753 ns/op	       780.0 inputs/op	  253833 B/op	    4378 allocs/op
+BenchmarkSignatureBatchFailurePath/backend=blst/n=780/one-invalid-initial
+BenchmarkSignatureBatchFailurePath/backend=blst/n=780/one-invalid-initial-4         	      14	 243518406 ns/op	       780.0 inputs/op	  253834 B/op	    4378 allocs/op
+BenchmarkSignatureBatchFailurePath/backend=blst/n=780/one-invalid-initial-4         	      14	 243344335 ns/op	       780.0 inputs/op	  253834 B/op	    4378 allocs/op
+BenchmarkSignatureBatchFailurePath/backend=blst/n=780/one-invalid-initial-4         	      14	 243409414 ns/op	       780.0 inputs/op	  253833 B/op	    4378 allocs/op
+BenchmarkSignatureBatchFailurePath/backend=blst/n=780/one-invalid-initial-4         	      14	 243530636 ns/op	       780.0 inputs/op	  253833 B/op	    4378 allocs/op
+BenchmarkSignatureBatchFailurePath/backend=blst/n=780/one-invalid-initial-4         	      14	 243380802 ns/op	       780.0 inputs/op	  253834 B/op	    4378 allocs/op
+BenchmarkSignatureBatchFailurePath/backend=blst/n=780/one-invalid-total
+BenchmarkSignatureBatchFailurePath/backend=blst/n=780/one-invalid-total-4           	       3	1151510887 ns/op	       780.0 fallback-checks/op	       780.0 inputs/op	         1.000 invalid-items/op	 3983685 B/op	   16103 allocs/op
+BenchmarkSignatureBatchFailurePath/backend=blst/n=780/one-invalid-total-4           	       3	1180119989 ns/op	       780.0 fallback-checks/op	       780.0 inputs/op	         1.000 invalid-items/op	 3983690 B/op	   16103 allocs/op
+BenchmarkSignatureBatchFailurePath/backend=blst/n=780/one-invalid-total-4           	       3	1175199118 ns/op	       780.0 fallback-checks/op	       780.0 inputs/op	         1.000 invalid-items/op	 3983328 B/op	   16101 allocs/op
+BenchmarkSignatureBatchFailurePath/backend=blst/n=780/one-invalid-total-4           	       3	1118168208 ns/op	       780.0 fallback-checks/op	       780.0 inputs/op	         1.000 invalid-items/op	 3983301 B/op	   16101 allocs/op
+BenchmarkSignatureBatchFailurePath/backend=blst/n=780/one-invalid-total-4           	       3	1160985688 ns/op	       780.0 fallback-checks/op	       780.0 inputs/op	         1.000 invalid-items/op	 3983690 B/op	   16103 allocs/op
+PASS

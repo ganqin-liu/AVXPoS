@@ -1,0 +1,10 @@
+kernel=ctrl_varlen
+target=POSITIVE CONTROL: avxpos4_p1_pmul1_mont384 with nbits = bit length of the coefficient (deliberately variable-time)
+lanes=1 coefficient_bits=64 traces=100000 warmup=1000 seed=0xdecafbad12345678 threshold=10.0
+class0_fixed: n=50000 mean=28774.3 median=28658 var=4435910.0
+class1_random: n=50000 mean=28676.8 median=28613 var=5158180.3
+t_raw=7.0417 abs_t_raw=7.0417
+t_crop_max=65.4094 abs_t_crop_max=65.4094 at_crop=50 quantile=0.9708 threshold_cycles=28840 samples_kept=96909
+t_second_order=-0.4117 abs_t_second_order=0.4117
+max_abs_t=65.4094 result=FAIL(leakage detected)
+measure_seconds=3 sink=126182

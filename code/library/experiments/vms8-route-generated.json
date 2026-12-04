@@ -1,0 +1,40 @@
+{
+  "reference": "src/aggregate_avx.c",
+  "reference_sha256": "adf163be7c61335b399dd6acd90c6bab1108cdcaecabc9004303af4b3cf397a2",
+  "replacements": [
+    "groupcheck_g1_affines_batch8",
+    "groupcheck_g2_affines_batch8"
+  ],
+  "conditional_replacements": [
+    "singleton subgroup compatibility (case1)",
+    "singleton pmul compatibility (case1, both case5 sum configurations)",
+    "singleton RO hash (case1 and fifth item of case5)",
+    "scalar_mul_p1_affine_batch2_to_jacobian",
+    "scalar_mul_p1_affine_batch4_to_jacobian",
+    "scalar_mul_p1_affine_batch8_to_jacobian",
+    "scalar_mul_p2_affine_batch2_to_jacobian",
+    "scalar_mul_p2_affine_batch4_to_jacobian",
+    "scalar_mul_p2_affine_batch8_to_jacobian",
+    "groupcheck_g1_affines_batch4",
+    "groupcheck_g2_affines_batch4",
+    "groupcheck_g1_affines_batch2",
+    "groupcheck_g2_affines_batch2",
+    "compressed_sig_uncompress_select (two scalar decodes -> native2)",
+    "hash_to_g2_2x (two messages; four useful SWU images)",
+    "sig_scalar_accumulate_select (fused sum2 at ncase=2 and tail of 6)",
+    "fixed2 frontend scheduling and synthesized singleton G1/G2 subgroup predicates",
+    "p2_add_assign_dadd",
+    "p2_sum_jacobian_dadd",
+    "sig_scalar_accumulate_select (fused sum4)",
+    "fixed4 frontend scheduling and synthesized singleton G1 subgroup predicate",
+    "miller_loop_mav_scheduled_vec",
+    "pairing_run_miller_and_accumulate",
+    "pairing_accumulate_gt",
+    "PAIRING_FinalVerify_vec",
+    "hash_to_g2_msg32_select (optional RO batch affine conversion)",
+    "final mixed RO hash (optional whole-chunk affine conversion)",
+    "measured tail widths per host (G2 subgroup 5/6, G1 pmul 5, RO hash 5/6; production route only)"
+  ],
+  "generated_sha256": "712e3cb57d7925043dc86d5e5403167a15234b3e7489edf109cf53b6292c83af",
+  "scope": "Guarded one/two/four/eight-point stages, complete G2 sum and fixed2/fixed4 scheduling; generic pairing adapter uses R52 narrow/wide Miller and final exponentiation with the original grouping decisions; BLST R384 GT multiplication preserved. PREFRONTEND1 retains historical frontends; PREFRONTEND2 and PREFRONTEND4 retain historical frontends; earlier controls remain isolated."
+}

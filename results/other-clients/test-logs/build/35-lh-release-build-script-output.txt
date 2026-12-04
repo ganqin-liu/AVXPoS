@@ -1,0 +1,11 @@
+== target/release/build/avxpos_backend-0b31b006074e2deb//output
+cargo:rerun-if-env-changed=AVXPOS_LIB
+cargo:rerun-if-env-changed=AVXPOS_OPT_LIB
+cargo:rerun-if-env-changed=AVXPOS4_INCLUDE
+cargo:rerun-if-changed=$WORK/clients-bench-r52/port/native/libavxpos4_opt.a
+cargo:rerun-if-changed=$WORK/clients-bench-r52/port/native/include/avxpos4_vms8.h
+cargo:rerun-if-env-changed=AVXPOS_ROOT
+cargo:rustc-link-lib=static=avxpos_lighthouse
+cargo:rustc-link-search=native=$WORK/clients-bench-r52/src/lighthouse/target/release/build/avxpos_backend-0b31b006074e2deb/out
+cargo:rustc-link-search=native=$WORK/clients-bench-r52/port/native
+cargo:rustc-link-lib=static=avxpos4_opt

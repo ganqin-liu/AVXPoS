@@ -1,0 +1,26 @@
+PASS test_pairing_r52
+PASS test_pairing_r52_wide
+PASS test_pairing
+PASS test_pairing_context
+PASS test_verify
+PASS test_subgroup1
+PASS test_pmul1
+PASS test_hash1
+PASS test_frontend1_compat
+PASS test_frontend1_vms
+PASS test_vms8
+PASS test_frontend2_vms
+PASS test_frontend4_vms
+PASS test_backend_native
+PASS test_aggregate_projective
+PASS Prysm OPT contracts, differential rejection and lifecycle tests
+PASS ASan/UBSan test_pairing_r52
+PASS ASan/UBSan test_pairing_r52_wide
+PASS ASan/UBSan test_pairing
+PASS ASan/UBSan test_pairing_context
+PASS ASan/UBSan test_verify
+PASS ASan/UBSan test_subgroup1
+PASS ASan/UBSan test_pmul1
+PASS ASan/UBSan test_frontend1_compat
+PASS ASan/UBSan test_aggregate_projective
+PASS ASan/UBSan test_vms8

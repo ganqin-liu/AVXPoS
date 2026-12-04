@@ -1,0 +1,1629 @@
+# date: 2026-11-14T02:02:28Z
+# env: AVXPOS_LIB=opt AVXPOS_OPT_LIB=$WORK/clients-bench-r52/port/native/libavxpos4_opt.a
++ bash $WORK/clients-bench-r52/client-path/scripts/run_spec_tests.sh avxpos fork_choice_control run
++ [avxpos/fork_choice_control/run] start 2026-11-14 10:02:28 rustc=rustc 1.95.0 (59807616e 2026-04-14) features=bls/avxpos
++ command: cargo test --config http.ssl-version.max="tlsv1.2" --config http.ssl-version.min="tlsv1.2" --offline -p fork_choice_control -p bls -p kzg_utils --features bls/avxpos,kzg_utils/blst --lib
+   Compiling avxpos_backend v0.1.0 ($WORK/clients-bench-r52/src/grandine/bls/avxpos_backend)
+   Compiling bls-blst v0.0.0 ($WORK/clients-bench-r52/src/grandine/bls/bls-blst)
+   Compiling bls v0.0.0 ($WORK/clients-bench-r52/src/grandine/bls)
+   Compiling types v0.0.0 ($WORK/clients-bench-r52/src/grandine/types)
+   Compiling prometheus_metrics v0.1.0 ($WORK/clients-bench-r52/src/grandine/prometheus_metrics)
+   Compiling shuffling v0.0.0 ($WORK/clients-bench-r52/src/grandine/shuffling)
+   Compiling execution_engine v0.0.0 ($WORK/clients-bench-r52/src/grandine/execution_engine)
+   Compiling deposit_tree v0.0.0 ($WORK/clients-bench-r52/src/grandine/deposit_tree)
+   Compiling pubkey_cache v0.0.0 ($WORK/clients-bench-r52/src/grandine/pubkey_cache)
+   Compiling dedicated_executor v0.1.0 ($WORK/clients-bench-r52/src/grandine/dedicated_executor)
+   Compiling helper_functions v0.0.0 ($WORK/clients-bench-r52/src/grandine/helper_functions)
+   Compiling kzg_utils v0.1.0 ($WORK/clients-bench-r52/src/grandine/kzg_utils)
+   Compiling state_cache v0.1.0 ($WORK/clients-bench-r52/src/grandine/state_cache)
+   Compiling http_api_utils v0.0.0 ($WORK/clients-bench-r52/src/grandine/http_api_utils)
+   Compiling transition_functions v0.0.0 ($WORK/clients-bench-r52/src/grandine/transition_functions)
+   Compiling eip_7594 v0.0.0 ($WORK/clients-bench-r52/src/grandine/eip_7594)
+   Compiling clock v0.0.0 ($WORK/clients-bench-r52/src/grandine/clock)
+   Compiling eth2_libp2p v0.2.0 ($WORK/clients-bench-r52/src/grandine/eth2_libp2p)
+   Compiling eth2_cache_utils v0.0.0 ($WORK/clients-bench-r52/src/grandine/eth2_cache_utils)
+   Compiling genesis v0.0.0 ($WORK/clients-bench-r52/src/grandine/genesis)
+   Compiling interop v0.0.0 ($WORK/clients-bench-r52/src/grandine/interop)
+   Compiling factory v0.0.0 ($WORK/clients-bench-r52/src/grandine/factory)
+   Compiling fork_choice_store v0.0.0 ($WORK/clients-bench-r52/src/grandine/fork_choice_store)
+   Compiling fork_choice_control v0.0.0 ($WORK/clients-bench-r52/src/grandine/fork_choice_control)
+warning: extern crate `eth2_cache_utils` is unused in crate `fork_choice_control`
+  |
+  = help: remove the dependency or add `use eth2_cache_utils as _;` to the crate root
+  = note: requested on the command line with `-W unused-crate-dependencies`
+
+warning: `fork_choice_control` (lib test) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 34.85s
+     Running unittests src/lib.rs (target/debug/deps/bls-2831d24ea6ca429d)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running unittests src/lib.rs (target/debug/deps/fork_choice_control-d11bcade8990fcfb)
+
+running 336 tests
+test extra_tests::blocks_after_the_merge_are_optimistic_until_confirmation ... ok
+test extra_tests::confirming_a_block_confirms_its_ancestors ... ok
+test extra_tests::best_child_is_updated_when_it_falls_behind_the_2nd_best_one ... ok
+test extra_tests::all_descendants_of_first_invalid_block_are_invalidated ... ok
+test extra_tests::controller_blocks_by_range_can_access_all_blocks_in_a_segment ... ok
+test extra_tests::handles_happy_path_with_3_blocks_and_height_difference_of_1 ... ok
+test extra_tests::does_not_unload_states_that_may_become_anchors ... ok
+test extra_tests::handles_attestations_for_previously_known_blocks ... ok
+test extra_tests::finalizes_and_prunes_many_segments_correctly ... ok
+test extra_tests::head_falls_back_to_justified_block_if_every_segment_is_invalidated ... ok
+test extra_tests::head_falls_back_to_previous_block_if_last_block_of_single_fork_is_invalidated ... ok
+test extra_tests::handles_orphan_block_that_was_previously_known ... ok
+test extra_tests::invalidating_a_block_invalidates_its_descendants ... ok
+test extra_tests::ignores_attestations_that_vote_for_old_blocks ... ok
+test extra_tests::invalidating_a_block_does_not_restore_checkpoints_and_can_leave_all_forks_unviable ... ok
+test extra_tests::lighthouse_ffg_updates_one_branch ... ok
+test extra_tests::lighthouse_ffg_updates_two_branches_starting_with_higher_in_a_future_slot ... ok
+test extra_tests::lighthouse_no_votes ... ok
+test extra_tests::lighthouse_ffg_updates_two_branches_starting_with_lower_in_a_future_slot ... ok
+test extra_tests::lighthouse_ffg_updates_two_branches_starting_with_lower_in_real_time ... ok
+test extra_tests::new_descendants_of_an_invalidated_block_are_immediately_invalidated ... ok
+test extra_tests::payload_statuses_are_updated_if_latest_valid_hash_is_all_zeros ... ok
+test extra_tests::non_viable_parent_segment_is_ignored_even_when_it_has_a_higher_score ... ok
+test extra_tests::reorganizing_due_to_invalidation_sends_notifications_if_common_ancestor_is_finalized ... ok
+
+thread 'spec_tests::altair_minimal_ex_ante_consensus_spec_tests_tests_minimal_altair_fork_choice_ex_ante_pyspec_tests_ex_ante_sandwich_with_honest_attestation' (2789897) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test spec_tests::altair_minimal_ex_ante_consensus_spec_tests_tests_minimal_altair_fork_choice_ex_ante_pyspec_tests_ex_ante_sandwich_with_honest_attestation ... FAILED
+
+thread 'spec_tests::altair_minimal_ex_ante_consensus_spec_tests_tests_minimal_altair_fork_choice_ex_ante_pyspec_tests_ex_ante_sandwich_without_attestations' (2789902) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::altair_minimal_ex_ante_consensus_spec_tests_tests_minimal_altair_fork_choice_ex_ante_pyspec_tests_ex_ante_sandwich_without_attestations ... FAILED
+
+thread 'spec_tests::altair_minimal_ex_ante_consensus_spec_tests_tests_minimal_altair_fork_choice_ex_ante_pyspec_tests_ex_ante_vanilla' (2789907) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::altair_minimal_ex_ante_consensus_spec_tests_tests_minimal_altair_fork_choice_ex_ante_pyspec_tests_ex_ante_vanilla ... FAILED
+
+thread 'spec_tests::altair_minimal_get_head_consensus_spec_tests_tests_minimal_altair_fork_choice_get_head_pyspec_tests_chain_no_attestations' (2789912) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::altair_minimal_get_head_consensus_spec_tests_tests_minimal_altair_fork_choice_get_head_pyspec_tests_chain_no_attestations ... FAILED
+
+thread 'spec_tests::altair_minimal_get_head_consensus_spec_tests_tests_minimal_altair_fork_choice_get_head_pyspec_tests_discard_equivocations_on_attester_slashing' (2789917) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::altair_minimal_get_head_consensus_spec_tests_tests_minimal_altair_fork_choice_get_head_pyspec_tests_discard_equivocations_on_attester_slashing ... FAILED
+
+thread 'spec_tests::altair_minimal_get_head_consensus_spec_tests_tests_minimal_altair_fork_choice_get_head_pyspec_tests_discard_equivocations_slashed_validator_censoring' (2789922) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::altair_minimal_get_head_consensus_spec_tests_tests_minimal_altair_fork_choice_get_head_pyspec_tests_discard_equivocations_slashed_validator_censoring ... FAILED
+
+thread 'spec_tests::altair_minimal_get_head_consensus_spec_tests_tests_minimal_altair_fork_choice_get_head_pyspec_tests_filtered_block_tree' (2789927) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::altair_minimal_get_head_consensus_spec_tests_tests_minimal_altair_fork_choice_get_head_pyspec_tests_filtered_block_tree ... FAILED
+
+thread 'spec_tests::altair_minimal_get_head_consensus_spec_tests_tests_minimal_altair_fork_choice_get_head_pyspec_tests_genesis' (2789932) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::altair_minimal_get_head_consensus_spec_tests_tests_minimal_altair_fork_choice_get_head_pyspec_tests_genesis ... FAILED
+
+thread 'spec_tests::altair_minimal_get_head_consensus_spec_tests_tests_minimal_altair_fork_choice_get_head_pyspec_tests_proposer_boost_correct_head' (2789937) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::altair_minimal_get_head_consensus_spec_tests_tests_minimal_altair_fork_choice_get_head_pyspec_tests_proposer_boost_correct_head ... FAILED
+
+thread 'spec_tests::altair_minimal_get_head_consensus_spec_tests_tests_minimal_altair_fork_choice_get_head_pyspec_tests_shorter_chain_but_heavier_weight' (2789942) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::altair_minimal_get_head_consensus_spec_tests_tests_minimal_altair_fork_choice_get_head_pyspec_tests_shorter_chain_but_heavier_weight ... FAILED
+
+thread 'spec_tests::altair_minimal_get_head_consensus_spec_tests_tests_minimal_altair_fork_choice_get_head_pyspec_tests_split_tie_breaker_no_attestations' (2789947) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::altair_minimal_get_head_consensus_spec_tests_tests_minimal_altair_fork_choice_get_head_pyspec_tests_split_tie_breaker_no_attestations ... FAILED
+
+thread 'spec_tests::altair_minimal_get_head_consensus_spec_tests_tests_minimal_altair_fork_choice_get_head_pyspec_tests_voting_source_beyond_two_epoch' (2789952) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::altair_minimal_get_head_consensus_spec_tests_tests_minimal_altair_fork_choice_get_head_pyspec_tests_voting_source_beyond_two_epoch ... FAILED
+
+thread 'spec_tests::altair_minimal_get_head_consensus_spec_tests_tests_minimal_altair_fork_choice_get_head_pyspec_tests_voting_source_within_two_epoch' (2789957) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::altair_minimal_get_head_consensus_spec_tests_tests_minimal_altair_fork_choice_get_head_pyspec_tests_voting_source_within_two_epoch ... FAILED
+
+thread 'spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_basic' (2789962) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_basic ... FAILED
+
+thread 'spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_incompatible_justification_update_end_of_epoch' (2789967) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_incompatible_justification_update_end_of_epoch ... FAILED
+
+thread 'spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_incompatible_justification_update_start_of_epoch' (2789972) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_incompatible_justification_update_start_of_epoch ... FAILED
+
+thread 'spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_justification_update_beginning_of_epoch' (2789977) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_justification_update_beginning_of_epoch ... FAILED
+
+thread 'spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_justification_update_end_of_epoch' (2789982) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_justification_update_end_of_epoch ... FAILED
+
+thread 'spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_justification_withholding' (2789987) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_justification_withholding ... FAILED
+
+thread 'spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_justification_withholding_reverse_order' (2789992) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_justification_withholding_reverse_order ... FAILED
+
+thread 'spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_justified_update_always_if_better' (2790001) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_justified_update_always_if_better ... FAILED
+
+thread 'spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_justified_update_monotonic' (2790006) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_justified_update_monotonic ... FAILED
+
+thread 'spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_justified_update_not_realized_finality' (2790011) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_justified_update_not_realized_finality ... FAILED
+
+thread 'spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_new_finalized_slot_is_justified_checkpoint_ancestor' (2790016) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_new_finalized_slot_is_justified_checkpoint_ancestor ... FAILED
+
+thread 'spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_not_pull_up_current_epoch_block' (2790021) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_not_pull_up_current_epoch_block ... FAILED
+
+thread 'spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_on_block_bad_parent_root' (2790026) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_on_block_bad_parent_root ... FAILED
+
+thread 'spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_on_block_before_finalized' (2790031) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_on_block_before_finalized ... FAILED
+
+thread 'spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_on_block_checkpoints' (2790036) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_on_block_checkpoints ... FAILED
+
+thread 'spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_on_block_finalized_skip_slots' (2790041) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_on_block_finalized_skip_slots ... FAILED
+
+thread 'spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_on_block_finalized_skip_slots_not_in_skip_chain' (2790046) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_on_block_finalized_skip_slots_not_in_skip_chain ... FAILED
+
+thread 'spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_on_block_future_block' (2790051) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_on_block_future_block ... FAILED
+
+thread 'spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_proposer_boost' (2790056) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_proposer_boost ... FAILED
+
+thread 'spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_proposer_boost_is_first_block' (2790061) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_proposer_boost_is_first_block ... FAILED
+
+thread 'spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_proposer_boost_root_same_slot_untimely_block' (2790066) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_proposer_boost_root_same_slot_untimely_block ... FAILED
+
+thread 'spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_pull_up_on_tick' (2790071) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_pull_up_on_tick ... FAILED
+
+thread 'spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_pull_up_past_epoch_block' (2790076) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_pull_up_past_epoch_block ... FAILED
+
+thread 'spec_tests::altair_minimal_reorg_consensus_spec_tests_tests_minimal_altair_fork_choice_reorg_pyspec_tests_delayed_justification_current_epoch' (2790081) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::altair_minimal_reorg_consensus_spec_tests_tests_minimal_altair_fork_choice_reorg_pyspec_tests_delayed_justification_current_epoch ... FAILED
+
+thread 'spec_tests::altair_minimal_reorg_consensus_spec_tests_tests_minimal_altair_fork_choice_reorg_pyspec_tests_delayed_justification_previous_epoch' (2790091) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::altair_minimal_reorg_consensus_spec_tests_tests_minimal_altair_fork_choice_reorg_pyspec_tests_delayed_justification_previous_epoch ... FAILED
+
+thread 'spec_tests::altair_minimal_reorg_consensus_spec_tests_tests_minimal_altair_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_with_enough_ffg_votes_current_epoch' (2790096) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::altair_minimal_reorg_consensus_spec_tests_tests_minimal_altair_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_with_enough_ffg_votes_current_epoch ... FAILED
+
+thread 'spec_tests::altair_minimal_reorg_consensus_spec_tests_tests_minimal_altair_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_with_enough_ffg_votes_previous_epoch' (2790101) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test extra_tests::lighthouse_votes ... ok
+
+thread 'spec_tests::altair_minimal_reorg_consensus_spec_tests_tests_minimal_altair_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_without_enough_ffg_votes_current_epoch' (2790106) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::altair_minimal_reorg_consensus_spec_tests_tests_minimal_altair_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_with_enough_ffg_votes_previous_epoch ... FAILED
+
+thread 'spec_tests::altair_minimal_reorg_consensus_spec_tests_tests_minimal_altair_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_delayed_justification_current_epoch' (2790111) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::altair_minimal_reorg_consensus_spec_tests_tests_minimal_altair_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_without_enough_ffg_votes_current_epoch ... FAILED
+test spec_tests::altair_minimal_reorg_consensus_spec_tests_tests_minimal_altair_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_delayed_justification_current_epoch ... FAILED
+
+thread 'spec_tests::altair_minimal_reorg_consensus_spec_tests_tests_minimal_altair_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_delayed_justification_previous_epoch' (2790116) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::altair_minimal_reorg_consensus_spec_tests_tests_minimal_altair_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_without_enough_ffg_votes' (2790117) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::altair_minimal_reorg_consensus_spec_tests_tests_minimal_altair_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_delayed_justification_previous_epoch ... FAILED
+test spec_tests::altair_minimal_reorg_consensus_spec_tests_tests_minimal_altair_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_without_enough_ffg_votes ... FAILED
+
+thread 'spec_tests::altair_minimal_withholding_consensus_spec_tests_tests_minimal_altair_fork_choice_withholding_pyspec_tests_withholding_attack_unviable_honest_chain' (2790127) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::altair_minimal_withholding_consensus_spec_tests_tests_minimal_altair_fork_choice_withholding_pyspec_tests_withholding_attack' (2790126) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::altair_minimal_withholding_consensus_spec_tests_tests_minimal_altair_fork_choice_withholding_pyspec_tests_withholding_attack ... FAILED
+
+thread 'spec_tests::bellatrix_minimal_ex_ante_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_ex_ante_pyspec_tests_ex_ante_sandwich_with_honest_attestation' (2790136) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::altair_minimal_withholding_consensus_spec_tests_tests_minimal_altair_fork_choice_withholding_pyspec_tests_withholding_attack_unviable_honest_chain ... FAILED
+test spec_tests::bellatrix_minimal_ex_ante_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_ex_ante_pyspec_tests_ex_ante_sandwich_with_honest_attestation ... FAILED
+
+thread 'spec_tests::bellatrix_minimal_ex_ante_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_ex_ante_pyspec_tests_ex_ante_sandwich_without_attestations' (2790141) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::bellatrix_minimal_ex_ante_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_ex_ante_pyspec_tests_ex_ante_vanilla' (2790142) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::bellatrix_minimal_ex_ante_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_ex_ante_pyspec_tests_ex_ante_sandwich_without_attestations ... FAILED
+test spec_tests::bellatrix_minimal_ex_ante_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_ex_ante_pyspec_tests_ex_ante_vanilla ... FAILED
+
+thread 'spec_tests::bellatrix_minimal_get_head_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_get_head_pyspec_tests_chain_no_attestations' (2790151) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::bellatrix_minimal_get_head_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_get_head_pyspec_tests_discard_equivocations_on_attester_slashing' (2790152) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::bellatrix_minimal_get_head_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_get_head_pyspec_tests_chain_no_attestations ... FAILED
+test spec_tests::bellatrix_minimal_get_head_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_get_head_pyspec_tests_discard_equivocations_on_attester_slashing ... FAILED
+
+thread 'spec_tests::bellatrix_minimal_get_head_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_get_head_pyspec_tests_discard_equivocations_slashed_validator_censoring' (2790161) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::bellatrix_minimal_get_head_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_get_head_pyspec_tests_filtered_block_tree' (2790162) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::bellatrix_minimal_get_head_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_get_head_pyspec_tests_filtered_block_tree ... FAILED
+
+thread 'spec_tests::bellatrix_minimal_get_head_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_get_head_pyspec_tests_genesis' (2790171) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::bellatrix_minimal_get_head_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_get_head_pyspec_tests_discard_equivocations_slashed_validator_censoring ... FAILED
+
+thread 'spec_tests::bellatrix_minimal_get_head_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_get_head_pyspec_tests_proposer_boost_correct_head' (2790176) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::bellatrix_minimal_get_head_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_get_head_pyspec_tests_proposer_boost_correct_head ... FAILED
+test spec_tests::bellatrix_minimal_get_head_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_get_head_pyspec_tests_genesis ... FAILED
+
+thread 'spec_tests::bellatrix_minimal_get_head_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_get_head_pyspec_tests_shorter_chain_but_heavier_weight' (2790181) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::bellatrix_minimal_get_head_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_get_head_pyspec_tests_split_tie_breaker_no_attestations' (2790182) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::bellatrix_minimal_get_head_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_get_head_pyspec_tests_shorter_chain_but_heavier_weight ... FAILED
+
+thread 'spec_tests::bellatrix_minimal_get_head_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_get_head_pyspec_tests_voting_source_beyond_two_epoch' (2790191) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::bellatrix_minimal_get_head_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_get_head_pyspec_tests_split_tie_breaker_no_attestations ... FAILED
+test spec_tests::bellatrix_minimal_get_head_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_get_head_pyspec_tests_voting_source_beyond_two_epoch ... FAILED
+
+thread 'spec_tests::bellatrix_minimal_get_head_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_get_head_pyspec_tests_voting_source_within_two_epoch' (2790196) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_basic' (2790197) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::bellatrix_minimal_get_head_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_get_head_pyspec_tests_voting_source_within_two_epoch ... FAILED
+test spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_basic ... FAILED
+
+thread 'spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_incompatible_justification_update_end_of_epoch' (2790206) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_incompatible_justification_update_start_of_epoch' (2790207) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_incompatible_justification_update_start_of_epoch ... FAILED
+
+thread 'spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_justification_update_beginning_of_epoch' (2790216) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_incompatible_justification_update_end_of_epoch ... FAILED
+test spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_justification_update_beginning_of_epoch ... FAILED
+
+thread 'spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_justification_update_end_of_epoch' (2790221) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_justification_update_end_of_epoch ... FAILED
+
+thread 'spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_justification_withholding' (2790222) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_justification_withholding_reverse_order' (2790227) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_justification_withholding ... FAILED
+test spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_justification_withholding_reverse_order ... FAILED
+
+thread 'spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_justified_update_always_if_better' (2790236) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_justified_update_monotonic' (2790237) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_justified_update_always_if_better ... FAILED
+test spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_justified_update_monotonic ... FAILED
+
+thread 'spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_new_finalized_slot_is_justified_checkpoint_ancestor' (2790247) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_justified_update_not_realized_finality' (2790246) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_new_finalized_slot_is_justified_checkpoint_ancestor ... FAILED
+test spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_justified_update_not_realized_finality ... FAILED
+
+thread 'spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_on_block_bad_parent_root' (2790257) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_not_pull_up_current_epoch_block' (2790256) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_not_pull_up_current_epoch_block ... FAILED
+test spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_on_block_bad_parent_root ... FAILED
+
+thread 'spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_on_block_before_finalized' (2790266) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_on_block_checkpoints' (2790267) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_on_block_before_finalized ... FAILED
+
+thread 'spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_on_block_finalized_skip_slots' (2790276) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_on_block_checkpoints ... FAILED
+
+thread 'spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_on_block_finalized_skip_slots_not_in_skip_chain' (2790281) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_on_block_finalized_skip_slots ... FAILED
+
+thread 'spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_on_block_future_block' (2790286) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_on_block_finalized_skip_slots_not_in_skip_chain ... FAILED
+test spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_on_block_future_block ... FAILED
+
+thread 'spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_proposer_boost' (2790291) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_proposer_boost_is_first_block' (2790292) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_proposer_boost ... FAILED
+test spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_proposer_boost_is_first_block ... FAILED
+
+thread 'spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_proposer_boost_root_same_slot_untimely_block' (2790301) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_pull_up_on_tick' (2790302) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_proposer_boost_root_same_slot_untimely_block ... FAILED
+
+thread 'spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_pull_up_past_epoch_block' (2790311) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_pull_up_past_epoch_block ... FAILED
+test spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_pull_up_on_tick ... FAILED
+
+thread 'spec_tests::bellatrix_minimal_on_merge_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_merge_block_pyspec_tests_all_valid' (2790316) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::bellatrix_minimal_on_merge_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_merge_block_pyspec_tests_all_valid ... FAILED
+
+thread 'spec_tests::bellatrix_minimal_on_merge_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_merge_block_pyspec_tests_block_lookup_failed' (2790321) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::bellatrix_minimal_on_merge_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_merge_block_pyspec_tests_too_early_for_merge' (2790322) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::bellatrix_minimal_on_merge_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_merge_block_pyspec_tests_block_lookup_failed ... FAILED
+
+thread 'spec_tests::bellatrix_minimal_on_merge_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_merge_block_pyspec_tests_too_late_for_merge' (2790331) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::bellatrix_minimal_on_merge_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_merge_block_pyspec_tests_too_late_for_merge ... FAILED
+test spec_tests::bellatrix_minimal_on_merge_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_merge_block_pyspec_tests_too_early_for_merge ... FAILED
+
+thread 'spec_tests::bellatrix_minimal_reorg_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_reorg_pyspec_tests_delayed_justification_previous_epoch' (2790337) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::bellatrix_minimal_reorg_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_reorg_pyspec_tests_delayed_justification_current_epoch' (2790336) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::bellatrix_minimal_reorg_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_reorg_pyspec_tests_delayed_justification_current_epoch ... FAILED
+test spec_tests::bellatrix_minimal_reorg_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_reorg_pyspec_tests_delayed_justification_previous_epoch ... FAILED
+
+thread 'spec_tests::bellatrix_minimal_reorg_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_with_enough_ffg_votes_previous_epoch' (2790347) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::bellatrix_minimal_reorg_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_with_enough_ffg_votes_current_epoch' (2790346) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::bellatrix_minimal_reorg_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_with_enough_ffg_votes_previous_epoch ... FAILED
+test spec_tests::bellatrix_minimal_reorg_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_with_enough_ffg_votes_current_epoch ... FAILED
+
+thread 'spec_tests::bellatrix_minimal_reorg_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_delayed_justification_current_epoch' (2790357) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::bellatrix_minimal_reorg_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_without_enough_ffg_votes_current_epoch' (2790356) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::bellatrix_minimal_reorg_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_delayed_justification_current_epoch ... FAILED
+
+thread 'spec_tests::bellatrix_minimal_reorg_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_delayed_justification_previous_epoch' (2790366) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::bellatrix_minimal_reorg_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_delayed_justification_previous_epoch ... FAILED
+test spec_tests::bellatrix_minimal_reorg_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_without_enough_ffg_votes_current_epoch ... FAILED
+
+thread 'spec_tests::bellatrix_minimal_withholding_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_withholding_pyspec_tests_withholding_attack' (2790372) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::bellatrix_minimal_reorg_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_without_enough_ffg_votes' (2790371) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::bellatrix_minimal_withholding_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_withholding_pyspec_tests_withholding_attack ... FAILED
+test spec_tests::bellatrix_minimal_reorg_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_without_enough_ffg_votes ... FAILED
+
+thread 'spec_tests::bellatrix_minimal_withholding_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_withholding_pyspec_tests_withholding_attack_unviable_honest_chain' (2790381) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::capella_minimal_ex_ante_consensus_spec_tests_tests_minimal_capella_fork_choice_ex_ante_pyspec_tests_ex_ante_sandwich_with_honest_attestation' (2790382) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::bellatrix_minimal_withholding_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_withholding_pyspec_tests_withholding_attack_unviable_honest_chain ... FAILED
+
+thread 'spec_tests::capella_minimal_ex_ante_consensus_spec_tests_tests_minimal_capella_fork_choice_ex_ante_pyspec_tests_ex_ante_sandwich_without_attestations' (2790391) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::capella_minimal_ex_ante_consensus_spec_tests_tests_minimal_capella_fork_choice_ex_ante_pyspec_tests_ex_ante_sandwich_with_honest_attestation ... FAILED
+test spec_tests::capella_minimal_ex_ante_consensus_spec_tests_tests_minimal_capella_fork_choice_ex_ante_pyspec_tests_ex_ante_sandwich_without_attestations ... FAILED
+
+thread 'spec_tests::capella_minimal_ex_ante_consensus_spec_tests_tests_minimal_capella_fork_choice_ex_ante_pyspec_tests_ex_ante_vanilla' (2790396) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::capella_minimal_get_head_consensus_spec_tests_tests_minimal_capella_fork_choice_get_head_pyspec_tests_chain_no_attestations' (2790397) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::capella_minimal_get_head_consensus_spec_tests_tests_minimal_capella_fork_choice_get_head_pyspec_tests_chain_no_attestations ... FAILED
+test spec_tests::capella_minimal_ex_ante_consensus_spec_tests_tests_minimal_capella_fork_choice_ex_ante_pyspec_tests_ex_ante_vanilla ... FAILED
+
+thread 'spec_tests::capella_minimal_get_head_consensus_spec_tests_tests_minimal_capella_fork_choice_get_head_pyspec_tests_discard_equivocations_slashed_validator_censoring' (2790407) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::capella_minimal_get_head_consensus_spec_tests_tests_minimal_capella_fork_choice_get_head_pyspec_tests_discard_equivocations_on_attester_slashing' (2790406) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test extra_tests::reorganizing_due_to_invalidation_sends_notifications_if_common_ancestor_is_unfinalized ... ok
+test spec_tests::capella_minimal_get_head_consensus_spec_tests_tests_minimal_capella_fork_choice_get_head_pyspec_tests_discard_equivocations_slashed_validator_censoring ... FAILED
+test spec_tests::capella_minimal_get_head_consensus_spec_tests_tests_minimal_capella_fork_choice_get_head_pyspec_tests_discard_equivocations_on_attester_slashing ... FAILED
+thread 'spec_tests::capella_minimal_get_head_consensus_spec_tests_tests_minimal_capella_fork_choice_get_head_pyspec_tests_filtered_block_tree' (2790416) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+
+thread 'spec_tests::capella_minimal_get_head_consensus_spec_tests_tests_minimal_capella_fork_choice_get_head_pyspec_tests_genesis' (2790421) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::capella_minimal_get_head_consensus_spec_tests_tests_minimal_capella_fork_choice_get_head_pyspec_tests_proposer_boost_correct_head' (2790422) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::capella_minimal_get_head_consensus_spec_tests_tests_minimal_capella_fork_choice_get_head_pyspec_tests_filtered_block_tree ... FAILED
+
+thread 'spec_tests::capella_minimal_get_head_consensus_spec_tests_tests_minimal_capella_fork_choice_get_head_pyspec_tests_shorter_chain_but_heavier_weight' (2790431) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::capella_minimal_get_head_consensus_spec_tests_tests_minimal_capella_fork_choice_get_head_pyspec_tests_genesis ... FAILED
+test spec_tests::capella_minimal_get_head_consensus_spec_tests_tests_minimal_capella_fork_choice_get_head_pyspec_tests_shorter_chain_but_heavier_weight ... FAILED
+test spec_tests::capella_minimal_get_head_consensus_spec_tests_tests_minimal_capella_fork_choice_get_head_pyspec_tests_proposer_boost_correct_head ... FAILED
+
+thread 'spec_tests::capella_minimal_get_head_consensus_spec_tests_tests_minimal_capella_fork_choice_get_head_pyspec_tests_voting_source_beyond_two_epoch' (2790437) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::capella_minimal_get_head_consensus_spec_tests_tests_minimal_capella_fork_choice_get_head_pyspec_tests_voting_source_within_two_epoch' (2790438) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::capella_minimal_get_head_consensus_spec_tests_tests_minimal_capella_fork_choice_get_head_pyspec_tests_voting_source_beyond_two_epoch ... FAILED
+test spec_tests::capella_minimal_get_head_consensus_spec_tests_tests_minimal_capella_fork_choice_get_head_pyspec_tests_voting_source_within_two_epoch ... FAILED
+
+thread 'spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_basic' (2790451) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_incompatible_justification_update_end_of_epoch' (2790452) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::capella_minimal_get_head_consensus_spec_tests_tests_minimal_capella_fork_choice_get_head_pyspec_tests_split_tie_breaker_no_attestations' (2790436) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_basic ... FAILED
+test spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_incompatible_justification_update_end_of_epoch ... FAILED
+
+thread 'spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_incompatible_justification_update_start_of_epoch' (2790461) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_justification_update_beginning_of_epoch' (2790462) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::capella_minimal_get_head_consensus_spec_tests_tests_minimal_capella_fork_choice_get_head_pyspec_tests_split_tie_breaker_no_attestations ... FAILED
+test spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_incompatible_justification_update_start_of_epoch ... FAILED
+test spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_justification_update_beginning_of_epoch ... FAILED
+
+thread 'spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_justification_update_end_of_epoch' (2790471) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_justification_withholding' (2790472) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_justification_withholding_reverse_order' (2790476) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_justification_update_end_of_epoch ... FAILED
+
+thread 'spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_justified_update_always_if_better' (2790486) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_justification_withholding_reverse_order ... FAILED
+test spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_justification_withholding ... FAILED
+test spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_justified_update_always_if_better ... FAILED
+
+thread 'spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_justified_update_monotonic' (2790491) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_justified_update_not_realized_finality' (2790492) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_new_finalized_slot_is_justified_checkpoint_ancestor' (2790493) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_justified_update_not_realized_finality ... FAILED
+test spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_justified_update_monotonic ... FAILED
+test spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_new_finalized_slot_is_justified_checkpoint_ancestor ... FAILED
+
+thread 'spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_on_block_bad_parent_root' (2790507) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_on_block_before_finalized' (2790508) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_not_pull_up_current_epoch_block' (2790506) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_not_pull_up_current_epoch_block ... FAILED
+test spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_on_block_bad_parent_root ... FAILED
+test spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_on_block_before_finalized ... FAILED
+
+thread 'spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_on_block_checkpoints' (2790521) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_on_block_finalized_skip_slots_not_in_skip_chain' (2790527) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_on_block_finalized_skip_slots' (2790526) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_on_block_checkpoints ... FAILED
+test spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_on_block_finalized_skip_slots_not_in_skip_chain ... FAILED
+
+thread 'spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_on_block_future_block' (2790536) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_on_block_finalized_skip_slots ... FAILED
+
+thread 'spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_proposer_boost' (2790537) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_on_block_future_block ... FAILED
+
+thread 'spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_proposer_boost_is_first_block' (2790546) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_proposer_boost_root_same_slot_untimely_block' (2790547) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_proposer_boost ... FAILED
+
+thread 'spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_pull_up_on_tick' (2790556) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_proposer_boost_is_first_block ... FAILED
+
+thread 'spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_pull_up_past_epoch_block' (2790561) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_proposer_boost_root_same_slot_untimely_block ... FAILED
+test spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_pull_up_on_tick ... FAILED
+test spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_pull_up_past_epoch_block ... FAILED
+
+thread 'spec_tests::capella_minimal_reorg_consensus_spec_tests_tests_minimal_capella_fork_choice_reorg_pyspec_tests_delayed_justification_previous_epoch' (2790567) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::capella_minimal_reorg_consensus_spec_tests_tests_minimal_capella_fork_choice_reorg_pyspec_tests_delayed_justification_current_epoch' (2790566) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::capella_minimal_reorg_consensus_spec_tests_tests_minimal_capella_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_with_enough_ffg_votes_current_epoch' (2790568) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::capella_minimal_reorg_consensus_spec_tests_tests_minimal_capella_fork_choice_reorg_pyspec_tests_delayed_justification_current_epoch ... FAILED
+test spec_tests::capella_minimal_reorg_consensus_spec_tests_tests_minimal_capella_fork_choice_reorg_pyspec_tests_delayed_justification_previous_epoch ... FAILED
+test spec_tests::capella_minimal_reorg_consensus_spec_tests_tests_minimal_capella_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_with_enough_ffg_votes_current_epoch ... FAILED
+
+thread 'spec_tests::capella_minimal_reorg_consensus_spec_tests_tests_minimal_capella_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_without_enough_ffg_votes_current_epoch' (2790582) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::capella_minimal_reorg_consensus_spec_tests_tests_minimal_capella_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_delayed_justification_current_epoch' (2790587) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::capella_minimal_reorg_consensus_spec_tests_tests_minimal_capella_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_delayed_justification_current_epoch ... FAILED
+test spec_tests::capella_minimal_reorg_consensus_spec_tests_tests_minimal_capella_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_without_enough_ffg_votes_current_epoch ... FAILED
+
+thread 'spec_tests::capella_minimal_reorg_consensus_spec_tests_tests_minimal_capella_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_with_enough_ffg_votes_previous_epoch' (2790581) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::capella_minimal_reorg_consensus_spec_tests_tests_minimal_capella_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_delayed_justification_previous_epoch' (2790596) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::capella_minimal_reorg_consensus_spec_tests_tests_minimal_capella_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_without_enough_ffg_votes' (2790597) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::capella_minimal_reorg_consensus_spec_tests_tests_minimal_capella_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_with_enough_ffg_votes_previous_epoch ... FAILED
+test spec_tests::capella_minimal_reorg_consensus_spec_tests_tests_minimal_capella_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_delayed_justification_previous_epoch ... FAILED
+
+thread 'spec_tests::capella_minimal_withholding_consensus_spec_tests_tests_minimal_capella_fork_choice_withholding_pyspec_tests_withholding_attack_unviable_honest_chain' (2790607) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::capella_minimal_withholding_consensus_spec_tests_tests_minimal_capella_fork_choice_withholding_pyspec_tests_withholding_attack' (2790606) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::capella_minimal_reorg_consensus_spec_tests_tests_minimal_capella_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_without_enough_ffg_votes ... FAILED
+test spec_tests::capella_minimal_withholding_consensus_spec_tests_tests_minimal_capella_fork_choice_withholding_pyspec_tests_withholding_attack_unviable_honest_chain ... FAILED
+test spec_tests::capella_minimal_withholding_consensus_spec_tests_tests_minimal_capella_fork_choice_withholding_pyspec_tests_withholding_attack ... FAILED
+
+thread 'spec_tests::deneb_minimal_ex_ante_consensus_spec_tests_tests_minimal_deneb_fork_choice_ex_ante_pyspec_tests_ex_ante_sandwich_with_honest_attestation' (2790616) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::deneb_minimal_ex_ante_consensus_spec_tests_tests_minimal_deneb_fork_choice_ex_ante_pyspec_tests_ex_ante_sandwich_without_attestations' (2790617) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::deneb_minimal_ex_ante_consensus_spec_tests_tests_minimal_deneb_fork_choice_ex_ante_pyspec_tests_ex_ante_vanilla' (2790618) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::deneb_minimal_ex_ante_consensus_spec_tests_tests_minimal_deneb_fork_choice_ex_ante_pyspec_tests_ex_ante_vanilla ... FAILED
+test spec_tests::deneb_minimal_ex_ante_consensus_spec_tests_tests_minimal_deneb_fork_choice_ex_ante_pyspec_tests_ex_ante_sandwich_with_honest_attestation ... FAILED
+test spec_tests::deneb_minimal_ex_ante_consensus_spec_tests_tests_minimal_deneb_fork_choice_ex_ante_pyspec_tests_ex_ante_sandwich_without_attestations ... FAILED
+
+thread 'spec_tests::deneb_minimal_get_head_consensus_spec_tests_tests_minimal_deneb_fork_choice_get_head_pyspec_tests_chain_no_attestations' (2790631) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::deneb_minimal_get_head_consensus_spec_tests_tests_minimal_deneb_fork_choice_get_head_pyspec_tests_discard_equivocations_slashed_validator_censoring' (2790636) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::deneb_minimal_get_head_consensus_spec_tests_tests_minimal_deneb_fork_choice_get_head_pyspec_tests_discard_equivocations_on_attester_slashing' (2790632) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::deneb_minimal_get_head_consensus_spec_tests_tests_minimal_deneb_fork_choice_get_head_pyspec_tests_chain_no_attestations ... FAILED
+test spec_tests::deneb_minimal_get_head_consensus_spec_tests_tests_minimal_deneb_fork_choice_get_head_pyspec_tests_discard_equivocations_slashed_validator_censoring ... FAILED
+test spec_tests::deneb_minimal_get_head_consensus_spec_tests_tests_minimal_deneb_fork_choice_get_head_pyspec_tests_discard_equivocations_on_attester_slashing ... FAILED
+
+thread 'spec_tests::deneb_minimal_get_head_consensus_spec_tests_tests_minimal_deneb_fork_choice_get_head_pyspec_tests_filtered_block_tree' (2790646) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::deneb_minimal_get_head_consensus_spec_tests_tests_minimal_deneb_fork_choice_get_head_pyspec_tests_genesis' (2790651) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::deneb_minimal_get_head_consensus_spec_tests_tests_minimal_deneb_fork_choice_get_head_pyspec_tests_proposer_boost_correct_head' (2790652) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::deneb_minimal_get_head_consensus_spec_tests_tests_minimal_deneb_fork_choice_get_head_pyspec_tests_filtered_block_tree ... FAILED
+test spec_tests::deneb_minimal_get_head_consensus_spec_tests_tests_minimal_deneb_fork_choice_get_head_pyspec_tests_genesis ... FAILED
+
+thread 'spec_tests::deneb_minimal_get_head_consensus_spec_tests_tests_minimal_deneb_fork_choice_get_head_pyspec_tests_shorter_chain_but_heavier_weight' (2790661) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::deneb_minimal_get_head_consensus_spec_tests_tests_minimal_deneb_fork_choice_get_head_pyspec_tests_proposer_boost_correct_head ... FAILED
+
+thread 'spec_tests::deneb_minimal_get_head_consensus_spec_tests_tests_minimal_deneb_fork_choice_get_head_pyspec_tests_split_tie_breaker_no_attestations' (2790662) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::deneb_minimal_get_head_consensus_spec_tests_tests_minimal_deneb_fork_choice_get_head_pyspec_tests_voting_source_beyond_two_epoch' (2790670) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::deneb_minimal_get_head_consensus_spec_tests_tests_minimal_deneb_fork_choice_get_head_pyspec_tests_shorter_chain_but_heavier_weight ... FAILED
+test spec_tests::deneb_minimal_get_head_consensus_spec_tests_tests_minimal_deneb_fork_choice_get_head_pyspec_tests_split_tie_breaker_no_attestations ... FAILED
+
+thread 'spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_basic' (2790677) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::deneb_minimal_get_head_consensus_spec_tests_tests_minimal_deneb_fork_choice_get_head_pyspec_tests_voting_source_within_two_epoch' (2790676) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::deneb_minimal_get_head_consensus_spec_tests_tests_minimal_deneb_fork_choice_get_head_pyspec_tests_voting_source_beyond_two_epoch ... FAILED
+
+thread 'spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_incompatible_justification_update_end_of_epoch' (2790686) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_basic ... FAILED
+test spec_tests::deneb_minimal_get_head_consensus_spec_tests_tests_minimal_deneb_fork_choice_get_head_pyspec_tests_voting_source_within_two_epoch ... FAILED
+test spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_incompatible_justification_update_end_of_epoch ... FAILED
+
+thread 'spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_incompatible_justification_update_start_of_epoch' (2790691) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_invalid_data_unavailable' (2790692) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_invalid_incorrect_proof' (2790696) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_incompatible_justification_update_start_of_epoch ... FAILED
+
+thread 'spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_invalid_wrong_blobs_length' (2790706) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_invalid_data_unavailable ... FAILED
+test spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_invalid_wrong_blobs_length ... FAILED
+test spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_invalid_incorrect_proof ... FAILED
+
+thread 'spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_justification_update_beginning_of_epoch' (2790712) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_justification_update_end_of_epoch' (2790713) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_justification_update_beginning_of_epoch ... FAILED
+
+thread 'spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_invalid_wrong_proofs_length' (2790711) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_justification_update_end_of_epoch ... FAILED
+
+thread 'spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_justification_withholding' (2790726) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_justification_withholding_reverse_order' (2790729) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_invalid_wrong_proofs_length ... FAILED
+
+thread 'spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_justified_update_always_if_better' (2790736) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_justification_withholding ... FAILED
+test spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_justified_update_always_if_better ... FAILED
+test spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_justification_withholding_reverse_order ... FAILED
+
+thread 'spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_justified_update_monotonic' (2790741) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_justified_update_not_realized_finality' (2790742) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_new_finalized_slot_is_justified_checkpoint_ancestor' (2790743) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_justified_update_monotonic ... FAILED
+test spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_new_finalized_slot_is_justified_checkpoint_ancestor ... FAILED
+test spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_justified_update_not_realized_finality ... FAILED
+
+thread 'spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_not_pull_up_current_epoch_block' (2790756) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_on_block_bad_parent_root' (2790757) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_on_block_before_finalized' (2790758) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_on_block_bad_parent_root ... FAILED
+test spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_on_block_before_finalized ... FAILED
+test spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_not_pull_up_current_epoch_block ... FAILED
+
+thread 'spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_on_block_finalized_skip_slots' (2790772) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_on_block_checkpoints' (2790771) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_on_block_finalized_skip_slots_not_in_skip_chain' (2790773) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_on_block_finalized_skip_slots_not_in_skip_chain ... FAILED
+test spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_on_block_finalized_skip_slots ... FAILED
+test spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_on_block_checkpoints ... FAILED
+
+thread 'spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_proposer_boost' (2790787) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_on_block_future_block' (2790786) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_proposer_boost_is_first_block' (2790788) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_on_block_future_block ... FAILED
+test spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_proposer_boost ... FAILED
+test spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_proposer_boost_is_first_block ... FAILED
+
+thread 'spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_pull_up_on_tick' (2790802) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_pull_up_past_epoch_block' (2790803) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_proposer_boost_root_same_slot_untimely_block' (2790801) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_pull_up_on_tick ... FAILED
+test spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_pull_up_past_epoch_block ... FAILED
+
+thread 'spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_simple_blob_data' (2790816) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::deneb_minimal_reorg_consensus_spec_tests_tests_minimal_deneb_fork_choice_reorg_pyspec_tests_delayed_justification_current_epoch' (2790817) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_proposer_boost_root_same_slot_untimely_block ... FAILED
+test spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_simple_blob_data ... FAILED
+
+thread 'spec_tests::deneb_minimal_reorg_consensus_spec_tests_tests_minimal_deneb_fork_choice_reorg_pyspec_tests_delayed_justification_previous_epoch' (2790826) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::deneb_minimal_reorg_consensus_spec_tests_tests_minimal_deneb_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_with_enough_ffg_votes_current_epoch' (2790827) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::deneb_minimal_reorg_consensus_spec_tests_tests_minimal_deneb_fork_choice_reorg_pyspec_tests_delayed_justification_current_epoch ... FAILED
+
+thread 'spec_tests::deneb_minimal_reorg_consensus_spec_tests_tests_minimal_deneb_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_with_enough_ffg_votes_previous_epoch' (2790840) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::deneb_minimal_reorg_consensus_spec_tests_tests_minimal_deneb_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_with_enough_ffg_votes_current_epoch ... FAILED
+test spec_tests::deneb_minimal_reorg_consensus_spec_tests_tests_minimal_deneb_fork_choice_reorg_pyspec_tests_delayed_justification_previous_epoch ... FAILED
+test spec_tests::deneb_minimal_reorg_consensus_spec_tests_tests_minimal_deneb_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_with_enough_ffg_votes_previous_epoch ... FAILED
+
+thread 'spec_tests::deneb_minimal_reorg_consensus_spec_tests_tests_minimal_deneb_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_delayed_justification_current_epoch' (2790847) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::deneb_minimal_reorg_consensus_spec_tests_tests_minimal_deneb_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_without_enough_ffg_votes_current_epoch' (2790846) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::deneb_minimal_reorg_consensus_spec_tests_tests_minimal_deneb_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_delayed_justification_previous_epoch' (2790850) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::deneb_minimal_reorg_consensus_spec_tests_tests_minimal_deneb_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_without_enough_ffg_votes_current_epoch ... FAILED
+test spec_tests::deneb_minimal_reorg_consensus_spec_tests_tests_minimal_deneb_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_delayed_justification_current_epoch ... FAILED
+test spec_tests::deneb_minimal_reorg_consensus_spec_tests_tests_minimal_deneb_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_delayed_justification_previous_epoch ... FAILED
+
+thread 'spec_tests::deneb_minimal_reorg_consensus_spec_tests_tests_minimal_deneb_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_without_enough_ffg_votes' (2790861) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::deneb_minimal_withholding_consensus_spec_tests_tests_minimal_deneb_fork_choice_withholding_pyspec_tests_withholding_attack' (2790862) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::deneb_minimal_reorg_consensus_spec_tests_tests_minimal_deneb_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_without_enough_ffg_votes ... FAILED
+test spec_tests::deneb_minimal_withholding_consensus_spec_tests_tests_minimal_deneb_fork_choice_withholding_pyspec_tests_withholding_attack ... FAILED
+
+thread 'spec_tests::deneb_minimal_withholding_consensus_spec_tests_tests_minimal_deneb_fork_choice_withholding_pyspec_tests_withholding_attack_unviable_honest_chain' (2790871) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::electra_deposit_with_reorg_minimal_consensus_spec_tests_tests_minimal_electra_fork_choice_deposit_with_reorg_pyspec_tests_new_validator_deposit_with_multiple_epoch_transitions' (2790872) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::electra_minimal_ex_ante_consensus_spec_tests_tests_minimal_electra_fork_choice_ex_ante_pyspec_tests_ex_ante_sandwich_with_honest_attestation' (2790873) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::deneb_minimal_withholding_consensus_spec_tests_tests_minimal_deneb_fork_choice_withholding_pyspec_tests_withholding_attack_unviable_honest_chain ... FAILED
+test spec_tests::electra_minimal_ex_ante_consensus_spec_tests_tests_minimal_electra_fork_choice_ex_ante_pyspec_tests_ex_ante_sandwich_with_honest_attestation ... FAILED
+test spec_tests::electra_deposit_with_reorg_minimal_consensus_spec_tests_tests_minimal_electra_fork_choice_deposit_with_reorg_pyspec_tests_new_validator_deposit_with_multiple_epoch_transitions ... FAILED
+
+thread 'spec_tests::electra_minimal_ex_ante_consensus_spec_tests_tests_minimal_electra_fork_choice_ex_ante_pyspec_tests_ex_ante_sandwich_without_attestations' (2790886) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::electra_minimal_get_head_consensus_spec_tests_tests_minimal_electra_fork_choice_get_head_pyspec_tests_chain_no_attestations' (2790888) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::electra_minimal_ex_ante_consensus_spec_tests_tests_minimal_electra_fork_choice_ex_ante_pyspec_tests_ex_ante_vanilla' (2790887) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::electra_minimal_ex_ante_consensus_spec_tests_tests_minimal_electra_fork_choice_ex_ante_pyspec_tests_ex_ante_sandwich_without_attestations ... FAILED
+
+thread 'spec_tests::electra_minimal_get_head_consensus_spec_tests_tests_minimal_electra_fork_choice_get_head_pyspec_tests_discard_equivocations_on_attester_slashing' (2790901) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::electra_minimal_ex_ante_consensus_spec_tests_tests_minimal_electra_fork_choice_ex_ante_pyspec_tests_ex_ante_vanilla ... FAILED
+
+thread 'spec_tests::electra_minimal_get_head_consensus_spec_tests_tests_minimal_electra_fork_choice_get_head_pyspec_tests_discard_equivocations_slashed_validator_censoring' (2790906) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::electra_minimal_get_head_consensus_spec_tests_tests_minimal_electra_fork_choice_get_head_pyspec_tests_chain_no_attestations ... FAILED
+
+thread 'spec_tests::electra_minimal_get_head_consensus_spec_tests_tests_minimal_electra_fork_choice_get_head_pyspec_tests_filtered_block_tree' (2790911) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::electra_minimal_get_head_consensus_spec_tests_tests_minimal_electra_fork_choice_get_head_pyspec_tests_discard_equivocations_slashed_validator_censoring ... FAILED
+test spec_tests::electra_minimal_get_head_consensus_spec_tests_tests_minimal_electra_fork_choice_get_head_pyspec_tests_discard_equivocations_on_attester_slashing ... FAILED
+
+thread 'spec_tests::electra_minimal_get_head_consensus_spec_tests_tests_minimal_electra_fork_choice_get_head_pyspec_tests_proposer_boost_correct_head' (2790917) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::electra_minimal_get_head_consensus_spec_tests_tests_minimal_electra_fork_choice_get_head_pyspec_tests_genesis' (2790916) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::electra_minimal_get_head_consensus_spec_tests_tests_minimal_electra_fork_choice_get_head_pyspec_tests_filtered_block_tree ... FAILED
+test spec_tests::electra_minimal_get_head_consensus_spec_tests_tests_minimal_electra_fork_choice_get_head_pyspec_tests_proposer_boost_correct_head ... FAILED
+test spec_tests::electra_minimal_get_head_consensus_spec_tests_tests_minimal_electra_fork_choice_get_head_pyspec_tests_genesis ... FAILED
+
+thread 'spec_tests::electra_minimal_get_head_consensus_spec_tests_tests_minimal_electra_fork_choice_get_head_pyspec_tests_shorter_chain_but_heavier_weight' (2790926) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::electra_minimal_get_head_consensus_spec_tests_tests_minimal_electra_fork_choice_get_head_pyspec_tests_split_tie_breaker_no_attestations' (2790927) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::electra_minimal_get_head_consensus_spec_tests_tests_minimal_electra_fork_choice_get_head_pyspec_tests_voting_source_beyond_two_epoch' (2790929) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::electra_minimal_get_head_consensus_spec_tests_tests_minimal_electra_fork_choice_get_head_pyspec_tests_shorter_chain_but_heavier_weight ... FAILED
+test spec_tests::electra_minimal_get_head_consensus_spec_tests_tests_minimal_electra_fork_choice_get_head_pyspec_tests_split_tie_breaker_no_attestations ... FAILED
+test spec_tests::electra_minimal_get_head_consensus_spec_tests_tests_minimal_electra_fork_choice_get_head_pyspec_tests_voting_source_beyond_two_epoch ... FAILED
+
+thread 'spec_tests::electra_minimal_get_head_consensus_spec_tests_tests_minimal_electra_fork_choice_get_head_pyspec_tests_voting_source_within_two_epoch' (2790941) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_basic' (2790942) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_incompatible_justification_update_end_of_epoch' (2790943) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::electra_minimal_get_head_consensus_spec_tests_tests_minimal_electra_fork_choice_get_head_pyspec_tests_voting_source_within_two_epoch ... FAILED
+test spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_incompatible_justification_update_end_of_epoch ... FAILED
+test spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_basic ... FAILED
+
+thread 'spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_incompatible_justification_update_start_of_epoch' (2790956) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_invalid_data_unavailable' (2790957) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_invalid_incorrect_proof' (2790958) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_invalid_incorrect_proof ... FAILED
+test spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_invalid_data_unavailable ... FAILED
+test spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_incompatible_justification_update_start_of_epoch ... FAILED
+
+thread 'spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_invalid_wrong_blobs_length' (2790971) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_invalid_wrong_proofs_length' (2790972) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_justification_update_beginning_of_epoch' (2790973) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_invalid_wrong_blobs_length ... FAILED
+
+thread 'spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_justification_update_end_of_epoch' (2790986) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_invalid_wrong_proofs_length ... FAILED
+test spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_justification_update_beginning_of_epoch ... FAILED
+
+thread 'spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_justification_withholding_reverse_order' (2790992) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_justification_withholding' (2790991) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_justification_update_end_of_epoch ... FAILED
+test spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_justification_withholding ... FAILED
+
+thread 'spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_justified_update_always_if_better' (2791001) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_justified_update_monotonic' (2791002) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_justified_update_always_if_better ... FAILED
+
+thread 'spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_justified_update_not_realized_finality' (2791011) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_justified_update_monotonic ... FAILED
+test spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_justification_withholding_reverse_order ... FAILED
+test spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_justified_update_not_realized_finality ... FAILED
+
+thread 'spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_new_finalized_slot_is_justified_checkpoint_ancestor' (2791016) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_not_pull_up_current_epoch_block' (2791017) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_on_block_bad_parent_root' (2791018) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_on_block_bad_parent_root ... FAILED
+test spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_new_finalized_slot_is_justified_checkpoint_ancestor ... FAILED
+test spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_not_pull_up_current_epoch_block ... FAILED
+
+thread 'spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_on_block_before_finalized' (2791031) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_on_block_finalized_skip_slots' (2791033) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_on_block_checkpoints' (2791032) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_on_block_finalized_skip_slots ... FAILED
+test spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_on_block_checkpoints ... FAILED
+
+thread 'spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_on_block_future_block' (2791047) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_on_block_before_finalized ... FAILED
+
+thread 'spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_on_block_finalized_skip_slots_not_in_skip_chain' (2791046) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_proposer_boost' (2791056) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_on_block_future_block ... FAILED
+test spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_on_block_finalized_skip_slots_not_in_skip_chain ... FAILED
+test spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_proposer_boost ... FAILED
+
+thread 'spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_proposer_boost_is_first_block' (2791061) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_proposer_boost_root_same_slot_untimely_block' (2791062) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_pull_up_on_tick' (2791063) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_pull_up_on_tick ... FAILED
+test spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_proposer_boost_root_same_slot_untimely_block ... FAILED
+test spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_proposer_boost_is_first_block ... FAILED
+
+thread 'spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_pull_up_past_epoch_block' (2791076) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_simple_blob_data' (2791077) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::electra_minimal_reorg_consensus_spec_tests_tests_minimal_electra_fork_choice_reorg_pyspec_tests_delayed_justification_current_epoch' (2791078) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_pull_up_past_epoch_block ... FAILED
+test spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_simple_blob_data ... FAILED
+test spec_tests::electra_minimal_reorg_consensus_spec_tests_tests_minimal_electra_fork_choice_reorg_pyspec_tests_delayed_justification_current_epoch ... FAILED
+
+thread 'spec_tests::electra_minimal_reorg_consensus_spec_tests_tests_minimal_electra_fork_choice_reorg_pyspec_tests_delayed_justification_previous_epoch' (2791091) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::electra_minimal_reorg_consensus_spec_tests_tests_minimal_electra_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_with_enough_ffg_votes_current_epoch' (2791092) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::electra_minimal_reorg_consensus_spec_tests_tests_minimal_electra_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_with_enough_ffg_votes_previous_epoch' (2791093) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::electra_minimal_reorg_consensus_spec_tests_tests_minimal_electra_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_with_enough_ffg_votes_current_epoch ... FAILED
+test spec_tests::electra_minimal_reorg_consensus_spec_tests_tests_minimal_electra_fork_choice_reorg_pyspec_tests_delayed_justification_previous_epoch ... FAILED
+test spec_tests::electra_minimal_reorg_consensus_spec_tests_tests_minimal_electra_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_with_enough_ffg_votes_previous_epoch ... FAILED
+
+thread 'spec_tests::electra_minimal_reorg_consensus_spec_tests_tests_minimal_electra_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_delayed_justification_current_epoch' (2791107) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::electra_minimal_reorg_consensus_spec_tests_tests_minimal_electra_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_delayed_justification_previous_epoch' (2791108) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::electra_minimal_reorg_consensus_spec_tests_tests_minimal_electra_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_without_enough_ffg_votes_current_epoch' (2791106) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::electra_minimal_reorg_consensus_spec_tests_tests_minimal_electra_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_without_enough_ffg_votes_current_epoch ... FAILED
+test spec_tests::electra_minimal_reorg_consensus_spec_tests_tests_minimal_electra_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_delayed_justification_current_epoch ... FAILED
+test spec_tests::electra_minimal_reorg_consensus_spec_tests_tests_minimal_electra_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_delayed_justification_previous_epoch ... FAILED
+
+thread 'spec_tests::electra_minimal_reorg_consensus_spec_tests_tests_minimal_electra_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_without_enough_ffg_votes' (2791121) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::electra_minimal_withholding_consensus_spec_tests_tests_minimal_electra_fork_choice_withholding_pyspec_tests_withholding_attack' (2791122) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::electra_minimal_withholding_consensus_spec_tests_tests_minimal_electra_fork_choice_withholding_pyspec_tests_withholding_attack_unviable_honest_chain' (2791123) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::electra_minimal_reorg_consensus_spec_tests_tests_minimal_electra_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_without_enough_ffg_votes ... FAILED
+test spec_tests::electra_minimal_withholding_consensus_spec_tests_tests_minimal_electra_fork_choice_withholding_pyspec_tests_withholding_attack_unviable_honest_chain ... FAILED
+
+thread 'spec_tests::fulu_deposit_with_reorg_minimal_consensus_spec_tests_tests_minimal_fulu_fork_choice_deposit_with_reorg_pyspec_tests_new_validator_deposit_with_multiple_epoch_transitions' (2791136) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::fulu_minimal_ex_ante_consensus_spec_tests_tests_minimal_fulu_fork_choice_ex_ante_pyspec_tests_ex_ante_sandwich_with_honest_attestation' (2791137) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::fulu_deposit_with_reorg_minimal_consensus_spec_tests_tests_minimal_fulu_fork_choice_deposit_with_reorg_pyspec_tests_new_validator_deposit_with_multiple_epoch_transitions ... FAILED
+test spec_tests::fulu_minimal_ex_ante_consensus_spec_tests_tests_minimal_fulu_fork_choice_ex_ante_pyspec_tests_ex_ante_sandwich_with_honest_attestation ... FAILED
+
+thread 'spec_tests::fulu_minimal_ex_ante_consensus_spec_tests_tests_minimal_fulu_fork_choice_ex_ante_pyspec_tests_ex_ante_sandwich_without_attestations' (2791146) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::fulu_minimal_ex_ante_consensus_spec_tests_tests_minimal_fulu_fork_choice_ex_ante_pyspec_tests_ex_ante_vanilla' (2791147) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::fulu_minimal_ex_ante_consensus_spec_tests_tests_minimal_fulu_fork_choice_ex_ante_pyspec_tests_ex_ante_sandwich_without_attestations ... FAILED
+
+thread 'spec_tests::fulu_minimal_get_head_consensus_spec_tests_tests_minimal_fulu_fork_choice_get_head_pyspec_tests_chain_no_attestations' (2791156) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::electra_minimal_withholding_consensus_spec_tests_tests_minimal_electra_fork_choice_withholding_pyspec_tests_withholding_attack ... FAILED
+
+thread 'spec_tests::fulu_minimal_get_head_consensus_spec_tests_tests_minimal_fulu_fork_choice_get_head_pyspec_tests_discard_equivocations_on_attester_slashing' (2791161) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::fulu_minimal_get_head_consensus_spec_tests_tests_minimal_fulu_fork_choice_get_head_pyspec_tests_chain_no_attestations ... FAILED
+test spec_tests::fulu_minimal_get_head_consensus_spec_tests_tests_minimal_fulu_fork_choice_get_head_pyspec_tests_discard_equivocations_on_attester_slashing ... FAILED
+
+thread 'spec_tests::fulu_minimal_get_head_consensus_spec_tests_tests_minimal_fulu_fork_choice_get_head_pyspec_tests_discard_equivocations_slashed_validator_censoring' (2791166) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::fulu_minimal_get_head_consensus_spec_tests_tests_minimal_fulu_fork_choice_get_head_pyspec_tests_filtered_block_tree' (2791167) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::fulu_minimal_get_head_consensus_spec_tests_tests_minimal_fulu_fork_choice_get_head_pyspec_tests_filtered_block_tree ... FAILED
+test spec_tests::fulu_minimal_get_head_consensus_spec_tests_tests_minimal_fulu_fork_choice_get_head_pyspec_tests_discard_equivocations_slashed_validator_censoring ... FAILED
+test spec_tests::fulu_minimal_ex_ante_consensus_spec_tests_tests_minimal_fulu_fork_choice_ex_ante_pyspec_tests_ex_ante_vanilla ... FAILED
+
+thread 'spec_tests::fulu_minimal_get_head_consensus_spec_tests_tests_minimal_fulu_fork_choice_get_head_pyspec_tests_genesis' (2791176) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::fulu_minimal_get_head_consensus_spec_tests_tests_minimal_fulu_fork_choice_get_head_pyspec_tests_proposer_boost_correct_head' (2791177) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::fulu_minimal_get_head_consensus_spec_tests_tests_minimal_fulu_fork_choice_get_head_pyspec_tests_shorter_chain_but_heavier_weight' (2791178) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::fulu_minimal_get_head_consensus_spec_tests_tests_minimal_fulu_fork_choice_get_head_pyspec_tests_genesis ... FAILED
+test spec_tests::fulu_minimal_get_head_consensus_spec_tests_tests_minimal_fulu_fork_choice_get_head_pyspec_tests_proposer_boost_correct_head ... FAILED
+test spec_tests::fulu_minimal_get_head_consensus_spec_tests_tests_minimal_fulu_fork_choice_get_head_pyspec_tests_shorter_chain_but_heavier_weight ... FAILED
+
+thread 'spec_tests::fulu_minimal_get_head_consensus_spec_tests_tests_minimal_fulu_fork_choice_get_head_pyspec_tests_split_tie_breaker_no_attestations' (2791191) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::fulu_minimal_get_head_consensus_spec_tests_tests_minimal_fulu_fork_choice_get_head_pyspec_tests_voting_source_beyond_two_epoch' (2791192) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::fulu_minimal_get_head_consensus_spec_tests_tests_minimal_fulu_fork_choice_get_head_pyspec_tests_voting_source_within_two_epoch' (2791193) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::fulu_minimal_get_head_consensus_spec_tests_tests_minimal_fulu_fork_choice_get_head_pyspec_tests_split_tie_breaker_no_attestations ... FAILED
+
+thread 'spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_basic' (2791206) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::fulu_minimal_get_head_consensus_spec_tests_tests_minimal_fulu_fork_choice_get_head_pyspec_tests_voting_source_within_two_epoch ... FAILED
+test spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_basic ... FAILED
+
+thread 'spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_incompatible_justification_update_end_of_epoch' (2791211) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::fulu_minimal_get_head_consensus_spec_tests_tests_minimal_fulu_fork_choice_get_head_pyspec_tests_voting_source_beyond_two_epoch ... FAILED
+
+thread 'spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_incompatible_justification_update_start_of_epoch' (2791212) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_justification_update_beginning_of_epoch' (2791220) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_incompatible_justification_update_end_of_epoch ... FAILED
+test spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_incompatible_justification_update_start_of_epoch ... FAILED
+
+thread 'spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_justification_withholding' (2791227) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_justification_update_beginning_of_epoch ... FAILED
+
+thread 'spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_justification_update_end_of_epoch' (2791226) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_justification_update_end_of_epoch ... FAILED
+
+thread 'spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_justification_withholding_reverse_order' (2791236) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_justification_withholding_reverse_order ... FAILED
+test spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_justification_withholding ... FAILED
+
+thread 'spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_justified_update_always_if_better' (2791241) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_justified_update_monotonic' (2791245) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_justified_update_not_realized_finality' (2791247) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_justified_update_monotonic ... FAILED
+test spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_justified_update_always_if_better ... FAILED
+
+thread 'spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_not_pull_up_current_epoch_block' (2791257) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_new_finalized_slot_is_justified_checkpoint_ancestor' (2791256) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_justified_update_not_realized_finality ... FAILED
+test spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_not_pull_up_current_epoch_block ... FAILED
+
+thread 'spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_before_finalized' (2791267) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_bad_parent_root' (2791266) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_new_finalized_slot_is_justified_checkpoint_ancestor ... FAILED
+test spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_before_finalized ... FAILED
+
+thread 'spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_checkpoints' (2791276) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_finalized_skip_slots' (2791277) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_bad_parent_root ... FAILED
+test spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_checkpoints ... FAILED
+test spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_finalized_skip_slots ... FAILED
+
+thread 'spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_future_block' (2791287) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__invalid_index_1' (2791288) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_finalized_skip_slots_not_in_skip_chain' (2791286) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_future_block ... FAILED
+test spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__invalid_index_1 ... FAILED
+test spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_finalized_skip_slots_not_in_skip_chain ... FAILED
+
+thread 'spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__invalid_index_2' (2791301) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__invalid_mismatch_len_column_1' (2791302) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__invalid_mismatch_len_column_2' (2791303) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__invalid_index_2 ... FAILED
+test spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__invalid_mismatch_len_column_1 ... FAILED
+
+thread 'spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__invalid_mismatch_len_kzg_commitments_1' (2791316) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__invalid_mismatch_len_kzg_commitments_2' (2791317) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__invalid_mismatch_len_column_2 ... FAILED
+test spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__invalid_mismatch_len_kzg_commitments_1 ... FAILED
+test spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__invalid_mismatch_len_kzg_commitments_2 ... FAILED
+
+thread 'spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__invalid_mismatch_len_kzg_proofs_1' (2791326) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__invalid_mismatch_len_kzg_proofs_2' (2791327) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__invalid_wrong_column_1' (2791328) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__invalid_mismatch_len_kzg_proofs_1 ... FAILED
+test spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__invalid_mismatch_len_kzg_proofs_2 ... FAILED
+test spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__invalid_wrong_column_1 ... FAILED
+
+thread 'spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__invalid_wrong_column_2' (2791341) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__invalid_wrong_commitment_1' (2791342) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__invalid_wrong_commitment_2' (2791343) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__invalid_wrong_column_2 ... FAILED
+test spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__invalid_wrong_commitment_1 ... FAILED
+test spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__invalid_wrong_commitment_2 ... FAILED
+
+thread 'spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__invalid_wrong_proof_2' (2791357) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__invalid_wrong_proof_1' (2791356) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__invalid_zero_blobs' (2791358) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__invalid_zero_blobs ... FAILED
+test spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__invalid_wrong_proof_2 ... FAILED
+test spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__invalid_wrong_proof_1 ... FAILED
+
+thread 'spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__not_available' (2791371) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__ok' (2791372) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_proposer_boost' (2791373) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__not_available ... FAILED
+test spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_proposer_boost ... FAILED
+test spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__ok ... FAILED
+
+thread 'spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_proposer_boost_is_first_block' (2791386) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_proposer_boost_root_same_slot_untimely_block' (2791387) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_pull_up_on_tick' (2791388) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_proposer_boost_root_same_slot_untimely_block ... FAILED
+test spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_proposer_boost_is_first_block ... FAILED
+
+thread 'spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_pull_up_past_epoch_block' (2791401) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::fulu_minimal_reorg_consensus_spec_tests_tests_minimal_fulu_fork_choice_reorg_pyspec_tests_delayed_justification_current_epoch' (2791402) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_pull_up_on_tick ... FAILED
+test spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_pull_up_past_epoch_block ... FAILED
+test spec_tests::fulu_minimal_reorg_consensus_spec_tests_tests_minimal_fulu_fork_choice_reorg_pyspec_tests_delayed_justification_current_epoch ... FAILED
+
+thread 'spec_tests::fulu_minimal_reorg_consensus_spec_tests_tests_minimal_fulu_fork_choice_reorg_pyspec_tests_delayed_justification_previous_epoch' (2791411) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::fulu_minimal_reorg_consensus_spec_tests_tests_minimal_fulu_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_with_enough_ffg_votes_current_epoch' (2791412) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::fulu_minimal_reorg_consensus_spec_tests_tests_minimal_fulu_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_with_enough_ffg_votes_previous_epoch' (2791413) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::fulu_minimal_reorg_consensus_spec_tests_tests_minimal_fulu_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_with_enough_ffg_votes_current_epoch ... FAILED
+test spec_tests::fulu_minimal_reorg_consensus_spec_tests_tests_minimal_fulu_fork_choice_reorg_pyspec_tests_delayed_justification_previous_epoch ... FAILED
+test spec_tests::fulu_minimal_reorg_consensus_spec_tests_tests_minimal_fulu_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_with_enough_ffg_votes_previous_epoch ... FAILED
+
+thread 'spec_tests::fulu_minimal_reorg_consensus_spec_tests_tests_minimal_fulu_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_delayed_justification_previous_epoch' (2791428) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::fulu_minimal_reorg_consensus_spec_tests_tests_minimal_fulu_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_without_enough_ffg_votes_current_epoch' (2791426) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::fulu_minimal_reorg_consensus_spec_tests_tests_minimal_fulu_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_delayed_justification_current_epoch' (2791427) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::fulu_minimal_reorg_consensus_spec_tests_tests_minimal_fulu_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_without_enough_ffg_votes_current_epoch ... FAILED
+test spec_tests::fulu_minimal_reorg_consensus_spec_tests_tests_minimal_fulu_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_delayed_justification_previous_epoch ... FAILED
+test spec_tests::fulu_minimal_reorg_consensus_spec_tests_tests_minimal_fulu_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_delayed_justification_current_epoch ... FAILED
+
+thread 'spec_tests::fulu_minimal_withholding_consensus_spec_tests_tests_minimal_fulu_fork_choice_withholding_pyspec_tests_withholding_attack' (2791442) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::fulu_minimal_reorg_consensus_spec_tests_tests_minimal_fulu_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_without_enough_ffg_votes' (2791441) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+
+thread 'spec_tests::fulu_minimal_withholding_consensus_spec_tests_tests_minimal_fulu_fork_choice_withholding_pyspec_tests_withholding_attack_unviable_honest_chain' (2791443) panicked at spec_test_utils/src/lib.rs:120:14:
+the SSZ Snappy file should exist
+test spec_tests::fulu_minimal_withholding_consensus_spec_tests_tests_minimal_fulu_fork_choice_withholding_pyspec_tests_withholding_attack ... FAILED
+test spec_tests::fulu_minimal_reorg_consensus_spec_tests_tests_minimal_fulu_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_without_enough_ffg_votes ... FAILED
+test spec_tests::fulu_minimal_withholding_consensus_spec_tests_tests_minimal_fulu_fork_choice_withholding_pyspec_tests_withholding_attack_unviable_honest_chain ... FAILED
+test extra_tests::survives_and_recovers_from_justified_block_being_pruned ... ok
+
+failures:
+
+failures:
+    spec_tests::altair_minimal_ex_ante_consensus_spec_tests_tests_minimal_altair_fork_choice_ex_ante_pyspec_tests_ex_ante_sandwich_with_honest_attestation
+    spec_tests::altair_minimal_ex_ante_consensus_spec_tests_tests_minimal_altair_fork_choice_ex_ante_pyspec_tests_ex_ante_sandwich_without_attestations
+    spec_tests::altair_minimal_ex_ante_consensus_spec_tests_tests_minimal_altair_fork_choice_ex_ante_pyspec_tests_ex_ante_vanilla
+    spec_tests::altair_minimal_get_head_consensus_spec_tests_tests_minimal_altair_fork_choice_get_head_pyspec_tests_chain_no_attestations
+    spec_tests::altair_minimal_get_head_consensus_spec_tests_tests_minimal_altair_fork_choice_get_head_pyspec_tests_discard_equivocations_on_attester_slashing
+    spec_tests::altair_minimal_get_head_consensus_spec_tests_tests_minimal_altair_fork_choice_get_head_pyspec_tests_discard_equivocations_slashed_validator_censoring
+    spec_tests::altair_minimal_get_head_consensus_spec_tests_tests_minimal_altair_fork_choice_get_head_pyspec_tests_filtered_block_tree
+    spec_tests::altair_minimal_get_head_consensus_spec_tests_tests_minimal_altair_fork_choice_get_head_pyspec_tests_genesis
+    spec_tests::altair_minimal_get_head_consensus_spec_tests_tests_minimal_altair_fork_choice_get_head_pyspec_tests_proposer_boost_correct_head
+    spec_tests::altair_minimal_get_head_consensus_spec_tests_tests_minimal_altair_fork_choice_get_head_pyspec_tests_shorter_chain_but_heavier_weight
+    spec_tests::altair_minimal_get_head_consensus_spec_tests_tests_minimal_altair_fork_choice_get_head_pyspec_tests_split_tie_breaker_no_attestations
+    spec_tests::altair_minimal_get_head_consensus_spec_tests_tests_minimal_altair_fork_choice_get_head_pyspec_tests_voting_source_beyond_two_epoch
+    spec_tests::altair_minimal_get_head_consensus_spec_tests_tests_minimal_altair_fork_choice_get_head_pyspec_tests_voting_source_within_two_epoch
+    spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_basic
+    spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_incompatible_justification_update_end_of_epoch
+    spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_incompatible_justification_update_start_of_epoch
+    spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_justification_update_beginning_of_epoch
+    spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_justification_update_end_of_epoch
+    spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_justification_withholding
+    spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_justification_withholding_reverse_order
+    spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_justified_update_always_if_better
+    spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_justified_update_monotonic
+    spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_justified_update_not_realized_finality
+    spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_new_finalized_slot_is_justified_checkpoint_ancestor
+    spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_not_pull_up_current_epoch_block
+    spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_on_block_bad_parent_root
+    spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_on_block_before_finalized
+    spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_on_block_checkpoints
+    spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_on_block_finalized_skip_slots
+    spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_on_block_finalized_skip_slots_not_in_skip_chain
+    spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_on_block_future_block
+    spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_proposer_boost
+    spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_proposer_boost_is_first_block
+    spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_proposer_boost_root_same_slot_untimely_block
+    spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_pull_up_on_tick
+    spec_tests::altair_minimal_on_block_consensus_spec_tests_tests_minimal_altair_fork_choice_on_block_pyspec_tests_pull_up_past_epoch_block
+    spec_tests::altair_minimal_reorg_consensus_spec_tests_tests_minimal_altair_fork_choice_reorg_pyspec_tests_delayed_justification_current_epoch
+    spec_tests::altair_minimal_reorg_consensus_spec_tests_tests_minimal_altair_fork_choice_reorg_pyspec_tests_delayed_justification_previous_epoch
+    spec_tests::altair_minimal_reorg_consensus_spec_tests_tests_minimal_altair_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_with_enough_ffg_votes_current_epoch
+    spec_tests::altair_minimal_reorg_consensus_spec_tests_tests_minimal_altair_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_with_enough_ffg_votes_previous_epoch
+    spec_tests::altair_minimal_reorg_consensus_spec_tests_tests_minimal_altair_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_without_enough_ffg_votes_current_epoch
+    spec_tests::altair_minimal_reorg_consensus_spec_tests_tests_minimal_altair_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_delayed_justification_current_epoch
+    spec_tests::altair_minimal_reorg_consensus_spec_tests_tests_minimal_altair_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_delayed_justification_previous_epoch
+    spec_tests::altair_minimal_reorg_consensus_spec_tests_tests_minimal_altair_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_without_enough_ffg_votes
+    spec_tests::altair_minimal_withholding_consensus_spec_tests_tests_minimal_altair_fork_choice_withholding_pyspec_tests_withholding_attack
+    spec_tests::altair_minimal_withholding_consensus_spec_tests_tests_minimal_altair_fork_choice_withholding_pyspec_tests_withholding_attack_unviable_honest_chain
+    spec_tests::bellatrix_minimal_ex_ante_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_ex_ante_pyspec_tests_ex_ante_sandwich_with_honest_attestation
+    spec_tests::bellatrix_minimal_ex_ante_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_ex_ante_pyspec_tests_ex_ante_sandwich_without_attestations
+    spec_tests::bellatrix_minimal_ex_ante_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_ex_ante_pyspec_tests_ex_ante_vanilla
+    spec_tests::bellatrix_minimal_get_head_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_get_head_pyspec_tests_chain_no_attestations
+    spec_tests::bellatrix_minimal_get_head_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_get_head_pyspec_tests_discard_equivocations_on_attester_slashing
+    spec_tests::bellatrix_minimal_get_head_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_get_head_pyspec_tests_discard_equivocations_slashed_validator_censoring
+    spec_tests::bellatrix_minimal_get_head_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_get_head_pyspec_tests_filtered_block_tree
+    spec_tests::bellatrix_minimal_get_head_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_get_head_pyspec_tests_genesis
+    spec_tests::bellatrix_minimal_get_head_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_get_head_pyspec_tests_proposer_boost_correct_head
+    spec_tests::bellatrix_minimal_get_head_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_get_head_pyspec_tests_shorter_chain_but_heavier_weight
+    spec_tests::bellatrix_minimal_get_head_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_get_head_pyspec_tests_split_tie_breaker_no_attestations
+    spec_tests::bellatrix_minimal_get_head_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_get_head_pyspec_tests_voting_source_beyond_two_epoch
+    spec_tests::bellatrix_minimal_get_head_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_get_head_pyspec_tests_voting_source_within_two_epoch
+    spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_basic
+    spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_incompatible_justification_update_end_of_epoch
+    spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_incompatible_justification_update_start_of_epoch
+    spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_justification_update_beginning_of_epoch
+    spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_justification_update_end_of_epoch
+    spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_justification_withholding
+    spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_justification_withholding_reverse_order
+    spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_justified_update_always_if_better
+    spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_justified_update_monotonic
+    spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_justified_update_not_realized_finality
+    spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_new_finalized_slot_is_justified_checkpoint_ancestor
+    spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_not_pull_up_current_epoch_block
+    spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_on_block_bad_parent_root
+    spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_on_block_before_finalized
+    spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_on_block_checkpoints
+    spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_on_block_finalized_skip_slots
+    spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_on_block_finalized_skip_slots_not_in_skip_chain
+    spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_on_block_future_block
+    spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_proposer_boost
+    spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_proposer_boost_is_first_block
+    spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_proposer_boost_root_same_slot_untimely_block
+    spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_pull_up_on_tick
+    spec_tests::bellatrix_minimal_on_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_block_pyspec_tests_pull_up_past_epoch_block
+    spec_tests::bellatrix_minimal_on_merge_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_merge_block_pyspec_tests_all_valid
+    spec_tests::bellatrix_minimal_on_merge_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_merge_block_pyspec_tests_block_lookup_failed
+    spec_tests::bellatrix_minimal_on_merge_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_merge_block_pyspec_tests_too_early_for_merge
+    spec_tests::bellatrix_minimal_on_merge_block_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_on_merge_block_pyspec_tests_too_late_for_merge
+    spec_tests::bellatrix_minimal_reorg_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_reorg_pyspec_tests_delayed_justification_current_epoch
+    spec_tests::bellatrix_minimal_reorg_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_reorg_pyspec_tests_delayed_justification_previous_epoch
+    spec_tests::bellatrix_minimal_reorg_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_with_enough_ffg_votes_current_epoch
+    spec_tests::bellatrix_minimal_reorg_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_with_enough_ffg_votes_previous_epoch
+    spec_tests::bellatrix_minimal_reorg_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_without_enough_ffg_votes_current_epoch
+    spec_tests::bellatrix_minimal_reorg_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_delayed_justification_current_epoch
+    spec_tests::bellatrix_minimal_reorg_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_delayed_justification_previous_epoch
+    spec_tests::bellatrix_minimal_reorg_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_without_enough_ffg_votes
+    spec_tests::bellatrix_minimal_withholding_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_withholding_pyspec_tests_withholding_attack
+    spec_tests::bellatrix_minimal_withholding_consensus_spec_tests_tests_minimal_bellatrix_fork_choice_withholding_pyspec_tests_withholding_attack_unviable_honest_chain
+    spec_tests::capella_minimal_ex_ante_consensus_spec_tests_tests_minimal_capella_fork_choice_ex_ante_pyspec_tests_ex_ante_sandwich_with_honest_attestation
+    spec_tests::capella_minimal_ex_ante_consensus_spec_tests_tests_minimal_capella_fork_choice_ex_ante_pyspec_tests_ex_ante_sandwich_without_attestations
+    spec_tests::capella_minimal_ex_ante_consensus_spec_tests_tests_minimal_capella_fork_choice_ex_ante_pyspec_tests_ex_ante_vanilla
+    spec_tests::capella_minimal_get_head_consensus_spec_tests_tests_minimal_capella_fork_choice_get_head_pyspec_tests_chain_no_attestations
+    spec_tests::capella_minimal_get_head_consensus_spec_tests_tests_minimal_capella_fork_choice_get_head_pyspec_tests_discard_equivocations_on_attester_slashing
+    spec_tests::capella_minimal_get_head_consensus_spec_tests_tests_minimal_capella_fork_choice_get_head_pyspec_tests_discard_equivocations_slashed_validator_censoring
+    spec_tests::capella_minimal_get_head_consensus_spec_tests_tests_minimal_capella_fork_choice_get_head_pyspec_tests_filtered_block_tree
+    spec_tests::capella_minimal_get_head_consensus_spec_tests_tests_minimal_capella_fork_choice_get_head_pyspec_tests_genesis
+    spec_tests::capella_minimal_get_head_consensus_spec_tests_tests_minimal_capella_fork_choice_get_head_pyspec_tests_proposer_boost_correct_head
+    spec_tests::capella_minimal_get_head_consensus_spec_tests_tests_minimal_capella_fork_choice_get_head_pyspec_tests_shorter_chain_but_heavier_weight
+    spec_tests::capella_minimal_get_head_consensus_spec_tests_tests_minimal_capella_fork_choice_get_head_pyspec_tests_split_tie_breaker_no_attestations
+    spec_tests::capella_minimal_get_head_consensus_spec_tests_tests_minimal_capella_fork_choice_get_head_pyspec_tests_voting_source_beyond_two_epoch
+    spec_tests::capella_minimal_get_head_consensus_spec_tests_tests_minimal_capella_fork_choice_get_head_pyspec_tests_voting_source_within_two_epoch
+    spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_basic
+    spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_incompatible_justification_update_end_of_epoch
+    spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_incompatible_justification_update_start_of_epoch
+    spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_justification_update_beginning_of_epoch
+    spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_justification_update_end_of_epoch
+    spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_justification_withholding
+    spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_justification_withholding_reverse_order
+    spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_justified_update_always_if_better
+    spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_justified_update_monotonic
+    spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_justified_update_not_realized_finality
+    spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_new_finalized_slot_is_justified_checkpoint_ancestor
+    spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_not_pull_up_current_epoch_block
+    spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_on_block_bad_parent_root
+    spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_on_block_before_finalized
+    spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_on_block_checkpoints
+    spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_on_block_finalized_skip_slots
+    spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_on_block_finalized_skip_slots_not_in_skip_chain
+    spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_on_block_future_block
+    spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_proposer_boost
+    spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_proposer_boost_is_first_block
+    spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_proposer_boost_root_same_slot_untimely_block
+    spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_pull_up_on_tick
+    spec_tests::capella_minimal_on_block_consensus_spec_tests_tests_minimal_capella_fork_choice_on_block_pyspec_tests_pull_up_past_epoch_block
+    spec_tests::capella_minimal_reorg_consensus_spec_tests_tests_minimal_capella_fork_choice_reorg_pyspec_tests_delayed_justification_current_epoch
+    spec_tests::capella_minimal_reorg_consensus_spec_tests_tests_minimal_capella_fork_choice_reorg_pyspec_tests_delayed_justification_previous_epoch
+    spec_tests::capella_minimal_reorg_consensus_spec_tests_tests_minimal_capella_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_with_enough_ffg_votes_current_epoch
+    spec_tests::capella_minimal_reorg_consensus_spec_tests_tests_minimal_capella_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_with_enough_ffg_votes_previous_epoch
+    spec_tests::capella_minimal_reorg_consensus_spec_tests_tests_minimal_capella_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_without_enough_ffg_votes_current_epoch
+    spec_tests::capella_minimal_reorg_consensus_spec_tests_tests_minimal_capella_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_delayed_justification_current_epoch
+    spec_tests::capella_minimal_reorg_consensus_spec_tests_tests_minimal_capella_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_delayed_justification_previous_epoch
+    spec_tests::capella_minimal_reorg_consensus_spec_tests_tests_minimal_capella_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_without_enough_ffg_votes
+    spec_tests::capella_minimal_withholding_consensus_spec_tests_tests_minimal_capella_fork_choice_withholding_pyspec_tests_withholding_attack
+    spec_tests::capella_minimal_withholding_consensus_spec_tests_tests_minimal_capella_fork_choice_withholding_pyspec_tests_withholding_attack_unviable_honest_chain
+    spec_tests::deneb_minimal_ex_ante_consensus_spec_tests_tests_minimal_deneb_fork_choice_ex_ante_pyspec_tests_ex_ante_sandwich_with_honest_attestation
+    spec_tests::deneb_minimal_ex_ante_consensus_spec_tests_tests_minimal_deneb_fork_choice_ex_ante_pyspec_tests_ex_ante_sandwich_without_attestations
+    spec_tests::deneb_minimal_ex_ante_consensus_spec_tests_tests_minimal_deneb_fork_choice_ex_ante_pyspec_tests_ex_ante_vanilla
+    spec_tests::deneb_minimal_get_head_consensus_spec_tests_tests_minimal_deneb_fork_choice_get_head_pyspec_tests_chain_no_attestations
+    spec_tests::deneb_minimal_get_head_consensus_spec_tests_tests_minimal_deneb_fork_choice_get_head_pyspec_tests_discard_equivocations_on_attester_slashing
+    spec_tests::deneb_minimal_get_head_consensus_spec_tests_tests_minimal_deneb_fork_choice_get_head_pyspec_tests_discard_equivocations_slashed_validator_censoring
+    spec_tests::deneb_minimal_get_head_consensus_spec_tests_tests_minimal_deneb_fork_choice_get_head_pyspec_tests_filtered_block_tree
+    spec_tests::deneb_minimal_get_head_consensus_spec_tests_tests_minimal_deneb_fork_choice_get_head_pyspec_tests_genesis
+    spec_tests::deneb_minimal_get_head_consensus_spec_tests_tests_minimal_deneb_fork_choice_get_head_pyspec_tests_proposer_boost_correct_head
+    spec_tests::deneb_minimal_get_head_consensus_spec_tests_tests_minimal_deneb_fork_choice_get_head_pyspec_tests_shorter_chain_but_heavier_weight
+    spec_tests::deneb_minimal_get_head_consensus_spec_tests_tests_minimal_deneb_fork_choice_get_head_pyspec_tests_split_tie_breaker_no_attestations
+    spec_tests::deneb_minimal_get_head_consensus_spec_tests_tests_minimal_deneb_fork_choice_get_head_pyspec_tests_voting_source_beyond_two_epoch
+    spec_tests::deneb_minimal_get_head_consensus_spec_tests_tests_minimal_deneb_fork_choice_get_head_pyspec_tests_voting_source_within_two_epoch
+    spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_basic
+    spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_incompatible_justification_update_end_of_epoch
+    spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_incompatible_justification_update_start_of_epoch
+    spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_invalid_data_unavailable
+    spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_invalid_incorrect_proof
+    spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_invalid_wrong_blobs_length
+    spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_invalid_wrong_proofs_length
+    spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_justification_update_beginning_of_epoch
+    spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_justification_update_end_of_epoch
+    spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_justification_withholding
+    spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_justification_withholding_reverse_order
+    spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_justified_update_always_if_better
+    spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_justified_update_monotonic
+    spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_justified_update_not_realized_finality
+    spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_new_finalized_slot_is_justified_checkpoint_ancestor
+    spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_not_pull_up_current_epoch_block
+    spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_on_block_bad_parent_root
+    spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_on_block_before_finalized
+    spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_on_block_checkpoints
+    spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_on_block_finalized_skip_slots
+    spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_on_block_finalized_skip_slots_not_in_skip_chain
+    spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_on_block_future_block
+    spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_proposer_boost
+    spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_proposer_boost_is_first_block
+    spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_proposer_boost_root_same_slot_untimely_block
+    spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_pull_up_on_tick
+    spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_pull_up_past_epoch_block
+    spec_tests::deneb_minimal_on_block_consensus_spec_tests_tests_minimal_deneb_fork_choice_on_block_pyspec_tests_simple_blob_data
+    spec_tests::deneb_minimal_reorg_consensus_spec_tests_tests_minimal_deneb_fork_choice_reorg_pyspec_tests_delayed_justification_current_epoch
+    spec_tests::deneb_minimal_reorg_consensus_spec_tests_tests_minimal_deneb_fork_choice_reorg_pyspec_tests_delayed_justification_previous_epoch
+    spec_tests::deneb_minimal_reorg_consensus_spec_tests_tests_minimal_deneb_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_with_enough_ffg_votes_current_epoch
+    spec_tests::deneb_minimal_reorg_consensus_spec_tests_tests_minimal_deneb_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_with_enough_ffg_votes_previous_epoch
+    spec_tests::deneb_minimal_reorg_consensus_spec_tests_tests_minimal_deneb_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_without_enough_ffg_votes_current_epoch
+    spec_tests::deneb_minimal_reorg_consensus_spec_tests_tests_minimal_deneb_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_delayed_justification_current_epoch
+    spec_tests::deneb_minimal_reorg_consensus_spec_tests_tests_minimal_deneb_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_delayed_justification_previous_epoch
+    spec_tests::deneb_minimal_reorg_consensus_spec_tests_tests_minimal_deneb_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_without_enough_ffg_votes
+    spec_tests::deneb_minimal_withholding_consensus_spec_tests_tests_minimal_deneb_fork_choice_withholding_pyspec_tests_withholding_attack
+    spec_tests::deneb_minimal_withholding_consensus_spec_tests_tests_minimal_deneb_fork_choice_withholding_pyspec_tests_withholding_attack_unviable_honest_chain
+    spec_tests::electra_deposit_with_reorg_minimal_consensus_spec_tests_tests_minimal_electra_fork_choice_deposit_with_reorg_pyspec_tests_new_validator_deposit_with_multiple_epoch_transitions
+    spec_tests::electra_minimal_ex_ante_consensus_spec_tests_tests_minimal_electra_fork_choice_ex_ante_pyspec_tests_ex_ante_sandwich_with_honest_attestation
+    spec_tests::electra_minimal_ex_ante_consensus_spec_tests_tests_minimal_electra_fork_choice_ex_ante_pyspec_tests_ex_ante_sandwich_without_attestations
+    spec_tests::electra_minimal_ex_ante_consensus_spec_tests_tests_minimal_electra_fork_choice_ex_ante_pyspec_tests_ex_ante_vanilla
+    spec_tests::electra_minimal_get_head_consensus_spec_tests_tests_minimal_electra_fork_choice_get_head_pyspec_tests_chain_no_attestations
+    spec_tests::electra_minimal_get_head_consensus_spec_tests_tests_minimal_electra_fork_choice_get_head_pyspec_tests_discard_equivocations_on_attester_slashing
+    spec_tests::electra_minimal_get_head_consensus_spec_tests_tests_minimal_electra_fork_choice_get_head_pyspec_tests_discard_equivocations_slashed_validator_censoring
+    spec_tests::electra_minimal_get_head_consensus_spec_tests_tests_minimal_electra_fork_choice_get_head_pyspec_tests_filtered_block_tree
+    spec_tests::electra_minimal_get_head_consensus_spec_tests_tests_minimal_electra_fork_choice_get_head_pyspec_tests_genesis
+    spec_tests::electra_minimal_get_head_consensus_spec_tests_tests_minimal_electra_fork_choice_get_head_pyspec_tests_proposer_boost_correct_head
+    spec_tests::electra_minimal_get_head_consensus_spec_tests_tests_minimal_electra_fork_choice_get_head_pyspec_tests_shorter_chain_but_heavier_weight
+    spec_tests::electra_minimal_get_head_consensus_spec_tests_tests_minimal_electra_fork_choice_get_head_pyspec_tests_split_tie_breaker_no_attestations
+    spec_tests::electra_minimal_get_head_consensus_spec_tests_tests_minimal_electra_fork_choice_get_head_pyspec_tests_voting_source_beyond_two_epoch
+    spec_tests::electra_minimal_get_head_consensus_spec_tests_tests_minimal_electra_fork_choice_get_head_pyspec_tests_voting_source_within_two_epoch
+    spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_basic
+    spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_incompatible_justification_update_end_of_epoch
+    spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_incompatible_justification_update_start_of_epoch
+    spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_invalid_data_unavailable
+    spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_invalid_incorrect_proof
+    spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_invalid_wrong_blobs_length
+    spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_invalid_wrong_proofs_length
+    spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_justification_update_beginning_of_epoch
+    spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_justification_update_end_of_epoch
+    spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_justification_withholding
+    spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_justification_withholding_reverse_order
+    spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_justified_update_always_if_better
+    spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_justified_update_monotonic
+    spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_justified_update_not_realized_finality
+    spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_new_finalized_slot_is_justified_checkpoint_ancestor
+    spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_not_pull_up_current_epoch_block
+    spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_on_block_bad_parent_root
+    spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_on_block_before_finalized
+    spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_on_block_checkpoints
+    spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_on_block_finalized_skip_slots
+    spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_on_block_finalized_skip_slots_not_in_skip_chain
+    spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_on_block_future_block
+    spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_proposer_boost
+    spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_proposer_boost_is_first_block
+    spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_proposer_boost_root_same_slot_untimely_block
+    spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_pull_up_on_tick
+    spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_pull_up_past_epoch_block
+    spec_tests::electra_minimal_on_block_consensus_spec_tests_tests_minimal_electra_fork_choice_on_block_pyspec_tests_simple_blob_data
+    spec_tests::electra_minimal_reorg_consensus_spec_tests_tests_minimal_electra_fork_choice_reorg_pyspec_tests_delayed_justification_current_epoch
+    spec_tests::electra_minimal_reorg_consensus_spec_tests_tests_minimal_electra_fork_choice_reorg_pyspec_tests_delayed_justification_previous_epoch
+    spec_tests::electra_minimal_reorg_consensus_spec_tests_tests_minimal_electra_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_with_enough_ffg_votes_current_epoch
+    spec_tests::electra_minimal_reorg_consensus_spec_tests_tests_minimal_electra_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_with_enough_ffg_votes_previous_epoch
+    spec_tests::electra_minimal_reorg_consensus_spec_tests_tests_minimal_electra_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_without_enough_ffg_votes_current_epoch
+    spec_tests::electra_minimal_reorg_consensus_spec_tests_tests_minimal_electra_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_delayed_justification_current_epoch
+    spec_tests::electra_minimal_reorg_consensus_spec_tests_tests_minimal_electra_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_delayed_justification_previous_epoch
+    spec_tests::electra_minimal_reorg_consensus_spec_tests_tests_minimal_electra_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_without_enough_ffg_votes
+    spec_tests::electra_minimal_withholding_consensus_spec_tests_tests_minimal_electra_fork_choice_withholding_pyspec_tests_withholding_attack
+    spec_tests::electra_minimal_withholding_consensus_spec_tests_tests_minimal_electra_fork_choice_withholding_pyspec_tests_withholding_attack_unviable_honest_chain
+    spec_tests::fulu_deposit_with_reorg_minimal_consensus_spec_tests_tests_minimal_fulu_fork_choice_deposit_with_reorg_pyspec_tests_new_validator_deposit_with_multiple_epoch_transitions
+    spec_tests::fulu_minimal_ex_ante_consensus_spec_tests_tests_minimal_fulu_fork_choice_ex_ante_pyspec_tests_ex_ante_sandwich_with_honest_attestation
+    spec_tests::fulu_minimal_ex_ante_consensus_spec_tests_tests_minimal_fulu_fork_choice_ex_ante_pyspec_tests_ex_ante_sandwich_without_attestations
+    spec_tests::fulu_minimal_ex_ante_consensus_spec_tests_tests_minimal_fulu_fork_choice_ex_ante_pyspec_tests_ex_ante_vanilla
+    spec_tests::fulu_minimal_get_head_consensus_spec_tests_tests_minimal_fulu_fork_choice_get_head_pyspec_tests_chain_no_attestations
+    spec_tests::fulu_minimal_get_head_consensus_spec_tests_tests_minimal_fulu_fork_choice_get_head_pyspec_tests_discard_equivocations_on_attester_slashing
+    spec_tests::fulu_minimal_get_head_consensus_spec_tests_tests_minimal_fulu_fork_choice_get_head_pyspec_tests_discard_equivocations_slashed_validator_censoring
+    spec_tests::fulu_minimal_get_head_consensus_spec_tests_tests_minimal_fulu_fork_choice_get_head_pyspec_tests_filtered_block_tree
+    spec_tests::fulu_minimal_get_head_consensus_spec_tests_tests_minimal_fulu_fork_choice_get_head_pyspec_tests_genesis
+    spec_tests::fulu_minimal_get_head_consensus_spec_tests_tests_minimal_fulu_fork_choice_get_head_pyspec_tests_proposer_boost_correct_head
+    spec_tests::fulu_minimal_get_head_consensus_spec_tests_tests_minimal_fulu_fork_choice_get_head_pyspec_tests_shorter_chain_but_heavier_weight
+    spec_tests::fulu_minimal_get_head_consensus_spec_tests_tests_minimal_fulu_fork_choice_get_head_pyspec_tests_split_tie_breaker_no_attestations
+    spec_tests::fulu_minimal_get_head_consensus_spec_tests_tests_minimal_fulu_fork_choice_get_head_pyspec_tests_voting_source_beyond_two_epoch
+    spec_tests::fulu_minimal_get_head_consensus_spec_tests_tests_minimal_fulu_fork_choice_get_head_pyspec_tests_voting_source_within_two_epoch
+    spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_basic
+    spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_incompatible_justification_update_end_of_epoch
+    spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_incompatible_justification_update_start_of_epoch
+    spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_justification_update_beginning_of_epoch
+    spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_justification_update_end_of_epoch
+    spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_justification_withholding
+    spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_justification_withholding_reverse_order
+    spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_justified_update_always_if_better
+    spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_justified_update_monotonic
+    spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_justified_update_not_realized_finality
+    spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_new_finalized_slot_is_justified_checkpoint_ancestor
+    spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_not_pull_up_current_epoch_block
+    spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_bad_parent_root
+    spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_before_finalized
+    spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_checkpoints
+    spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_finalized_skip_slots
+    spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_finalized_skip_slots_not_in_skip_chain
+    spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_future_block
+    spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__invalid_index_1
+    spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__invalid_index_2
+    spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__invalid_mismatch_len_column_1
+    spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__invalid_mismatch_len_column_2
+    spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__invalid_mismatch_len_kzg_commitments_1
+    spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__invalid_mismatch_len_kzg_commitments_2
+    spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__invalid_mismatch_len_kzg_proofs_1
+    spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__invalid_mismatch_len_kzg_proofs_2
+    spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__invalid_wrong_column_1
+    spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__invalid_wrong_column_2
+    spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__invalid_wrong_commitment_1
+    spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__invalid_wrong_commitment_2
+    spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__invalid_wrong_proof_1
+    spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__invalid_wrong_proof_2
+    spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__invalid_zero_blobs
+    spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__not_available
+    spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_on_block_peerdas__ok
+    spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_proposer_boost
+    spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_proposer_boost_is_first_block
+    spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_proposer_boost_root_same_slot_untimely_block
+    spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_pull_up_on_tick
+    spec_tests::fulu_minimal_on_block_consensus_spec_tests_tests_minimal_fulu_fork_choice_on_block_pyspec_tests_pull_up_past_epoch_block
+    spec_tests::fulu_minimal_reorg_consensus_spec_tests_tests_minimal_fulu_fork_choice_reorg_pyspec_tests_delayed_justification_current_epoch
+    spec_tests::fulu_minimal_reorg_consensus_spec_tests_tests_minimal_fulu_fork_choice_reorg_pyspec_tests_delayed_justification_previous_epoch
+    spec_tests::fulu_minimal_reorg_consensus_spec_tests_tests_minimal_fulu_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_with_enough_ffg_votes_current_epoch
+    spec_tests::fulu_minimal_reorg_consensus_spec_tests_tests_minimal_fulu_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_with_enough_ffg_votes_previous_epoch
+    spec_tests::fulu_minimal_reorg_consensus_spec_tests_tests_minimal_fulu_fork_choice_reorg_pyspec_tests_include_votes_another_empty_chain_without_enough_ffg_votes_current_epoch
+    spec_tests::fulu_minimal_reorg_consensus_spec_tests_tests_minimal_fulu_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_delayed_justification_current_epoch
+    spec_tests::fulu_minimal_reorg_consensus_spec_tests_tests_minimal_fulu_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_delayed_justification_previous_epoch
+    spec_tests::fulu_minimal_reorg_consensus_spec_tests_tests_minimal_fulu_fork_choice_reorg_pyspec_tests_simple_attempted_reorg_without_enough_ffg_votes
+    spec_tests::fulu_minimal_withholding_consensus_spec_tests_tests_minimal_fulu_fork_choice_withholding_pyspec_tests_withholding_attack
+    spec_tests::fulu_minimal_withholding_consensus_spec_tests_tests_minimal_fulu_fork_choice_withholding_pyspec_tests_withholding_attack_unviable_honest_chain
+
+test result: FAILED. 27 passed; 309 failed; 0 ignored; 0 measured; 36 filtered out; finished in 3.72s
+
+error: test failed, to rerun pass `-p fork_choice_control --lib`
+EXIT_CODE=101
++ [avxpos/fork_choice_control/run] end 2026-11-14 10:03:06 elapsed_s=38
+SCRIPT_RC=0

@@ -1,0 +1,2 @@
+$WORK/validation-campaign/avxpos4/build/correctness/f8d26840eb0325536fb06c00a97940dbe52e5c63f6b4381452a40cf0a8914c6b/test_frontend4_vms
+PASS frontend4 VMS: 708 route/context comparisons, n=1..17/31/32/33/63/64/65, four independent group-check flags, actual 4x/8x dispatch and <=64 Miller chunks, malformed/small-order/infinity/zero/opposite/full cancellation, pending flush/merge/external GT and guard pages

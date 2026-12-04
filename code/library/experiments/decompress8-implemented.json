@@ -1,0 +1,19 @@
+{
+  "radix": 52,
+  "instances": 8,
+  "state": "implemented",
+  "interface": "avxpos4_p2s_uncompress_batch8_v8x",
+  "input": "1..8 contiguous compressed G2 points, 96 bytes each",
+  "output": "canonical R384 BLST affine; aggregate boolean; no subgroup check",
+  "fp_mul": "avxpos4_r52_fp_8x1_mul_base_lk_carry_separate",
+  "fp_square": "avxpos4_r52_fp_8x1_sqr_symmetric_comba_separate",
+  "fp2_mul": "avxpos4_r52_fp2_8x1x1_mul_outer_karatsuba_comba_separate",
+  "fp2_square": "avxpos4_r52_fp2_8x1x1_sqr_two_product_accumulator_double_comba_separate",
+  "reciprocal_sqrt_chain": {
+    "exponent": "1000602388805416848354447456433976039139220704984751971333014534031007912622709466110671907282253916009473568139946",
+    "window_bits": 5,
+    "squares": 376,
+    "multiplies": 81
+  },
+  "note": "Implemented inventory only; validation/measurement are recorded in decompress8-status.json"
+}

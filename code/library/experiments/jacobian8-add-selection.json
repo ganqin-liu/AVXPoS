@@ -1,0 +1,41 @@
+{
+  "state": "selected_on_recorded_host",
+  "platform": "Intel Ice Lake Core i3-1005G1",
+  "compiler": "GCC 13.3.0",
+  "evidence": "results/icl-gcc13-jacobian8-add-focus-20261003.json",
+  "criterion": "Among candidates within 1% of the lowest median dependent ADD, choose the lowest median 1 ADD + 5 DBL (G1) or 1 ADD + 4 DBL (G2) chain. Overlapping distributions do not establish a unique winner; all candidates remain callable.",
+  "selections": [
+    {
+      "group": 1,
+      "radix": 51,
+      "kernel": "r51_g1_jac8_unequal_add_sop1_product_kc_separate",
+      "dependent_cycles_per_point": 669.0353698730469,
+      "chain_mode": "chain_add_5double",
+      "chain_cycles_per_point_operation": 343.73853556315106
+    },
+    {
+      "group": 1,
+      "radix": 52,
+      "kernel": "r52_g1_jac8_unequal_add_sop1_product_os_interleaved",
+      "dependent_cycles_per_point": 537.3959655761719,
+      "chain_mode": "chain_add_5double",
+      "chain_cycles_per_point_operation": 283.2050476074219
+    },
+    {
+      "group": 2,
+      "radix": 51,
+      "kernel": "r51_g2_jac8_unequal_add_sop1_outer_karatsuba_kc_separate",
+      "dependent_cycles_per_point": 1755.0625610351562,
+      "chain_mode": "chain_add_4double",
+      "chain_cycles_per_point_operation": 929.9216735839843
+    },
+    {
+      "group": 2,
+      "radix": 52,
+      "kernel": "r52_g2_jac8_unequal_add_sop1_outer_karatsuba_comba_separate",
+      "dependent_cycles_per_point": 1454.53759765625,
+      "chain_mode": "chain_add_4double",
+      "chain_cycles_per_point_operation": 782.7449951171875
+    }
+  ]
+}

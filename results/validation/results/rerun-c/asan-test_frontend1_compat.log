@@ -1,0 +1,2 @@
+$WORK/validation-campaign/avxpos4/build/correctness/f8d26840eb0325536fb06c00a97940dbe52e5c63f6b4381452a40cf0a8914c6b/sanitized/test_frontend1_compat
+PASS frontend1 compatibility: 275 strict/legacy comparisons; X-only G1 sentinel, G2 infinity rejection, NULL/zero-bit copies and 64-bit full-curve products

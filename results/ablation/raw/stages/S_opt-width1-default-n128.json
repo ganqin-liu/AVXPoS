@@ -1,0 +1,158 @@
+{
+ "label": "S:opt-width1-default-n128",
+ "mode": "width1",
+ "verifies": 70,
+ "tsc_mhz": 1190.4000376363572,
+ "rows": [
+  {
+   "stage": "decompression (G2 signatures)",
+   "ctx": "acc",
+   "calls": 128.0,
+   "us": 7769.817990712183
+  },
+  {
+   "stage": "subgroup check (G2 signatures)",
+   "ctx": "acc",
+   "calls": 128.0,
+   "us": 7731.985462626444
+  },
+  {
+   "stage": "subgroup check (G1 keys; expected 0: pk_grpchk=0)",
+   "ctx": "acc",
+   "calls": 0.0,
+   "us": 0.0
+  },
+  {
+   "stage": "hash-to-curve (G2)",
+   "ctx": "acc",
+   "calls": 128.0,
+   "us": 28676.94488586427
+  },
+  {
+   "stage": "hash point normalization (batch to affine)",
+   "ctx": "acc",
+   "calls": 128.0,
+   "us": 960.3663050819862
+  },
+  {
+   "stage": "scalar mult G2 signatures (+ lane sum)",
+   "ctx": "acc",
+   "calls": 128.0,
+   "us": 11297.60281341154
+  },
+  {
+   "stage": "scalar mult G1 keys",
+   "ctx": "acc",
+   "calls": 128.0,
+   "us": 6701.921735112874
+  },
+  {
+   "stage": "G1 normalization (batch to affine)",
+   "ctx": "acc",
+   "calls": 128.0,
+   "us": 743.5271582318576
+  },
+  {
+   "stage": "Miller loops (range terms)",
+   "ctx": "acc",
+   "calls": 128.0,
+   "us": 29612.211405353497
+  },
+  {
+   "stage": "GT accumulation into context",
+   "ctx": "acc",
+   "calls": 124.0,
+   "us": 433.97734082981907
+  },
+  {
+   "stage": "BLST per-item aggregate (blst mode only)",
+   "ctx": "acc",
+   "calls": 0.0,
+   "us": 0.0
+  },
+  {
+   "stage": "final verify: signature-term Miller",
+   "ctx": "fin",
+   "calls": 1.0,
+   "us": 139.74405520158885
+  },
+  {
+   "stage": "final verify: GT combine + final exponentiation",
+   "ctx": "fin",
+   "calls": 1.0,
+   "us": 243.1323607845724
+  },
+  {
+   "stage": "final verify: aggregate signature to affine",
+   "ctx": "fin",
+   "calls": 1.0,
+   "us": 0.054099460655152365
+  },
+  {
+   "stage": "commit (BLST, blst mode)",
+   "ctx": "commit",
+   "calls": 0.0,
+   "us": 0.0
+  },
+  {
+   "stage": "blst backend: decompression",
+   "ctx": "none",
+   "calls": 0.0,
+   "us": 0.0
+  },
+  {
+   "stage": "blst backend: per-item aggregate (subgroup+hash+scalar mult, buffered Miller)",
+   "ctx": "none",
+   "calls": 0.0,
+   "us": 0.0
+  },
+  {
+   "stage": "blst backend: commit (Miller of buffered pairs)",
+   "ctx": "none",
+   "calls": 0.0,
+   "us": 0.0
+  },
+  {
+   "stage": "blst backend: final verify",
+   "ctx": "none",
+   "calls": 0.0,
+   "us": 0.0
+  },
+  {
+   "stage": "context init (blst_pairing_init; malloc not included)",
+   "ctx": "none",
+   "calls": 5.0,
+   "us": 0.14535329801579536
+  },
+  {
+   "stage": "context merge (blst_pairing_merge)",
+   "ctx": "none",
+   "calls": 4.0,
+   "us": 16.94730409168064
+  },
+  {
+   "stage": "range glue (padding, copies, Jacobian adds, loop)",
+   "ctx": "derived",
+   "calls": 4.0,
+   "us": 571.5181390926188
+  },
+  {
+   "stage": "final-verify glue",
+   "ctx": "derived",
+   "calls": 1.0,
+   "us": 4.891632909859506
+  },
+  {
+   "stage": "commit total (outer)",
+   "ctx": "derived",
+   "calls": 6.0,
+   "us": 0.17752735613834714
+  }
+ ],
+ "phases": {
+  "ph0_init_to_acc": 5.363443090795024,
+  "ph1_acc_span": 24757.90143498217,
+  "ph2_acc_to_fin": 32.69862367816346,
+  "ph3_fin": 387.82214835667594
+ }
+}

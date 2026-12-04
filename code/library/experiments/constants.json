@@ -1,0 +1,148 @@
+{
+  "r51": {
+    "p": [
+      "0x6ffffffffaaab",
+      "0x7d62a7ffff73f",
+      "0x2c3d8907aafff",
+      "0x15fb39869507b",
+      "0x64774b84f3851",
+      "0x74f6c869759ae",
+      "0x28e5ff9a692c6",
+      "0xd0088f"
+    ],
+    "p16": [
+      "0x7fffffffaaab0",
+      "0x562a7ffff73fd",
+      "0x43d8907aaffff",
+      "0x5fb39869507b5",
+      "0x4774b84f38512",
+      "0x4f6c869759aec",
+      "0xe5ff9a692c6e",
+      "0xd0088f5"
+    ],
+    "rho": [
+      "0x97c0fa404f96",
+      "0x5de1b8e400b50",
+      "0x28823841e26ee",
+      "0x6079a7670223f",
+      "0x194a260896f32",
+      "0x574de03a8441",
+      "0x52b11eb513cb3",
+      "0x6803f9"
+    ],
+    "r": [
+      "0x203480ea898ba",
+      "0x784f92511f43a",
+      "0x14abb951f1acd",
+      "0x3036eedc37606",
+      "0x7ec4609523d53",
+      "0x27f4171bd5266",
+      "0x3d6e0e2e9afdc",
+      "0xc61e67"
+    ],
+    "r2": [
+      "0x29a1d5bf47adb",
+      "0x596996c9fc74e",
+      "0x3c0083c18d44c",
+      "0x64645c8eacda0",
+      "0x33c277cce0ca",
+      "0xb7156adede29",
+      "0x46d51cc3c3852",
+      "0xc4b2eb"
+    ],
+    "from_mont384": [
+      "0x4a8e9fde36676",
+      "0x585c18f9d4915",
+      "0x687dacdfcfa07",
+      "0x7e932a3f263fd",
+      "0x54221fc8e41cc",
+      "0x7b6c99342c49",
+      "0x9665b7bac280",
+      "0x38b9d6"
+    ],
+    "to_mont384": [
+      "0x100000002fffd",
+      "0x1788180004ec1",
+      "0x71d62ebafd000",
+      "0x3a2afa44c2ba9",
+      "0x77ce585370525",
+      "0x6352f44add8da",
+      "0xfea03924d701",
+      "0xafb2f6"
+    ],
+    "mu": "0x3fffcfffcfffd"
+  },
+  "r52": {
+    "p": [
+      "0xeffffffffaaab",
+      "0xfeb153ffffb9f",
+      "0x6b0f6241eabff",
+      "0x12bf6730d2a0f",
+      "0x764774b84f385",
+      "0x1ba7b6434bacd",
+      "0x1ea397fe69a4b",
+      "0x1a011"
+    ],
+    "p16": [
+      "0xffffffffaaab0",
+      "0xeb153ffffb9fe",
+      "0xb0f6241eabfff",
+      "0x2bf6730d2a0f6",
+      "0x64774b84f3851",
+      "0xba7b6434bacd7",
+      "0xea397fe69a4b1",
+      "0x1a0111"
+    ],
+    "rho": [
+      "0x4be07d2027cb",
+      "0xd7786e39002d4",
+      "0xf51047083c4dd",
+      "0x96079a7670223",
+      "0x4ca513044b79",
+      "0x6615d3780ea11",
+      "0xf9a5623d6a279",
+      "0x6803"
+    ],
+    "r": [
+      "0x6480ea8e9b9af",
+      "0x65766c8fe444f",
+      "0x8b540fea96f7d",
+      "0x3b2ee82efd422",
+      "0xa6723e5f0ade5",
+      "0xff6eb6fdd4230",
+      "0xe06ef23c24a25",
+      "0x14c8e"
+    ],
+    "r2": [
+      "0xa5bf4cb89af51",
+      "0x3afbba7ca31a2",
+      "0x2646160ec71f1",
+      "0xa84d710465903",
+      "0x3480a4a188311",
+      "0x98e5907ad91f5",
+      "0x2075d74507266",
+      "0x8746"
+    ],
+    "from_mont384": [
+      "0x7fde37dba9366",
+      "0x4e27525bc342b",
+      "0x1f5b1e9778489",
+      "0xb872b2b91b9dc",
+      "0xb206f497dfcaf",
+      "0x4137cc89a9b0b",
+      "0xd9d20d7e39959",
+      "0x411c"
+    ],
+    "to_mont384": [
+      "0x900000002fffd",
+      "0xbc40c0002760",
+      "0x3c758baebf400",
+      "0x57455f4898575",
+      "0xd77ce58537052",
+      "0x71a97a256ec6",
+      "0xec3fa80e4935c",
+      "0x15f65"
+    ],
+    "mu": "0x3fffcfffcfffd"
+  }
+}

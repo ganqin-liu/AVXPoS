@@ -1,0 +1,3 @@
+backend,batch_size,signers_per_set
+avxpos,1,1
+avxpos,5,1

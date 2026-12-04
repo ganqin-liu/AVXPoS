@@ -1,0 +1,129 @@
+{
+  "state": "selected",
+  "radix": 52,
+  "instances": 1,
+  "nbits_performance": 64,
+  "g1": {
+    "native": {
+      "window": 4,
+      "scan": 0
+    },
+    "boundary": {
+      "window": 4,
+      "scan": 0
+    }
+  },
+  "g2": {
+    "native": {
+      "window": 4,
+      "scan": 0
+    },
+    "boundary": {
+      "window": 4,
+      "scan": 0
+    }
+  },
+  "other_bits": {
+    "window": 5,
+    "scan": 0,
+    "performance_measured": false
+  },
+  "retained_controls": {
+    "windows": [
+      3,
+      4,
+      5,
+      6
+    ],
+    "scans": [
+      0,
+      1
+    ],
+    "timed_windows": [
+      3,
+      4,
+      5
+    ]
+  },
+  "criterion": "Retain window4/row in both groups/phases: register scans and window3 lose to it in all seven paired rounds; window5 is a near tie, not a stable measured improvement. Choice is not a unique/global optimum claim.",
+  "g1_window5_vs4_native": {
+    "reference": "pmul_g1_native_w4_s0",
+    "candidate": "pmul_g1_native_w5_s0",
+    "reference_cycles": 77687.6123046875,
+    "candidate_cycles": 78006.0087890625,
+    "speedup": 0.9963185796375139,
+    "cycles_saved_percent": -0.369502329648963,
+    "candidate_faster_rounds": 1,
+    "paired_speedups": [
+      0.9980475745189145,
+      0.9963185796375139,
+      0.9975157189814997,
+      0.9929790793718272,
+      0.9953601956720256,
+      0.9939508980508697,
+      1.001491196771134
+    ]
+  },
+  "g1_window5_vs4_boundary": {
+    "reference": "pmul_g1_boundary_w4_s0",
+    "candidate": "pmul_g1_boundary_w5_s0",
+    "reference_cycles": 78922.9033203125,
+    "candidate_cycles": 78915.8486328125,
+    "speedup": 0.9971986978664764,
+    "cycles_saved_percent": -0.28091714715603455,
+    "candidate_faster_rounds": 2,
+    "paired_speedups": [
+      0.9771881329267607,
+      0.9749789505951645,
+      0.9971986978664764,
+      0.9969793154741114,
+      1.0101587700736052,
+      1.0006068117882565,
+      0.9982691003610971
+    ]
+  },
+  "g2_window5_vs4_native": {
+    "reference": "pmul_g2_native_w4_s0",
+    "candidate": "pmul_g2_native_w5_s0",
+    "reference_cycles": 140880.4765625,
+    "candidate_cycles": 140845.822265625,
+    "speedup": 1.0012876112535367,
+    "cycles_saved_percent": 0.1285955442836939,
+    "candidate_faster_rounds": 4,
+    "paired_speedups": [
+      1.0079886589464082,
+      1.0012876112535367,
+      0.9976622404088491,
+      1.001628387919481,
+      0.9974836495128575,
+      0.9827882578651573,
+      1.0249453340720867
+    ]
+  },
+  "g2_window5_vs4_boundary": {
+    "reference": "pmul_g2_boundary_w4_s0",
+    "candidate": "pmul_g2_boundary_w5_s0",
+    "reference_cycles": 141654.7900390625,
+    "candidate_cycles": 140518.2490234375,
+    "speedup": 1.0078862000361235,
+    "cycles_saved_percent": 0.7824494507257751,
+    "candidate_faster_rounds": 5,
+    "paired_speedups": [
+      0.979539458603572,
+      1.0057652099366332,
+      1.024721677329315,
+      0.9793508457769194,
+      1.0078862000361235,
+      1.0080882093501993,
+      1.0226134602441237
+    ]
+  },
+  "source": {
+    "path": "results/20261004-frontend1/frontend1-operators-selection.csv",
+    "sha256": "4bd94a1880728ae489208cae03ae969010e55a17b004d5a47a3ea1aa0776f627",
+    "samples": 371
+  },
+  "source_fingerprint": "e3666835ecd466103ee4d01ac26091d239a02fb35bf429cd57e07b8309e9dea7",
+  "measured_binary_sha256": "b5766a5181b738052b5822d547397ad200a0e873a7d115a04a03d23ac650ba3a",
+  "measured_library_sha256": "5b7dbcba1fcc5dac7f025d84eff28e68a813f5cb7af702fc896087e9548316ec"
+}

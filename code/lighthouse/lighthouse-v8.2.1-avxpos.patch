@@ -1,0 +1,685 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index 3a486bc1c611005c8e8a0044bfb748d2dcaacecb..04ff300c47495478b62568ee9dec73d5e46b5df9 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -1114,6 +1114,14 @@ version = "1.5.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "c08606f8c3cbf4ce6ec8e28fb0014a2c086708fe954eaa885384a6165172e7e8"
+ 
++[[package]]
++name = "avxpos_backend"
++version = "0.1.0"
++dependencies = [
++ "blst",
++ "cc",
++]
++
+ [[package]]
+ name = "axum"
+ version = "0.7.9"
+@@ -1496,6 +1504,7 @@ version = "0.2.0"
+ dependencies = [
+  "alloy-primitives",
+  "arbitrary",
++ "avxpos_backend",
+  "blst",
+  "ethereum_hashing",
+  "ethereum_serde_utils",
+diff --git a/Cargo.toml b/Cargo.toml
+index 6db3800758d72bacef00b2975542e594b62bf7a7..69f04cb037d171e8d28e78f8e9ec2e6377839ca0 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -54,6 +54,7 @@ members = [
+     "consensus/state_processing",
+     "consensus/swap_or_not_shuffle",
+     "consensus/types",
++    "crypto/avxpos_backend",
+     "crypto/bls",
+     "crypto/eth2_key_derivation",
+     "crypto/eth2_keystore",
+diff --git a/crypto/avxpos_backend/Cargo.toml b/crypto/avxpos_backend/Cargo.toml
+new file mode 100644
+index 0000000000000000000000000000000000000000..e9957d5535c104d7bbba4315a5cfdb8f82002337
+--- /dev/null
++++ b/crypto/avxpos_backend/Cargo.toml
+@@ -0,0 +1,13 @@
++[package]
++name = "avxpos_backend"
++version = "0.1.0"
++edition = "2021"
++links = "avxpos_lighthouse"
++publish = false
++
++[dependencies]
++blst = "0.3.3"
++
++[build-dependencies]
++cc = "1"
++
+diff --git a/crypto/avxpos_backend/build.rs b/crypto/avxpos_backend/build.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..38c111b001504a184c6121e9b4c84775e071c7b2
+--- /dev/null
++++ b/crypto/avxpos_backend/build.rs
+@@ -0,0 +1,127 @@
++use std::env;
++use std::path::{Path, PathBuf};
++
++const AVX_SOURCES: &[&str] = &[
++    "prysm-develop/crypto/bls/blst/avxbridge/bridge.c",
++    "prysm-develop/crypto/bls/blst/avxbridge/src_aggregate_avx.c",
++    "prysm-develop/crypto/bls/blst/avxbridge/src_blst_hash_to_field.c",
++    "prysm-develop/crypto/bls/blst/avxbridge/src_blst_map_to_isogenous_e2.c",
++    "prysm-develop/crypto/bls/blst/avxbridge/src_compat_ops.c",
++    "prysm-develop/crypto/bls/blst/avxbridge/src_e1_2x_avx.c",
++    "prysm-develop/crypto/bls/blst/avxbridge/src_e1_4x_avx.c",
++    "prysm-develop/crypto/bls/blst/avxbridge/src_e1batch_avx.c",
++    "prysm-develop/crypto/bls/blst/avxbridge/src_e1ops_avx.c",
++    "prysm-develop/crypto/bls/blst/avxbridge/src_e2_2x_avx.c",
++    "prysm-develop/crypto/bls/blst/avxbridge/src_e2_4x_avx.c",
++    "prysm-develop/crypto/bls/blst/avxbridge/src_e2batch_avx.c",
++    "prysm-develop/crypto/bls/blst/avxbridge/src_e2ops_avx.c",
++    "prysm-develop/crypto/bls/blst/avxbridge/src_fp12_2x_avx.c",
++    "prysm-develop/crypto/bls/blst/avxbridge/src_fp12_4x2_avx.c",
++    "prysm-develop/crypto/bls/blst/avxbridge/src_fp12_8x1_avx.c",
++    "prysm-develop/crypto/bls/blst/avxbridge/src_fp12_avx.c",
++    "prysm-develop/crypto/bls/blst/avxbridge/src_fp12_tower.c",
++    "prysm-develop/crypto/bls/blst/avxbridge/src_fp_2x2_avx.c",
++    "prysm-develop/crypto/bls/blst/avxbridge/src_fp_4x2_avx.c",
++    "prysm-develop/crypto/bls/blst/avxbridge/src_fp_8x1_avx.c",
++    "prysm-develop/crypto/bls/blst/avxbridge/src_fp_avx_utils.c",
++];
++
++fn default_avxpos_root(manifest_dir: &Path) -> PathBuf {
++    manifest_dir
++        .ancestors()
++        .nth(3)
++        .expect("avxpos_backend must remain below integrations/lighthouse")
++        .to_path_buf()
++}
++
++fn main() {
++    let manifest_dir = PathBuf::from(env::var_os("CARGO_MANIFEST_DIR").unwrap());
++    let root = env::var_os("AVXPOS_ROOT")
++        .map(PathBuf::from)
++        .unwrap_or_else(|| default_avxpos_root(&manifest_dir));
++
++    if !root.join("src/aggregate_avx.c").is_file() {
++        panic!(
++            "AVXPoS source tree not found at {} (set AVXPOS_ROOT)",
++            root.display()
++        );
++    }
++
++    let mut build = cc::Build::new();
++    build
++        .include(root.join("bindings"))
++        .include(root.join("src"))
++        .include(root.join("src_blst"))
++        .include(root.join("prysm-develop/crypto/bls/blst/avxbridge"))
++        .file(manifest_dir.join("src/lighthouse_bridge.c"))
++        .flag_if_supported("-O3")
++        .flag_if_supported("-fomit-frame-pointer")
++        .flag_if_supported("-m64")
++        .flag_if_supported("-mbmi2")
++        .flag_if_supported("-fwrapv")
++        .flag_if_supported("-march=native")
++        .flag_if_supported("-mtune=native")
++        .flag_if_supported("-w")
++        // Rename three blst-internal helper shims defined in src/e1batch_avx.c so
++        // they cannot collide with blst built with the `portable` feature
++        // (pulled in by `types` -> `blstrs/portable`).
++        .define("from_mont_384", "avxpos_from_mont_384")
++        .define("sgn0_pty_mont_384", "avxpos_sgn0_pty_mont_384")
++        .define("sgn0_pty_mont_384x", "avxpos_sgn0_pty_mont_384x")
++        .warnings(false);
++
++    // ---- AVXPoS 4.0 opt variant (earlier port, 2026-11-08) -------------------------
++    // Selected with AVXPOS_LIB=opt (default: "artifact", the base backend
++    // kernels compiled above; the artifact build is unchanged when the variable is
++    // unset). In opt mode the bridge calls avxpos4_vms8_accumulate/_commit/_finalverify
++    // (see #ifdef AVXPOS_OPT in the bridge) and links the verified opt Prysm archive
++    // minus its 18 artifact members (port-opt/native/libavxpos4_opt.a). Public-key
++    // decompression and all helper code stay the artifact's (same as Prysm opt).
++    println!("cargo:rerun-if-env-changed=AVXPOS_LIB");
++    println!("cargo:rerun-if-env-changed=AVXPOS_OPT_LIB");
++    println!("cargo:rerun-if-env-changed=AVXPOS4_INCLUDE");
++    let lib_variant = env::var("AVXPOS_LIB").unwrap_or_else(|_| "artifact".to_string());
++    let opt = match lib_variant.as_str() {
++        "artifact" | "" => None,
++        "opt" => {
++            let lib = env::var_os("AVXPOS_OPT_LIB").map(PathBuf::from).unwrap_or_else(|| {
++                PathBuf::from("$WORK/port-opt/native/libavxpos4_opt.a")
++            });
++            let inc = env::var_os("AVXPOS4_INCLUDE").map(PathBuf::from).unwrap_or_else(|| {
++                PathBuf::from("$WORK/port-opt/native/include")
++            });
++            assert!(
++                lib.file_name() == Some("libavxpos4_opt.a".as_ref()) && lib.is_file(),
++                "AVXPOS_LIB=opt needs AVXPOS_OPT_LIB=<...>/libavxpos4_opt.a (got {})",
++                lib.display()
++            );
++            assert!(
++                inc.join("avxpos4_vms8.h").is_file(),
++                "AVXPOS_LIB=opt needs AVXPOS4_INCLUDE containing avxpos4_vms8.h (got {})",
++                inc.display()
++            );
++            build.include(&inc).define("AVXPOS_OPT", "1");
++            println!("cargo:rerun-if-changed={}", lib.display());
++            println!("cargo:rerun-if-changed={}", inc.join("avxpos4_vms8.h").display());
++            Some(lib)
++        }
++        other => panic!("AVXPOS_LIB must be 'artifact' or 'opt', got {other:?}"),
++    };
++
++    for source in AVX_SOURCES {
++        build.file(root.join(source));
++        println!("cargo:rerun-if-changed={}", root.join(source).display());
++    }
++    println!(
++        "cargo:rerun-if-changed={}",
++        manifest_dir.join("src/lighthouse_bridge.c").display()
++    );
++    println!("cargo:rerun-if-env-changed=AVXPOS_ROOT");
++
++    build.compile("avxpos_lighthouse");
++
++    if let Some(lib) = &opt {
++        println!("cargo:rustc-link-search=native={}", lib.parent().unwrap().display());
++        println!("cargo:rustc-link-lib=static=avxpos4_opt");
++    }
++}
+diff --git a/crypto/avxpos_backend/src/lib.rs b/crypto/avxpos_backend/src/lib.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..c0f21f2e7b59626012d2933dbd67d910959beade
+--- /dev/null
++++ b/crypto/avxpos_backend/src/lib.rs
+@@ -0,0 +1,194 @@
++//! Safe, feature-gated Rust boundary for AVXPoS.
++//!
++//! Lighthouse supplies one compressed signature, one affine aggregate public
++//! key, one 32-byte signing root, and one non-zero 64-bit random scalar per
++//! `SignatureSet`. The native ranges subgroup-check the signatures. `None`
++//! means the host cannot execute this backend and lets Lighthouse use its
++//! existing `blst` implementation.
++
++pub use blst::blst_p1_affine as PublicKeyAffine;
++
++const SIGNATURE_BYTES: usize = 96;
++const MESSAGE_BYTES: usize = 32;
++const SCALAR_BYTES: usize = 8;
++
++use std::ffi::c_void;
++
++extern "C" {
++    fn avxpos_lighthouse_accumulate_range(
++        sigs96: *const u8,
++        pks: *const PublicKeyAffine,
++        msgs32: *const u8,
++        scalars64: *const u8,
++        n: usize,
++        dst: *const u8,
++        dst_len: usize,
++    ) -> *mut c_void;
++    fn avxpos_lighthouse_merge_contexts(dst: *mut c_void, src: *mut c_void) -> i32;
++    fn avxpos_lighthouse_finalverify(ctx: *mut c_void) -> i32;
++    fn avxpos_lighthouse_free_context(ctx: *mut c_void);
++}
++
++struct PairingContext(*mut c_void);
++
++// A context is owned by one worker until its thread returns. Merging happens
++// only after all workers have joined.
++unsafe impl Send for PairingContext {}
++
++impl Drop for PairingContext {
++    fn drop(&mut self) {
++        // SAFETY: this wrapper uniquely owns the native allocation.
++        unsafe { avxpos_lighthouse_free_context(self.0) }
++    }
++}
++
++/// Returns whether this process can safely enter the AVXPoS native backend.
++///
++/// The check is deliberately at runtime: a Lighthouse binary built on an
++/// AVX-512 host can still fall back to `blst` when deployed elsewhere.
++#[inline]
++pub fn available() -> bool {
++    #[cfg(target_arch = "x86_64")]
++    {
++        std::is_x86_feature_detected!("avx512f")
++            && std::is_x86_feature_detected!("avx512dq")
++            && std::is_x86_feature_detected!("avx512bw")
++            && std::is_x86_feature_detected!("avx512vl")
++            && std::is_x86_feature_detected!("avx512ifma")
++    }
++    #[cfg(not(target_arch = "x86_64"))]
++    {
++        false
++    }
++}
++
++/// Attempts randomized multiple aggregate verification.
++///
++/// `Some` contains the cryptographic result. `None` requests the caller's
++/// portable fallback because AVXPoS is unavailable on this CPU.
++pub fn verify_multiple(
++    signatures: &[[u8; SIGNATURE_BYTES]],
++    public_keys: &[PublicKeyAffine],
++    messages: &[[u8; MESSAGE_BYTES]],
++    scalars: &[[u8; SCALAR_BYTES]],
++    dst: &[u8],
++) -> Option<bool> {
++    if !available() {
++        return None;
++    }
++
++    let n = signatures.len();
++    if n == 0 || public_keys.len() != n || messages.len() != n || scalars.len() != n {
++        return Some(false);
++    }
++
++    let hardware_threads = std::thread::available_parallelism()
++        .map(usize::from)
++        .unwrap_or(1);
++    let max_workers = std::env::var("LIGHTHOUSE_AVXPOS_WORKERS")
++        .ok()
++        .and_then(|value| value.parse::<usize>().ok())
++        .filter(|workers| *workers != 0)
++        // Keep 1/2/4-wide native kernels intact for tiny batches. Starting
++        // another worker for every item loses more to context/thread overhead
++        // than it gains from parallelism on the measured Intel and AMD hosts.
++        .unwrap_or_else(|| hardware_threads.min(n.div_ceil(4)))
++        .min(n);
++    let ranges = split_ranges(n, max_workers);
++
++    let accumulate = |start: usize, end: usize| {
++        let count = end - start;
++        // SAFETY: the fixed-size slices have equal lengths, `start..end` is
++        // within every slice, and scoped threads cannot outlive the borrows.
++        let ptr = unsafe {
++            avxpos_lighthouse_accumulate_range(
++                signatures[start..].as_ptr().cast(),
++                public_keys[start..].as_ptr(),
++                messages[start..].as_ptr().cast(),
++                scalars[start..].as_ptr().cast(),
++                count,
++                dst.as_ptr(),
++                dst.len(),
++            )
++        };
++        (!ptr.is_null()).then_some(PairingContext(ptr))
++    };
++
++    let contexts = if ranges.len() == 1 {
++        vec![accumulate(ranges[0].0, ranges[0].1)]
++    } else {
++        std::thread::scope(|scope| {
++            ranges
++                .iter()
++                .map(|&(start, end)| scope.spawn(move || accumulate(start, end)))
++                .collect::<Vec<_>>()
++                .into_iter()
++                .map(|handle| handle.join().ok().flatten())
++                .collect::<Vec<_>>()
++        })
++    };
++    let mut contexts = contexts.into_iter().collect::<Option<Vec<_>>>()?;
++    let merged = contexts.remove(0);
++    for context in contexts {
++        // SAFETY: both contexts are committed, distinct, and exclusively
++        // owned. The source remains live through the merge call.
++        if unsafe { avxpos_lighthouse_merge_contexts(merged.0, context.0) } == 0 {
++            return None;
++        }
++    }
++
++    // SAFETY: `merged` is a committed context containing every input range.
++    Some(unsafe { avxpos_lighthouse_finalverify(merged.0) } != 0)
++}
++
++fn rounded_range_size(target: usize) -> usize {
++    match target {
++        0 | 1 => 1,
++        2 => 2,
++        3..=4 => 4,
++        5..=8 => 8,
++        9..=12 => 12,
++        13..=16 => 16,
++        17..=24 => 24,
++        _ => target.div_ceil(8) * 8,
++    }
++}
++
++fn split_ranges(n: usize, max_workers: usize) -> Vec<(usize, usize)> {
++    let target = n.div_ceil(max_workers.clamp(1, n));
++    let range_size = rounded_range_size(target);
++    (0..n)
++        .step_by(range_size)
++        .map(|start| (start, (start + range_size).min(n)))
++        .collect()
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++
++    #[test]
++    fn rejects_mismatched_shapes_when_available() {
++        if available() {
++            assert_eq!(
++                verify_multiple(&[[0; 96]], &[], &[[0; 32]], &[[1; 8]], b"dst"),
++                Some(false)
++            );
++        }
++    }
++
++    #[test]
++    fn range_plan_uses_width_adaptive_chunks() {
++        assert_eq!(split_ranges(3, 2), vec![(0, 2), (2, 3)]);
++        assert_eq!(split_ranges(17, 4), vec![(0, 8), (8, 16), (16, 17)]);
++        assert_eq!(
++            split_ranges(128, 4),
++            vec![(0, 32), (32, 64), (64, 96), (96, 128)]
++        );
++    }
++
++    #[test]
++    fn test_binary_links_the_blst_compatibility_symbols() {
++        assert!(blst::min_pk::SecretKey::key_gen(&[42; 32], &[]).is_ok());
++    }
++}
+diff --git a/crypto/avxpos_backend/src/lighthouse_bridge.c b/crypto/avxpos_backend/src/lighthouse_bridge.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..adc05ff03877324db6740b664950d233f63ad722
+--- /dev/null
++++ b/crypto/avxpos_backend/src/lighthouse_bridge.c
+@@ -0,0 +1,78 @@
++#include "bridge.h"
++#ifdef AVXPOS_OPT
++/* AVXPoS 4.0 opt VMS route (avxpos4_vms8_accumulate / _commit / _finalverify),
++ * mirroring integration/prysm/.../bridge4.c of the opt tree. */
++#include "avxpos4_vms8.h"
++#endif
++
++#include <stdint.h>
++#include <stdlib.h>
++
++/*
++ * Rust-facing, contiguous-input adapter for Lighthouse SignatureSet batches.
++ *
++ * Public keys arrive as affine aggregate keys of keys that Lighthouse validated
++ * on deserialization, so they are not checked again. Signatures arrive
++ * compressed; the native range decompresses and subgroup-checks them, in place
++ * of Lighthouse's sequential per-set check.
++ */
++void *avxpos_lighthouse_accumulate_range(const uint8_t *sigs96,
++                                         const blst_p1_affine *pks,
++                                         const uint8_t *msgs32,
++                                         const uint8_t *scalars64,
++                                         size_t n,
++                                         const uint8_t *dst,
++                                         size_t dst_len)
++{
++    void *ctx = NULL;
++
++    if (sigs96 == NULL || pks == NULL || msgs32 == NULL ||
++        scalars64 == NULL || n == 0 || (dst == NULL && dst_len != 0))
++        return NULL;
++
++    ctx = avx_pairing_new_ctx(dst, dst_len);
++    if (ctx == NULL)
++        goto out;
++#ifdef AVXPOS_OPT
++    /* opt route: pk_grpchk = 0, sig_grpchk = 1. */
++    if (avxpos4_vms8_accumulate((blst_pairing *)ctx, pks, 0, sigs96, 1,
++                                msgs32, scalars64, n) != BLST_SUCCESS)
++        goto out;
++    avxpos4_vms8_commit((blst_pairing *)ctx); /* = bridge4.c opt_commit */
++#else
++    if (pairing_chk_n_mul_n_aggr_compressed_sig_pk_in_g1_mloop_n_msg32_scalar64_vec(
++            (blst_pairing *)ctx, pks, 0, sigs96, 1,
++            msgs32, scalars64, n) != BLST_SUCCESS)
++        goto out;
++    if (!avx_pairing_commit_ctx(ctx))
++        goto out;
++#endif
++
++    return ctx;
++
++out:
++    avx_pairing_free_ctx(ctx);
++    return NULL;
++}
++
++int avxpos_lighthouse_merge_contexts(void *dst, void *src)
++{
++    return avx_pairing_merge_committed_ctx(dst, src);
++}
++
++int avxpos_lighthouse_finalverify(void *ctx)
++{
++#ifdef AVXPOS_OPT
++    if (ctx == NULL)
++        return 0;
++    avxpos4_vms8_commit((blst_pairing *)ctx); /* = bridge4.c opt_finalverify */
++    return avxpos4_vms8_finalverify((const blst_pairing *)ctx) != 0;
++#else
++    return avx_pairing_finalverify_ctx(ctx);
++#endif
++}
++
++void avxpos_lighthouse_free_context(void *ctx)
++{
++    avx_pairing_free_ctx(ctx);
++}
+diff --git a/crypto/bls/Cargo.toml b/crypto/bls/Cargo.toml
+index ac04e1fecf60d1a388d9a17dfa2fd4adccd23eaa..637d41066b0224753bb524f36ef492ace90e051b 100644
+--- a/crypto/bls/Cargo.toml
++++ b/crypto/bls/Cargo.toml
+@@ -6,6 +6,7 @@ edition = { workspace = true }
+ 
+ [features]
+ arbitrary = ["dep:arbitrary"]
++avxpos = ["supranational", "dep:avxpos_backend"]
+ default = ["supranational"]
+ fake_crypto = []
+ supranational = ["blst"]
+@@ -15,6 +16,7 @@ supranational-force-adx = ["supranational", "blst/force-adx"]
+ [dependencies]
+ alloy-primitives = { workspace = true }
+ arbitrary = { workspace = true, optional = true }
++avxpos_backend = { path = "../avxpos_backend", optional = true }
+ blst = { version = "0.3.3", optional = true }
+ ethereum_hashing = { workspace = true }
+ ethereum_serde_utils = { workspace = true }
+diff --git a/crypto/bls/examples/signature_set_bench.rs b/crypto/bls/examples/signature_set_bench.rs
+new file mode 100644
+index 0000000000000000000000000000000000000000..c1d12e5b13399393459e84e17b40e3139466bde3
+--- /dev/null
++++ b/crypto/bls/examples/signature_set_bench.rs
+@@ -0,0 +1,111 @@
++use bls::{
++    verify_signature_sets, AggregateSignature, FixedBytesExtended, Hash256, PublicKey, SecretKey,
++    SignatureSet,
++};
++use std::borrow::Cow;
++use std::hint::black_box;
++use std::time::{Duration, Instant};
++
++struct OwnedSignatureSet {
++    signature: AggregateSignature,
++    signing_keys: Vec<PublicKey>,
++    message: Hash256,
++}
++
++impl OwnedSignatureSet {
++    fn as_signature_set(&self) -> SignatureSet<'_> {
++        SignatureSet::multiple_pubkeys(
++            &self.signature,
++            self.signing_keys.iter().map(Cow::Borrowed).collect(),
++            self.message,
++        )
++    }
++}
++
++fn secret_from_u64(i: u64) -> SecretKey {
++    let mut secret_bytes = [0; 32];
++    secret_bytes[24..].copy_from_slice(&(i + 1).to_be_bytes());
++    SecretKey::deserialize(&secret_bytes).expect("valid secret key")
++}
++
++fn make_sets(count: usize, signers_per_set: usize) -> Vec<OwnedSignatureSet> {
++    (0..count)
++        .map(|set_index| {
++            let message = Hash256::from_low_u64_be((set_index + 1) as u64);
++            let mut signature = AggregateSignature::infinity();
++            let signing_keys = (0..signers_per_set)
++                .map(|signer_index| {
++                    let secret = secret_from_u64(signer_index as u64);
++                    signature.add_assign(&secret.sign(message));
++                    secret.public_key()
++                })
++                .collect();
++            OwnedSignatureSet {
++                signature,
++                signing_keys,
++                message,
++            }
++        })
++        .collect()
++}
++
++fn verify_once(signature_sets: &[SignatureSet<'_>]) {
++    assert!(black_box(verify_signature_sets(black_box(
++        signature_sets.iter()
++    ))));
++}
++
++fn main() {
++    let signers_per_set = std::env::var("LIGHTHOUSE_BLS_BENCH_SIGNERS")
++        .ok()
++        .and_then(|value| value.parse().ok())
++        .unwrap_or(1);
++    let target_ms: u64 = std::env::var("LIGHTHOUSE_BLS_BENCH_MS")
++        .ok()
++        .and_then(|value| value.parse().ok())
++        .unwrap_or(1500);
++    let sizes = std::env::var("LIGHTHOUSE_BLS_BENCH_SIZES")
++        .unwrap_or_else(|_| "1,2,4,8,16,32,64,128,256,512".into())
++        .split(',')
++        .map(|value| value.parse::<usize>().expect("positive integer batch size"))
++        .collect::<Vec<_>>();
++
++    #[cfg(feature = "avxpos")]
++    let backend = "avxpos";
++    #[cfg(not(feature = "avxpos"))]
++    let backend = "blst";
++
++    println!(
++        "backend,batch_size,signers_per_set,iterations,total_ms,ns_per_batch,ns_per_signature"
++    );
++    for count in sizes {
++        let owned_sets = make_sets(count, signers_per_set);
++        let signature_sets = owned_sets
++            .iter()
++            .map(OwnedSignatureSet::as_signature_set)
++            .collect::<Vec<_>>();
++
++        for _ in 0..2 {
++            verify_once(&signature_sets);
++        }
++
++        let calibration_start = Instant::now();
++        verify_once(&signature_sets);
++        let calibration = calibration_start.elapsed().max(Duration::from_nanos(1));
++        let iterations = (Duration::from_millis(target_ms).as_nanos() / calibration.as_nanos())
++            .clamp(3, 10_000) as usize;
++
++        let start = Instant::now();
++        for _ in 0..iterations {
++            verify_once(&signature_sets);
++        }
++        let elapsed = start.elapsed();
++        let ns_per_batch = elapsed.as_nanos() as f64 / iterations as f64;
++        let ns_per_signature = ns_per_batch / count as f64;
++
++        println!(
++            "{backend},{count},{signers_per_set},{iterations},{:.3},{ns_per_batch:.1},{ns_per_signature:.1}",
++            elapsed.as_secs_f64() * 1_000.0,
++        );
++    }
++}
+diff --git a/crypto/bls/src/impls/blst.rs b/crypto/bls/src/impls/blst.rs
+index c1ed2c7177e1282ff6c81ab5e4b9bd6f3da30360..a99368db53ad226603d706c9d63fc0265dd8ee11 100644
+--- a/crypto/bls/src/impls/blst.rs
++++ b/crypto/bls/src/impls/blst.rs
+@@ -42,6 +42,16 @@ pub fn verify_signature_sets<'a>(
+         return false;
+     }
+ 
++    // AVXPoS decides the batch unless an input is outside its contract (an empty
++    // signature, a set without keys, or a signature that fails decompression or
++    // the subgroup check); those batches are decided by the existing path below.
++    #[cfg(feature = "avxpos")]
++    if avxpos_backend::available() {
++        if let Some(valid) = avxpos_verify_signature_sets(&sets) {
++            return valid;
++        }
++    }
++
+     let rng = &mut rand::rng();
+ 
+     let mut rands: Vec<blst_scalar> = Vec::with_capacity(sets.len());
+@@ -117,6 +127,51 @@ pub fn verify_signature_sets<'a>(
+     err == blst::BLST_ERROR::BLST_SUCCESS
+ }
+ 
++/// Maps every set to one native row: compressed signature, affine aggregate
++/// public key, signing root and a nonzero 64-bit coefficient. The signature
++/// subgroup checks run inside the native ranges, in parallel, instead of
++/// sequentially here. Public keys were validated on deserialization, so a
++/// single-key set passes its affine key unchanged.
++#[cfg(feature = "avxpos")]
++fn avxpos_verify_signature_sets(sets: &[&SignatureSet<'_>]) -> Option<bool> {
++    let rng = &mut rand::rng();
++    let n = sets.len();
++    let mut scalars = Vec::with_capacity(n);
++    let mut messages = Vec::with_capacity(n);
++    let mut signatures = Vec::with_capacity(n);
++    let mut public_keys = Vec::with_capacity(n);
++
++    for set in sets {
++        let mut scalar = 0u64;
++        while scalar == 0 {
++            // Do not use zero
++            scalar = rng.random();
++        }
++        scalars.push(scalar.to_le_bytes());
++
++        let mut message = [0u8; 32];
++        message.copy_from_slice(set.message.as_slice());
++        messages.push(message);
++
++        // An "empty" signature or a set without keys is left to the existing path.
++        let point = set.signature.point()?;
++        signatures.push(point.0.to_signature().compress());
++
++        let public_key: blst::blst_p1_affine = match set.signing_keys.as_slice() {
++            [] => return None,
++            [key] => *<&blst::blst_p1_affine>::from(key.point()),
++            keys => {
++                let points = keys.iter().map(|pk| pk.point()).collect::<Vec<_>>();
++                let agg_pk = blst_core::AggregatePublicKey::aggregate(&points, false).ok()?;
++                *<&blst::blst_p1_affine>::from(&agg_pk.to_public_key())
++            }
++        };
++        public_keys.push(public_key);
++    }
++
++    avxpos_backend::verify_multiple(&signatures, &public_keys, &messages, &scalars, DST)
++}
++
+ impl TPublicKey for blst_core::PublicKey {
+     fn serialize(&self) -> [u8; PUBLIC_KEY_BYTES_LEN] {
+         self.compress()

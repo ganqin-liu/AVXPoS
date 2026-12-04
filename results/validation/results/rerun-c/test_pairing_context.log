@@ -1,0 +1,2 @@
+$WORK/validation-campaign/avxpos4/build/correctness/f8d26840eb0325536fb06c00a97940dbe52e5c63f6b4381452a40cf0a8914c6b/test_pairing_context
+PASS Pairing contexts: 19 adapter/R48/BLST comparisons; empty/pending/committed flags, both signature groups, external GT priority, no-signature and invalid-group branches, successive accumulates, old/new merges and buffered-tail flush

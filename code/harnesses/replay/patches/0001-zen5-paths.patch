@@ -1,0 +1,61 @@
+--- $WORK/replay/orig/Makefile
++++ $WORK/replay/avxpos4/Makefile
+@@ -1,6 +1,6 @@
+ PYTHON ?= python3
+ .DEFAULT_GOAL := all
+-CC := /opt/gcc-13.3/bin/gcc
++CC := /usr/bin/gcc
+ AR ?= ar
+ BUILD ?= build/native
+ CPPFLAGS += -Iinclude
+@@ -8,7 +8,7 @@
+ CFLAGS ?= -O3 -std=c11 -Wall -Wextra -Werror $(NATIVE_FLAGS)
+ SIMD_FLAGS = -mavx512f -mavx512dq -mavx512vl -mavx512ifma
+ TEST_LIBS = -lgmp
+-BLST_ROOT ?= $ARTIFACT
++BLST_ROOT ?= $WORK/replay/avxpos-artifact
+ GEN_SOURCES = $(wildcard src/generated/r*.c) $(wildcard src/generated/point8*.c) $(wildcard src/generated/jacobian8*.c)
+ OBJECTS = $(patsubst src/%.c,$(BUILD)/%.o,$(GEN_SOURCES)) $(BUILD)/api.o $(BUILD)/boundary.o $(BUILD)/point8_api.o $(BUILD)/jacobian8_api.o $(BUILD)/jacobian8_add_api.o $(BUILD)/decompress8.o $(BUILD)/subgroup8.o $(BUILD)/hash8.o $(BUILD)/pmul8.o
+ POINT4_OBJECTS = $(patsubst src/%.c,$(BUILD)/%.o,$(wildcard src/generated/point4*.c)) $(BUILD)/point4_boundary.o $(BUILD)/point4_api.o
+--- $WORK/replay/orig/scripts/build_prysm4.py
++++ $WORK/replay/avxpos4/scripts/build_prysm4.py
+@@ -15,8 +15,8 @@
+ BASE = ROOT / 'build/prysm4'
+ PRYSM = ROOT / 'integration/prysm'
+ GO_NATIVE = ROOT / 'build/go'
+-GCC = '/opt/gcc-13.3/bin/gcc'
+-ARTIFACT = Path('$ARTIFACT')
++GCC = '/usr/bin/gcc'
++ARTIFACT = Path('$WORK/replay/avxpos-artifact')
+ ISA = '-march=x86-64 -mtune=native -mavx2 -mbmi2 -madx -mavx512f -mavx512dq -mavx512bw -mavx512vl -mavx512ifma -fwrapv -fomit-frame-pointer -ffunction-sections -fdata-sections -fPIC'
+ CFLAGS = '-O3 -std=c11 -Wall -Wextra -Werror ' + ISA
+ 
+@@ -26,7 +26,7 @@
+     for key in list(env):
+         if key.startswith(('CGO_', 'GO', 'MAKE')) or key in ('MFLAGS', 'CFLAGS', 'CPPFLAGS', 'CXXFLAGS', 'LDFLAGS', 'LDLIBS', 'LD_PRELOAD', 'LD_LIBRARY_PATH', 'CPATH', 'C_INCLUDE_PATH', 'CPLUS_INCLUDE_PATH', 'LIBRARY_PATH', 'COMPILER_PATH', 'GCC_EXEC_PREFIX'):
+             env.pop(key, None)
+-    env.update(PATH='/usr/local/go/bin:/opt/gcc-13.3/bin:/usr/bin:/bin',
++    env.update(PATH='/usr/local/go/bin:/usr/bin:/bin',
+                GOTOOLCHAIN='local', GOENV='off', GOFLAGS='', GOAMD64='v1',
+                GOOS='linux', GOARCH='amd64', GOEXPERIMENT='cgocheck2' if race else '',
+                CGO_ENABLED='1', CC=GCC, CGO_CFLAGS='-O2 -g -D__BLST_PORTABLE__',
+@@ -101,7 +101,7 @@
+         if directory.exists(): directory.rename(directory.with_name(digest+'.invalid-'+str(time.time_ns())))
+         directory.mkdir(parents=True)
+         params = [key+'='+value for key, value in profile['params'].items()]
+-        run(['make', '-j2', 'BUILD='+str(directory), *params, str(directory/'libavxpos4_vms8.a')], ROOT, environment())
++        run(['make', '-j8', 'BUILD='+str(directory), *params, str(directory/'libavxpos4_vms8.a')], ROOT, environment())
+         current, current_digest = native_profile()
+         if current_digest != digest or current != profile: raise RuntimeError('native sources/configuration changed during build')
+         artifacts = {str(p): sha256(p) for p in sorted(directory.rglob('*.o'))}
+--- $WORK/replay/orig/scripts/validate_avxpos4.py
++++ $WORK/replay/avxpos4/scripts/validate_avxpos4.py
+@@ -51,7 +51,7 @@
+         if dest.exists(): shutil.rmtree(dest)
+         shutil.copytree(src, dest)
+         params = [key+'='+value for key, value in native['profile']['params'].items()]
+-        run(['make', '-j2', 'BUILD='+str(dest), *params,
++        run(['make', '-j8', 'BUILD='+str(dest), *params,
+              *[dest/name for name in TESTS], dest/'libavxpos4.a'], 'build-c.log', environment())
+         for name in TESTS:
+             run([dest/name], name+'.log')

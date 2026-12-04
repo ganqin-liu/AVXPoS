@@ -1,0 +1,26 @@
+goos: linux
+goarch: amd64
+pkg: github.com/OffchainLabs/prysm/v7/crypto/bls/blst
+cpu: Intel(R) Core(TM) i3-1005G1 CPU @ 1.20GHz
+BenchmarkVerifyMultipleSignatures_Attestations
+BenchmarkVerifyMultipleSignatures_Attestations-4   	      25	  23307500 ns/op	    2352 B/op	     151 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=2
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=2-4         	     628	    954058 ns/op	         2.000 inputs/op	     115 B/op	       7 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=3
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=3-4         	     484	   1235257 ns/op	         3.000 inputs/op	     124 B/op	       8 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=4
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=4-4         	     456	   1316836 ns/op	         4.000 inputs/op	     133 B/op	       9 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=6
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=6-4         	     333	   1786354 ns/op	         6.000 inputs/op	     152 B/op	      11 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=8
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=8-4         	     300	   1993968 ns/op	         8.000 inputs/op	     178 B/op	      14 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=16
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=16-4        	     174	   3437747 ns/op	        16.00 inputs/op	     267 B/op	      23 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=32
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=32-4        	      92	   6251716 ns/op	        32.00 inputs/op	     470 B/op	      41 allocs/op
+BenchmarkRealVerifyPath_BackendCompare
+    bls_benchmark_test.go:266: active backend: opt
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=1000
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=1000-4         	       3	 178727226 ns/op	      1000 inputs/op	   78032 B/op	    1150 allocs/op
+PASS

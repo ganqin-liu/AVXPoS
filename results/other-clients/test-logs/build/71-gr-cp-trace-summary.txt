@@ -1,0 +1,73 @@
+## layer A
+== avxpos log: $WORK/clients-bench-r52/port/logs/62-gr-cp-A-run.log
+multi_verify calls: 425
+    425 path=avxpos-native
+    159 native=Some(false)
+    266 native=Some(true)
+    425 agree=true
+    369 subgroup_rejected=false
+     56 subgroup_rejected=true
+    425 unavailable=false
+lines containing agree=false: 0  (agree= tokens merged with interleaved test output, e.g. agree=oktrue: 0)
+batch sizes (n:count): 1:21 2:48 3:64 4:88 5:148 24:28 64:28 
+native ranges per call (ranges:count): 1:221 2:148 3:28 4:28 
+== control log: $WORK/logs/grandine-client-path-control-run.log
+multi_verify calls: 425
+    425 path=blst
+    159 verdict=false
+    266 verdict=true
+MULTISET (n, verdict) avxpos == control: SAME
+## layer B
+== avxpos log: $WORK/clients-bench-r52/port/logs/65-gr-cp-B-run.log
+multi_verify calls: 2881
+   2881 path=avxpos-native
+     24 native=Some(false)
+   2856 native=Some(true)
+   2880 agree=true
+   2881 subgroup_rejected=false
+   2881 unavailable=false
+lines containing agree=false: 0  (agree= tokens merged with interleaved test output, e.g. agree=oktrue: 1)
+batch sizes (n:count): 1:26 2:1057 3:349 4:618 5:24 6:103 7:13 8:8 9:13 10:205 14:13 16:194 22:3 29:5 30:3 34:16 35:29 37:42 40:32 41:3 46:16 57:6 59:11 60:5 81:16 83:16 131:21 132:16 134:16 
+native ranges per call (ranges:count): 1:2051 2:148 3:266 4:415 
+== control log: $WORK/logs/grandine-spec-tf-control-run.log
+multi_verify calls: 2881
+   2881 path=blst
+     24 verdict=false
+   2857 verdict=true
+MULTISET (n, verdict) avxpos vs control: DIFFERENT
+11c11
+<    1032 n=2 true
+---
+>    1035 n=2 true
+## layer B sig cases
+== avxpos log: $WORK/clients-bench-r52/port/logs/66-gr-cp-B-runsig.log
+multi_verify calls: 24
+     24 path=avxpos-native
+     24 native=Some(false)
+     24 agree=true
+     24 subgroup_rejected=false
+     24 unavailable=false
+lines containing agree=false: 0  (agree= tokens merged with interleaved test output, e.g. agree=oktrue: 0)
+batch sizes (n:count): 2:24 
+native ranges per call (ranges:count): 1:24 
+== control log: $WORK/logs/grandine-spec-tf-control-runsig.log
+multi_verify calls: 24
+     24 path=blst
+     24 verdict=false
+MULTISET (n, verdict) avxpos == control: SAME
+## layer C
+== avxpos log: $WORK/clients-bench-r52/port/logs/69-gr-cp-C-run.log
+multi_verify calls: 6651
+   6651 path=avxpos-native
+   6651 native=Some(true)
+   6651 agree=true
+   6651 subgroup_rejected=false
+   6651 unavailable=false
+lines containing agree=false: 0  (agree= tokens merged with interleaved test output, e.g. agree=oktrue: 0)
+batch sizes (n:count): 2:813 3:410 4:2402 6:2964 14:19 16:31 18:12 
+native ranges per call (ranges:count): 1:3625 2:2962 3:12 4:50 
+== control log: $WORK/logs/grandine-spec-fcc-control-run.log
+multi_verify calls: 6651
+   6651 path=blst
+   6651 verdict=true
+MULTISET (n, verdict) avxpos == control: SAME

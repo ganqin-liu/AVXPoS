@@ -1,0 +1,62 @@
+--- a/beacon-chain/sync/batch_verifier.go
++++ b/beacon-chain/sync/batch_verifier.go
+@@ -191,7 +191,7 @@
+ 		errorClass = "aggregation_error"
+ 	}
+ 	if traceEnabled {
+-		queueP50, queueP95, queueMax := queueWaitQuantiles(queueWaits)
++		queueP50, queueP95, queueP99, queueMax, queueSum := queueWaitStats(queueWaits)
+ 		blstrace.Emit(blstrace.Event{
+ 			Kind:              "gossip_batch",
+ 			API:               "verify_multiple_signatures",
+@@ -213,6 +213,8 @@
+ 			QueueWaitP50NS:    queueP50,
+ 			QueueWaitP95NS:    queueP95,
+ 			QueueWaitMaxNS:    queueMax,
++			QueueWaitP99NS:    queueP99,
++			QueueWaitSumNS:    queueSum,
+ 			DescriptionCounts: descriptionCounts,
+ 		})
+ 	}
+@@ -271,6 +273,20 @@
+ 	return nearestRank(waits, 0.50), nearestRank(waits, 0.95), waits[len(waits)-1]
+ }
+ 
++// queueWaitStats extends queueWaitQuantiles with the p99 and the sum (for the
++// mean), so that the per-message wait distribution of a window can be
++// reconstructed from per-batch events without a per-message event.
++func queueWaitStats(waits []int64) (p50, p95, p99, maxWait, sum int64) {
++	if len(waits) == 0 {
++		return 0, 0, 0, 0, 0
++	}
++	for _, w := range waits {
++		sum += w
++	}
++	sort.Slice(waits, func(i, j int) bool { return waits[i] < waits[j] })
++	return nearestRank(waits, 0.50), nearestRank(waits, 0.95), nearestRank(waits, 0.99), waits[len(waits)-1], sum
++}
++
+ func nearestRank(values []int64, quantile float64) int64 {
+ 	if len(values) == 0 {
+ 		return 0
+--- a/crypto/bls/trace/trace.go
++++ b/crypto/bls/trace/trace.go
+@@ -56,6 +56,9 @@
+ 	QueueWaitP50NS    int64          `json:"queue_wait_p50_ns,omitempty"`
+ 	QueueWaitP95NS    int64          `json:"queue_wait_p95_ns,omitempty"`
+ 	QueueWaitMaxNS    int64          `json:"queue_wait_max_ns,omitempty"`
++	QueueWaitP99NS    int64          `json:"queue_wait_p99_ns,omitempty"`
++	QueueWaitSumNS    int64          `json:"queue_wait_sum_ns,omitempty"`
++	QueueWaitNS       int64          `json:"queue_wait_ns,omitempty"`
+ 	FallbackChecks    int            `json:"fallback_checks,omitempty"`
+ 	InvalidItems      int            `json:"invalid_items,omitempty"`
+ 	DescriptionCounts map[string]int `json:"description_counts,omitempty"`
+@@ -273,6 +276,8 @@
+ 	switch strings.ToLower(strings.TrimSpace(value)) {
+ 	case "avx":
+ 		return "avx"
++	case "opt":
++		return "opt"
+ 	default:
+ 		return "blst"
+ 	}

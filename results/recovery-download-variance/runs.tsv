@@ -1,0 +1,6 @@
+snapshot	role	backend	S0	target_slot	start_unix	initial_sync_distance	target_unix	to_target_s	cpu_s_to_target	synced_unix	to_head_s	cpu_s_to_head	status
+1	prep	blst			1794201605	47				1794201781	176.2	148.5	synced
+1	warm	blst	15614813	15614953	1794203654	186	1794203841	187.6	342.0				target
+1	measured	blst	15614813	15614953	1794203845	202	1794205607	1762.9	235.5	1794206353	2508.8	519.7	synced
+1	measured	avx4	15614813	15614953	1794206360	412	1794206510	150.8	132.4	1794207037	677.4	227.5	synced
+2	prep	blst			1794207050	53				1794207141	91.6	126.4	synced

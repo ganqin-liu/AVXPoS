@@ -1,0 +1,7 @@
+# date: 2026-11-16T08:36:33Z
+# rustc: rustc 1.97.1 (8bab26f4f 2026-07-14)
++ cargo build --locked --offline --release -p bls --example signature_set_bench --features avxpos
+   Compiling avxpos_backend v0.1.0 ($WORK/clients-bench-r52/src/lighthouse/crypto/avxpos_backend)
+   Compiling bls v0.2.0 ($WORK/clients-bench-r52/src/lighthouse/crypto/bls)
+    Finished `release` profile [optimized] target(s) in 15.57s
+EXIT_CODE=0

@@ -1,0 +1,17 @@
+# date: 2026-11-16T08:36:21Z
+# rustc: rustc 1.97.1 (8bab26f4f 2026-07-14)
++ cargo test --locked --offline -p avxpos_backend --test opt_differential -- --nocapture
+   Compiling avxpos_backend v0.1.0 ($WORK/clients-bench-r52/src/lighthouse/crypto/avxpos_backend)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.36s
+     Running tests/opt_differential.rs (target/debug/deps/opt_differential-f2b9398e0dcf7892)
+
+running 1 test
+workers=1: 20 valid batches accepted, 228 invalid batches rejected (all agree with blst)
+workers=2: 20 valid batches accepted, 228 invalid batches rejected (all agree with blst)
+workers=4: 20 valid batches accepted, 228 invalid batches rejected (all agree with blst)
+TOTAL valid=60 invalid=684
+test differential_against_blst_sigs_groupcheck_true ... ok
+
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 11.74s
+
+EXIT_CODE=0

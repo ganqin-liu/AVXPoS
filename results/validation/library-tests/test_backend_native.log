@@ -1,0 +1,2 @@
+$LIBRARY/build/correctness/e72b8906e66bb77286a70785be7d270109c0f752483e6f0aa4080763503091c1/test_backend_native
+PASS backend native: 288 reductions, 2304 R52 transports, 416 weighted sums, 56 native decodes, 904 pipelines; full curve/torsion, cancellation, all widths/flags, errors, padding and guards

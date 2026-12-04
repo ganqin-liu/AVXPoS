@@ -1,0 +1,125 @@
+{
+  "state": "measured_and_selected",
+  "platform": "Intel Ice Lake Core i3-1005G1",
+  "compiler": "GCC 13.3.0",
+  "radix": 52,
+  "criterion": "Within each layout choose lowest median dependent kernels; choose one consistent layout per group/coordinates using the mean of complete-ADD and unequal-ADD mixed-chain medians (homogeneous: complete ADD only). G1 chains have 5 DBL, G2 4 DBL. All candidates remain callable; close distributions do not establish a universal optimum.",
+  "evidence": {
+    "results/20261004-point4/candidates/summary.json": "ed9d05151e19174e0d4044ec652cd15e7fa975ef282021e3562b76ab4a962ff9",
+    "results/20261004-point4/chains/summary.json": "e423fba7967e24ecca417bacfaabfbdd1dffd4b0371108f78280afcc1425d27d",
+    "results/20261004-point4/chain-choices.json": "44d9cbfd9ff16ac9d35a3790024e86b7e806b1d594ba09d0fab8d0a8bc39b98b"
+  },
+  "decisions": [
+    {
+      "group": 1,
+      "coordinates": "homogeneous",
+      "layout": 0,
+      "score_cycles": 7872.6396484375,
+      "layout_scores": {
+        "0": 7872.6396484375
+      }
+    },
+    {
+      "group": 1,
+      "coordinates": "jacobian",
+      "layout": 0,
+      "score_cycles": 7867.0,
+      "layout_scores": {
+        "2": 9114.4501953125,
+        "0": 7867.0
+      }
+    },
+    {
+      "group": 2,
+      "coordinates": "homogeneous",
+      "layout": 1,
+      "score_cycles": 18247.388671875,
+      "layout_scores": {
+        "1": 18247.388671875,
+        "0": 25020.9306640625
+      }
+    },
+    {
+      "group": 2,
+      "coordinates": "jacobian",
+      "layout": 1,
+      "score_cycles": 17972.45751953125,
+      "layout_scores": {
+        "1": 17972.45751953125,
+        "0": 24033.0576171875
+      }
+    }
+  ],
+  "selections": [
+    {
+      "group": 1,
+      "coordinates": "homogeneous",
+      "operation": "add",
+      "layout": 0,
+      "kernel": "r52_g1_4_g1vl_comba_rcb7"
+    },
+    {
+      "group": 1,
+      "coordinates": "homogeneous",
+      "operation": "double",
+      "layout": 0,
+      "kernel": "r52_g1_4_g1vl_comba_rcb9"
+    },
+    {
+      "group": 1,
+      "coordinates": "jacobian",
+      "operation": "add",
+      "layout": 0,
+      "kernel": "r52_g1_4_g1vl_comba_unified_sop2"
+    },
+    {
+      "group": 1,
+      "coordinates": "jacobian",
+      "operation": "double",
+      "layout": 0,
+      "kernel": "r52_g1_4_g1vl_comba_double_sop1"
+    },
+    {
+      "group": 1,
+      "coordinates": "jacobian",
+      "operation": "add_unequal",
+      "layout": 0,
+      "kernel": "r52_g1_4_g1vl_comba_add_sop1"
+    },
+    {
+      "group": 2,
+      "coordinates": "homogeneous",
+      "operation": "add",
+      "layout": 1,
+      "kernel": "r52_g2_4_g2packed_os_rcb7"
+    },
+    {
+      "group": 2,
+      "coordinates": "homogeneous",
+      "operation": "double",
+      "layout": 1,
+      "kernel": "r52_g2_4_g2packed_os_rcb9"
+    },
+    {
+      "group": 2,
+      "coordinates": "jacobian",
+      "operation": "add",
+      "layout": 1,
+      "kernel": "r52_g2_4_g2packed_os_unified_sop2"
+    },
+    {
+      "group": 2,
+      "coordinates": "jacobian",
+      "operation": "double",
+      "layout": 1,
+      "kernel": "r52_g2_4_g2packed_os_double_sop1"
+    },
+    {
+      "group": 2,
+      "coordinates": "jacobian",
+      "operation": "add_unequal",
+      "layout": 1,
+      "kernel": "r52_g2_4_g2packed_os_add_sop1"
+    }
+  ]
+}

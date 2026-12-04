@@ -1,0 +1,2 @@
+$WORK/validation-campaign/avxpos4/build/correctness/f8d26840eb0325536fb06c00a97940dbe52e5c63f6b4381452a40cf0a8914c6b/test_subgroup1
+PASS subgroup1: 96 native predicates vs generic [r]/BLST, 192 fixed-|x| with aliases, 48 independent psi, 98 strict affine; order 3/11/13/23, finite X=0, infinity, pure-imaginary Z, lazy 0/p and guards

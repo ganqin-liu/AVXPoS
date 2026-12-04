@@ -1,0 +1,63 @@
+# date: 2026-11-15T08:09:47Z
+# rustc: rustc 1.97.1 (8bab26f4f 2026-07-14)
+# env: AVXPOS_LIB=opt AVXPOS_OPT_LIB=$WORK/clients-bench-r52/port/native/libavxpos4_opt.a AVXPOS4_INCLUDE=$WORK/clients-bench-r52/port/native/include
++ cargo test --locked --offline -p bls --features avxpos
+   Compiling bls v0.2.0 ($WORK/clients-bench-r52/src/lighthouse/crypto/bls)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.27s
+     Running unittests src/lib.rs (target/debug/deps/bls-de5b6901a5289772)
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+     Running tests/tests.rs (target/debug/deps/tests-a72fec09f30045ad)
+
+running 38 tests
+test blst::deserialize_infinity_public_key ... ok
+test blst::empty_aggregate_plus_infinity_should_be_infinity ... ok
+test blst::fast_aggregate_verify_0_pubkeys ... ok
+test blst::fast_aggregate_verify_empty_signature ... ok
+test blst::add_two_infinity_signatures ... ok
+test blst::fast_aggregate_verify_1_pubkey ... ok
+test blst::fast_aggregate_verify_infinity_signature_with_1_regular_public_key ... ok
+test blst::fast_aggregate_verify_with_aggregated_empty_agg_sig ... ok
+test blst::fast_aggregate_verify_with_aggregated_empty_sig ... ok
+test blst::fast_aggregate_verify_with_four_aggregated_infinity_sig ... ok
+test blst::fast_aggregate_verify_with_one_aggregated_infinity_sig ... ok
+test blst::infinity_agg_sig ... ok
+test blst::infinity_sig_serializations_match ... ok
+test blst::fast_aggregate_verify_wrong_signature ... ok
+test blst::invalid_zero_secret_key ... ok
+test blst::infinity_signature_is_invalid_with_standard_pubkey ... ok
+test blst::partial_eq_empty_agg_sig ... ok
+test blst::partial_eq_empty_sig ... ok
+test blst::partial_eq_empty_agg_sig_and_real_agg_sig ... ok
+test blst::partial_eq_empty_sig_and_non_empty_sig ... ok
+test blst::partial_eq_infinity_agg_sig ... ok
+test blst::partial_eq_infinity_agg_sig_and_empty_agg_sig ... ok
+test blst::partial_eq_infinity_agg_sig_and_real_agg_sig ... ok
+test blst::signature_set_1_invalid_set ... ok
+test blst::signature_set_1_valid_set_with_1_signer ... ok
+test blst::signature_set_1_valid_set_with_2_signers ... ok
+test blst::signature_set_2_valid_set_with_1_invalid_set ... ok
+test blst::signature_set_2_valid_set_with_2_signers_each ... ok
+test blst::signature_set_2_valid_set_with_one_signer_each ... ok
+test blst::signature_set_3_sets_with_one_invalid_pubkey_infinity_set ... ok
+test blst::ssz_round_trip_agg_sig_empty ... ok
+test blst::ssz_round_trip_agg_sig_infinity ... ok
+test blst::ssz_round_trip_multiple_types ... ok
+test blst::ssz_round_trip_sig_empty ... ok
+test blst::standard_signature_is_valid_with_standard_pubkey ... ok
+test blst::fast_aggregate_verify_128_pubkeys ... ok
+test blst::signature_set_1_valid_set_with_128_signers ... ok
+test blst::fast_aggregate_verify_infinity_signature_with_128_regular_public_keys ... ok
+
+test result: ok. 38 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.19s
+
+   Doc-tests bls
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+EXIT_CODE=0

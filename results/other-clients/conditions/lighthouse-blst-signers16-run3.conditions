@@ -1,0 +1,104 @@
+# lighthouse-blst-signers16-run3 | backend=blst (blst = client's blst 0.3.16; r52 = earlier optimized library, archive 6189c33c, port-r52 binary; rev = revision library opt-lib/fi@36d61b9, archive 3b24c15a)
+2026-11-13 23:40:53 no foreign benchmark running (waited 0s)
+2026-11-13 23:42:23 idle ok: load=0.32 heavy=0 waited=90s
+2026-11-13 23:42:23 no foreign benchmark running (waited 0s)
+2026-11-13 23:42:23 turbo state: no_turbo=0 (turbo ON), no toggle needed
+--- conditions[before] 2026-11-13 23:42:23 ---
+no_turbo=0 intel_pstate=active
+cpu0 governor=powersave epp=performance cur_khz=3400000
+cpu1 governor=performance epp=performance cur_khz=3400000
+cpu2 governor=powersave epp=performance cur_khz=3394327
+cpu3 governor=powersave epp=performance cur_khz=3333289
+loadavg: 0.32 0.61 0.89 1/575 2458042
+MHz: 3227.708 3399.231 3400.000 3400.000 
+temp_mC: 20000 39050 35050 33050 33050 32050 37050 44050 35000 43000 
+cmd: LIGHTHOUSE_BLS_BENCH_MS=2000 LIGHTHOUSE_BLS_BENCH_SIZES=8,32,128 LIGHTHOUSE_BLS_BENCH_SIGNERS=16 $WORK/clients-bench-r52/bin/signature_set_bench-blst > $WORK/clients-bench-r52/results/lighthouse/blst-signers16-run3.csv
+binary_sha256: 474a360b57bae11863f0a449d684980e7e3a27246b1a398803f2ce00f8045a18
+--- conditions[after] 2026-11-13 23:42:30 ---
+no_turbo=0 intel_pstate=active
+cpu0 governor=powersave epp=performance cur_khz=3399936
+cpu1 governor=performance epp=performance cur_khz=1222940
+cpu2 governor=powersave epp=performance cur_khz=3400150
+cpu3 governor=powersave epp=performance cur_khz=3400000
+loadavg: 0.62 0.67 0.91 1/575 2458145
+MHz: 3400.086 3366.303 3400.061 1842.724 
+temp_mC: 20000 55050 34050 32050 34050 32050 37050 54050 37000 53000 
+rc=0 wall_s=7.6 csv_lines=4
+# lighthouse-blst-signers16-run3 | backend=blst (blst = client's blst 0.3.16; r52 = earlier optimized library, archive 6189c33c, port-r52 binary; rev = revision library opt-lib/fi@36d61b9, archive 3b24c15a)
+2026-11-15 18:41:39 no foreign benchmark running (waited 0s)
+2026-11-15 18:42:09 idle ok: load=0.38 heavy=0 waited=30s
+2026-11-15 18:42:09 no foreign benchmark running (waited 0s)
+2026-11-15 18:42:09 turbo state: no_turbo=0 (turbo ON), no toggle needed
+--- conditions[before] 2026-11-15 18:42:09 ---
+no_turbo=0 intel_pstate=active
+cpu0 governor=powersave epp=performance cur_khz=3363881
+cpu1 governor=performance epp=performance cur_khz=3285118
+cpu2 governor=powersave epp=performance cur_khz=3397238
+cpu3 governor=powersave epp=performance cur_khz=3395029
+loadavg: 0.38 0.58 0.85 1/564 3082412
+MHz: 3366.759 3400.000 3405.414 3307.595 
+temp_mC: 20000 45050 36050 33050 33050 32050 37050 50050 34000 50000 
+cmd: LIGHTHOUSE_BLS_BENCH_MS=2000 LIGHTHOUSE_BLS_BENCH_SIZES=8,32,128 LIGHTHOUSE_BLS_BENCH_SIGNERS=16 $WORK/clients-bench-r52/bin/signature_set_bench-blst > $WORK/clients-bench-r52/results/lighthouse/blst-signers16-run3.csv
+binary_sha256: 474a360b57bae11863f0a449d684980e7e3a27246b1a398803f2ce00f8045a18
+--- conditions[after] 2026-11-15 18:42:17 ---
+no_turbo=0 intel_pstate=active
+cpu0 governor=powersave epp=performance cur_khz=3299602
+cpu1 governor=performance epp=performance cur_khz=3284427
+cpu2 governor=powersave epp=performance cur_khz=3285040
+cpu3 governor=powersave epp=performance cur_khz=3400000
+loadavg: 0.43 0.58 0.85 1/564 3082514
+MHz: 3399.921 3370.319 3399.933 2625.937 
+temp_mC: 20000 62050 36050 33050 33050 32050 37050 60050 36000 60000 
+rc=0 wall_s=7.7 csv_lines=4
+# lighthouse-blst-signers16-run3 | backend=blst (blst = client's blst 0.3.16; r52 = earlier optimized library, archive 6189c33c, port-r52 binary; rev = revision library opt-lib/fi@36d61b9, archive 3b24c15a)
+2026-11-16 05:42:59 no foreign benchmark running (waited 0s)
+2026-11-16 05:43:59 idle ok: load=0.36 heavy=0 waited=60s
+2026-11-16 05:43:59 no foreign benchmark running (waited 0s)
+2026-11-16 05:43:59 turbo state: no_turbo=0 (turbo ON), no toggle needed
+--- conditions[before] 2026-11-16 05:43:59 ---
+no_turbo=0 intel_pstate=active
+cpu0 governor=powersave epp=performance cur_khz=3396945
+cpu1 governor=performance epp=performance cur_khz=3400000
+cpu2 governor=powersave epp=performance cur_khz=3271248
+cpu3 governor=powersave epp=performance cur_khz=3318711
+loadavg: 0.36 0.69 1.41 1/562 3443111
+MHz: 3400.000 3214.824 3400.000 3148.479 
+temp_mC: 20000 42050 36050 34050 35050 32050 38050 47050 35000 45000 
+cmd: LIGHTHOUSE_BLS_BENCH_MS=2000 LIGHTHOUSE_BLS_BENCH_SIZES=8,32,128 LIGHTHOUSE_BLS_BENCH_SIGNERS=16 $WORK/clients-bench-r52/bin/signature_set_bench-blst > $WORK/clients-bench-r52/results/lighthouse/blst-signers16-run3.csv
+binary_sha256: 474a360b57bae11863f0a449d684980e7e3a27246b1a398803f2ce00f8045a18
+--- conditions[after] 2026-11-16 05:44:06 ---
+no_turbo=0 intel_pstate=active
+cpu0 governor=powersave epp=performance cur_khz=3399949
+cpu1 governor=performance epp=performance cur_khz=3306833
+cpu2 governor=powersave epp=performance cur_khz=1323076
+cpu3 governor=powersave epp=performance cur_khz=3399947
+loadavg: 0.46 0.70 1.41 1/559 3443212
+MHz: 3303.789 3400.000 3396.100 3400.000 
+temp_mC: 20000 59050 36050 34050 34050 32050 38050 56050 35000 55000 
+rc=0 wall_s=7.6 csv_lines=4
+# lighthouse-blst-signers16-run3 | backend=blst (blst = client's blst 0.3.16; r52 = earlier optimized library, archive 6189c33c, port-r52 binary; rev = revision library opt-lib/fi@36d61b9, archive 3b24c15a)
+2026-11-16 16:54:46 no foreign benchmark running (waited 0s)
+2026-11-16 16:55:46 idle ok: load=0.46 heavy=0 waited=60s
+2026-11-16 16:55:46 no foreign benchmark running (waited 0s)
+2026-11-16 16:55:46 turbo state: no_turbo=0 (turbo ON), no toggle needed
+--- conditions[before] 2026-11-16 16:55:46 ---
+no_turbo=0 intel_pstate=active
+cpu0 governor=powersave epp=performance cur_khz=3348226
+cpu1 governor=performance epp=performance cur_khz=3399938
+cpu2 governor=powersave epp=performance cur_khz=3334794
+cpu3 governor=powersave epp=performance cur_khz=2918648
+loadavg: 0.46 0.67 0.68 1/564 3556966
+MHz: 3400.000 3400.087 3243.845 3400.000 
+temp_mC: 20000 44050 38050 34050 34050 32050 38050 51050 34000 51000 
+cmd: LIGHTHOUSE_BLS_BENCH_MS=2000 LIGHTHOUSE_BLS_BENCH_SIZES=8,32,128 LIGHTHOUSE_BLS_BENCH_SIGNERS=16 $WORK/clients-bench-r52/bin/signature_set_bench-blst > $WORK/clients-bench-r52/results/lighthouse/blst-signers16-run3.csv
+binary_sha256: 474a360b57bae11863f0a449d684980e7e3a27246b1a398803f2ce00f8045a18
+--- conditions[after] 2026-11-16 16:55:54 ---
+no_turbo=0 intel_pstate=active
+cpu0 governor=powersave epp=performance cur_khz=3400000
+cpu1 governor=performance epp=performance cur_khz=3289033
+cpu2 governor=powersave epp=performance cur_khz=2281143
+cpu3 governor=powersave epp=performance cur_khz=3400000
+loadavg: 0.77 0.73 0.70 1/562 3557067
+MHz: 3364.183 3399.945 2434.659 3254.438 
+temp_mC: 20000 63050 37050 34050 35050 32050 38050 62050 35000 60000 
+rc=0 wall_s=7.6 csv_lines=4

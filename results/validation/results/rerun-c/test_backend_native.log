@@ -1,0 +1,2 @@
+$WORK/validation-campaign/avxpos4/build/correctness/f8d26840eb0325536fb06c00a97940dbe52e5c63f6b4381452a40cf0a8914c6b/test_backend_native
+PASS backend native: 288 reductions, 2304 R52 transports, 416 weighted sums, 56 native decodes, 904 pipelines; full curve/torsion, cancellation, all widths/flags, errors, padding and guards

@@ -1,0 +1,6 @@
+label=recovery-snap-20261109T052004Z
+kernel=Linux 6.8.0-138-generic x86_64
+beacon_sha256=45f9214cad1a5da2d4b7d32701c4e097e561aafdc9411531d43b8f2e04c285f6
+K=140 downtime=1800 snapshots=3
+governor=powersave
+no_turbo=0

@@ -1,0 +1,3 @@
+f7b32b8ec68c972c8e3fe65d7649cb8a92dc633fdaac2908ca0bef50935162ab  $WORK/clients-bench-r52/port/bin/beacon_chain_tests-avxpos-rev
+f349507d4267eac4c9ff286dbd4a7448bbaa8f6b91b0910e3c4c03361ab68a8f  $WORK/clients-bench-r52/port/bin/multi_verify_bench-blst-rebuild
+474a360b57bae11863f0a449d684980e7e3a27246b1a398803f2ce00f8045a18  $WORK/clients-bench-r52/port/bin/signature_set_bench-blst-rebuild

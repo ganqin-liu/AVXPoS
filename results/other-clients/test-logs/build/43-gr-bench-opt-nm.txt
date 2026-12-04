@@ -1,0 +1,7 @@
+0000000000064130 T avxpos4_vms8_accumulate
+0000000000067b80 T avxpos4_vms8_commit
+0000000000067b60 T avxpos4_vms8_finalverify
+0000000000054780 T avxpos_grandine_accumulate_range
+0000000000054930 T avxpos_grandine_finalverify
+0000000000054960 T avxpos_grandine_free_context
+0000000000054920 T avxpos_grandine_merge_contexts

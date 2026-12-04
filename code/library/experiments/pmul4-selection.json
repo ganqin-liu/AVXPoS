@@ -1,0 +1,84 @@
+{
+  "state": "selected_on_recorded_host",
+  "host": "Ice Lake i3-1005G1, CPU 1, performance governor, no_turbo=1",
+  "compiler": "GCC 13.3.0",
+  "evidence": "results/20261004-frontend4/frontend4-operators.csv",
+  "evidence_sha256": "86caef52bcb808393478150046f2e3366d442cc8016a4e95548b0916b24a68f2",
+  "scalar_bits_measured": 64,
+  "window_candidates": [
+    4,
+    5
+  ],
+  "scan_candidates": [
+    0,
+    1
+  ],
+  "g1": {
+    "window64": 4,
+    "other_windows": 5,
+    "scan": 0,
+    "rationale": "Window4 has the strongest native result; window5 boundary advantage is only 4/7 and 0.4%. Row scan improves native 7/7; boundary scan effect is small and mixed."
+  },
+  "g2": {
+    "window64": 4,
+    "other_windows": 5,
+    "scan": 0,
+    "rationale": "Retain 64-bit window4/row scan: close mixed native rankings, window4 remains strongest at R384 boundary. No claim of universally optimal schedule."
+  },
+  "weighted_sum4": {
+    "enabled": true,
+    "rationale": "Complete R52 reduction + one-point export beats R384 materialization + complete BLST sum in all seven rounds for all four window/scan pairs."
+  },
+  "comparisons": [
+    {
+      "reference": "pmul_g1_native_w4_s1",
+      "candidate": "pmul_g1_native_w4_s0",
+      "median_paired_speedup": 1.0129070074159514,
+      "candidate_faster_rounds": 7,
+      "paired_speedups": [
+        1.015323973675483,
+        1.0136368242438643,
+        1.012183602489048,
+        1.0129070074159514,
+        1.0016752467161607,
+        1.0125639917505216,
+        1.0426570541440445
+      ]
+    },
+    {
+      "reference": "pmul_g1_boundary_w4_s1",
+      "candidate": "pmul_g1_boundary_w4_s0",
+      "median_paired_speedup": 1.0046756827261958,
+      "candidate_faster_rounds": 4,
+      "paired_speedups": [
+        1.0132907376801286,
+        1.022631144557077,
+        0.9891534643023394,
+        1.0407104526202542,
+        0.9966601729566661,
+        0.9958715472642143,
+        1.0046756827261958
+      ]
+    },
+    {
+      "reference": "sum_materialized_w4_s0",
+      "candidate": "sum_fused_w4_s0",
+      "median_paired_speedup": 1.0238119324187354,
+      "candidate_faster_rounds": 7,
+      "paired_speedups": [
+        1.0232208950355153,
+        1.0238119324187354,
+        1.0443923341830805,
+        1.0177432552188026,
+        1.0207497650736264,
+        1.027758062214102,
+        1.0382042859686076
+      ]
+    }
+  ],
+  "limitations": [
+    "No performance claim for bit lengths other than 64",
+    "Boundary scan ranking is not stable enough to claim a separate G1 boundary gain",
+    "These operator results do not substitute for full VMS measurements"
+  ]
+}

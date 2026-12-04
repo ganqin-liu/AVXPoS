@@ -1,0 +1,16 @@
+coreverify aligned msg_len=32 dst_len=43 iter=10000
+blst_core_verify_pk_in_g1 cycles = 4130647
+opt_single_verify_pk_in_g1 cycles = 1886991
+opt speedup = 2.189
+
+aggregate aligned n=1..8 iter=500
+n, blst_chk_n_mul_n_aggr_uncompress_commit, opt_vms8_accumulate_commit, verdicts_agree
+1, 2526460 (2526460/item), 1262404 (1262404/item), 1
+2, 4731400 (2365700/item), 1799343 (899672/item), 1
+3, 6922054 (2307351/item), 2685238 (895079/item), 1
+4, 9160800 (2290200/item), 2933918 (733480/item), 1
+5, 11329678 (2265936/item), 4165385 (833077/item), 1
+6, 13512114 (2252019/item), 4451507 (741918/item), 1
+7, 15706294 (2243756/item), 5101501 (728786/item), 1
+8, 17890441 (2236305/item), 5133521 (641690/item), 1
+sink = 0

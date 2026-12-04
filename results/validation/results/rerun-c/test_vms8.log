@@ -1,0 +1,2 @@
+$WORK/validation-campaign/avxpos4/build/correctness/f8d26840eb0325536fb06c00a97940dbe52e5c63f6b4381452a40cf0a8914c6b/test_vms8
+PASS VMS8 integration: 117 old/new fused-route comparisons; 65 scalar BLST hash signatures; n=1..17/24/32/63/64/65, actual decoder/subgroup/hash/pmul plus R52 Miller (chunks <=64, signature n=1) and finalverify routing, scalar edge patterns, independent check flags, malformed/non-subgroup/infinity/wrong-signature cases; 144 AggregateVerify range/BLST comparisons (8n/8/4/2/1 dispatch, wrong message, swapped keys, no signature)

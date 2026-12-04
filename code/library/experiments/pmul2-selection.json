@@ -1,0 +1,332 @@
+{
+  "state": "selected_on_recorded_host",
+  "host": "Ice Lake i3-1005G1, CPU1, performance governor, no_turbo=1",
+  "compiler": "GCC 13.3.0",
+  "evidence": "results/20261004-frontend2/frontend2-operators.csv",
+  "evidence_sha256": "2c3b4c06bbc4770c37a8029047d4d141a31a70ce826edfde82b71e6771608b20",
+  "scalar_bits_measured": 64,
+  "window_candidates": [
+    4,
+    5
+  ],
+  "scan_candidates": [
+    0,
+    1
+  ],
+  "g1": {
+    "window64": 4,
+    "other_windows": 5,
+    "native_scan": 1,
+    "scan": 0,
+    "other_bits_scan": 0,
+    "rationale": "64-bit native selects register scan (1.3683% lower vs row, 7/7). R384 boundary selects row (register costs3.4497%, 7/7); window5 row boundary advantage is only0.1534%,5/7. Different native/boundary trajectories and aliasing do not isolate conversion cost."
+  },
+  "g2": {
+    "window64": 4,
+    "other_windows": 5,
+    "native_scan": 0,
+    "scan": 0,
+    "other_bits_scan": 0,
+    "rationale": "Window4 row wins all tested R384 boundary alternatives7/7. Native window5 row is1.4643% slower7/7; the two register-scan alternatives show only0.2605%/0.2984% improvements with4/7 and6/7 wins. Retain window4 row; no unique-optimum claim."
+  },
+  "weighted_sum2": {
+    "enabled": true,
+    "rationale": "At chosen window4/row, complete R52 reduction plus one-point export saves1.8995% vs materializing two R384 products plus complete BLST ADD,7/7."
+  },
+  "comparisons": [
+    {
+      "reference": "pmul_g1_native_w4_s0",
+      "candidate": "pmul_g1_native_w4_s1",
+      "reference_cycles": 102965.150390625,
+      "candidate_cycles": 99396.3671875,
+      "speedup": 1.0138728169359346,
+      "cycles_saved_percent": 1.3682995247727536,
+      "candidate_faster_rounds": 7,
+      "paired_speedups": [
+        1.0126111808810951,
+        1.043304446724702,
+        1.0054972601912007,
+        1.0125908546453852,
+        1.0427771502037975,
+        1.0138728169359346,
+        1.015189160149388
+      ]
+    },
+    {
+      "reference": "pmul_g1_native_w4_s0",
+      "candidate": "pmul_g1_native_w5_s0",
+      "reference_cycles": 102965.150390625,
+      "candidate_cycles": 105567.68359375,
+      "speedup": 0.9783173014217509,
+      "cycles_saved_percent": -2.216325781700723,
+      "candidate_faster_rounds": 0,
+      "paired_speedups": [
+        0.9585183470703469,
+        0.9783173014217509,
+        0.9690793237997924,
+        0.9513248506142057,
+        0.9983144422267305,
+        0.982392203884946,
+        0.9793983576208481
+      ]
+    },
+    {
+      "reference": "pmul_g1_native_w4_s0",
+      "candidate": "pmul_g1_native_w5_s1",
+      "reference_cycles": 102965.150390625,
+      "candidate_cycles": 100932.767578125,
+      "speedup": 1.0029869724246419,
+      "cycles_saved_percent": 0.2978076990791889,
+      "candidate_faster_rounds": 5,
+      "paired_speedups": [
+        1.0018565075803947,
+        1.0102375737467946,
+        1.020657053329966,
+        0.9809571507912005,
+        1.015383422789813,
+        1.0029869724246419,
+        0.994746067525573
+      ]
+    },
+    {
+      "reference": "pmul_g1_boundary_w4_s0",
+      "candidate": "pmul_g1_boundary_w4_s1",
+      "reference_cycles": 98954.3603515625,
+      "candidate_cycles": 102118.7119140625,
+      "speedup": 0.9666535865348632,
+      "cycles_saved_percent": -3.44967565730272,
+      "candidate_faster_rounds": 0,
+      "paired_speedups": [
+        0.9653927650027977,
+        0.9585222522825924,
+        0.9537971345664079,
+        0.9833152211473853,
+        0.9669117682842356,
+        0.967362565911038,
+        0.9666535865348632
+      ]
+    },
+    {
+      "reference": "pmul_g1_boundary_w4_s0",
+      "candidate": "pmul_g1_boundary_w5_s0",
+      "reference_cycles": 98954.3603515625,
+      "candidate_cycles": 99133.8232421875,
+      "speedup": 1.001536174457112,
+      "cycles_saved_percent": 0.15338182447026671,
+      "candidate_faster_rounds": 5,
+      "paired_speedups": [
+        1.0016826872984042,
+        0.9885703302965503,
+        1.0019807998056605,
+        1.0000535113340887,
+        0.9969279775556267,
+        1.001536174457112,
+        1.003751966762476
+      ]
+    },
+    {
+      "reference": "pmul_g1_boundary_w4_s0",
+      "candidate": "pmul_g1_boundary_w5_s1",
+      "reference_cycles": 98954.3603515625,
+      "candidate_cycles": 101510.7509765625,
+      "speedup": 0.9601159585581903,
+      "cycles_saved_percent": -4.154085877470859,
+      "candidate_faster_rounds": 0,
+      "paired_speedups": [
+        0.9590595341514793,
+        0.9457150125175459,
+        0.9785188912939284,
+        0.9617276060901297,
+        0.9462717160918469,
+        0.9601159585581903,
+        0.9618113353811628
+      ]
+    },
+    {
+      "reference": "pmul_g2_native_w4_s0",
+      "candidate": "pmul_g2_native_w4_s1",
+      "reference_cycles": 209961.4833984375,
+      "candidate_cycles": 210086.78515625,
+      "speedup": 1.0026116338532434,
+      "cycles_saved_percent": 0.26048309884519893,
+      "candidate_faster_rounds": 4,
+      "paired_speedups": [
+        0.9975238795009138,
+        0.9969822863874752,
+        1.0029699302177055,
+        0.9979874566324045,
+        1.0026116338532434,
+        1.0046938990000112,
+        1.0041340388534394
+      ]
+    },
+    {
+      "reference": "pmul_g2_native_w4_s0",
+      "candidate": "pmul_g2_native_w5_s0",
+      "reference_cycles": 209961.4833984375,
+      "candidate_cycles": 213036.0361328125,
+      "speedup": 0.9855679217930142,
+      "cycles_saved_percent": -1.464341308991668,
+      "candidate_faster_rounds": 0,
+      "paired_speedups": [
+        0.9903426765212346,
+        0.9909390609580048,
+        0.9830477580668275,
+        0.9653632219038087,
+        0.9840658551351336,
+        0.9855679217930142,
+        0.985927113550765
+      ]
+    },
+    {
+      "reference": "pmul_g2_native_w4_s0",
+      "candidate": "pmul_g2_native_w5_s1",
+      "reference_cycles": 209961.4833984375,
+      "candidate_cycles": 209550.26171875,
+      "speedup": 1.0029924598768372,
+      "cycles_saved_percent": 0.2983531777701165,
+      "candidate_faster_rounds": 6,
+      "paired_speedups": [
+        1.004072353149888,
+        1.0033512199778591,
+        0.9997377164795421,
+        1.0017576914833326,
+        1.0018305625494799,
+        1.0029924598768372,
+        1.0038657493214527
+      ]
+    },
+    {
+      "reference": "pmul_g2_boundary_w4_s0",
+      "candidate": "pmul_g2_boundary_w4_s1",
+      "reference_cycles": 208150.970703125,
+      "candidate_cycles": 209841.1513671875,
+      "speedup": 0.9922923151224256,
+      "cycles_saved_percent": -0.776755474179347,
+      "candidate_faster_rounds": 0,
+      "paired_speedups": [
+        0.992592256294974,
+        0.9922923151224256,
+        0.9919454279913621,
+        0.9853083050294382,
+        0.9897276149326916,
+        0.993097576919118,
+        0.993180078494789
+      ]
+    },
+    {
+      "reference": "pmul_g2_boundary_w4_s0",
+      "candidate": "pmul_g2_boundary_w5_s0",
+      "reference_cycles": 208150.970703125,
+      "candidate_cycles": 209854.9794921875,
+      "speedup": 0.9946397371070336,
+      "cycles_saved_percent": -0.5389150154564648,
+      "candidate_faster_rounds": 0,
+      "paired_speedups": [
+        0.9902407865841171,
+        0.9961513486607619,
+        0.9946397371070336,
+        0.9954885729229778,
+        0.9961941968481346,
+        0.9897097145096698,
+        0.9927283890601697
+      ]
+    },
+    {
+      "reference": "pmul_g2_boundary_w4_s0",
+      "candidate": "pmul_g2_boundary_w5_s1",
+      "reference_cycles": 208150.970703125,
+      "candidate_cycles": 210186.8125,
+      "speedup": 0.990969203660791,
+      "cycles_saved_percent": -0.9113094842753799,
+      "candidate_faster_rounds": 0,
+      "paired_speedups": [
+        0.9806004051010663,
+        0.990969203660791,
+        0.9913178931116017,
+        0.9362194207021296,
+        0.9844649865567114,
+        0.9918094495965766,
+        0.9919564320010416
+      ]
+    },
+    {
+      "reference": "sum_materialized_w4_s0",
+      "candidate": "sum_fused_w4_s0",
+      "reference_cycles": 217586.2978515625,
+      "candidate_cycles": 211711.396484375,
+      "speedup": 1.019362893820951,
+      "cycles_saved_percent": 1.89950938358876,
+      "candidate_faster_rounds": 7,
+      "paired_speedups": [
+        1.0162129332236278,
+        1.0172229751721256,
+        1.019362893820951,
+        1.0239890867926305,
+        1.0282777956112048,
+        1.028534236608703,
+        1.0168036971025793
+      ]
+    },
+    {
+      "reference": "sum_materialized_w4_s1",
+      "candidate": "sum_fused_w4_s1",
+      "reference_cycles": 219153.6611328125,
+      "candidate_cycles": 213764.1455078125,
+      "speedup": 1.0182340843336377,
+      "cycles_saved_percent": 1.7907556439313854,
+      "candidate_faster_rounds": 7,
+      "paired_speedups": [
+        1.0164524189945796,
+        1.0311014825247882,
+        1.0182340843336377,
+        1.014535664836278,
+        1.020596903524916,
+        1.0275389714531444,
+        1.0163329559857057
+      ]
+    },
+    {
+      "reference": "sum_materialized_w5_s0",
+      "candidate": "sum_fused_w5_s0",
+      "reference_cycles": 216319.25,
+      "candidate_cycles": 212650.373046875,
+      "speedup": 1.0166018778017112,
+      "cycles_saved_percent": 1.6330756576616756,
+      "candidate_faster_rounds": 7,
+      "paired_speedups": [
+        1.0166018778017112,
+        1.0174008822824074,
+        1.0134666067402862,
+        1.0215285029348304,
+        1.015448440410474,
+        1.0273072285460818,
+        1.0126519590902396
+      ]
+    },
+    {
+      "reference": "sum_materialized_w5_s1",
+      "candidate": "sum_fused_w5_s1",
+      "reference_cycles": 217675.08203125,
+      "candidate_cycles": 215739.361328125,
+      "speedup": 1.007586126732999,
+      "cycles_saved_percent": 0.7529010703627215,
+      "candidate_faster_rounds": 6,
+      "paired_speedups": [
+        1.005494463611161,
+        1.035025819988692,
+        1.0154533684252185,
+        1.0143059898701305,
+        1.0021605371333406,
+        1.007586126732999,
+        0.9995360689229754
+      ]
+    }
+  ],
+  "limits": [
+    "Only64-bit performance measured; windows3/6 and other bit lengths correctness-checked only.",
+    "Native G1 inputs have nontrivial projective scales; boundary inputs are affine and native core is called in place. Separate phase results are not a pure conversion-cost experiment.",
+    "Window/scan near ties are retained as controls. No claim of globally optimal schedule.",
+    "No full-VMS conclusion from operator ratios alone."
+  ]
+}

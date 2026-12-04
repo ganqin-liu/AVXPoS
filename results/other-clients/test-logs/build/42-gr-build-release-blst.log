@@ -1,0 +1,7 @@
+# date: 2026-11-15T08:15:26Z
+# rustc: rustc 1.95.0 (59807616e 2026-04-14)
+# env: AVXPOS_LIB=opt AVXPOS_OPT_LIB=$WORK/clients-bench-r52/port/native/libavxpos4_opt.a AVXPOS4_INCLUDE=$WORK/clients-bench-r52/port/native/include
++ cargo build --config http.ssl-version.max="tlsv1.2" --config http.ssl-version.min="tlsv1.2" --offline --release -p bls-blst --example multi_verify_bench
+   Compiling bls-blst v0.0.0 ($WORK/clients-bench-r52/src/grandine/bls/bls-blst)
+    Finished `release` profile [optimized + debuginfo] target(s) in 1.22s
+EXIT_CODE=0

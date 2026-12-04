@@ -1,0 +1,42 @@
+# date: 2026-11-16T09:09:31Z
+# env: AVXPOS_LIB=opt AVXPOS_OPT_LIB=$WORK/clients-bench-r52/port/native/libavxpos4_opt.a
++ bash $WORK/clients-bench-r52/client-path/scripts/run_spec_tests.sh avxpos fork_choice_control build
++ [avxpos/fork_choice_control/build] start 2026-11-16 17:09:31 rustc=rustc 1.95.0 (59807616e 2026-04-14) features=bls/avxpos
++ command: cargo test --config http.ssl-version.max="tlsv1.2" --config http.ssl-version.min="tlsv1.2" --offline -p fork_choice_control -p bls -p kzg_utils --features bls/avxpos,kzg_utils/blst --lib
+   Compiling avxpos_backend v0.1.0 ($WORK/clients-bench-r52/src/grandine/bls/avxpos_backend)
+   Compiling bls-blst v0.0.0 ($WORK/clients-bench-r52/src/grandine/bls/bls-blst)
+   Compiling bls v0.0.0 ($WORK/clients-bench-r52/src/grandine/bls)
+   Compiling types v0.0.0 ($WORK/clients-bench-r52/src/grandine/types)
+   Compiling prometheus_metrics v0.1.0 ($WORK/clients-bench-r52/src/grandine/prometheus_metrics)
+   Compiling shuffling v0.0.0 ($WORK/clients-bench-r52/src/grandine/shuffling)
+   Compiling execution_engine v0.0.0 ($WORK/clients-bench-r52/src/grandine/execution_engine)
+   Compiling deposit_tree v0.0.0 ($WORK/clients-bench-r52/src/grandine/deposit_tree)
+   Compiling pubkey_cache v0.0.0 ($WORK/clients-bench-r52/src/grandine/pubkey_cache)
+   Compiling dedicated_executor v0.1.0 ($WORK/clients-bench-r52/src/grandine/dedicated_executor)
+   Compiling helper_functions v0.0.0 ($WORK/clients-bench-r52/src/grandine/helper_functions)
+   Compiling kzg_utils v0.1.0 ($WORK/clients-bench-r52/src/grandine/kzg_utils)
+   Compiling state_cache v0.1.0 ($WORK/clients-bench-r52/src/grandine/state_cache)
+   Compiling http_api_utils v0.0.0 ($WORK/clients-bench-r52/src/grandine/http_api_utils)
+   Compiling transition_functions v0.0.0 ($WORK/clients-bench-r52/src/grandine/transition_functions)
+   Compiling eip_7594 v0.0.0 ($WORK/clients-bench-r52/src/grandine/eip_7594)
+   Compiling eth2_libp2p v0.2.0 ($WORK/clients-bench-r52/src/grandine/eth2_libp2p)
+   Compiling clock v0.0.0 ($WORK/clients-bench-r52/src/grandine/clock)
+   Compiling eth2_cache_utils v0.0.0 ($WORK/clients-bench-r52/src/grandine/eth2_cache_utils)
+   Compiling genesis v0.0.0 ($WORK/clients-bench-r52/src/grandine/genesis)
+   Compiling interop v0.0.0 ($WORK/clients-bench-r52/src/grandine/interop)
+   Compiling factory v0.0.0 ($WORK/clients-bench-r52/src/grandine/factory)
+   Compiling fork_choice_store v0.0.0 ($WORK/clients-bench-r52/src/grandine/fork_choice_store)
+   Compiling fork_choice_control v0.0.0 ($WORK/clients-bench-r52/src/grandine/fork_choice_control)
+warning: extern crate `eth2_cache_utils` is unused in crate `fork_choice_control`
+  |
+  = help: remove the dependency or add `use eth2_cache_utils as _;` to the crate root
+  = note: requested on the command line with `-W unused-crate-dependencies`
+
+warning: `fork_choice_control` (lib test) generated 1 warning
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 47.10s
+  Executable unittests src/lib.rs (target/debug/deps/bls-2831d24ea6ca429d)
+  Executable unittests src/lib.rs (target/debug/deps/fork_choice_control-d11bcade8990fcfb)
+  Executable unittests src/lib.rs (target/debug/deps/kzg_utils-fa206ee49ee76896)
+EXIT_CODE=0
++ [avxpos/fork_choice_control/build] end 2026-11-16 17:10:18 elapsed_s=47
+SCRIPT_RC=0

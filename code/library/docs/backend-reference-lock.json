@@ -1,0 +1,24 @@
+{
+  "pinned_blst": {
+    "$ARTIFACT/src_blst/fields.h": "2151a9b8bf00d5deb6444bbbfc836f9e6bab24a1e147131a028d155dbfa5a809",
+    "$ARTIFACT/src_blst/vect.h": "55e35561f0a6159463eb8a7ced80ad769a31f08666a4868c5bc8f808f0be3124",
+    "$ARTIFACT/src_blst/bytes.h": "ab19306003f4033ed522238580836bc662334df2a9ed56e2f8bfa822e79e1ae9",
+    "$ARTIFACT/src_blst/ec_ops.h": "29778588fa64938984e3c9ec5e824de17fa1ddf502991586c6ecabfa7032974c",
+    "$ARTIFACT/src_blst/consts.h": "e983c6c80045adc46379ff1fd088dbf85e20c4946eb98191835eed91f7598727"
+  },
+  "host_blst": {
+    "$GOPATH/pkg/mod/github.com/supranational/blst@v0.3.16/bindings/go/blst.go": "bebe9f11c04268b36b9ece71eaf3b7fa843aa563efe0ec32f4f86e42215635e2",
+    "$GOPATH/pkg/mod/github.com/supranational/blst@v0.3.16/src/vect.h": "55e35561f0a6159463eb8a7ced80ad769a31f08666a4868c5bc8f808f0be3124",
+    "$GOPATH/pkg/mod/github.com/supranational/blst@v0.3.16/src/cpuid.c": "60f18f97c54eaef84f47e94478e184ae6f9df23b0908f00de1f98527232d4a42",
+    "$GOPATH/pkg/mod/github.com/supranational/blst@v0.3.16/build/assembly.S": "ef84dc6ef8670a1deb3f4a2a16c529b1091dd416b6a7463c9a9e8eb1c7ff6552",
+    "$GOPATH/pkg/mod/github.com/supranational/blst@v0.3.16/LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+  },
+  "license": {
+    "path": "third_party/blst/LICENSE",
+    "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+    "source": "$GOPATH/pkg/mod/github.com/supranational/blst@v0.3.16/LICENSE",
+    "note": "Pinned private headers carry Apache-2.0 SPDX notices; original artifact lacks a root LICENSE. Preserve the Apache-2.0 text from standard host BLST."
+  },
+  "go_mod_sha256": "c0f9b3e4a5780450f937a4142d17bae5efe2ce2dff3b308fa0932d931a301d62",
+  "go_sum_sha256": "d354e05a97f27b7306737e5fd69a71d537a7940a1d5b9728f113c07370f038c7"
+}

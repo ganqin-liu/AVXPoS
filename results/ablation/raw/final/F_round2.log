@@ -1,0 +1,70 @@
+goos: linux
+goarch: amd64
+pkg: github.com/OffchainLabs/prysm/v7/crypto/bls/blst
+cpu: Intel(R) Core(TM) i3-1005G1 CPU @ 1.20GHz
+BenchmarkBackendFinal
+BenchmarkBackendFinal/workers=4
+BenchmarkBackendFinal/workers=4/VMS/n=3
+BenchmarkBackendFinal/workers=4/VMS/n=3/avx
+BenchmarkBackendFinal/workers=4/VMS/n=3/avx-4         	     772	   1553626 ns/op	    1034 B/op	      26 allocs/op
+BenchmarkBackendFinal/workers=4/VMS/n=3/opt
+BenchmarkBackendFinal/workers=4/VMS/n=3/opt-4         	    1041	   1149073 ns/op	     992 B/op	      26 allocs/op
+BenchmarkBackendFinal/workers=4/VMS/n=3/blst
+BenchmarkBackendFinal/workers=4/VMS/n=3/blst-4        	     576	   2087061 ns/op	   13490 B/op	      49 allocs/op
+BenchmarkBackendFinal/workers=4/VMS/n=8
+BenchmarkBackendFinal/workers=4/VMS/n=8/opt
+BenchmarkBackendFinal/workers=4/VMS/n=8/opt-4         	     798	   1506759 ns/op	    1298 B/op	      36 allocs/op
+BenchmarkBackendFinal/workers=4/VMS/n=8/blst
+BenchmarkBackendFinal/workers=4/VMS/n=8/blst-4        	     338	   3543795 ns/op	   14976 B/op	      77 allocs/op
+BenchmarkBackendFinal/workers=4/VMS/n=8/avx
+BenchmarkBackendFinal/workers=4/VMS/n=8/avx-4         	     654	   1836184 ns/op	    1298 B/op	      36 allocs/op
+BenchmarkBackendFinal/workers=4/VMS/n=1
+BenchmarkBackendFinal/workers=4/VMS/n=1/avx
+BenchmarkBackendFinal/workers=4/VMS/n=1/avx-4         	    1138	   1050314 ns/op	     104 B/op	       6 allocs/op
+BenchmarkBackendFinal/workers=4/VMS/n=1/opt
+BenchmarkBackendFinal/workers=4/VMS/n=1/opt-4         	    1536	    777660 ns/op	     104 B/op	       6 allocs/op
+BenchmarkBackendFinal/workers=4/VMS/n=1/blst
+BenchmarkBackendFinal/workers=4/VMS/n=1/blst-4        	     812	   1473437 ns/op	    4784 B/op	      26 allocs/op
+BenchmarkBackendFinal/workers=4/VMS/n=6
+BenchmarkBackendFinal/workers=4/VMS/n=6/opt
+BenchmarkBackendFinal/workers=4/VMS/n=6/opt-4         	     795	   1503832 ns/op	    1016 B/op	      29 allocs/op
+BenchmarkBackendFinal/workers=4/VMS/n=6/blst
+BenchmarkBackendFinal/workers=4/VMS/n=6/blst-4        	     372	   3214479 ns/op	   14390 B/op	      66 allocs/op
+BenchmarkBackendFinal/workers=4/VMS/n=6/avx
+BenchmarkBackendFinal/workers=4/VMS/n=6/avx-4         	     678	   1769254 ns/op	    1016 B/op	      29 allocs/op
+BenchmarkBackendFinal/workers=4/VMS/n=32
+BenchmarkBackendFinal/workers=4/VMS/n=32/blst
+BenchmarkBackendFinal/workers=4/VMS/n=32/blst-4       	     100	  11549529 ns/op	   22320 B/op	     211 allocs/op
+BenchmarkBackendFinal/workers=4/VMS/n=32/avx
+BenchmarkBackendFinal/workers=4/VMS/n=32/avx-4        	     292	   4080144 ns/op	    1513 B/op	      63 allocs/op
+BenchmarkBackendFinal/workers=4/VMS/n=32/opt
+BenchmarkBackendFinal/workers=4/VMS/n=32/opt-4        	     344	   3471684 ns/op	    1514 B/op	      63 allocs/op
+BenchmarkBackendFinal/workers=4/VMS/n=4
+BenchmarkBackendFinal/workers=4/VMS/n=4/opt
+BenchmarkBackendFinal/workers=4/VMS/n=4/opt-4         	    1009	   1192510 ns/op	    1259 B/op	      31 allocs/op
+BenchmarkBackendFinal/workers=4/VMS/n=4/blst
+BenchmarkBackendFinal/workers=4/VMS/n=4/blst-4        	     541	   2219009 ns/op	   13776 B/op	      55 allocs/op
+BenchmarkBackendFinal/workers=4/VMS/n=4/avx
+BenchmarkBackendFinal/workers=4/VMS/n=4/avx-4         	     746	   1609905 ns/op	    1258 B/op	      31 allocs/op
+BenchmarkBackendFinal/workers=4/VMS/n=128
+BenchmarkBackendFinal/workers=4/VMS/n=128/avx
+BenchmarkBackendFinal/workers=4/VMS/n=128/avx-4       	      86	  13755872 ns/op	    2394 B/op	     173 allocs/op
+BenchmarkBackendFinal/workers=4/VMS/n=128/opt
+BenchmarkBackendFinal/workers=4/VMS/n=128/opt-4       	     100	  11530196 ns/op	    2395 B/op	     173 allocs/op
+BenchmarkBackendFinal/workers=4/VMS/n=128/blst
+BenchmarkBackendFinal/workers=4/VMS/n=128/blst-4      	      28	  41115592 ns/op	   51432 B/op	     746 allocs/op
+BenchmarkBackendFinal/workers=4/VMS/n=1024
+BenchmarkBackendFinal/workers=4/VMS/n=1024/opt
+BenchmarkBackendFinal/workers=4/VMS/n=1024/opt-4      	      13	  86591359 ns/op	   10587 B/op	    1197 allocs/op
+BenchmarkBackendFinal/workers=4/VMS/n=1024/blst
+BenchmarkBackendFinal/workers=4/VMS/n=1024/blst-4     	       4	 319283327 ns/op	  325612 B/op	    5738 allocs/op
+BenchmarkBackendFinal/workers=4/VMS/n=1024/avx
+BenchmarkBackendFinal/workers=4/VMS/n=1024/avx-4      	      10	 102552096 ns/op	   10587 B/op	    1197 allocs/op
+BenchmarkBackendFinal/workers=4/VMS/n=16
+BenchmarkBackendFinal/workers=4/VMS/n=16/avx
+BenchmarkBackendFinal/workers=4/VMS/n=16/avx-4        	     465	   2579546 ns/op	    1370 B/op	      45 allocs/op
+BenchmarkBackendFinal/workers=4/VMS/n=16/opt
+BenchmarkBackendFinal/workers=4/VMS/n=16/opt-4        	     542	   2228012 ns/op	    1370 B/op	      45 allocs/op
+BenchmarkBackendFinal/workers=4/VMS/n=16/blst
+BenchmarkBackendFinal/workers=4/VMS/n=16/blst-4       	     195	   6115880 ns/op	   17384 B/op	     122 allocs/op
+PASS

@@ -1,0 +1,423 @@
+{
+ "cases": 395,
+ "passed": 395,
+ "failed": 0,
+ "post_rejection_retries": 380,
+ "post_rejection_retries_accepted": 380,
+ "blst_backend_public_api_comparisons": 171,
+ "fixed_coefficient_oracle_comparisons": 395,
+ "cases_by_kind": {
+  "infinity": 95,
+  "non_subgroup": 95,
+  "valid": 15,
+  "wrong_message": 95,
+  "wrong_signature": 95
+ },
+ "cases_by_workers": {
+  "1": 97,
+  "3": 129,
+  "8": 169
+ },
+ "early_rejections_observed": 190,
+ "late_rejections_observed": 190,
+ "failures": null,
+ "last_range_tails_covered": {
+  "1": 11,
+  "4": 3,
+  "5": 1
+ },
+ "shapes": [
+  {
+   "n": 1,
+   "workers_requested": 1,
+   "workers_chosen": 1,
+   "multi_context_path": false,
+   "range_sizes": [
+    1
+   ],
+   "tree_merges_per_level": null,
+   "expected_native_merges": 0,
+   "expected_native_commits": 0,
+   "last_range_active_lanes_mod8": 1,
+   "frontend_groups_per_range": [
+    "8x0+tail1"
+   ],
+   "miller_grouping_per_64_chunk": [
+    "narrow1"
+   ]
+  },
+  {
+   "n": 5,
+   "workers_requested": 1,
+   "workers_chosen": 1,
+   "multi_context_path": false,
+   "range_sizes": [
+    5
+   ],
+   "tree_merges_per_level": null,
+   "expected_native_merges": 0,
+   "expected_native_commits": 0,
+   "last_range_active_lanes_mod8": 5,
+   "frontend_groups_per_range": [
+    "8x0+tail5"
+   ],
+   "miller_grouping_per_64_chunk": [
+    "w4x1+narrow1"
+   ]
+  },
+  {
+   "n": 9,
+   "workers_requested": 1,
+   "workers_chosen": 1,
+   "multi_context_path": false,
+   "range_sizes": [
+    9
+   ],
+   "tree_merges_per_level": null,
+   "expected_native_merges": 0,
+   "expected_native_commits": 0,
+   "last_range_active_lanes_mod8": 1,
+   "frontend_groups_per_range": [
+    "8x1+tail1"
+   ],
+   "miller_grouping_per_64_chunk": [
+    "w4x2+narrow1"
+   ]
+  },
+  {
+   "n": 17,
+   "workers_requested": 1,
+   "workers_chosen": 1,
+   "multi_context_path": false,
+   "range_sizes": [
+    17
+   ],
+   "tree_merges_per_level": null,
+   "expected_native_merges": 0,
+   "expected_native_commits": 0,
+   "last_range_active_lanes_mod8": 1,
+   "frontend_groups_per_range": [
+    "8x2+tail1"
+   ],
+   "miller_grouping_per_64_chunk": [
+    "w8x3 pad7"
+   ]
+  },
+  {
+   "n": 100,
+   "workers_requested": 1,
+   "workers_chosen": 1,
+   "multi_context_path": false,
+   "range_sizes": [
+    100
+   ],
+   "tree_merges_per_level": null,
+   "expected_native_merges": 0,
+   "expected_native_commits": 0,
+   "last_range_active_lanes_mod8": 4,
+   "frontend_groups_per_range": [
+    "8x12+tail4"
+   ],
+   "miller_grouping_per_64_chunk": [
+    "w8x8 pad0",
+    "w8x5 pad4"
+   ]
+  },
+  {
+   "n": 1,
+   "workers_requested": 3,
+   "workers_chosen": 1,
+   "multi_context_path": false,
+   "range_sizes": [
+    1
+   ],
+   "tree_merges_per_level": null,
+   "expected_native_merges": 0,
+   "expected_native_commits": 0,
+   "last_range_active_lanes_mod8": 1,
+   "frontend_groups_per_range": [
+    "8x0+tail1"
+   ],
+   "miller_grouping_per_64_chunk": [
+    "narrow1"
+   ]
+  },
+  {
+   "n": 5,
+   "workers_requested": 3,
+   "workers_chosen": 3,
+   "multi_context_path": true,
+   "range_sizes": [
+    2,
+    2,
+    1
+   ],
+   "tree_merges_per_level": [
+    1,
+    1
+   ],
+   "expected_native_merges": 3,
+   "expected_native_commits": 4,
+   "last_range_active_lanes_mod8": 1,
+   "frontend_groups_per_range": [
+    "8x0+tail2",
+    "8x0+tail2",
+    "8x0+tail1"
+   ],
+   "miller_grouping_per_64_chunk": [
+    "narrow2",
+    "narrow2",
+    "narrow1"
+   ]
+  },
+  {
+   "n": 9,
+   "workers_requested": 3,
+   "workers_chosen": 3,
+   "multi_context_path": true,
+   "range_sizes": [
+    4,
+    4,
+    1
+   ],
+   "tree_merges_per_level": [
+    1,
+    1
+   ],
+   "expected_native_merges": 3,
+   "expected_native_commits": 4,
+   "last_range_active_lanes_mod8": 1,
+   "frontend_groups_per_range": [
+    "8x0+tail4",
+    "8x0+tail4",
+    "8x0+tail1"
+   ],
+   "miller_grouping_per_64_chunk": [
+    "w4x1 pad0",
+    "w4x1 pad0",
+    "narrow1"
+   ]
+  },
+  {
+   "n": 17,
+   "workers_requested": 3,
+   "workers_chosen": 3,
+   "multi_context_path": true,
+   "range_sizes": [
+    8,
+    8,
+    1
+   ],
+   "tree_merges_per_level": [
+    1,
+    1
+   ],
+   "expected_native_merges": 3,
+   "expected_native_commits": 4,
+   "last_range_active_lanes_mod8": 1,
+   "frontend_groups_per_range": [
+    "8x1+tail0",
+    "8x1+tail0",
+    "8x0+tail1"
+   ],
+   "miller_grouping_per_64_chunk": [
+    "w4x2 pad0",
+    "w4x2 pad0",
+    "narrow1"
+   ]
+  },
+  {
+   "n": 100,
+   "workers_requested": 3,
+   "workers_chosen": 3,
+   "multi_context_path": true,
+   "range_sizes": [
+    40,
+    40,
+    20
+   ],
+   "tree_merges_per_level": [
+    1,
+    1
+   ],
+   "expected_native_merges": 3,
+   "expected_native_commits": 4,
+   "last_range_active_lanes_mod8": 4,
+   "frontend_groups_per_range": [
+    "8x5+tail0",
+    "8x5+tail0",
+    "8x2+tail4"
+   ],
+   "miller_grouping_per_64_chunk": [
+    "w8x5 pad0",
+    "w8x5 pad0",
+    "w8x3 pad4"
+   ]
+  },
+  {
+   "n": 1,
+   "workers_requested": 8,
+   "workers_chosen": 1,
+   "multi_context_path": false,
+   "range_sizes": [
+    1
+   ],
+   "tree_merges_per_level": null,
+   "expected_native_merges": 0,
+   "expected_native_commits": 0,
+   "last_range_active_lanes_mod8": 1,
+   "frontend_groups_per_range": [
+    "8x0+tail1"
+   ],
+   "miller_grouping_per_64_chunk": [
+    "narrow1"
+   ]
+  },
+  {
+   "n": 5,
+   "workers_requested": 8,
+   "workers_chosen": 5,
+   "multi_context_path": true,
+   "range_sizes": [
+    1,
+    1,
+    1,
+    1,
+    1
+   ],
+   "tree_merges_per_level": [
+    2,
+    1,
+    1
+   ],
+   "expected_native_merges": 5,
+   "expected_native_commits": 6,
+   "last_range_active_lanes_mod8": 1,
+   "frontend_groups_per_range": [
+    "8x0+tail1",
+    "8x0+tail1",
+    "8x0+tail1",
+    "8x0+tail1",
+    "8x0+tail1"
+   ],
+   "miller_grouping_per_64_chunk": [
+    "narrow1",
+    "narrow1",
+    "narrow1",
+    "narrow1",
+    "narrow1"
+   ]
+  },
+  {
+   "n": 9,
+   "workers_requested": 8,
+   "workers_chosen": 8,
+   "multi_context_path": true,
+   "range_sizes": [
+    2,
+    2,
+    2,
+    2,
+    1
+   ],
+   "tree_merges_per_level": [
+    2,
+    1,
+    1
+   ],
+   "expected_native_merges": 5,
+   "expected_native_commits": 6,
+   "last_range_active_lanes_mod8": 1,
+   "frontend_groups_per_range": [
+    "8x0+tail2",
+    "8x0+tail2",
+    "8x0+tail2",
+    "8x0+tail2",
+    "8x0+tail1"
+   ],
+   "miller_grouping_per_64_chunk": [
+    "narrow2",
+    "narrow2",
+    "narrow2",
+    "narrow2",
+    "narrow1"
+   ]
+  },
+  {
+   "n": 17,
+   "workers_requested": 8,
+   "workers_chosen": 8,
+   "multi_context_path": true,
+   "range_sizes": [
+    4,
+    4,
+    4,
+    4,
+    1
+   ],
+   "tree_merges_per_level": [
+    2,
+    1,
+    1
+   ],
+   "expected_native_merges": 5,
+   "expected_native_commits": 6,
+   "last_range_active_lanes_mod8": 1,
+   "frontend_groups_per_range": [
+    "8x0+tail4",
+    "8x0+tail4",
+    "8x0+tail4",
+    "8x0+tail4",
+    "8x0+tail1"
+   ],
+   "miller_grouping_per_64_chunk": [
+    "w4x1 pad0",
+    "w4x1 pad0",
+    "w4x1 pad0",
+    "w4x1 pad0",
+    "narrow1"
+   ]
+  },
+  {
+   "n": 100,
+   "workers_requested": 8,
+   "workers_chosen": 8,
+   "multi_context_path": true,
+   "range_sizes": [
+    16,
+    16,
+    16,
+    16,
+    16,
+    16,
+    4
+   ],
+   "tree_merges_per_level": [
+    3,
+    2,
+    1
+   ],
+   "expected_native_merges": 7,
+   "expected_native_commits": 8,
+   "last_range_active_lanes_mod8": 4,
+   "frontend_groups_per_range": [
+    "8x2+tail0",
+    "8x2+tail0",
+    "8x2+tail0",
+    "8x2+tail0",
+    "8x2+tail0",
+    "8x2+tail0",
+    "8x0+tail4"
+   ],
+   "miller_grouping_per_64_chunk": [
+    "w8x2 pad0",
+    "w8x2 pad0",
+    "w8x2 pad0",
+    "w8x2 pad0",
+    "w8x2 pad0",
+    "w8x2 pad0",
+    "w4x1 pad0"
+   ]
+  }
+ ]
+}

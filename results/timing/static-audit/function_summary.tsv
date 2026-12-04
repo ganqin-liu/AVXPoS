@@ -1,0 +1,66 @@
+object	function	class	status	insns	branch_like(j*,loop,jrcxz,cmov*,set*)	cond_jumps	uncond_jmp	cmov_set	indexed_mem_operands	notes
+vms8_route.o	avxpos4_vms8_accumulate	VMS main path (coefficients)	OK	2667	0	0	0	0	0	Prysm opt_accumulate: compressed-sig decode, subgroup checks, coefficient scalar mult, hash-to-G2, Miller (static helpers inlined)
+vms8_route.o	avxpos4_vms8_commit	VMS main path	OK	18	0	0	0	0	0	pairing-context commit
+vms8_route.o	avxpos4_vms8_finalverify	VMS main path	OK	7	0	0	0	0	0	final verification entry
+vms8_route.o	PAIRING_FinalVerify_vec	VMS main path	OK	89	0	0	0	0	0	GT comparison with one
+vms8_route.o	avxpos4_ref_pairing_chk_n_mul_n_aggr_pk_in_g1_mloop_n_msg32_scalar64_vec	Affine MAV path (coefficients)	OK	836	0	0	0	0	0	affine signature/pubkey/message weighted path
+vms8_route.o	avxpos4_vms8_aggregate_range	Aggregate/FAV path	OK	180	0	0	0	0	0	Prysm AggregateVerify range dispatch
+vms8_route.o	avxpos4_ref_pairing_chk_n_aggr_pk_in_g1_mloop_n_msg32_vec.part.0	Aggregate/FAV path	OK	563	0	0	0	0	0	aggregate pairing accumulation (body)
+verify.o	avxpos4_single_verify_pk_in_g1	Single/FAV verify	OK	27	0	0	0	0	0	Prysm Verify
+verify.o	avxpos4_fast_aggregate_verify_pk_in_g1	Single/FAV verify	OK	57	0	0	0	0	0	Prysm FastAggregateVerify
+vms8_route.o	avxpos4_ref_miller_loop_mav_scheduled_vec	Miller scheduling	OK	14	0	0	0	0	0	route adapter
+pairing.o	avxpos4_miller_loop_n	Miller scheduling	OK	148	0	0	0	0	0	infinity filter + 64-term blocks
+pairing_r52_schedule.o	r52_miller_scheduled	Miller scheduling	OK	217	0	0	0	0	0	public n-indexed schedule table (host profile)
+pairing_r52_wide8.o	r52_miller_8	Miller loop	OK	558	0	0	0	0	0	8-lane Miller loop
+pairing_r52_wide4.o	r52_miller_4	Miller loop	OK	653	0	0	0	0	0	4-lane Miller loop
+pairing_r52_wide2.o	r52_miller_2	Miller loop	OK	30	0	0	0	0	0	2-lane Miller loop
+pairing_r52_miller.o	r52_miller_narrow	Miller loop	OK	201	0	0	0	0	0	n<=3 Miller loop
+pairing_r52_finalexp.o	r52_fp12_final_exp	Final exponentiation	OK	208	0	0	0	0	0	fixed exponent chain
+pairing.o	avxpos4_fp12_finalverify	Final exponentiation	OK	59	0	0	0	0	0	final exp + is_one
+hash8_boundary.o	avxpos4_hash_to_g2_8x_mode	Hash-to-G2	OK	134	0	0	0	0	0	8-lane
+hash4_boundary.o	avxpos4_hash_to_g2_4x	Hash-to-G2	OK	89	0	0	0	0	0	4-lane
+hash2_boundary.o	avxpos4_hash_to_g2_2x	Hash-to-G2	OK	36	0	0	0	0	0	2-lane
+hash1_boundary.o	avxpos4_hash_to_g2_1x_mode	Hash-to-G2	OK	233	0	0	0	0	0	1-lane
+subgroup8.o	avxpos4_p1_affines_groupcheck_batch8	Subgroup check	OK	150	0	0	0	0	0	G1 8-lane
+subgroup4.o	avxpos4_p1_affines_groupcheck_batch4	Subgroup check	OK	135	0	0	0	0	0	G1 4-lane
+subgroup2.o	avxpos4_p1_affines_groupcheck_batch2	Subgroup check	OK	169	0	0	0	0	0	G1 2-lane
+subgroup1.o	avxpos4_p1_affine_groupcheck1	Subgroup check	OK	42	0	0	0	0	0	G1 1-lane
+subgroup8.o	avxpos4_p2_affines_groupcheck_batch8	Subgroup check	OK	161	0	0	0	0	0	G2 8-lane
+subgroup4.o	avxpos4_p2_affines_groupcheck_batch4	Subgroup check	OK	202	0	0	0	0	0	G2 4-lane
+subgroup2.o	avxpos4_p2_affines_groupcheck_batch2	Subgroup check	OK	220	0	0	0	0	0	G2 2-lane
+subgroup1.o	avxpos4_p2_affine_groupcheck1	Subgroup check	OK	42	0	0	0	0	0	G2 1-lane
+decompress8.o	avxpos4_p2s_uncompress_batch8_v8x	Compressed input decode	OK	148	0	0	0	0	0	G2 8-lane wrapper
+decompress8.o	avxpos4_r52_g2_uncompress8	Compressed input decode	OK	650	0	0	0	0	0	G2 8-lane
+decompress4.o	avxpos4_p2s_uncompress_batch4_v4x	Compressed input decode	OK	104	0	0	0	0	0	G2 4-lane wrapper
+decompress4.o	avxpos4_r52_g2_uncompress4	Compressed input decode	OK	636	0	0	0	0	0	G2 4-lane
+decompress2.o	avxpos4_p2s_uncompress_batch2_v2x	Compressed input decode	OK	142	0	0	0	0	0	G2 2-lane wrapper
+decompress2.o	avxpos4_r52_g2_uncompress2	Compressed input decode	OK	563	0	0	0	0	0	G2 2-lane
+pmul8_boundary.o	avxpos4_p1_affine_pmul8	Scalar multiplication (coefficients)	OK	43	0	0	0	0	0	G1 8-lane entry (n=5..8)
+pmul4_boundary.o	avxpos4_p1_affine_pmul4	Scalar multiplication (coefficients)	OK	169	0	0	0	0	0	G1 4-lane entry (n=3,4; 5=4+1 on Intel)
+pmul2_boundary.o	avxpos4_p1_affine_pmul2_mode	Scalar multiplication (coefficients)	OK	61	0	0	0	0	0	G1 2-lane entry
+frontend1_compat.o	avxpos4_p1_affine_pmul1_compat	Scalar multiplication (coefficients)	OK	97	0	0	0	0	0	G1 1-lane entry
+weighted_sum8.o	avxpos4_p2_affine_pmul_sum8_mode	Scalar multiplication (coefficients)	OK	58	0	0	0	0	0	G2 8-lane weighted sum (n=7,8)
+weighted_sum4.o	avxpos4_p2_affine_pmul_sum4	Scalar multiplication (coefficients)	OK	45	0	0	0	0	0	G2 4-lane weighted sum (n=3..6)
+weighted_sum2.o	avxpos4_p2_affine_pmul_sum2_mode	Scalar multiplication (coefficients)	OK	127	0	0	0	0	0	G2 2-lane weighted sum (n=2,6)
+pmul2_boundary.o	avxpos4_p2_affine_pmul2_mode	Scalar multiplication (coefficients)	OK	61	0	0	0	0	0	G2 2-lane
+frontend1_compat.o	avxpos4_p2_affine_pmul1_compat	Scalar multiplication (coefficients)	OK	106	0	0	0	0	0	G2 1-lane entry (n=1,5)
+pmul8.o	avxpos4_r52_g1_pmul8_window	Scalar multiplication (coefficients)	OK	431	0	0	0	0	0	G1 8-lane windowed kernel
+pmul8.o	avxpos4_r52_g2_pmul8_window	Scalar multiplication (coefficients)	OK	531	0	0	0	0	0	G2 8-lane windowed kernel
+pmul4.o	avxpos4_r52_g1_pmul4_mode	Scalar multiplication (coefficients)	OK	281	0	0	0	0	0	G1 4-lane windowed kernel
+pmul4.o	avxpos4_r52_g2_pmul4_mode	Scalar multiplication (coefficients)	OK	281	0	0	0	0	0	G2 4-lane windowed kernel
+pmul2.o	avxpos4_r52_g1_pmul2_mode	Scalar multiplication (coefficients)	OK	356	0	0	0	0	0	G1 2-lane windowed kernel
+pmul2.o	avxpos4_r52_g2_pmul2_mode	Scalar multiplication (coefficients)	OK	247	0	0	0	0	0	G2 2-lane windowed kernel
+pmul1.o	avxpos4_r52_g1_pmul1_mode	Scalar multiplication (coefficients)	OK	277	0	0	0	0	0	G1 1-lane windowed kernel
+pmul1.o	avxpos4_r52_g2_pmul1_mode	Scalar multiplication (coefficients)	OK	331	0	0	0	0	0	G2 1-lane windowed kernel
+pmul8.o	recode	Scalar multiplication (coefficients)	OK	542	0	0	0	0	0	8-lane signed-window recoding (only reader of coefficient bytes)
+pmul4.o	recode	Scalar multiplication (coefficients)	OK	260	0	0	0	0	0	4-lane recoding
+pmul2.o	recode	Scalar multiplication (coefficients)	OK	139	0	0	0	0	0	2-lane recoding
+pmul1.o	recode	Scalar multiplication (coefficients)	OK	69	0	0	0	0	0	1-lane recoding
+pmul8.o	gather.constprop.1	Scalar multiplication (coefficients)	OK	115	0	0	0	0	0	8-lane G1 table gather (masked full scan)
+pmul8.o	gather.constprop.0	Scalar multiplication (coefficients)	MISSING	0	0	0	0	0	0	8-lane G2 table gather (masked full scan)
+pmul4.o	gather_g1	Scalar multiplication (coefficients)	OK	205	0	0	0	0	0	4-lane G1 gather
+pmul4.o	gather_g2	Scalar multiplication (coefficients)	OK	215	0	0	0	0	0	4-lane G2 gather
+pmul2.o	gather_g1	Scalar multiplication (coefficients)	OK	262	0	0	0	0	0	2-lane G1 gather
+pmul2.o	gather_g2	Scalar multiplication (coefficients)	OK	253	0	0	0	0	0	2-lane G2 gather
+pmul1.o	gather_g1	Scalar multiplication (coefficients)	OK	254	0	0	0	0	0	1-lane G1 gather
+pmul1.o	gather_g2	Scalar multiplication (coefficients)	OK	262	0	0	0	0	0	1-lane G2 gather

@@ -1,0 +1,2 @@
+time="2026-11-16T13:58:00Z" level=info msg="AVX worker calibration finished" backend=opt duration=36.717310896s gomaxprocs=32 non_default=3 sizes=65
+PASS

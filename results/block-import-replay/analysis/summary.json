@@ -1,0 +1,6051 @@
+{
+  "runs": [
+    {
+      "label": "blst-a",
+      "backend": "blst",
+      "backend_requested": "blst",
+      "trace_enabled": true,
+      "gomaxprocs": 4,
+      "num_cpu": 4,
+      "reps": 5,
+      "blocks_per_rep": 128,
+      "blocks": 640,
+      "accepted": 640,
+      "rejected": 0,
+      "post_state_match_all": true,
+      "tampered": {
+        "proposer": {
+          "n": 5,
+          "rejected": 5,
+          "rejected_at": [
+            "gossip_proposer_signature"
+          ],
+          "errors": [
+            "invalid signature"
+          ],
+          "total_ms": {
+            "n": 5,
+            "mean": 1.2751316,
+            "p50": 1.33534,
+            "p95": 1.4351262,
+            "p99": 1.45000764,
+            "max": 1.453728,
+            "min": 1.102852
+          },
+          "state_transition_ms": {
+            "n": 0
+          },
+          "bls_ms": {
+            "n": 5,
+            "mean": 1.1286822,
+            "p50": 1.186867,
+            "p95": 1.2831376,
+            "p99": 1.29483952,
+            "max": 1.297765,
+            "min": 0.958036
+          },
+          "bls_calls": {
+            "single_verify": 5
+          }
+        },
+        "attestation": {
+          "n": 5,
+          "rejected": 5,
+          "rejected_at": [
+            "receive_block"
+          ],
+          "errors": [
+            "validator execution and consensus: failed to validate consensus state transition function: could not batch verify signature: some signatures are invalid. details:\nsignature 'attestation signature' is "
+          ],
+          "total_ms": {
+            "n": 5,
+            "mean": 242.5969134,
+            "p50": 234.620351,
+            "p95": 265.7924734,
+            "p99": 270.45809228,
+            "max": 271.624497,
+            "min": 231.572863
+          },
+          "state_transition_ms": {
+            "n": 5,
+            "mean": 242.2278034,
+            "p50": 234.293428,
+            "p95": 265.4096878,
+            "p99": 270.07250396,
+            "max": 271.238208,
+            "min": 231.234326
+          },
+          "bls_ms": {
+            "n": 5,
+            "mean": 30.7914836,
+            "p50": 30.474192,
+            "p95": 31.8142958,
+            "p99": 31.937292760000002,
+            "max": 31.968042,
+            "min": 30.15481
+          },
+          "bls_calls": {
+            "single_verify": 125,
+            "fast_aggregate_verify": 5,
+            "verify_multiple_signatures": 5
+          }
+        }
+      },
+      "rep_summaries": [
+        {
+          "kind": "rep_summary",
+          "backend": "blst",
+          "rep": 1,
+          "blocks": 128,
+          "warmup_blocks": 32,
+          "warmup_ns": 41806105213,
+          "accepted": 128,
+          "rejected": 0,
+          "tamper_rejected": true,
+          "tamper_error": "invalid signature",
+          "tamper_attestation_rejected": true,
+          "tamper_attestation_error": "validator execution and consensus: failed to validate consensus state transition function: could not batch verify signature: some signatures are invalid. details:\nsignature 'attestation signature' is invalid. signature: 0x9623690eb5155cdf255b62861aea015de7463fb40b07addc82a759b3a6bd7e03dfb1ac28eb72be98d07db5c5c86c09b31254b02ce8740348ac11c35271d0f6c38994089cdd4ac52fa92688a84ddd4862c7981367f0f893e1b99cf6b46c7e8a74, public key: 0x8643193e1a5c8d43ea8d5e909fc7d409e56a8d63911122fa8e169e2cc61ac11a8dee29d31121263dee82d94bde4e276a, message: 0x46b9edc51fe8b82fad3353a13debf460f08776bd5f4afcc1886fd3c4eb286efb",
+          "head_root": "0xf16107df178797554d63c9be782a7d519b4eb4d08b19f028e02edb77db657c59",
+          "head_slot": 15063200,
+          "head_state_root": "0xf8d57c9af75cc056f966b91d9c490ff1b82e128864e8ee29ac21294f1711c746",
+          "fc_finalized_epoch": 470723,
+          "fc_justified_epoch": 470724,
+          "setup_ns": 6793772655,
+          "replay_ns": 27836933152,
+          "origin_slot": 15063040,
+          "origin_root": "0x8a4003085a96a0b93ba4755cabaf7625dc86e65355a0679375171bb8d0085076",
+          "validators": 2345862,
+          "hostname": "i3-host",
+          "go_version": "go1.25.8"
+        },
+        {
+          "kind": "rep_summary",
+          "backend": "blst",
+          "rep": 2,
+          "blocks": 128,
+          "warmup_blocks": 32,
+          "warmup_ns": 9633321548,
+          "accepted": 128,
+          "rejected": 0,
+          "tamper_rejected": true,
+          "tamper_error": "invalid signature",
+          "tamper_attestation_rejected": true,
+          "tamper_attestation_error": "validator execution and consensus: failed to validate consensus state transition function: could not batch verify signature: some signatures are invalid. details:\nsignature 'attestation signature' is invalid. signature: 0x9623690eb5155cdf255b62861aea015de7463fb40b07addc82a759b3a6bd7e03dfb1ac28eb72be98d07db5c5c86c09b31254b02ce8740348ac11c35271d0f6c38994089cdd4ac52fa92688a84ddd4862c7981367f0f893e1b99cf6b46c7e8a74, public key: 0x8643193e1a5c8d43ea8d5e909fc7d409e56a8d63911122fa8e169e2cc61ac11a8dee29d31121263dee82d94bde4e276a, message: 0x46b9edc51fe8b82fad3353a13debf460f08776bd5f4afcc1886fd3c4eb286efb",
+          "head_root": "0xf16107df178797554d63c9be782a7d519b4eb4d08b19f028e02edb77db657c59",
+          "head_slot": 15063200,
+          "head_state_root": "0xf8d57c9af75cc056f966b91d9c490ff1b82e128864e8ee29ac21294f1711c746",
+          "fc_finalized_epoch": 470723,
+          "fc_justified_epoch": 470724,
+          "setup_ns": 3603364969,
+          "replay_ns": 29533222051,
+          "origin_slot": 15063040,
+          "origin_root": "0x8a4003085a96a0b93ba4755cabaf7625dc86e65355a0679375171bb8d0085076",
+          "validators": 2345862,
+          "hostname": "i3-host",
+          "go_version": "go1.25.8"
+        },
+        {
+          "kind": "rep_summary",
+          "backend": "blst",
+          "rep": 3,
+          "blocks": 128,
+          "warmup_blocks": 32,
+          "warmup_ns": 9350736500,
+          "accepted": 128,
+          "rejected": 0,
+          "tamper_rejected": true,
+          "tamper_error": "invalid signature",
+          "tamper_attestation_rejected": true,
+          "tamper_attestation_error": "validator execution and consensus: failed to validate consensus state transition function: could not batch verify signature: some signatures are invalid. details:\nsignature 'attestation signature' is invalid. signature: 0x9623690eb5155cdf255b62861aea015de7463fb40b07addc82a759b3a6bd7e03dfb1ac28eb72be98d07db5c5c86c09b31254b02ce8740348ac11c35271d0f6c38994089cdd4ac52fa92688a84ddd4862c7981367f0f893e1b99cf6b46c7e8a74, public key: 0x8643193e1a5c8d43ea8d5e909fc7d409e56a8d63911122fa8e169e2cc61ac11a8dee29d31121263dee82d94bde4e276a, message: 0x46b9edc51fe8b82fad3353a13debf460f08776bd5f4afcc1886fd3c4eb286efb",
+          "head_root": "0xf16107df178797554d63c9be782a7d519b4eb4d08b19f028e02edb77db657c59",
+          "head_slot": 15063200,
+          "head_state_root": "0xf8d57c9af75cc056f966b91d9c490ff1b82e128864e8ee29ac21294f1711c746",
+          "fc_finalized_epoch": 470723,
+          "fc_justified_epoch": 470724,
+          "setup_ns": 3526811455,
+          "replay_ns": 27943194763,
+          "origin_slot": 15063040,
+          "origin_root": "0x8a4003085a96a0b93ba4755cabaf7625dc86e65355a0679375171bb8d0085076",
+          "validators": 2345862,
+          "hostname": "i3-host",
+          "go_version": "go1.25.8"
+        },
+        {
+          "kind": "rep_summary",
+          "backend": "blst",
+          "rep": 4,
+          "blocks": 128,
+          "warmup_blocks": 32,
+          "warmup_ns": 9582615016,
+          "accepted": 128,
+          "rejected": 0,
+          "tamper_rejected": true,
+          "tamper_error": "invalid signature",
+          "tamper_attestation_rejected": true,
+          "tamper_attestation_error": "validator execution and consensus: failed to validate consensus state transition function: could not batch verify signature: some signatures are invalid. details:\nsignature 'attestation signature' is invalid. signature: 0x9623690eb5155cdf255b62861aea015de7463fb40b07addc82a759b3a6bd7e03dfb1ac28eb72be98d07db5c5c86c09b31254b02ce8740348ac11c35271d0f6c38994089cdd4ac52fa92688a84ddd4862c7981367f0f893e1b99cf6b46c7e8a74, public key: 0x8643193e1a5c8d43ea8d5e909fc7d409e56a8d63911122fa8e169e2cc61ac11a8dee29d31121263dee82d94bde4e276a, message: 0x46b9edc51fe8b82fad3353a13debf460f08776bd5f4afcc1886fd3c4eb286efb",
+          "head_root": "0xf16107df178797554d63c9be782a7d519b4eb4d08b19f028e02edb77db657c59",
+          "head_slot": 15063200,
+          "head_state_root": "0xf8d57c9af75cc056f966b91d9c490ff1b82e128864e8ee29ac21294f1711c746",
+          "fc_finalized_epoch": 470723,
+          "fc_justified_epoch": 470724,
+          "setup_ns": 3610714597,
+          "replay_ns": 28161893529,
+          "origin_slot": 15063040,
+          "origin_root": "0x8a4003085a96a0b93ba4755cabaf7625dc86e65355a0679375171bb8d0085076",
+          "validators": 2345862,
+          "hostname": "i3-host",
+          "go_version": "go1.25.8"
+        },
+        {
+          "kind": "rep_summary",
+          "backend": "blst",
+          "rep": 5,
+          "blocks": 128,
+          "warmup_blocks": 32,
+          "warmup_ns": 9448740564,
+          "accepted": 128,
+          "rejected": 0,
+          "tamper_rejected": true,
+          "tamper_error": "invalid signature",
+          "tamper_attestation_rejected": true,
+          "tamper_attestation_error": "validator execution and consensus: failed to validate consensus state transition function: could not batch verify signature: some signatures are invalid. details:\nsignature 'attestation signature' is invalid. signature: 0x9623690eb5155cdf255b62861aea015de7463fb40b07addc82a759b3a6bd7e03dfb1ac28eb72be98d07db5c5c86c09b31254b02ce8740348ac11c35271d0f6c38994089cdd4ac52fa92688a84ddd4862c7981367f0f893e1b99cf6b46c7e8a74, public key: 0x8643193e1a5c8d43ea8d5e909fc7d409e56a8d63911122fa8e169e2cc61ac11a8dee29d31121263dee82d94bde4e276a, message: 0x46b9edc51fe8b82fad3353a13debf460f08776bd5f4afcc1886fd3c4eb286efb",
+          "head_root": "0xf16107df178797554d63c9be782a7d519b4eb4d08b19f028e02edb77db657c59",
+          "head_slot": 15063200,
+          "head_state_root": "0xf8d57c9af75cc056f966b91d9c490ff1b82e128864e8ee29ac21294f1711c746",
+          "fc_finalized_epoch": 470723,
+          "fc_justified_epoch": 470724,
+          "setup_ns": 3469669663,
+          "replay_ns": 27839126538,
+          "origin_slot": 15063040,
+          "origin_root": "0x8a4003085a96a0b93ba4755cabaf7625dc86e65355a0679375171bb8d0085076",
+          "validators": 2345862,
+          "hostname": "i3-host",
+          "go_version": "go1.25.8"
+        }
+      ],
+      "all": {
+        "n": 640,
+        "total_ms": {
+          "n": 640,
+          "mean": 161.385509515625,
+          "p50": 109.929221,
+          "p95": 271.3484202499999,
+          "p99": 1062.9528406600014,
+          "max": 1487.078138,
+          "min": 92.892971
+        },
+        "idle_wait_ms": {
+          "n": 640,
+          "mean": 53.7353813859375,
+          "p50": 2.4929775000000003,
+          "p95": 10.811300149999992,
+          "p99": 1546.5577853000004,
+          "max": 2047.350039,
+          "min": 0.159009
+        },
+        "gossip_proposer_signature_ms": {
+          "n": 640,
+          "mean": 1.271843134375,
+          "p50": 1.115847,
+          "p95": 2.24394635,
+          "p99": 2.44253552,
+          "max": 2.671443,
+          "min": 1.058419
+        },
+        "receive_block_ms": {
+          "n": 640,
+          "mean": 160.11366638125,
+          "p50": 108.83467350000001,
+          "p95": 270.27972684999986,
+          "p99": 1061.2446785100012,
+          "max": 1484.754013,
+          "min": 91.827888
+        },
+        "state_transition_ms": {
+          "n": 640,
+          "mean": 87.34565222500001,
+          "p50": 59.770750500000005,
+          "p95": 210.40313399999954,
+          "p99": 494.97032411000237,
+          "max": 714.554458,
+          "min": 51.668365
+        },
+        "validate_execution_and_consensus_ms": {
+          "n": 640,
+          "mean": 87.3776510796875,
+          "p50": 59.8009675,
+          "p95": 210.45997519999952,
+          "p99": 495.0145208100023,
+          "max": 714.595765,
+          "min": 51.692505
+        },
+        "get_prestate_ms": {
+          "n": 640,
+          "mean": 0.21057870156249997,
+          "p50": 0.17957499999999998,
+          "p95": 0.47944634999999997,
+          "p99": 0.5859296100000001,
+          "max": 2.297572,
+          "min": 0.059608
+        },
+        "save_post_state_ms": {
+          "n": 640,
+          "mean": 6.7593200781250005,
+          "p50": 6.0405964999999995,
+          "p95": 12.112213949999992,
+          "p99": 16.00773238,
+          "max": 31.221708,
+          "min": 1.345976
+        },
+        "post_block_process_ms": {
+          "n": 640,
+          "mean": 47.821657349999995,
+          "p50": 40.357001499999996,
+          "p95": 60.32788299999999,
+          "p99": 134.52041184000018,
+          "max": 601.071619,
+          "min": 38.014021
+        },
+        "forkchoice_insert_ms": {
+          "n": 640,
+          "mean": 2.0406406125,
+          "p50": 0.052588499999999996,
+          "p95": 0.09085099999999992,
+          "p99": 69.1422801300001,
+          "max": 86.394909,
+          "min": 0.016501
+        },
+        "forkchoice_attestations_ms": {
+          "n": 640,
+          "mean": 8.2217891890625,
+          "p50": 4.199932499999999,
+          "p95": 7.900301399999998,
+          "p99": 19.24290185000001,
+          "max": 564.673004,
+          "min": 3.709295
+        },
+        "forkchoice_head_ms": {
+          "n": 640,
+          "mean": 35.455645478125,
+          "p50": 33.644255,
+          "p95": 48.556835799999995,
+          "p99": 50.60436824,
+          "max": 53.229996,
+          "min": 32.710194
+        },
+        "send_fcu_and_save_head_ms": {
+          "n": 640,
+          "mean": 2.0745443000000003,
+          "p50": 1.8869835,
+          "p95": 3.28392415,
+          "p99": 5.79398966,
+          "max": 9.246544,
+          "min": 1.247908
+        },
+        "fcu_get_args_ms": {
+          "n": 640,
+          "mean": 0.009125375,
+          "p50": 0.0074135,
+          "p95": 0.01441195,
+          "p99": 0.020335690000000017,
+          "max": 0.033863,
+          "min": 0.004884
+        },
+        "save_head_ms": {
+          "n": 640,
+          "mean": 1.2107144796875,
+          "p50": 1.1117675,
+          "p95": 1.582935899999999,
+          "p99": 4.4649273900000015,
+          "max": 7.697457,
+          "min": 0.694455
+        },
+        "set_head_ms": {
+          "n": 640,
+          "mean": 0.3533340796875,
+          "p50": 0.343784,
+          "p95": 0.5546308,
+          "p99": 0.66490551,
+          "max": 1.056634,
+          "min": 0.099447
+        },
+        "save_head_root_db_ms": {
+          "n": 640,
+          "mean": 0.747254459375,
+          "p50": 0.6452735,
+          "p95": 1.015965049999999,
+          "p99": 3.9814454599999998,
+          "max": 6.884123,
+          "min": 0.507077
+        },
+        "prune_atts_from_pool_ms": {
+          "n": 640,
+          "mean": 0.844648178125,
+          "p50": 0.679974,
+          "p95": 1.7608532999999955,
+          "p99": 2.28638537,
+          "max": 4.183425,
+          "min": 0.402837
+        },
+        "prune_op_pools_ms": {
+          "n": 640,
+          "mean": 0.0014016406250000001,
+          "p50": 0.0011940000000000002,
+          "p95": 0.002403899999999999,
+          "p99": 0.0036524300000000025,
+          "max": 0.007145,
+          "min": 0.000772
+        },
+        "report_post_block_ms": {
+          "n": 640,
+          "mean": 0.0941667890625,
+          "p50": 0.084605,
+          "p95": 0.15664314999999998,
+          "p99": 0.20009180000000007,
+          "max": 0.256579,
+          "min": 0.063731
+        },
+        "update_checkpoints_ms": {
+          "n": 640,
+          "mean": 16.905091017187498,
+          "p50": 0.0030299999999999997,
+          "p95": 0.006134899999999999,
+          "p99": 530.1125299200003,
+          "max": 745.547997,
+          "min": 0.001718
+        },
+        "data_availability_ms": {
+          "n": 640,
+          "mean": 0.0020567078125,
+          "p50": 0.001816,
+          "p95": 0.0030548999999999945,
+          "p99": 0.007360390000000001,
+          "max": 0.008566,
+          "min": 0.001061
+        },
+        "execution_new_payload_ms": {
+          "n": 640,
+          "mean": 0.0161985953125,
+          "p50": 0.016825,
+          "p95": 0.0236485,
+          "p99": 0.029836300000000017,
+          "max": 0.041583,
+          "min": 0.001889
+        },
+        "bls_ms": {
+          "n": 640,
+          "mean": 6.27804293125,
+          "p50": 5.742297499999999,
+          "p95": 10.677242449999998,
+          "p99": 22.801524250000003,
+          "max": 25.153344,
+          "min": 3.710128
+        },
+        "bls_calls_per_block": 3.515625,
+        "bls_fraction_of_total": 0.03890090845264006,
+        "bls_api_counts": {
+          "single_verify": 970,
+          "fast_aggregate_verify": 640,
+          "verify_multiple_signatures": 640
+        },
+        "state_transition_fraction_of_total": 0.541223635797013
+      },
+      "warm_reps_ge2": {
+        "n": 512,
+        "total_ms": {
+          "n": 512,
+          "mean": 162.28337364648436,
+          "p50": 110.2446645,
+          "p95": 272.31843025,
+          "p99": 1105.5551451499985,
+          "max": 1487.078138,
+          "min": 92.892971
+        },
+        "idle_wait_ms": {
+          "n": 512,
+          "mean": 53.76171111914063,
+          "p50": 2.490296,
+          "p95": 10.892397349999998,
+          "p99": 1555.0844656999996,
+          "max": 2018.038407,
+          "min": 0.159009
+        },
+        "gossip_proposer_signature_ms": {
+          "n": 512,
+          "mean": 1.27175319140625,
+          "p50": 1.115588,
+          "p95": 2.23488575,
+          "p99": 2.4377408899999997,
+          "max": 2.671443,
+          "min": 1.058419
+        },
+        "receive_block_ms": {
+          "n": 512,
+          "mean": 161.01162045507812,
+          "p50": 109.05022550000001,
+          "p95": 271.16754165,
+          "p99": 1104.2745784399983,
+          "max": 1484.754013,
+          "min": 91.827888
+        },
+        "state_transition_ms": {
+          "n": 512,
+          "mean": 88.00219413671876,
+          "p50": 59.770750500000005,
+          "p95": 214.5530059999999,
+          "p99": 543.0921183899977,
+          "max": 714.554458,
+          "min": 51.711601
+        },
+        "validate_execution_and_consensus_ms": {
+          "n": 512,
+          "mean": 88.03425396289063,
+          "p50": 59.8009675,
+          "p95": 214.5960007999999,
+          "p99": 543.1429146899976,
+          "max": 714.595765,
+          "min": 51.748585
+        },
+        "get_prestate_ms": {
+          "n": 512,
+          "mean": 0.21039536328125,
+          "p50": 0.178304,
+          "p95": 0.47972115,
+          "p99": 0.5977109199999999,
+          "max": 2.297572,
+          "min": 0.059608
+        },
+        "save_post_state_ms": {
+          "n": 512,
+          "mean": 6.70728980078125,
+          "p50": 5.9853765,
+          "p95": 11.8621696,
+          "p99": 15.881541129999995,
+          "max": 31.221708,
+          "min": 1.345976
+        },
+        "post_block_process_ms": {
+          "n": 512,
+          "mean": 47.97193225976562,
+          "p50": 40.3815745,
+          "p95": 60.43017715,
+          "p99": 138.16003610999982,
+          "max": 601.071619,
+          "min": 38.014021
+        },
+        "forkchoice_insert_ms": {
+          "n": 512,
+          "mean": 2.041009673828125,
+          "p50": 0.052415,
+          "p95": 0.0991393,
+          "p99": 71.2205972299999,
+          "max": 86.394909,
+          "min": 0.016501
+        },
+        "forkchoice_attestations_ms": {
+          "n": 512,
+          "mean": 8.38261489453125,
+          "p50": 4.192083,
+          "p95": 7.907131499999999,
+          "p99": 19.46297764999999,
+          "max": 564.673004,
+          "min": 3.709295
+        },
+        "forkchoice_head_ms": {
+          "n": 512,
+          "mean": 35.454305548828124,
+          "p50": 33.680961499999995,
+          "p95": 48.50948875,
+          "p99": 50.66666376,
+          "max": 53.229996,
+          "min": 32.710194
+        },
+        "send_fcu_and_save_head_ms": {
+          "n": 512,
+          "mean": 2.064856166015625,
+          "p50": 1.868814,
+          "p95": 3.205452649999999,
+          "p99": 5.747451819999997,
+          "max": 9.246544,
+          "min": 1.247908
+        },
+        "fcu_get_args_ms": {
+          "n": 512,
+          "mean": 0.009109767578125,
+          "p50": 0.007495,
+          "p95": 0.014105099999999997,
+          "p99": 0.019301319999999993,
+          "max": 0.033863,
+          "min": 0.004884
+        },
+        "save_head_ms": {
+          "n": 512,
+          "mean": 1.2048165390625,
+          "p50": 1.108673,
+          "p95": 1.5923590999999997,
+          "p99": 4.34252131,
+          "max": 7.697457,
+          "min": 0.694455
+        },
+        "set_head_ms": {
+          "n": 512,
+          "mean": 0.349528685546875,
+          "p50": 0.3378555,
+          "p95": 0.55183865,
+          "p99": 0.6909096199999997,
+          "max": 1.056634,
+          "min": 0.099447
+        },
+        "save_head_root_db_ms": {
+          "n": 512,
+          "mean": 0.746887583984375,
+          "p50": 0.6510130000000001,
+          "p95": 1.0101923499999999,
+          "p99": 3.946697789999996,
+          "max": 6.884123,
+          "min": 0.507077
+        },
+        "prune_atts_from_pool_ms": {
+          "n": 512,
+          "mean": 0.84110451953125,
+          "p50": 0.6848449999999999,
+          "p95": 1.7284064499999994,
+          "p99": 2.2498415499999997,
+          "max": 4.183425,
+          "min": 0.411314
+        },
+        "prune_op_pools_ms": {
+          "n": 512,
+          "mean": 0.0013927734375,
+          "p50": 0.0011914999999999999,
+          "p95": 0.002392,
+          "p99": 0.00347068,
+          "max": 0.007145,
+          "min": 0.000772
+        },
+        "report_post_block_ms": {
+          "n": 512,
+          "mean": 0.094281849609375,
+          "p50": 0.08519399999999999,
+          "p95": 0.15634745,
+          "p99": 0.20663949999999992,
+          "max": 0.256579,
+          "min": 0.063731
+        },
+        "update_checkpoints_ms": {
+          "n": 512,
+          "mean": 16.964715166015626,
+          "p50": 0.0030655,
+          "p95": 0.0057261,
+          "p99": 533.0967570699996,
+          "max": 745.547997,
+          "min": 0.001742
+        },
+        "data_availability_ms": {
+          "n": 512,
+          "mean": 0.0020938125,
+          "p50": 0.001853,
+          "p95": 0.002981099999999996,
+          "p99": 0.007240119999999998,
+          "max": 0.008566,
+          "min": 0.001203
+        },
+        "execution_new_payload_ms": {
+          "n": 512,
+          "mean": 0.016585830078125,
+          "p50": 0.0171155,
+          "p95": 0.0236361,
+          "p99": 0.02855965999999998,
+          "max": 0.041583,
+          "min": 0.006666
+        },
+        "bls_ms": {
+          "n": 512,
+          "mean": 6.288753888671875,
+          "p50": 5.7327285,
+          "p95": 10.66959245,
+          "p99": 22.83395525,
+          "max": 25.153344,
+          "min": 3.710128
+        },
+        "bls_calls_per_block": 3.515625,
+        "bls_fraction_of_total": 0.03875168322770514,
+        "bls_api_counts": {
+          "single_verify": 776,
+          "fast_aggregate_verify": 512,
+          "verify_multiple_signatures": 512
+        },
+        "state_transition_fraction_of_total": 0.542274862540271
+      },
+      "rep1": {
+        "n": 128,
+        "total_ms": {
+          "n": 128,
+          "mean": 157.7940529921875,
+          "p50": 109.2464905,
+          "p95": 240.67820439999954,
+          "p99": 991.5224770600003,
+          "max": 1099.931746,
+          "min": 94.466144
+        },
+        "idle_wait_ms": {
+          "n": 128,
+          "mean": 53.630062453125,
+          "p50": 2.522221,
+          "p95": 8.008647699999967,
+          "p99": 1501.00059287,
+          "max": 2047.350039,
+          "min": 0.178896
+        },
+        "gossip_proposer_signature_ms": {
+          "n": 128,
+          "mean": 1.27220290625,
+          "p50": 1.116904,
+          "p95": 2.2950488,
+          "p99": 2.4581386600000004,
+          "max": 2.611853,
+          "min": 1.060623
+        },
+        "receive_block_ms": {
+          "n": 128,
+          "mean": 156.5218500859375,
+          "p50": 108.1715545,
+          "p95": 239.58970859999954,
+          "p99": 989.1264171200002,
+          "max": 1098.640839,
+          "min": 93.359842
+        },
+        "state_transition_ms": {
+          "n": 128,
+          "mean": 84.719484578125,
+          "p50": 59.770868,
+          "p95": 188.96506249999953,
+          "p99": 375.3417629900002,
+          "max": 695.906435,
+          "min": 51.668365
+        },
+        "validate_execution_and_consensus_ms": {
+          "n": 128,
+          "mean": 84.751239546875,
+          "p50": 59.8004995,
+          "p95": 188.99213684999955,
+          "p99": 375.37967580000014,
+          "max": 695.954891,
+          "min": 51.692505
+        },
+        "get_prestate_ms": {
+          "n": 128,
+          "mean": 0.2113120546875,
+          "p50": 0.1863865,
+          "p95": 0.45426744999999974,
+          "p99": 0.5367317100000001,
+          "max": 0.578121,
+          "min": 0.075174
+        },
+        "save_post_state_ms": {
+          "n": 128,
+          "mean": 6.9674411875,
+          "p50": 6.493373500000001,
+          "p95": 12.648642399999998,
+          "p99": 15.924746410000003,
+          "max": 17.786845,
+          "min": 1.456754
+        },
+        "post_block_process_ms": {
+          "n": 128,
+          "mean": 47.2205577109375,
+          "p50": 40.324518,
+          "p95": 59.235861299999996,
+          "p99": 121.22814748000008,
+          "max": 386.006283,
+          "min": 38.836685
+        },
+        "forkchoice_insert_ms": {
+          "n": 128,
+          "mean": 2.0391643671875,
+          "p50": 0.0534585,
+          "p95": 0.07864059999999998,
+          "p99": 61.950856240000036,
+          "max": 82.306697,
+          "min": 0.017023
+        },
+        "forkchoice_attestations_ms": {
+          "n": 128,
+          "mean": 7.5784863671875,
+          "p50": 4.2433785,
+          "p95": 7.890122399999999,
+          "p99": 11.48042429,
+          "max": 346.143146,
+          "min": 3.783101
+        },
+        "forkchoice_head_ms": {
+          "n": 128,
+          "mean": 35.4610051953125,
+          "p50": 33.557181,
+          "p95": 49.056966599999996,
+          "p99": 49.960832270000004,
+          "max": 50.833854,
+          "min": 33.199436
+        },
+        "send_fcu_and_save_head_ms": {
+          "n": 128,
+          "mean": 2.1132968359375,
+          "p50": 1.9326355,
+          "p95": 3.4937241999999995,
+          "p99": 5.6015967200000025,
+          "max": 6.009047,
+          "min": 1.349702
+        },
+        "fcu_get_args_ms": {
+          "n": 128,
+          "mean": 0.0091878046875,
+          "p50": 0.00723,
+          "p95": 0.014854349999999999,
+          "p99": 0.02185703000000001,
+          "max": 0.02471,
+          "min": 0.005557
+        },
+        "save_head_ms": {
+          "n": 128,
+          "mean": 1.2343062421875,
+          "p50": 1.117222,
+          "p95": 1.5683301999999997,
+          "p99": 4.477429470000001,
+          "max": 4.697649,
+          "min": 0.881057
+        },
+        "set_head_ms": {
+          "n": 128,
+          "mean": 0.36855565625,
+          "p50": 0.36425549999999995,
+          "p95": 0.5852942499999996,
+          "p99": 0.62156727,
+          "max": 0.631554,
+          "min": 0.156127
+        },
+        "save_head_root_db_ms": {
+          "n": 128,
+          "mean": 0.7487219609375,
+          "p50": 0.630903,
+          "p95": 1.0086889999999993,
+          "p99": 3.9745077800000015,
+          "max": 4.307051,
+          "min": 0.522668
+        },
+        "prune_atts_from_pool_ms": {
+          "n": 128,
+          "mean": 0.8588228125,
+          "p50": 0.6750295,
+          "p95": 1.9566523999999967,
+          "p99": 2.2954959300000004,
+          "max": 2.603322,
+          "min": 0.402837
+        },
+        "prune_op_pools_ms": {
+          "n": 128,
+          "mean": 0.001437109375,
+          "p50": 0.001204,
+          "p95": 0.0024481499999999983,
+          "p99": 0.0037931700000000015,
+          "max": 0.006377,
+          "min": 0.00082
+        },
+        "report_post_block_ms": {
+          "n": 128,
+          "mean": 0.093706546875,
+          "p50": 0.082522,
+          "p95": 0.15623075,
+          "p99": 0.17284077,
+          "max": 0.185504,
+          "min": 0.063915
+        },
+        "update_checkpoints_ms": {
+          "n": 128,
+          "mean": 16.666594421875,
+          "p50": 0.002921,
+          "p95": 0.008367199999999988,
+          "p99": 516.3093781800001,
+          "max": 604.466303,
+          "min": 0.001718
+        },
+        "data_availability_ms": {
+          "n": 128,
+          "mean": 0.0019082890625,
+          "p50": 0.0016375,
+          "p95": 0.002923349999999997,
+          "p99": 0.00737227,
+          "max": 0.008011,
+          "min": 0.001061
+        },
+        "execution_new_payload_ms": {
+          "n": 128,
+          "mean": 0.01464965625,
+          "p50": 0.0150565,
+          "p95": 0.024199849999999985,
+          "p99": 0.029995900000000006,
+          "max": 0.033761,
+          "min": 0.001889
+        },
+        "bls_ms": {
+          "n": 128,
+          "mean": 6.2351991015625,
+          "p50": 5.807247,
+          "p95": 10.445232499999992,
+          "p99": 22.346229550000004,
+          "max": 22.895045,
+          "min": 3.733599
+        },
+        "bls_calls_per_block": 3.515625,
+        "bls_fraction_of_total": 0.039514791485020094,
+        "bls_api_counts": {
+          "single_verify": 194,
+          "fast_aggregate_verify": 128,
+          "verify_multiple_signatures": 128
+        },
+        "state_transition_fraction_of_total": 0.5368990970928387
+      },
+      "epoch_boundary": {
+        "n": 20,
+        "total_ms": {
+          "n": 20,
+          "mean": 984.37592815,
+          "p50": 908.5604490000001,
+          "p95": 1464.6568403,
+          "p99": 1482.59387846,
+          "max": 1487.078138,
+          "min": 881.251187
+        },
+        "idle_wait_ms": {
+          "n": 20,
+          "mean": 0.5011171,
+          "p50": 0.5340469999999999,
+          "p95": 0.8308769500000001,
+          "p99": 0.8839849899999999,
+          "max": 0.897262,
+          "min": 0.213923
+        },
+        "gossip_proposer_signature_ms": {
+          "n": 20,
+          "mean": 2.3437143,
+          "p50": 2.3284469999999997,
+          "p95": 2.58699085,
+          "p99": 2.65455257,
+          "max": 2.671443,
+          "min": 2.116144
+        },
+        "receive_block_ms": {
+          "n": 20,
+          "mean": 982.03221385,
+          "p50": 906.020792,
+          "p95": 1462.3819879999999,
+          "p99": 1480.2796079999998,
+          "max": 1484.754013,
+          "min": 878.940417
+        },
+        "state_transition_ms": {
+          "n": 20,
+          "mean": 377.3088682,
+          "p50": 348.8137295,
+          "p95": 566.3640957000001,
+          "p99": 632.74229354,
+          "max": 649.336843,
+          "min": 336.568128
+        },
+        "validate_execution_and_consensus_ms": {
+          "n": 20,
+          "mean": 377.34694285,
+          "p50": 348.85258999999996,
+          "p95": 566.416953,
+          "p99": 632.7870689999999,
+          "max": 649.379598,
+          "min": 336.607384
+        },
+        "get_prestate_ms": {
+          "n": 20,
+          "mean": 0.5266107,
+          "p50": 0.5292915,
+          "p95": 0.6139630500000001,
+          "p99": 0.6646102099999999,
+          "max": 0.677272,
+          "min": 0.384901
+        },
+        "save_post_state_ms": {
+          "n": 20,
+          "mean": 9.00522235,
+          "p50": 9.988007,
+          "p95": 12.065078850000003,
+          "p99": 13.805886969999998,
+          "max": 14.241089,
+          "min": 3.611417
+        },
+        "post_block_process_ms": {
+          "n": 20,
+          "mean": 41.437199400000004,
+          "p50": 39.691522,
+          "p95": 57.566613000000004,
+          "p99": 59.852875399999995,
+          "max": 60.424441,
+          "min": 38.399371
+        },
+        "forkchoice_insert_ms": {
+          "n": 20,
+          "mean": 0.05400580000000001,
+          "p50": 0.052108,
+          "p95": 0.07773375,
+          "p99": 0.07845955,
+          "max": 0.078641,
+          "min": 0.033453
+        },
+        "forkchoice_attestations_ms": {
+          "n": 20,
+          "mean": 4.4190953,
+          "p50": 4.1261605,
+          "p95": 6.4234524,
+          "p99": 6.49473128,
+          "max": 6.512551,
+          "min": 3.761544
+        },
+        "forkchoice_head_ms": {
+          "n": 20,
+          "mean": 35.18785365,
+          "p50": 33.617295,
+          "p95": 48.64707475,
+          "p99": 50.99731015,
+          "max": 51.584869,
+          "min": 32.710194
+        },
+        "send_fcu_and_save_head_ms": {
+          "n": 20,
+          "mean": 1.74534965,
+          "p50": 1.7131515,
+          "p95": 2.28780105,
+          "p99": 2.29499141,
+          "max": 2.296789,
+          "min": 1.337008
+        },
+        "fcu_get_args_ms": {
+          "n": 20,
+          "mean": 0.00882615,
+          "p50": 0.0082705,
+          "p95": 0.01283225,
+          "p99": 0.01297285,
+          "max": 0.013008,
+          "min": 0.00591
+        },
+        "save_head_ms": {
+          "n": 20,
+          "mean": 1.09364545,
+          "p50": 1.0749285,
+          "p95": 1.3701043,
+          "p99": 1.39312166,
+          "max": 1.398876,
+          "min": 0.881088
+        },
+        "set_head_ms": {
+          "n": 20,
+          "mean": 0.31533645,
+          "p50": 0.29490150000000004,
+          "p95": 0.5429957,
+          "p99": 0.5801855399999999,
+          "max": 0.589483,
+          "min": 0.191548
+        },
+        "save_head_root_db_ms": {
+          "n": 20,
+          "mean": 0.686467,
+          "p50": 0.6674899999999999,
+          "p95": 0.8683294,
+          "p99": 0.9015930799999999,
+          "max": 0.909909,
+          "min": 0.517362
+        },
+        "prune_atts_from_pool_ms": {
+          "n": 20,
+          "mean": 0.6326322,
+          "p50": 0.5799845,
+          "p95": 0.9100774,
+          "p99": 0.9774346799999999,
+          "max": 0.994274,
+          "min": 0.411552
+        },
+        "prune_op_pools_ms": {
+          "n": 20,
+          "mean": 0.00325525,
+          "p50": 0.0032129999999999997,
+          "p95": 0.004039850000000001,
+          "p99": 0.004919169999999999,
+          "max": 0.005139,
+          "min": 0.002351
+        },
+        "report_post_block_ms": {
+          "n": 20,
+          "mean": 0.1311711,
+          "p50": 0.132481,
+          "p95": 0.1855471,
+          "p99": 0.18620222,
+          "max": 0.186366,
+          "min": 0.072488
+        },
+        "update_checkpoints_ms": {
+          "n": 20,
+          "mean": 540.86013905,
+          "p50": 502.394385,
+          "p95": 687.2992324500001,
+          "p99": 733.8982440899999,
+          "max": 745.547997,
+          "min": 493.391031
+        },
+        "data_availability_ms": {
+          "n": 20,
+          "mean": 0.00220095,
+          "p50": 0.0017975,
+          "p95": 0.003022750000000004,
+          "p99": 0.007457349999999993,
+          "max": 0.008566,
+          "min": 0.001342
+        },
+        "execution_new_payload_ms": {
+          "n": 20,
+          "mean": 0.01565875,
+          "p50": 0.0168875,
+          "p95": 0.020032650000000003,
+          "p99": 0.022322529999999993,
+          "max": 0.022895,
+          "min": 0.007922
+        },
+        "bls_ms": {
+          "n": 20,
+          "mean": 5.42313315,
+          "p50": 5.2110915,
+          "p95": 7.74471725,
+          "p99": 7.91254425,
+          "max": 7.954501,
+          "min": 3.967512
+        },
+        "bls_calls_per_block": 3.0,
+        "bls_fraction_of_total": 0.005509209434034046,
+        "bls_api_counts": {
+          "single_verify": 20,
+          "fast_aggregate_verify": 20,
+          "verify_multiple_signatures": 20
+        },
+        "state_transition_fraction_of_total": 0.3832975364494136
+      },
+      "non_boundary": {
+        "n": 620,
+        "total_ms": {
+          "n": 620,
+          "mean": 134.8374314951613,
+          "p50": 109.4765275,
+          "p95": 202.71252374999997,
+          "p99": 309.3427071499988,
+          "max": 1332.894963,
+          "min": 92.892971
+        },
+        "idle_wait_ms": {
+          "n": 620,
+          "mean": 55.45261571774193,
+          "p50": 2.496467,
+          "p95": 11.010384599999995,
+          "p99": 1552.6482712999982,
+          "max": 2047.350039,
+          "min": 0.159009
+        },
+        "gossip_proposer_signature_ms": {
+          "n": 620,
+          "mean": 1.2372666451612904,
+          "p50": 1.114982,
+          "p95": 2.1667658000000003,
+          "p99": 2.3022007099999997,
+          "max": 2.649709,
+          "min": 1.058419
+        },
+        "receive_block_ms": {
+          "n": 620,
+          "mean": 133.60016485,
+          "p50": 108.3692245,
+          "p95": 200.65789609999993,
+          "p99": 307.5060508099987,
+          "max": 1331.586861,
+          "min": 91.827888
+        },
+        "state_transition_ms": {
+          "n": 620,
+          "mean": 77.99200009677419,
+          "p50": 59.549546,
+          "p95": 145.93516599999992,
+          "p99": 228.40222775999993,
+          "max": 714.554458,
+          "min": 51.668365
+        },
+        "validate_execution_and_consensus_ms": {
+          "n": 620,
+          "mean": 78.02380295806451,
+          "p50": 59.584608,
+          "p95": 145.95683319999992,
+          "p99": 228.43625687999992,
+          "max": 714.595765,
+          "min": 51.692505
+        },
+        "get_prestate_ms": {
+          "n": 620,
+          "mean": 0.20038412096774194,
+          "p50": 0.17651050000000001,
+          "p95": 0.3648729999999996,
+          "p99": 0.5306005299999994,
+          "max": 2.297572,
+          "min": 0.059608
+        },
+        "save_post_state_ms": {
+          "n": 620,
+          "mean": 6.686871617741935,
+          "p50": 6.0133505,
+          "p95": 12.112213949999992,
+          "p99": 16.03482397999999,
+          "max": 31.221708,
+          "min": 1.345976
+        },
+        "post_block_process_ms": {
+          "n": 620,
+          "mean": 48.02760760645161,
+          "p50": 40.424509,
+          "p95": 60.32852034999999,
+          "p99": 137.14716063999927,
+          "max": 601.071619,
+          "min": 38.014021
+        },
+        "forkchoice_insert_ms": {
+          "n": 620,
+          "mean": 2.1047256064516127,
+          "p50": 0.0526305,
+          "p95": 0.09292569999999971,
+          "p99": 70.63248672999958,
+          "max": 86.394909,
+          "min": 0.016501
+        },
+        "forkchoice_attestations_ms": {
+          "n": 620,
+          "mean": 8.344456733870969,
+          "p50": 4.203436,
+          "p95": 7.933245449999999,
+          "p99": 19.400098849999956,
+          "max": 564.673004,
+          "min": 3.709295
+        },
+        "forkchoice_head_ms": {
+          "n": 620,
+          "mean": 35.46428392419355,
+          "p50": 33.6488645,
+          "p95": 48.556835799999995,
+          "p99": 50.45524603,
+          "max": 53.229996,
+          "min": 32.830251
+        },
+        "send_fcu_and_save_head_ms": {
+          "n": 620,
+          "mean": 2.0851634822580647,
+          "p50": 1.8925825,
+          "p95": 3.2850754499999995,
+          "p99": 5.800150859999998,
+          "max": 9.246544,
+          "min": 1.247908
+        },
+        "fcu_get_args_ms": {
+          "n": 620,
+          "mean": 0.00913502741935484,
+          "p50": 0.007402,
+          "p95": 0.014442949999999989,
+          "p99": 0.02058148999999993,
+          "max": 0.033863,
+          "min": 0.004884
+        },
+        "save_head_ms": {
+          "n": 620,
+          "mean": 1.2144909000000002,
+          "p50": 1.1132715,
+          "p95": 1.6053787,
+          "p99": 4.479267189999996,
+          "max": 7.697457,
+          "min": 0.694455
+        },
+        "set_head_ms": {
+          "n": 620,
+          "mean": 0.35455980967741935,
+          "p50": 0.34430099999999997,
+          "p95": 0.5546308,
+          "p99": 0.6653437099999999,
+          "max": 1.056634,
+          "min": 0.099447
+        },
+        "save_head_root_db_ms": {
+          "n": 620,
+          "mean": 0.7492153451612903,
+          "p50": 0.6452735,
+          "p95": 1.0329240999999993,
+          "p99": 3.9821226599999995,
+          "max": 6.884123,
+          "min": 0.507077
+        },
+        "prune_atts_from_pool_ms": {
+          "n": 620,
+          "mean": 0.8514874032258064,
+          "p50": 0.692254,
+          "p95": 1.8568281499999997,
+          "p99": 2.2904687699999986,
+          "max": 4.183425,
+          "min": 0.402837
+        },
+        "prune_op_pools_ms": {
+          "n": 620,
+          "mean": 0.0013418467741935485,
+          "p50": 0.00118,
+          "p95": 0.0021224499999999997,
+          "p99": 0.0027036399999999976,
+          "max": 0.007145,
+          "min": 0.000772
+        },
+        "report_post_block_ms": {
+          "n": 620,
+          "mean": 0.09297310161290323,
+          "p50": 0.0840365,
+          "p95": 0.15577159999999998,
+          "p99": 0.20100779999999976,
+          "max": 0.256579,
+          "min": 0.063731
+        },
+        "update_checkpoints_ms": {
+          "n": 620,
+          "mean": 0.0033152741935483874,
+          "p50": 0.0029855000000000003,
+          "p95": 0.0049593999999999975,
+          "p99": 0.00844574999999993,
+          "max": 0.040588,
+          "min": 0.001718
+        },
+        "data_availability_ms": {
+          "n": 620,
+          "mean": 0.0020520548387096774,
+          "p50": 0.0018189999999999999,
+          "p95": 0.0030548999999999945,
+          "p99": 0.007290879999999997,
+          "max": 0.008011,
+          "min": 0.001061
+        },
+        "execution_new_payload_ms": {
+          "n": 620,
+          "mean": 0.016216009677419357,
+          "p50": 0.016808999999999998,
+          "p95": 0.0236977,
+          "p99": 0.030102299999999926,
+          "max": 0.041583,
+          "min": 0.001889
+        },
+        "bls_ms": {
+          "n": 620,
+          "mean": 6.305620666129032,
+          "p50": 5.7511735,
+          "p95": 10.7336512,
+          "p99": 22.824689249999995,
+          "max": 25.153344,
+          "min": 3.710128
+        },
+        "bls_calls_per_block": 3.532258064516129,
+        "bls_fraction_of_total": 0.04676461570209688,
+        "bls_api_counts": {
+          "single_verify": 950,
+          "fast_aggregate_verify": 620,
+          "verify_multiple_signatures": 620
+        },
+        "state_transition_fraction_of_total": 0.5784150530898609
+      },
+      "finalized_moved": {
+        "n": 0,
+        "total_ms": {
+          "n": 0
+        },
+        "idle_wait_ms": {
+          "n": 0
+        },
+        "gossip_proposer_signature_ms": {
+          "n": 0
+        },
+        "receive_block_ms": {
+          "n": 0
+        },
+        "state_transition_ms": {
+          "n": 0
+        },
+        "validate_execution_and_consensus_ms": {
+          "n": 0
+        },
+        "get_prestate_ms": {
+          "n": 0
+        },
+        "save_post_state_ms": {
+          "n": 0
+        },
+        "post_block_process_ms": {
+          "n": 0
+        },
+        "forkchoice_insert_ms": {
+          "n": 0
+        },
+        "forkchoice_attestations_ms": {
+          "n": 0
+        },
+        "forkchoice_head_ms": {
+          "n": 0
+        },
+        "send_fcu_and_save_head_ms": {
+          "n": 0
+        },
+        "fcu_get_args_ms": {
+          "n": 0
+        },
+        "save_head_ms": {
+          "n": 0
+        },
+        "set_head_ms": {
+          "n": 0
+        },
+        "save_head_root_db_ms": {
+          "n": 0
+        },
+        "prune_atts_from_pool_ms": {
+          "n": 0
+        },
+        "prune_op_pools_ms": {
+          "n": 0
+        },
+        "report_post_block_ms": {
+          "n": 0
+        },
+        "update_checkpoints_ms": {
+          "n": 0
+        },
+        "data_availability_ms": {
+          "n": 0
+        },
+        "execution_new_payload_ms": {
+          "n": 0
+        },
+        "bls_ms": {
+          "n": 0
+        },
+        "bls_calls_per_block": null,
+        "bls_fraction_of_total": null,
+        "bls_api_counts": {},
+        "state_transition_fraction_of_total": null
+      },
+      "per_rep_total_ms": {
+        "1": {
+          "n": 128,
+          "mean": 157.7940529921875,
+          "p50": 109.2464905,
+          "p95": 240.67820439999954,
+          "p99": 991.5224770600003,
+          "max": 1099.931746,
+          "min": 94.466144
+        },
+        "2": {
+          "n": 128,
+          "mean": 166.934916375,
+          "p50": 112.4885825,
+          "p95": 270.5288492499998,
+          "p99": 1237.3261418100014,
+          "max": 1487.078138,
+          "min": 95.98016
+        },
+        "3": {
+          "n": 128,
+          "mean": 159.596251515625,
+          "p50": 108.683648,
+          "p95": 270.84386959999995,
+          "p99": 972.5125027600003,
+          "max": 1252.649058,
+          "min": 93.609073
+        },
+        "4": {
+          "n": 128,
+          "mean": 160.890853875,
+          "p50": 109.6445875,
+          "p95": 255.6058156499999,
+          "p99": 1120.9962466100012,
+          "max": 1463.476772,
+          "min": 92.892971
+        },
+        "5": {
+          "n": 128,
+          "mean": 161.7114728203125,
+          "p50": 110.489586,
+          "p95": 277.70651919999995,
+          "p99": 994.16550968,
+          "max": 1118.875005,
+          "min": 93.865
+        }
+      }
+    },
+    {
+      "label": "opt-a",
+      "backend": "opt",
+      "backend_requested": "opt",
+      "trace_enabled": true,
+      "gomaxprocs": 4,
+      "num_cpu": 4,
+      "reps": 5,
+      "blocks_per_rep": 128,
+      "blocks": 640,
+      "accepted": 640,
+      "rejected": 0,
+      "post_state_match_all": true,
+      "tampered": {
+        "proposer": {
+          "n": 5,
+          "rejected": 5,
+          "rejected_at": [
+            "gossip_proposer_signature"
+          ],
+          "errors": [
+            "invalid signature"
+          ],
+          "total_ms": {
+            "n": 5,
+            "mean": 0.8829832,
+            "p50": 0.892982,
+            "p95": 0.997513,
+            "p99": 1.0137706,
+            "max": 1.017835,
+            "min": 0.773284
+          },
+          "state_transition_ms": {
+            "n": 0
+          },
+          "bls_ms": {
+            "n": 5,
+            "mean": 0.7615272,
+            "p50": 0.76481,
+            "p95": 0.8685997999999999,
+            "p99": 0.8858607599999999,
+            "max": 0.890176,
+            "min": 0.666487
+          },
+          "bls_calls": {
+            "single_verify": 5
+          }
+        },
+        "attestation": {
+          "n": 5,
+          "rejected": 5,
+          "rejected_at": [
+            "receive_block"
+          ],
+          "errors": [
+            "validator execution and consensus: failed to validate consensus state transition function: could not batch verify signature: some signatures are invalid. details:\nsignature 'attestation signature' is "
+          ],
+          "total_ms": {
+            "n": 5,
+            "mean": 261.98200940000004,
+            "p50": 208.334025,
+            "p95": 423.54041159999997,
+            "p99": 465.70497592000004,
+            "max": 476.246117,
+            "min": 205.127414
+          },
+          "state_transition_ms": {
+            "n": 5,
+            "mean": 261.586368,
+            "p50": 208.015303,
+            "p95": 422.9521994,
+            "p99": 465.06458548,
+            "max": 475.592682,
+            "min": 204.808331
+          },
+          "bls_ms": {
+            "n": 5,
+            "mean": 19.3906688,
+            "p50": 17.974211,
+            "p95": 23.874071799999996,
+            "p99": 24.97121596,
+            "max": 25.245502,
+            "min": 17.418888
+          },
+          "bls_calls": {
+            "single_verify": 125,
+            "fast_aggregate_verify": 5,
+            "verify_multiple_signatures": 5
+          }
+        }
+      },
+      "rep_summaries": [
+        {
+          "kind": "rep_summary",
+          "backend": "opt",
+          "rep": 1,
+          "blocks": 128,
+          "warmup_blocks": 32,
+          "warmup_ns": 17147378148,
+          "accepted": 128,
+          "rejected": 0,
+          "tamper_rejected": true,
+          "tamper_error": "invalid signature",
+          "tamper_attestation_rejected": true,
+          "tamper_attestation_error": "validator execution and consensus: failed to validate consensus state transition function: could not batch verify signature: some signatures are invalid. details:\nsignature 'attestation signature' is invalid. signature: 0x9623690eb5155cdf255b62861aea015de7463fb40b07addc82a759b3a6bd7e03dfb1ac28eb72be98d07db5c5c86c09b31254b02ce8740348ac11c35271d0f6c38994089cdd4ac52fa92688a84ddd4862c7981367f0f893e1b99cf6b46c7e8a74, public key: 0x8643193e1a5c8d43ea8d5e909fc7d409e56a8d63911122fa8e169e2cc61ac11a8dee29d31121263dee82d94bde4e276a, message: 0x46b9edc51fe8b82fad3353a13debf460f08776bd5f4afcc1886fd3c4eb286efb",
+          "head_root": "0xf16107df178797554d63c9be782a7d519b4eb4d08b19f028e02edb77db657c59",
+          "head_slot": 15063200,
+          "head_state_root": "0xf8d57c9af75cc056f966b91d9c490ff1b82e128864e8ee29ac21294f1711c746",
+          "fc_finalized_epoch": 470723,
+          "fc_justified_epoch": 470724,
+          "setup_ns": 6706509716,
+          "replay_ns": 25855811809,
+          "origin_slot": 15063040,
+          "origin_root": "0x8a4003085a96a0b93ba4755cabaf7625dc86e65355a0679375171bb8d0085076",
+          "validators": 2345862,
+          "hostname": "i3-host",
+          "go_version": "go1.25.8"
+        },
+        {
+          "kind": "rep_summary",
+          "backend": "opt",
+          "rep": 2,
+          "blocks": 128,
+          "warmup_blocks": 32,
+          "warmup_ns": 9060561043,
+          "accepted": 128,
+          "rejected": 0,
+          "tamper_rejected": true,
+          "tamper_error": "invalid signature",
+          "tamper_attestation_rejected": true,
+          "tamper_attestation_error": "validator execution and consensus: failed to validate consensus state transition function: could not batch verify signature: some signatures are invalid. details:\nsignature 'attestation signature' is invalid. signature: 0x9623690eb5155cdf255b62861aea015de7463fb40b07addc82a759b3a6bd7e03dfb1ac28eb72be98d07db5c5c86c09b31254b02ce8740348ac11c35271d0f6c38994089cdd4ac52fa92688a84ddd4862c7981367f0f893e1b99cf6b46c7e8a74, public key: 0x8643193e1a5c8d43ea8d5e909fc7d409e56a8d63911122fa8e169e2cc61ac11a8dee29d31121263dee82d94bde4e276a, message: 0x46b9edc51fe8b82fad3353a13debf460f08776bd5f4afcc1886fd3c4eb286efb",
+          "head_root": "0xf16107df178797554d63c9be782a7d519b4eb4d08b19f028e02edb77db657c59",
+          "head_slot": 15063200,
+          "head_state_root": "0xf8d57c9af75cc056f966b91d9c490ff1b82e128864e8ee29ac21294f1711c746",
+          "fc_finalized_epoch": 470723,
+          "fc_justified_epoch": 470724,
+          "setup_ns": 3466609706,
+          "replay_ns": 26006335064,
+          "origin_slot": 15063040,
+          "origin_root": "0x8a4003085a96a0b93ba4755cabaf7625dc86e65355a0679375171bb8d0085076",
+          "validators": 2345862,
+          "hostname": "i3-host",
+          "go_version": "go1.25.8"
+        },
+        {
+          "kind": "rep_summary",
+          "backend": "opt",
+          "rep": 3,
+          "blocks": 128,
+          "warmup_blocks": 32,
+          "warmup_ns": 9158138862,
+          "accepted": 128,
+          "rejected": 0,
+          "tamper_rejected": true,
+          "tamper_error": "invalid signature",
+          "tamper_attestation_rejected": true,
+          "tamper_attestation_error": "validator execution and consensus: failed to validate consensus state transition function: could not batch verify signature: some signatures are invalid. details:\nsignature 'attestation signature' is invalid. signature: 0x9623690eb5155cdf255b62861aea015de7463fb40b07addc82a759b3a6bd7e03dfb1ac28eb72be98d07db5c5c86c09b31254b02ce8740348ac11c35271d0f6c38994089cdd4ac52fa92688a84ddd4862c7981367f0f893e1b99cf6b46c7e8a74, public key: 0x8643193e1a5c8d43ea8d5e909fc7d409e56a8d63911122fa8e169e2cc61ac11a8dee29d31121263dee82d94bde4e276a, message: 0x46b9edc51fe8b82fad3353a13debf460f08776bd5f4afcc1886fd3c4eb286efb",
+          "head_root": "0xf16107df178797554d63c9be782a7d519b4eb4d08b19f028e02edb77db657c59",
+          "head_slot": 15063200,
+          "head_state_root": "0xf8d57c9af75cc056f966b91d9c490ff1b82e128864e8ee29ac21294f1711c746",
+          "fc_finalized_epoch": 470723,
+          "fc_justified_epoch": 470724,
+          "setup_ns": 3290424387,
+          "replay_ns": 25426294512,
+          "origin_slot": 15063040,
+          "origin_root": "0x8a4003085a96a0b93ba4755cabaf7625dc86e65355a0679375171bb8d0085076",
+          "validators": 2345862,
+          "hostname": "i3-host",
+          "go_version": "go1.25.8"
+        },
+        {
+          "kind": "rep_summary",
+          "backend": "opt",
+          "rep": 4,
+          "blocks": 128,
+          "warmup_blocks": 32,
+          "warmup_ns": 9001067939,
+          "accepted": 128,
+          "rejected": 0,
+          "tamper_rejected": true,
+          "tamper_error": "invalid signature",
+          "tamper_attestation_rejected": true,
+          "tamper_attestation_error": "validator execution and consensus: failed to validate consensus state transition function: could not batch verify signature: some signatures are invalid. details:\nsignature 'attestation signature' is invalid. signature: 0x9623690eb5155cdf255b62861aea015de7463fb40b07addc82a759b3a6bd7e03dfb1ac28eb72be98d07db5c5c86c09b31254b02ce8740348ac11c35271d0f6c38994089cdd4ac52fa92688a84ddd4862c7981367f0f893e1b99cf6b46c7e8a74, public key: 0x8643193e1a5c8d43ea8d5e909fc7d409e56a8d63911122fa8e169e2cc61ac11a8dee29d31121263dee82d94bde4e276a, message: 0x46b9edc51fe8b82fad3353a13debf460f08776bd5f4afcc1886fd3c4eb286efb",
+          "head_root": "0xf16107df178797554d63c9be782a7d519b4eb4d08b19f028e02edb77db657c59",
+          "head_slot": 15063200,
+          "head_state_root": "0xf8d57c9af75cc056f966b91d9c490ff1b82e128864e8ee29ac21294f1711c746",
+          "fc_finalized_epoch": 470723,
+          "fc_justified_epoch": 470724,
+          "setup_ns": 3124631476,
+          "replay_ns": 26934194606,
+          "origin_slot": 15063040,
+          "origin_root": "0x8a4003085a96a0b93ba4755cabaf7625dc86e65355a0679375171bb8d0085076",
+          "validators": 2345862,
+          "hostname": "i3-host",
+          "go_version": "go1.25.8"
+        },
+        {
+          "kind": "rep_summary",
+          "backend": "opt",
+          "rep": 5,
+          "blocks": 128,
+          "warmup_blocks": 32,
+          "warmup_ns": 8728779914,
+          "accepted": 128,
+          "rejected": 0,
+          "tamper_rejected": true,
+          "tamper_error": "invalid signature",
+          "tamper_attestation_rejected": true,
+          "tamper_attestation_error": "validator execution and consensus: failed to validate consensus state transition function: could not batch verify signature: some signatures are invalid. details:\nsignature 'attestation signature' is invalid. signature: 0x9623690eb5155cdf255b62861aea015de7463fb40b07addc82a759b3a6bd7e03dfb1ac28eb72be98d07db5c5c86c09b31254b02ce8740348ac11c35271d0f6c38994089cdd4ac52fa92688a84ddd4862c7981367f0f893e1b99cf6b46c7e8a74, public key: 0x8643193e1a5c8d43ea8d5e909fc7d409e56a8d63911122fa8e169e2cc61ac11a8dee29d31121263dee82d94bde4e276a, message: 0x46b9edc51fe8b82fad3353a13debf460f08776bd5f4afcc1886fd3c4eb286efb",
+          "head_root": "0xf16107df178797554d63c9be782a7d519b4eb4d08b19f028e02edb77db657c59",
+          "head_slot": 15063200,
+          "head_state_root": "0xf8d57c9af75cc056f966b91d9c490ff1b82e128864e8ee29ac21294f1711c746",
+          "fc_finalized_epoch": 470723,
+          "fc_justified_epoch": 470724,
+          "setup_ns": 3584330380,
+          "replay_ns": 26127585585,
+          "origin_slot": 15063040,
+          "origin_root": "0x8a4003085a96a0b93ba4755cabaf7625dc86e65355a0679375171bb8d0085076",
+          "validators": 2345862,
+          "hostname": "i3-host",
+          "go_version": "go1.25.8"
+        }
+      ],
+      "all": {
+        "n": 640,
+        "total_ms": {
+          "n": 640,
+          "mean": 145.099399684375,
+          "p50": 96.7616825,
+          "p95": 230.59804129999912,
+          "p99": 997.6198105800003,
+          "max": 1479.309585,
+          "min": 81.991665
+        },
+        "idle_wait_ms": {
+          "n": 640,
+          "mean": 52.57755170624999,
+          "p50": 2.4894815,
+          "p95": 12.358812199999981,
+          "p99": 1528.0004420600003,
+          "max": 2113.401024,
+          "min": 0.089535
+        },
+        "gossip_proposer_signature_ms": {
+          "n": 640,
+          "mean": 0.7939388078125,
+          "p50": 0.7405889999999999,
+          "p95": 0.9761925499999999,
+          "p99": 1.84144093,
+          "max": 2.131708,
+          "min": 0.688717
+        },
+        "receive_block_ms": {
+          "n": 640,
+          "mean": 144.3054608765625,
+          "p50": 96.0198265,
+          "p95": 229.73403924999914,
+          "p99": 996.4788562200002,
+          "max": 1477.69367,
+          "min": 81.245978
+        },
+        "state_transition_ms": {
+          "n": 640,
+          "mean": 72.57946860468749,
+          "p50": 47.389471,
+          "p95": 169.90828984999968,
+          "p99": 543.8483971700038,
+          "max": 762.526605,
+          "min": 40.144686
+        },
+        "validate_execution_and_consensus_ms": {
+          "n": 640,
+          "mean": 72.612755975,
+          "p50": 47.419718,
+          "p95": 169.9833983999997,
+          "p99": 543.9032207900037,
+          "max": 762.551622,
+          "min": 40.173713
+        },
+        "get_prestate_ms": {
+          "n": 640,
+          "mean": 0.19739660781249999,
+          "p50": 0.1695565,
+          "p95": 0.4458615499999996,
+          "p99": 0.5976261800000005,
+          "max": 0.678976,
+          "min": 0.049614
+        },
+        "save_post_state_ms": {
+          "n": 640,
+          "mean": 6.387741551562501,
+          "p50": 5.717624499999999,
+          "p95": 11.710394599999997,
+          "p99": 17.51457553000001,
+          "max": 28.272704,
+          "min": 1.396859
+        },
+        "post_block_process_ms": {
+          "n": 640,
+          "mean": 47.1374910453125,
+          "p50": 40.373301,
+          "p95": 61.167131649999995,
+          "p99": 128.53091182,
+          "max": 538.501621,
+          "min": 38.277759
+        },
+        "forkchoice_insert_ms": {
+          "n": 640,
+          "mean": 1.9596425859375,
+          "p50": 0.0529125,
+          "p95": 0.09848979999999985,
+          "p99": 56.99863108000003,
+          "max": 83.86562,
+          "min": 0.015815
+        },
+        "forkchoice_attestations_ms": {
+          "n": 640,
+          "mean": 7.687971295312499,
+          "p50": 4.197865999999999,
+          "p95": 7.990193349999996,
+          "p99": 19.21265624,
+          "max": 498.55483,
+          "min": 3.697235
+        },
+        "forkchoice_head_ms": {
+          "n": 640,
+          "mean": 35.4036562671875,
+          "p50": 33.688526499999995,
+          "p95": 48.817454649999995,
+          "p99": 50.740391699999996,
+          "max": 59.902945,
+          "min": 32.83683
+        },
+        "send_fcu_and_save_head_ms": {
+          "n": 640,
+          "mean": 2.0574614296875002,
+          "p50": 1.84585,
+          "p95": 3.316484099999999,
+          "p99": 5.45714686,
+          "max": 6.174585,
+          "min": 1.239651
+        },
+        "fcu_get_args_ms": {
+          "n": 640,
+          "mean": 0.008791275,
+          "p50": 0.00711,
+          "p95": 0.014369199999999993,
+          "p99": 0.02004131000000001,
+          "max": 0.058239,
+          "min": 0.004845
+        },
+        "save_head_ms": {
+          "n": 640,
+          "mean": 1.200032778125,
+          "p50": 1.102049,
+          "p95": 1.620462399999999,
+          "p99": 4.259954640000001,
+          "max": 5.094182,
+          "min": 0.669642
+        },
+        "set_head_ms": {
+          "n": 640,
+          "mean": 0.34040010625,
+          "p50": 0.33163699999999996,
+          "p95": 0.5224096999999999,
+          "p99": 0.6916888800000001,
+          "max": 0.899049,
+          "min": 0.101397
+        },
+        "save_head_root_db_ms": {
+          "n": 640,
+          "mean": 0.7494227671875,
+          "p50": 0.6497855,
+          "p95": 1.042210799999999,
+          "p99": 3.6903506100000016,
+          "max": 4.457582,
+          "min": 0.513609
+        },
+        "prune_atts_from_pool_ms": {
+          "n": 640,
+          "mean": 0.8394035453124999,
+          "p50": 0.6728045,
+          "p95": 1.9001233999999996,
+          "p99": 2.24977676,
+          "max": 2.813573,
+          "min": 0.397863
+        },
+        "prune_op_pools_ms": {
+          "n": 640,
+          "mean": 0.001443471875,
+          "p50": 0.001202,
+          "p95": 0.0025321499999999986,
+          "p99": 0.00397488,
+          "max": 0.025198,
+          "min": 0.000785
+        },
+        "report_post_block_ms": {
+          "n": 640,
+          "mean": 0.0931939765625,
+          "p50": 0.0841055,
+          "p95": 0.15674185,
+          "p99": 0.17949165000000003,
+          "max": 0.19186,
+          "min": 0.064891
+        },
+        "update_checkpoints_ms": {
+          "n": 640,
+          "mean": 17.04064535625,
+          "p50": 0.0029665,
+          "p95": 0.00566879999999999,
+          "p99": 581.8343178100004,
+          "max": 649.467981,
+          "min": 0.001697
+        },
+        "data_availability_ms": {
+          "n": 640,
+          "mean": 0.0020358359375,
+          "p50": 0.00195,
+          "p95": 0.0024417499999999995,
+          "p99": 0.004488670000000007,
+          "max": 0.010554,
+          "min": 0.001374
+        },
+        "execution_new_payload_ms": {
+          "n": 640,
+          "mean": 0.01647039375,
+          "p50": 0.0167205,
+          "p95": 0.024879299999999997,
+          "p99": 0.03581816000000001,
+          "max": 0.042726,
+          "min": 0.002175
+        },
+        "bls_ms": {
+          "n": 640,
+          "mean": 3.4571977875,
+          "p50": 2.9603159999999997,
+          "p95": 5.154118249999999,
+          "p99": 13.025578140000004,
+          "max": 17.154189,
+          "min": 2.266193
+        },
+        "bls_calls_per_block": 3.515625,
+        "bls_fraction_of_total": 0.02382640999907795,
+        "bls_api_counts": {
+          "single_verify": 970,
+          "fast_aggregate_verify": 640,
+          "verify_multiple_signatures": 640
+        },
+        "state_transition_fraction_of_total": 0.5002051611692726
+      },
+      "warm_reps_ge2": {
+        "n": 512,
+        "total_ms": {
+          "n": 512,
+          "mean": 145.79285133398437,
+          "p50": 96.8890285,
+          "p95": 238.13100369999978,
+          "p99": 1019.6777428999995,
+          "max": 1479.309585,
+          "min": 82.070923
+        },
+        "idle_wait_ms": {
+          "n": 512,
+          "mean": 52.15407344921875,
+          "p50": 2.4828770000000002,
+          "p95": 12.794312449999998,
+          "p99": 1531.4331709399999,
+          "max": 1965.216199,
+          "min": 0.089535
+        },
+        "gossip_proposer_signature_ms": {
+          "n": 512,
+          "mean": 0.792852189453125,
+          "p50": 0.7405165,
+          "p95": 0.9401939999999999,
+          "p99": 1.8161319299999998,
+          "max": 1.976086,
+          "min": 0.688802
+        },
+        "receive_block_ms": {
+          "n": 512,
+          "mean": 144.99999914453124,
+          "p50": 96.141831,
+          "p95": 237.33876924999979,
+          "p99": 1017.8636533399994,
+          "max": 1477.69367,
+          "min": 81.296956
+        },
+        "state_transition_ms": {
+          "n": 512,
+          "mean": 72.9636303359375,
+          "p50": 47.308336499999996,
+          "p95": 172.77417664999993,
+          "p99": 618.5233418299961,
+          "max": 762.526605,
+          "min": 40.144686
+        },
+        "validate_execution_and_consensus_ms": {
+          "n": 512,
+          "mean": 72.99731172460938,
+          "p50": 47.3446505,
+          "p95": 172.8297135999999,
+          "p99": 618.5841165399961,
+          "max": 762.551622,
+          "min": 40.173713
+        },
+        "get_prestate_ms": {
+          "n": 512,
+          "mean": 0.19441251953125,
+          "p50": 0.1655025,
+          "p95": 0.44146014999999994,
+          "p99": 0.6067390699999994,
+          "max": 0.678976,
+          "min": 0.049614
+        },
+        "save_post_state_ms": {
+          "n": 512,
+          "mean": 6.3617110078125,
+          "p50": 5.717624499999999,
+          "p95": 11.663144049999998,
+          "p99": 17.0865043,
+          "max": 27.21214,
+          "min": 1.396859
+        },
+        "post_block_process_ms": {
+          "n": 512,
+          "mean": 47.27118867773437,
+          "p50": 40.365808,
+          "p95": 61.070600999999996,
+          "p99": 127.3082156399999,
+          "max": 538.501621,
+          "min": 38.277759
+        },
+        "forkchoice_insert_ms": {
+          "n": 512,
+          "mean": 1.95931456640625,
+          "p50": 0.0533955,
+          "p95": 0.10249794999999998,
+          "p99": 57.703650919999966,
+          "max": 83.520452,
+          "min": 0.015901
+        },
+        "forkchoice_attestations_ms": {
+          "n": 512,
+          "mean": 7.8675879921875,
+          "p50": 4.178007,
+          "p95": 7.97400535,
+          "p99": 19.21805576,
+          "max": 498.55483,
+          "min": 3.697235
+        },
+        "forkchoice_head_ms": {
+          "n": 512,
+          "mean": 35.360930322265624,
+          "p50": 33.7104305,
+          "p95": 48.75968955,
+          "p99": 50.67046335,
+          "max": 56.738409,
+          "min": 32.83683
+        },
+        "send_fcu_and_save_head_ms": {
+          "n": 512,
+          "mean": 2.05458526953125,
+          "p50": 1.836385,
+          "p95": 3.2523444,
+          "p99": 5.46656214,
+          "max": 6.174585,
+          "min": 1.239651
+        },
+        "fcu_get_args_ms": {
+          "n": 512,
+          "mean": 0.008741328125,
+          "p50": 0.0070775000000000005,
+          "p95": 0.013867049999999997,
+          "p99": 0.01941048999999999,
+          "max": 0.058239,
+          "min": 0.004845
+        },
+        "save_head_ms": {
+          "n": 512,
+          "mean": 1.200126654296875,
+          "p50": 1.090871,
+          "p95": 1.6477631999999998,
+          "p99": 4.285161359999999,
+          "max": 5.094182,
+          "min": 0.669642
+        },
+        "set_head_ms": {
+          "n": 512,
+          "mean": 0.335668376953125,
+          "p50": 0.327544,
+          "p95": 0.5111886999999999,
+          "p99": 0.69216712,
+          "max": 0.899049,
+          "min": 0.101397
+        },
+        "save_head_root_db_ms": {
+          "n": 512,
+          "mean": 0.75577247265625,
+          "p50": 0.6497415,
+          "p95": 1.0866688999999998,
+          "p99": 3.62357624,
+          "max": 4.457582,
+          "min": 0.513609
+        },
+        "prune_atts_from_pool_ms": {
+          "n": 512,
+          "mean": 0.8364737109375,
+          "p50": 0.66795,
+          "p95": 1.8873959999999996,
+          "p99": 2.2442620399999997,
+          "max": 2.813573,
+          "min": 0.397863
+        },
+        "prune_op_pools_ms": {
+          "n": 512,
+          "mean": 0.00145690234375,
+          "p50": 0.001202,
+          "p95": 0.0024725499999999996,
+          "p99": 0.00398157,
+          "max": 0.025198,
+          "min": 0.0008
+        },
+        "report_post_block_ms": {
+          "n": 512,
+          "mean": 0.092737904296875,
+          "p50": 0.083371,
+          "p95": 0.15723484999999998,
+          "p99": 0.18111262999999997,
+          "max": 0.19186,
+          "min": 0.064948
+        },
+        "update_checkpoints_ms": {
+          "n": 512,
+          "mean": 17.20542159375,
+          "p50": 0.002984,
+          "p95": 0.006236449999999998,
+          "p99": 588.2343676899998,
+          "max": 649.467981,
+          "min": 0.001806
+        },
+        "data_availability_ms": {
+          "n": 512,
+          "mean": 0.002040173828125,
+          "p50": 0.0019575,
+          "p95": 0.00242645,
+          "p99": 0.004641829999999992,
+          "max": 0.010554,
+          "min": 0.001374
+        },
+        "execution_new_payload_ms": {
+          "n": 512,
+          "mean": 0.01684996484375,
+          "p50": 0.016863000000000003,
+          "p95": 0.024995649999999998,
+          "p99": 0.03591784,
+          "max": 0.042726,
+          "min": 0.006515
+        },
+        "bls_ms": {
+          "n": 512,
+          "mean": 3.452914546875,
+          "p50": 2.9654784999999997,
+          "p95": 5.15920025,
+          "p99": 13.079694859999998,
+          "max": 17.154189,
+          "min": 2.272546
+        },
+        "bls_calls_per_block": 3.515625,
+        "bls_fraction_of_total": 0.023683702700655833,
+        "bls_api_counts": {
+          "single_verify": 776,
+          "fast_aggregate_verify": 512,
+          "verify_multiple_signatures": 512
+        },
+        "state_transition_fraction_of_total": 0.5004609599738972
+      },
+      "rep1": {
+        "n": 128,
+        "total_ms": {
+          "n": 128,
+          "mean": 142.3255930859375,
+          "p50": 96.030246,
+          "p95": 210.1991587499998,
+          "p99": 978.8309420700001,
+          "max": 1003.220397,
+          "min": 81.991665
+        },
+        "idle_wait_ms": {
+          "n": 128,
+          "mean": 54.271464734374995,
+          "p50": 2.5213,
+          "p95": 8.99856679999999,
+          "p99": 1503.85751063,
+          "max": 2113.401024,
+          "min": 0.111528
+        },
+        "gossip_proposer_signature_ms": {
+          "n": 128,
+          "mean": 0.79828528125,
+          "p50": 0.7412225,
+          "p95": 1.0053082,
+          "p99": 1.9636439700000006,
+          "max": 2.131708,
+          "min": 0.688717
+        },
+        "receive_block_ms": {
+          "n": 128,
+          "mean": 141.5273078046875,
+          "p50": 95.284517,
+          "p95": 209.46255939999983,
+          "p99": 977.0613043600001,
+          "max": 1002.466098,
+          "min": 81.245978
+        },
+        "state_transition_ms": {
+          "n": 128,
+          "mean": 71.0428216796875,
+          "p50": 47.9654415,
+          "p95": 156.76567449999985,
+          "p99": 364.34916338000016,
+          "max": 677.03751,
+          "min": 40.229057
+        },
+        "validate_execution_and_consensus_ms": {
+          "n": 128,
+          "mean": 71.0745329765625,
+          "p50": 47.9954905,
+          "p95": 156.78628004999985,
+          "p99": 364.3896557900002,
+          "max": 677.078781,
+          "min": 40.249422
+        },
+        "get_prestate_ms": {
+          "n": 128,
+          "mean": 0.2093329609375,
+          "p50": 0.18699749999999998,
+          "p95": 0.4959640999999999,
+          "p99": 0.57106045,
+          "max": 0.648743,
+          "min": 0.069818
+        },
+        "save_post_state_ms": {
+          "n": 128,
+          "mean": 6.4918637265625,
+          "p50": 5.7231380000000005,
+          "p95": 11.557945099999992,
+          "p99": 17.394224200000018,
+          "max": 28.272704,
+          "min": 1.633706
+        },
+        "post_block_process_ms": {
+          "n": 128,
+          "mean": 46.602700515625,
+          "p50": 40.383410999999995,
+          "p95": 60.77770249999999,
+          "p99": 120.77265889000012,
+          "max": 308.18508,
+          "min": 38.618191
+        },
+        "forkchoice_insert_ms": {
+          "n": 128,
+          "mean": 1.9609546640625,
+          "p50": 0.0503865,
+          "p95": 0.07416164999999998,
+          "p99": 54.54921629000001,
+          "max": 83.86562,
+          "min": 0.015815
+        },
+        "forkchoice_attestations_ms": {
+          "n": 128,
+          "mean": 6.9695045078125,
+          "p50": 4.246841,
+          "p95": 8.011672349999998,
+          "p99": 11.658938180000002,
+          "max": 269.242799,
+          "min": 3.716956
+        },
+        "forkchoice_head_ms": {
+          "n": 128,
+          "mean": 35.574560046875,
+          "p50": 33.6202825,
+          "p95": 48.803846199999995,
+          "p99": 50.65559862,
+          "max": 59.902945,
+          "min": 33.05018
+        },
+        "send_fcu_and_save_head_ms": {
+          "n": 128,
+          "mean": 2.0689660703125,
+          "p50": 1.899642,
+          "p95": 3.3598113499999993,
+          "p99": 4.724795090000006,
+          "max": 5.986758,
+          "min": 1.239795
+        },
+        "fcu_get_args_ms": {
+          "n": 128,
+          "mean": 0.0089910625,
+          "p50": 0.0072239999999999995,
+          "p95": 0.014455599999999999,
+          "p99": 0.022570980000000015,
+          "max": 0.024523,
+          "min": 0.004904
+        },
+        "save_head_ms": {
+          "n": 128,
+          "mean": 1.1996572734375,
+          "p50": 1.1292525,
+          "p95": 1.4955565999999998,
+          "p99": 3.481262720000009,
+          "max": 4.441016,
+          "min": 0.82573
+        },
+        "set_head_ms": {
+          "n": 128,
+          "mean": 0.3593270234375,
+          "p50": 0.342039,
+          "p95": 0.5687093499999996,
+          "p99": 0.6695641400000001,
+          "max": 0.816828,
+          "min": 0.168529
+        },
+        "save_head_root_db_ms": {
+          "n": 128,
+          "mean": 0.7240239453125,
+          "p50": 0.6516025,
+          "p95": 0.9570717999999999,
+          "p99": 3.07733436000001,
+          "max": 3.776794,
+          "min": 0.518869
+        },
+        "prune_atts_from_pool_ms": {
+          "n": 128,
+          "mean": 0.8511228828125,
+          "p50": 0.694932,
+          "p95": 1.8656445999999984,
+          "p99": 2.2732610400000004,
+          "max": 2.569444,
+          "min": 0.39828
+        },
+        "prune_op_pools_ms": {
+          "n": 128,
+          "mean": 0.00138975,
+          "p50": 0.001204,
+          "p95": 0.0025459499999999995,
+          "p99": 0.00363196,
+          "max": 0.003978,
+          "min": 0.000785
+        },
+        "report_post_block_ms": {
+          "n": 128,
+          "mean": 0.095018265625,
+          "p50": 0.08696000000000001,
+          "p95": 0.1491166,
+          "p99": 0.17241986,
+          "max": 0.17371,
+          "min": 0.064891
+        },
+        "update_checkpoints_ms": {
+          "n": 128,
+          "mean": 16.38154040625,
+          "p50": 0.0028475,
+          "p95": 0.004556899999999999,
+          "p99": 508.35558675000004,
+          "max": 598.36538,
+          "min": 0.001697
+        },
+        "data_availability_ms": {
+          "n": 128,
+          "mean": 0.002018484375,
+          "p50": 0.0019315,
+          "p95": 0.0025930999999999997,
+          "p99": 0.0030962600000000017,
+          "max": 0.008311,
+          "min": 0.0014
+        },
+        "execution_new_payload_ms": {
+          "n": 128,
+          "mean": 0.014952109375,
+          "p50": 0.01585,
+          "p95": 0.022905599999999998,
+          "p99": 0.025719960000000004,
+          "max": 0.038148,
+          "min": 0.002175
+        },
+        "bls_ms": {
+          "n": 128,
+          "mean": 3.47433075,
+          "p50": 2.9435085,
+          "p95": 5.026863399999997,
+          "p99": 12.634253150000001,
+          "max": 13.257611,
+          "min": 2.266193
+        },
+        "bls_calls_per_block": 3.515625,
+        "bls_fraction_of_total": 0.024411145421345037,
+        "bls_api_counts": {
+          "single_verify": 194,
+          "fast_aggregate_verify": 128,
+          "verify_multiple_signatures": 128
+        },
+        "state_transition_fraction_of_total": 0.499157039428539
+      },
+      "epoch_boundary": {
+        "n": 20,
+        "total_ms": {
+          "n": 20,
+          "mean": 983.2411526,
+          "p50": 931.7479989999999,
+          "p95": 1448.50187255,
+          "p99": 1473.1480425099999,
+          "max": 1479.309585,
+          "min": 871.721509
+        },
+        "idle_wait_ms": {
+          "n": 20,
+          "mean": 0.5171167999999999,
+          "p50": 0.5013215,
+          "p95": 0.9075488500000002,
+          "p99": 1.0181721699999997,
+          "max": 1.045828,
+          "min": 0.218736
+        },
+        "gossip_proposer_signature_ms": {
+          "n": 20,
+          "mean": 1.8114751999999998,
+          "p50": 1.8002295,
+          "p95": 2.01749615,
+          "p99": 2.10886563,
+          "max": 2.131708,
+          "min": 1.564547
+        },
+        "receive_block_ms": {
+          "n": 20,
+          "mean": 981.4296774000001,
+          "p50": 929.8896864999999,
+          "p95": 1446.93475715,
+          "p99": 1471.54188743,
+          "max": 1477.69367,
+          "min": 869.589801
+        },
+        "state_transition_ms": {
+          "n": 20,
+          "mean": 371.29278469999997,
+          "p50": 331.831271,
+          "p95": 653.6573755000001,
+          "p99": 705.4662334999999,
+          "max": 718.418448,
+          "min": 326.989146
+        },
+        "validate_execution_and_consensus_ms": {
+          "n": 20,
+          "mean": 371.3308359,
+          "p50": 331.8716815,
+          "p95": 653.7186075500001,
+          "p99": 705.5019151099999,
+          "max": 718.447742,
+          "min": 327.018196
+        },
+        "get_prestate_ms": {
+          "n": 20,
+          "mean": 0.5426425,
+          "p50": 0.5396259999999999,
+          "p95": 0.6427734,
+          "p99": 0.6717354799999999,
+          "max": 0.678976,
+          "min": 0.439198
+        },
+        "save_post_state_ms": {
+          "n": 20,
+          "mean": 10.940099100000001,
+          "p50": 9.864708,
+          "p95": 18.420103900000008,
+          "p99": 26.302183979999988,
+          "max": 28.272704,
+          "min": 6.52253
+        },
+        "post_block_process_ms": {
+          "n": 20,
+          "mean": 42.1737386,
+          "p50": 39.551938500000006,
+          "p95": 58.79031485,
+          "p99": 59.13062537,
+          "max": 59.215703,
+          "min": 38.79567
+        },
+        "forkchoice_insert_ms": {
+          "n": 20,
+          "mean": 0.05787,
+          "p50": 0.056216,
+          "p95": 0.0907217,
+          "p99": 0.09094514,
+          "max": 0.091001,
+          "min": 0.038662
+        },
+        "forkchoice_attestations_ms": {
+          "n": 20,
+          "mean": 4.6904284,
+          "p50": 4.137037,
+          "p95": 7.242281750000001,
+          "p99": 8.058624349999999,
+          "max": 8.26271,
+          "min": 3.963654
+        },
+        "forkchoice_head_ms": {
+          "n": 20,
+          "mean": 35.653688599999995,
+          "p50": 33.59540749999999,
+          "p95": 49.385643699999996,
+          "p99": 50.04872394,
+          "max": 50.214494,
+          "min": 32.83683
+        },
+        "send_fcu_and_save_head_ms": {
+          "n": 20,
+          "mean": 1.7402767000000001,
+          "p50": 1.6743265,
+          "p95": 2.0363087,
+          "p99": 2.4546385399999995,
+          "max": 2.559221,
+          "min": 1.396333
+        },
+        "fcu_get_args_ms": {
+          "n": 20,
+          "mean": 0.00888165,
+          "p50": 0.0069385,
+          "p95": 0.01347725000000001,
+          "p99": 0.024531449999999982,
+          "max": 0.027295,
+          "min": 0.005271
+        },
+        "save_head_ms": {
+          "n": 20,
+          "mean": 1.07562145,
+          "p50": 1.047431,
+          "p95": 1.2754517,
+          "p99": 1.3381167399999998,
+          "max": 1.353783,
+          "min": 0.877241
+        },
+        "set_head_ms": {
+          "n": 20,
+          "mean": 0.287877,
+          "p50": 0.2744,
+          "p95": 0.3738734,
+          "p99": 0.39494667999999994,
+          "max": 0.400215,
+          "min": 0.185893
+        },
+        "save_head_root_db_ms": {
+          "n": 20,
+          "mean": 0.6915164,
+          "p50": 0.6355230000000001,
+          "p95": 0.8969263,
+          "p99": 0.9419684599999999,
+          "max": 0.953229,
+          "min": 0.533254
+        },
+        "prune_atts_from_pool_ms": {
+          "n": 20,
+          "mean": 0.6456972000000001,
+          "p50": 0.592002,
+          "p95": 0.8603033000000004,
+          "p99": 1.3236646599999993,
+          "max": 1.439505,
+          "min": 0.426271
+        },
+        "prune_op_pools_ms": {
+          "n": 20,
+          "mean": 0.0035422,
+          "p50": 0.00361,
+          "p95": 0.0044096000000000005,
+          "p99": 0.00493552,
+          "max": 0.005067,
+          "min": 0.002164
+        },
+        "report_post_block_ms": {
+          "n": 20,
+          "mean": 0.13519805000000001,
+          "p50": 0.1394465,
+          "p95": 0.18338445,
+          "p99": 0.18413609,
+          "max": 0.184324,
+          "min": 0.079073
+        },
+        "update_checkpoints_ms": {
+          "n": 20,
+          "mean": 545.20202595,
+          "p50": 514.2284015,
+          "p95": 626.7333885,
+          "p99": 644.9210625,
+          "max": 649.467981,
+          "min": 490.142919
+        },
+        "data_availability_ms": {
+          "n": 20,
+          "mean": 0.00198925,
+          "p50": 0.0019429999999999998,
+          "p95": 0.00241235,
+          "p99": 0.0027216699999999994,
+          "max": 0.002799,
+          "min": 0.001531
+        },
+        "execution_new_payload_ms": {
+          "n": 20,
+          "mean": 0.0173342,
+          "p50": 0.017973,
+          "p95": 0.0249884,
+          "p99": 0.02607368,
+          "max": 0.026345,
+          "min": 0.008893
+        },
+        "bls_ms": {
+          "n": 20,
+          "mean": 3.00454825,
+          "p50": 2.9178185,
+          "p95": 3.7796846500000005,
+          "p99": 4.583090529999998,
+          "max": 4.783942,
+          "min": 2.308259
+        },
+        "bls_calls_per_block": 3.0,
+        "bls_fraction_of_total": 0.0030557592530123722,
+        "bls_api_counts": {
+          "single_verify": 20,
+          "fast_aggregate_verify": 20,
+          "verify_multiple_signatures": 20
+        },
+        "state_transition_fraction_of_total": 0.37762128214241714
+      },
+      "non_boundary": {
+        "n": 620,
+        "total_ms": {
+          "n": 620,
+          "mean": 118.0625689451613,
+          "p50": 96.030246,
+          "p95": 175.64440709999997,
+          "p99": 256.9938871699997,
+          "max": 1258.414914,
+          "min": 81.991665
+        },
+        "idle_wait_ms": {
+          "n": 620,
+          "mean": 54.25692057419355,
+          "p50": 2.4938130000000003,
+          "p95": 12.732400049999992,
+          "p99": 1530.4523912599993,
+          "max": 2113.401024,
+          "min": 0.089535
+        },
+        "gossip_proposer_signature_ms": {
+          "n": 620,
+          "mean": 0.7611150532258064,
+          "p50": 0.7402025,
+          "p95": 0.9202897,
+          "p99": 1.00535748,
+          "max": 1.093079,
+          "min": 0.688717
+        },
+        "receive_block_ms": {
+          "n": 620,
+          "mean": 117.30145389193548,
+          "p50": 95.284517,
+          "p95": 174.89960539999996,
+          "p99": 256.1221806499998,
+          "max": 1257.672171,
+          "min": 81.245978
+        },
+        "state_transition_ms": {
+          "n": 620,
+          "mean": 62.943555182258066,
+          "p50": 47.2212275,
+          "p95": 121.91631849999997,
+          "p99": 202.55648453999993,
+          "max": 762.526605,
+          "min": 40.144686
+        },
+        "validate_execution_and_consensus_ms": {
+          "n": 620,
+          "mean": 62.976688880645156,
+          "p50": 47.2596295,
+          "p95": 121.93867124999998,
+          "p99": 202.5927727799999,
+          "max": 762.551622,
+          "min": 40.173713
+        },
+        "get_prestate_ms": {
+          "n": 620,
+          "mean": 0.18625964354838712,
+          "p50": 0.1657155,
+          "p95": 0.3586048999999997,
+          "p99": 0.5033708599999998,
+          "max": 0.648743,
+          "min": 0.049614
+        },
+        "save_post_state_ms": {
+          "n": 620,
+          "mean": 6.240891308064516,
+          "p50": 5.5892824999999995,
+          "p95": 11.439505199999997,
+          "p99": 16.865025399999954,
+          "max": 27.21214,
+          "min": 1.396859
+        },
+        "post_block_process_ms": {
+          "n": 620,
+          "mean": 47.297612091935484,
+          "p50": 40.4052545,
+          "p95": 61.33948244999995,
+          "p99": 128.70450421999996,
+          "max": 538.501621,
+          "min": 38.277759
+        },
+        "forkchoice_insert_ms": {
+          "n": 620,
+          "mean": 2.0209900887096772,
+          "p50": 0.052790000000000004,
+          "p95": 0.10164384999999997,
+          "p99": 57.50221667999986,
+          "max": 83.86562,
+          "min": 0.015815
+        },
+        "forkchoice_attestations_ms": {
+          "n": 620,
+          "mean": 7.784666227419355,
+          "p50": 4.2000275,
+          "p95": 7.990193349999996,
+          "p99": 19.21651304,
+          "max": 498.55483,
+          "min": 3.697235
+        },
+        "forkchoice_head_ms": {
+          "n": 620,
+          "mean": 35.39559070806452,
+          "p50": 33.689187000000004,
+          "p95": 48.71954595,
+          "p99": 50.761125699999994,
+          "max": 59.902945,
+          "min": 32.905928
+        },
+        "send_fcu_and_save_head_ms": {
+          "n": 620,
+          "mean": 2.0676931951612905,
+          "p50": 1.8542605,
+          "p95": 3.3470581,
+          "p99": 5.463872059999998,
+          "max": 6.174585,
+          "min": 1.239651
+        },
+        "fcu_get_args_ms": {
+          "n": 620,
+          "mean": 0.008788359677419354,
+          "p50": 0.0071164999999999996,
+          "p95": 0.014369199999999993,
+          "p99": 0.019603309999999992,
+          "max": 0.058239,
+          "min": 0.004845
+        },
+        "save_head_ms": {
+          "n": 620,
+          "mean": 1.2040460467741936,
+          "p50": 1.1040105,
+          "p95": 1.6426207999999993,
+          "p99": 4.277959439999995,
+          "max": 5.094182,
+          "min": 0.669642
+        },
+        "set_head_ms": {
+          "n": 620,
+          "mean": 0.34209439999999997,
+          "p50": 0.33232,
+          "p95": 0.5251533500000001,
+          "p99": 0.69203048,
+          "max": 0.899049,
+          "min": 0.101397
+        },
+        "save_head_root_db_ms": {
+          "n": 620,
+          "mean": 0.751290714516129,
+          "p50": 0.650621,
+          "p95": 1.0641166499999992,
+          "p99": 3.711770809999994,
+          "max": 4.457582,
+          "min": 0.513609
+        },
+        "prune_atts_from_pool_ms": {
+          "n": 620,
+          "mean": 0.8456521370967741,
+          "p50": 0.6807445000000001,
+          "p95": 1.9114822999999999,
+          "p99": 2.2511399599999997,
+          "max": 2.813573,
+          "min": 0.397863
+        },
+        "prune_op_pools_ms": {
+          "n": 620,
+          "mean": 0.0013757709677419355,
+          "p50": 0.0011815,
+          "p95": 0.00218605,
+          "p99": 0.00276843,
+          "max": 0.025198,
+          "min": 0.000785
+        },
+        "report_post_block_ms": {
+          "n": 620,
+          "mean": 0.0918390064516129,
+          "p50": 0.08369399999999999,
+          "p95": 0.15338274999999993,
+          "p99": 0.17352847999999996,
+          "max": 0.19186,
+          "min": 0.064891
+        },
+        "update_checkpoints_ms": {
+          "n": 620,
+          "mean": 0.0031814661290322584,
+          "p50": 0.002944,
+          "p95": 0.00459605,
+          "p99": 0.006558529999999994,
+          "max": 0.026102,
+          "min": 0.001697
+        },
+        "data_availability_ms": {
+          "n": 620,
+          "mean": 0.0020373387096774193,
+          "p50": 0.001951,
+          "p95": 0.0024417499999999995,
+          "p99": 0.00459806999999997,
+          "max": 0.010554,
+          "min": 0.001374
+        },
+        "execution_new_payload_ms": {
+          "n": 620,
+          "mean": 0.016442529032258065,
+          "p50": 0.0166235,
+          "p95": 0.024812499999999998,
+          "p99": 0.03588935999999998,
+          "max": 0.042726,
+          "min": 0.002175
+        },
+        "bls_ms": {
+          "n": 620,
+          "mean": 3.4717993854838705,
+          "p50": 2.962575,
+          "p95": 5.167907349999998,
+          "p99": 13.06423293999999,
+          "max": 17.154189,
+          "min": 2.266193
+        },
+        "bls_calls_per_block": 3.532258064516129,
+        "bls_fraction_of_total": 0.029406436066086974,
+        "bls_api_counts": {
+          "single_verify": 950,
+          "fast_aggregate_verify": 620,
+          "verify_multiple_signatures": 620
+        },
+        "state_transition_fraction_of_total": 0.5331372656433948
+      },
+      "finalized_moved": {
+        "n": 0,
+        "total_ms": {
+          "n": 0
+        },
+        "idle_wait_ms": {
+          "n": 0
+        },
+        "gossip_proposer_signature_ms": {
+          "n": 0
+        },
+        "receive_block_ms": {
+          "n": 0
+        },
+        "state_transition_ms": {
+          "n": 0
+        },
+        "validate_execution_and_consensus_ms": {
+          "n": 0
+        },
+        "get_prestate_ms": {
+          "n": 0
+        },
+        "save_post_state_ms": {
+          "n": 0
+        },
+        "post_block_process_ms": {
+          "n": 0
+        },
+        "forkchoice_insert_ms": {
+          "n": 0
+        },
+        "forkchoice_attestations_ms": {
+          "n": 0
+        },
+        "forkchoice_head_ms": {
+          "n": 0
+        },
+        "send_fcu_and_save_head_ms": {
+          "n": 0
+        },
+        "fcu_get_args_ms": {
+          "n": 0
+        },
+        "save_head_ms": {
+          "n": 0
+        },
+        "set_head_ms": {
+          "n": 0
+        },
+        "save_head_root_db_ms": {
+          "n": 0
+        },
+        "prune_atts_from_pool_ms": {
+          "n": 0
+        },
+        "prune_op_pools_ms": {
+          "n": 0
+        },
+        "report_post_block_ms": {
+          "n": 0
+        },
+        "update_checkpoints_ms": {
+          "n": 0
+        },
+        "data_availability_ms": {
+          "n": 0
+        },
+        "execution_new_payload_ms": {
+          "n": 0
+        },
+        "bls_ms": {
+          "n": 0
+        },
+        "bls_calls_per_block": null,
+        "bls_fraction_of_total": null,
+        "bls_api_counts": {},
+        "state_transition_fraction_of_total": null
+      },
+      "per_rep_total_ms": {
+        "1": {
+          "n": 128,
+          "mean": 142.3255930859375,
+          "p50": 96.030246,
+          "p95": 210.1991587499998,
+          "p99": 978.8309420700001,
+          "max": 1003.220397,
+          "min": 81.991665
+        },
+        "2": {
+          "n": 128,
+          "mean": 145.4781343125,
+          "p50": 97.62027699999999,
+          "p95": 239.18382569999977,
+          "p99": 962.8540885000002,
+          "max": 1258.414914,
+          "min": 82.294918
+        },
+        "3": {
+          "n": 128,
+          "mean": 143.666084546875,
+          "p50": 94.1242075,
+          "p95": 202.80068419999972,
+          "p99": 970.7182918400001,
+          "max": 1479.309585,
+          "min": 82.135738
+        },
+        "4": {
+          "n": 128,
+          "mean": 149.0660739609375,
+          "p50": 98.751458,
+          "p95": 215.48891589999965,
+          "p99": 1183.3388647200009,
+          "max": 1446.880414,
+          "min": 82.2241
+        },
+        "5": {
+          "n": 128,
+          "mean": 144.961112515625,
+          "p50": 97.975371,
+          "p95": 240.5360236499997,
+          "p99": 960.9221744900003,
+          "max": 1164.634475,
+          "min": 82.070923
+        }
+      }
+    },
+    {
+      "label": "opt-b",
+      "backend": "opt",
+      "backend_requested": "opt",
+      "trace_enabled": true,
+      "gomaxprocs": 4,
+      "num_cpu": 4,
+      "reps": 5,
+      "blocks_per_rep": 128,
+      "blocks": 640,
+      "accepted": 640,
+      "rejected": 0,
+      "post_state_match_all": true,
+      "tampered": {
+        "proposer": {
+          "n": 5,
+          "rejected": 5,
+          "rejected_at": [
+            "gossip_proposer_signature"
+          ],
+          "errors": [
+            "invalid signature"
+          ],
+          "total_ms": {
+            "n": 5,
+            "mean": 0.8526187999999999,
+            "p50": 0.860984,
+            "p95": 0.8938428,
+            "p99": 0.89764056,
+            "max": 0.89859,
+            "min": 0.797962
+          },
+          "state_transition_ms": {
+            "n": 0
+          },
+          "bls_ms": {
+            "n": 5,
+            "mean": 0.7323883999999999,
+            "p50": 0.734552,
+            "p95": 0.7669722,
+            "p99": 0.7709440399999999,
+            "max": 0.771937,
+            "min": 0.689247
+          },
+          "bls_calls": {
+            "single_verify": 5
+          }
+        },
+        "attestation": {
+          "n": 5,
+          "rejected": 5,
+          "rejected_at": [
+            "receive_block"
+          ],
+          "errors": [
+            "validator execution and consensus: failed to validate consensus state transition function: could not batch verify signature: some signatures are invalid. details:\nsignature 'attestation signature' is "
+          ],
+          "total_ms": {
+            "n": 5,
+            "mean": 210.533039,
+            "p50": 208.699234,
+            "p95": 217.51288599999998,
+            "p99": 218.1527612,
+            "max": 218.31273,
+            "min": 205.175173
+          },
+          "state_transition_ms": {
+            "n": 5,
+            "mean": 210.2027028,
+            "p50": 208.373283,
+            "p95": 217.2046128,
+            "p99": 217.84774976,
+            "max": 218.008534,
+            "min": 204.84498
+          },
+          "bls_ms": {
+            "n": 5,
+            "mean": 17.9578006,
+            "p50": 17.884424,
+            "p95": 18.433322,
+            "p99": 18.499613999999998,
+            "max": 18.516187,
+            "min": 17.440882
+          },
+          "bls_calls": {
+            "single_verify": 125,
+            "fast_aggregate_verify": 5,
+            "verify_multiple_signatures": 5
+          }
+        }
+      },
+      "rep_summaries": [
+        {
+          "kind": "rep_summary",
+          "backend": "opt",
+          "rep": 1,
+          "blocks": 128,
+          "warmup_blocks": 32,
+          "warmup_ns": 17152115139,
+          "accepted": 128,
+          "rejected": 0,
+          "tamper_rejected": true,
+          "tamper_error": "invalid signature",
+          "tamper_attestation_rejected": true,
+          "tamper_attestation_error": "validator execution and consensus: failed to validate consensus state transition function: could not batch verify signature: some signatures are invalid. details:\nsignature 'attestation signature' is invalid. signature: 0x9623690eb5155cdf255b62861aea015de7463fb40b07addc82a759b3a6bd7e03dfb1ac28eb72be98d07db5c5c86c09b31254b02ce8740348ac11c35271d0f6c38994089cdd4ac52fa92688a84ddd4862c7981367f0f893e1b99cf6b46c7e8a74, public key: 0x8643193e1a5c8d43ea8d5e909fc7d409e56a8d63911122fa8e169e2cc61ac11a8dee29d31121263dee82d94bde4e276a, message: 0x46b9edc51fe8b82fad3353a13debf460f08776bd5f4afcc1886fd3c4eb286efb",
+          "head_root": "0xf16107df178797554d63c9be782a7d519b4eb4d08b19f028e02edb77db657c59",
+          "head_slot": 15063200,
+          "head_state_root": "0xf8d57c9af75cc056f966b91d9c490ff1b82e128864e8ee29ac21294f1711c746",
+          "fc_finalized_epoch": 470723,
+          "fc_justified_epoch": 470724,
+          "setup_ns": 6617787963,
+          "replay_ns": 25859890905,
+          "origin_slot": 15063040,
+          "origin_root": "0x8a4003085a96a0b93ba4755cabaf7625dc86e65355a0679375171bb8d0085076",
+          "validators": 2345862,
+          "hostname": "i3-host",
+          "go_version": "go1.25.8"
+        },
+        {
+          "kind": "rep_summary",
+          "backend": "opt",
+          "rep": 2,
+          "blocks": 128,
+          "warmup_blocks": 32,
+          "warmup_ns": 8179976334,
+          "accepted": 128,
+          "rejected": 0,
+          "tamper_rejected": true,
+          "tamper_error": "invalid signature",
+          "tamper_attestation_rejected": true,
+          "tamper_attestation_error": "validator execution and consensus: failed to validate consensus state transition function: could not batch verify signature: some signatures are invalid. details:\nsignature 'attestation signature' is invalid. signature: 0x9623690eb5155cdf255b62861aea015de7463fb40b07addc82a759b3a6bd7e03dfb1ac28eb72be98d07db5c5c86c09b31254b02ce8740348ac11c35271d0f6c38994089cdd4ac52fa92688a84ddd4862c7981367f0f893e1b99cf6b46c7e8a74, public key: 0x8643193e1a5c8d43ea8d5e909fc7d409e56a8d63911122fa8e169e2cc61ac11a8dee29d31121263dee82d94bde4e276a, message: 0x46b9edc51fe8b82fad3353a13debf460f08776bd5f4afcc1886fd3c4eb286efb",
+          "head_root": "0xf16107df178797554d63c9be782a7d519b4eb4d08b19f028e02edb77db657c59",
+          "head_slot": 15063200,
+          "head_state_root": "0xf8d57c9af75cc056f966b91d9c490ff1b82e128864e8ee29ac21294f1711c746",
+          "fc_finalized_epoch": 470723,
+          "fc_justified_epoch": 470724,
+          "setup_ns": 4073089609,
+          "replay_ns": 26089222288,
+          "origin_slot": 15063040,
+          "origin_root": "0x8a4003085a96a0b93ba4755cabaf7625dc86e65355a0679375171bb8d0085076",
+          "validators": 2345862,
+          "hostname": "i3-host",
+          "go_version": "go1.25.8"
+        },
+        {
+          "kind": "rep_summary",
+          "backend": "opt",
+          "rep": 3,
+          "blocks": 128,
+          "warmup_blocks": 32,
+          "warmup_ns": 8601520094,
+          "accepted": 128,
+          "rejected": 0,
+          "tamper_rejected": true,
+          "tamper_error": "invalid signature",
+          "tamper_attestation_rejected": true,
+          "tamper_attestation_error": "validator execution and consensus: failed to validate consensus state transition function: could not batch verify signature: some signatures are invalid. details:\nsignature 'attestation signature' is invalid. signature: 0x9623690eb5155cdf255b62861aea015de7463fb40b07addc82a759b3a6bd7e03dfb1ac28eb72be98d07db5c5c86c09b31254b02ce8740348ac11c35271d0f6c38994089cdd4ac52fa92688a84ddd4862c7981367f0f893e1b99cf6b46c7e8a74, public key: 0x8643193e1a5c8d43ea8d5e909fc7d409e56a8d63911122fa8e169e2cc61ac11a8dee29d31121263dee82d94bde4e276a, message: 0x46b9edc51fe8b82fad3353a13debf460f08776bd5f4afcc1886fd3c4eb286efb",
+          "head_root": "0xf16107df178797554d63c9be782a7d519b4eb4d08b19f028e02edb77db657c59",
+          "head_slot": 15063200,
+          "head_state_root": "0xf8d57c9af75cc056f966b91d9c490ff1b82e128864e8ee29ac21294f1711c746",
+          "fc_finalized_epoch": 470723,
+          "fc_justified_epoch": 470724,
+          "setup_ns": 3264809927,
+          "replay_ns": 25933226699,
+          "origin_slot": 15063040,
+          "origin_root": "0x8a4003085a96a0b93ba4755cabaf7625dc86e65355a0679375171bb8d0085076",
+          "validators": 2345862,
+          "hostname": "i3-host",
+          "go_version": "go1.25.8"
+        },
+        {
+          "kind": "rep_summary",
+          "backend": "opt",
+          "rep": 4,
+          "blocks": 128,
+          "warmup_blocks": 32,
+          "warmup_ns": 8965882960,
+          "accepted": 128,
+          "rejected": 0,
+          "tamper_rejected": true,
+          "tamper_error": "invalid signature",
+          "tamper_attestation_rejected": true,
+          "tamper_attestation_error": "validator execution and consensus: failed to validate consensus state transition function: could not batch verify signature: some signatures are invalid. details:\nsignature 'attestation signature' is invalid. signature: 0x9623690eb5155cdf255b62861aea015de7463fb40b07addc82a759b3a6bd7e03dfb1ac28eb72be98d07db5c5c86c09b31254b02ce8740348ac11c35271d0f6c38994089cdd4ac52fa92688a84ddd4862c7981367f0f893e1b99cf6b46c7e8a74, public key: 0x8643193e1a5c8d43ea8d5e909fc7d409e56a8d63911122fa8e169e2cc61ac11a8dee29d31121263dee82d94bde4e276a, message: 0x46b9edc51fe8b82fad3353a13debf460f08776bd5f4afcc1886fd3c4eb286efb",
+          "head_root": "0xf16107df178797554d63c9be782a7d519b4eb4d08b19f028e02edb77db657c59",
+          "head_slot": 15063200,
+          "head_state_root": "0xf8d57c9af75cc056f966b91d9c490ff1b82e128864e8ee29ac21294f1711c746",
+          "fc_finalized_epoch": 470723,
+          "fc_justified_epoch": 470724,
+          "setup_ns": 3583053664,
+          "replay_ns": 26421281775,
+          "origin_slot": 15063040,
+          "origin_root": "0x8a4003085a96a0b93ba4755cabaf7625dc86e65355a0679375171bb8d0085076",
+          "validators": 2345862,
+          "hostname": "i3-host",
+          "go_version": "go1.25.8"
+        },
+        {
+          "kind": "rep_summary",
+          "backend": "opt",
+          "rep": 5,
+          "blocks": 128,
+          "warmup_blocks": 32,
+          "warmup_ns": 8937670823,
+          "accepted": 128,
+          "rejected": 0,
+          "tamper_rejected": true,
+          "tamper_error": "invalid signature",
+          "tamper_attestation_rejected": true,
+          "tamper_attestation_error": "validator execution and consensus: failed to validate consensus state transition function: could not batch verify signature: some signatures are invalid. details:\nsignature 'attestation signature' is invalid. signature: 0x9623690eb5155cdf255b62861aea015de7463fb40b07addc82a759b3a6bd7e03dfb1ac28eb72be98d07db5c5c86c09b31254b02ce8740348ac11c35271d0f6c38994089cdd4ac52fa92688a84ddd4862c7981367f0f893e1b99cf6b46c7e8a74, public key: 0x8643193e1a5c8d43ea8d5e909fc7d409e56a8d63911122fa8e169e2cc61ac11a8dee29d31121263dee82d94bde4e276a, message: 0x46b9edc51fe8b82fad3353a13debf460f08776bd5f4afcc1886fd3c4eb286efb",
+          "head_root": "0xf16107df178797554d63c9be782a7d519b4eb4d08b19f028e02edb77db657c59",
+          "head_slot": 15063200,
+          "head_state_root": "0xf8d57c9af75cc056f966b91d9c490ff1b82e128864e8ee29ac21294f1711c746",
+          "fc_finalized_epoch": 470723,
+          "fc_justified_epoch": 470724,
+          "setup_ns": 3384504508,
+          "replay_ns": 26186253366,
+          "origin_slot": 15063040,
+          "origin_root": "0x8a4003085a96a0b93ba4755cabaf7625dc86e65355a0679375171bb8d0085076",
+          "validators": 2345862,
+          "hostname": "i3-host",
+          "go_version": "go1.25.8"
+        }
+      ],
+      "all": {
+        "n": 640,
+        "total_ms": {
+          "n": 640,
+          "mean": 144.9179465484375,
+          "p50": 96.511302,
+          "p95": 247.53088884999997,
+          "p99": 1001.9878069100001,
+          "max": 1463.641936,
+          "min": 81.694195
+        },
+        "idle_wait_ms": {
+          "n": 640,
+          "mean": 53.645875451562496,
+          "p50": 2.480123,
+          "p95": 11.74716824999999,
+          "p99": 1536.3093759800001,
+          "max": 2108.446152,
+          "min": 0.080283
+        },
+        "gossip_proposer_signature_ms": {
+          "n": 640,
+          "mean": 0.7953114515624999,
+          "p50": 0.7412505,
+          "p95": 0.9444058499999992,
+          "p99": 1.8249082100000003,
+          "max": 1.932506,
+          "min": 0.682733
+        },
+        "receive_block_ms": {
+          "n": 640,
+          "mean": 144.122635096875,
+          "p50": 95.7762765,
+          "p95": 246.61978209999995,
+          "p99": 1000.9241394600001,
+          "max": 1461.918484,
+          "min": 80.964276
+        },
+        "state_transition_ms": {
+          "n": 640,
+          "mean": 72.051323825,
+          "p50": 46.994796,
+          "p95": 173.39254384999956,
+          "p99": 368.94801900000056,
+          "max": 748.676173,
+          "min": 40.325815
+        },
+        "validate_execution_and_consensus_ms": {
+          "n": 640,
+          "mean": 72.0849105625,
+          "p50": 47.0271215,
+          "p95": 173.45465579999956,
+          "p99": 369.00179193000054,
+          "max": 748.713878,
+          "min": 40.350066
+        },
+        "get_prestate_ms": {
+          "n": 640,
+          "mean": 0.19700279999999998,
+          "p50": 0.1666475,
+          "p95": 0.4425113999999995,
+          "p99": 0.55672337,
+          "max": 0.659561,
+          "min": 0.055737
+        },
+        "save_post_state_ms": {
+          "n": 640,
+          "mean": 6.3426875265625,
+          "p50": 5.6808105,
+          "p95": 11.469583249999998,
+          "p99": 16.923310450000006,
+          "max": 26.388095,
+          "min": 1.342712
+        },
+        "post_block_process_ms": {
+          "n": 640,
+          "mean": 47.9662734171875,
+          "p50": 40.475057,
+          "p95": 60.65744229999999,
+          "p99": 151.52909391000003,
+          "max": 582.28325,
+          "min": 38.28718
+        },
+        "forkchoice_insert_ms": {
+          "n": 640,
+          "mean": 2.1354615828125,
+          "p50": 0.052751,
+          "p95": 0.10137374999999992,
+          "p99": 71.28832259000002,
+          "max": 109.431063,
+          "min": 0.016099
+        },
+        "forkchoice_attestations_ms": {
+          "n": 640,
+          "mean": 8.268348987500001,
+          "p50": 4.1891485,
+          "p95": 7.910012849999999,
+          "p99": 16.352794830000086,
+          "max": 533.811862,
+          "min": 3.726011
+        },
+        "forkchoice_head_ms": {
+          "n": 640,
+          "mean": 35.4938680453125,
+          "p50": 33.7617005,
+          "p95": 48.903126,
+          "p99": 50.54835099,
+          "max": 60.829356,
+          "min": 32.903905
+        },
+        "send_fcu_and_save_head_ms": {
+          "n": 640,
+          "mean": 2.0398790250000003,
+          "p50": 1.8265245,
+          "p95": 3.207771299999999,
+          "p99": 5.572111160000001,
+          "max": 6.156279,
+          "min": 1.291267
+        },
+        "fcu_get_args_ms": {
+          "n": 640,
+          "mean": 0.0087925625,
+          "p50": 0.0070505,
+          "p95": 0.0141166,
+          "p99": 0.02339457,
+          "max": 0.067627,
+          "min": 0.005169
+        },
+        "save_head_ms": {
+          "n": 640,
+          "mean": 1.1831161265624999,
+          "p50": 1.0942435000000001,
+          "p95": 1.552144849999999,
+          "p99": 4.1945450000000015,
+          "max": 4.886521,
+          "min": 0.780165
+        },
+        "set_head_ms": {
+          "n": 640,
+          "mean": 0.33520429375,
+          "p50": 0.32858149999999997,
+          "p95": 0.5095509999999994,
+          "p99": 0.7451631700000001,
+          "max": 0.834445,
+          "min": 0.102542
+        },
+        "save_head_root_db_ms": {
+          "n": 640,
+          "mean": 0.7422219140624999,
+          "p50": 0.6441925,
+          "p95": 0.9559990499999996,
+          "p99": 3.620392490000001,
+          "max": 4.33084,
+          "min": 0.508556
+        },
+        "prune_atts_from_pool_ms": {
+          "n": 640,
+          "mean": 0.83814659375,
+          "p50": 0.657221,
+          "p95": 1.8784970499999993,
+          "p99": 2.2802033800000006,
+          "max": 3.494137,
+          "min": 0.407911
+        },
+        "prune_op_pools_ms": {
+          "n": 640,
+          "mean": 0.00142509375,
+          "p50": 0.001173,
+          "p95": 0.0024745999999999995,
+          "p99": 0.004476580000000005,
+          "max": 0.012306,
+          "min": 0.000746
+        },
+        "report_post_block_ms": {
+          "n": 640,
+          "mean": 0.09352065000000001,
+          "p50": 0.083857,
+          "p95": 0.1544123999999999,
+          "p99": 0.18387968000000005,
+          "max": 0.210797,
+          "min": 0.063248
+        },
+        "update_checkpoints_ms": {
+          "n": 640,
+          "mean": 16.6781097203125,
+          "p50": 0.003014,
+          "p95": 0.005624399999999996,
+          "p99": 508.6974844200001,
+          "max": 686.260273,
+          "min": 0.00174
+        },
+        "data_availability_ms": {
+          "n": 640,
+          "mean": 0.0019184453125,
+          "p50": 0.001813,
+          "p95": 0.002524149999999999,
+          "p99": 0.0037323000000000096,
+          "max": 0.019774,
+          "min": 0.0012
+        },
+        "execution_new_payload_ms": {
+          "n": 640,
+          "mean": 0.016707735937500003,
+          "p50": 0.0169645,
+          "p95": 0.024830899999999993,
+          "p99": 0.035498360000000034,
+          "max": 0.045704,
+          "min": 0.00203
+        },
+        "bls_ms": {
+          "n": 640,
+          "mean": 3.4487266296875,
+          "p50": 2.9685319999999997,
+          "p95": 5.243816499999999,
+          "p99": 12.773374440000001,
+          "max": 14.395001,
+          "min": 2.258492
+        },
+        "bls_calls_per_block": 3.515625,
+        "bls_fraction_of_total": 0.02379778841632147,
+        "bls_api_counts": {
+          "single_verify": 970,
+          "fast_aggregate_verify": 640,
+          "verify_multiple_signatures": 640
+        },
+        "state_transition_fraction_of_total": 0.49718703266967357
+      },
+      "warm_reps_ge2": {
+        "n": 512,
+        "total_ms": {
+          "n": 512,
+          "mean": 144.46209855078126,
+          "p50": 96.4870515,
+          "p95": 247.02187405,
+          "p99": 996.1197065299998,
+          "max": 1463.641936,
+          "min": 81.694195
+        },
+        "idle_wait_ms": {
+          "n": 512,
+          "mean": 54.553865328125,
+          "p50": 2.4720370000000003,
+          "p95": 11.508654499999995,
+          "p99": 1539.38372502,
+          "max": 2108.446152,
+          "min": 0.080283
+        },
+        "gossip_proposer_signature_ms": {
+          "n": 512,
+          "mean": 0.793260470703125,
+          "p50": 0.7412055,
+          "p95": 0.9376285,
+          "p99": 1.8283412899999998,
+          "max": 1.921763,
+          "min": 0.682733
+        },
+        "receive_block_ms": {
+          "n": 512,
+          "mean": 143.66883808007813,
+          "p50": 95.7584075,
+          "p95": 246.09626355,
+          "p99": 994.3150819699998,
+          "max": 1461.918484,
+          "min": 80.964276
+        },
+        "state_transition_ms": {
+          "n": 512,
+          "mean": 71.78286659960938,
+          "p50": 46.994796,
+          "p95": 170.23203039999999,
+          "p99": 344.77028169999994,
+          "max": 748.676173,
+          "min": 40.325815
+        },
+        "validate_execution_and_consensus_ms": {
+          "n": 512,
+          "mean": 71.81621646289062,
+          "p50": 47.0271215,
+          "p95": 170.26106119999997,
+          "p99": 344.84072671999996,
+          "max": 748.713878,
+          "min": 40.350066
+        },
+        "get_prestate_ms": {
+          "n": 512,
+          "mean": 0.192498609375,
+          "p50": 0.1623875,
+          "p95": 0.43578744999999997,
+          "p99": 0.5571201299999999,
+          "max": 0.659561,
+          "min": 0.055737
+        },
+        "save_post_state_ms": {
+          "n": 512,
+          "mean": 6.320867947265625,
+          "p50": 5.689285999999999,
+          "p95": 11.4472443,
+          "p99": 16.85697242999998,
+          "max": 26.388095,
+          "min": 1.342712
+        },
+        "post_block_process_ms": {
+          "n": 512,
+          "mean": 47.980030275390625,
+          "p50": 40.402925,
+          "p95": 60.2775825,
+          "p99": 149.06556104999984,
+          "max": 582.28325,
+          "min": 38.28718
+        },
+        "forkchoice_insert_ms": {
+          "n": 512,
+          "mean": 2.098087927734375,
+          "p50": 0.052735000000000004,
+          "p95": 0.10214774999999998,
+          "p99": 70.14908182999977,
+          "max": 94.061497,
+          "min": 0.017212
+        },
+        "forkchoice_attestations_ms": {
+          "n": 512,
+          "mean": 8.574634279296875,
+          "p50": 4.170673000000001,
+          "p95": 7.8662915,
+          "p99": 18.04943520999991,
+          "max": 533.811862,
+          "min": 3.726011
+        },
+        "forkchoice_head_ms": {
+          "n": 512,
+          "mean": 35.253071693359374,
+          "p50": 33.7180755,
+          "p95": 48.26255384999999,
+          "p99": 50.401352259999996,
+          "max": 52.87075,
+          "min": 32.903905
+        },
+        "send_fcu_and_save_head_ms": {
+          "n": 512,
+          "mean": 2.025631734375,
+          "p50": 1.816493,
+          "p95": 3.1910824499999997,
+          "p99": 5.594514729999998,
+          "max": 6.156279,
+          "min": 1.291267
+        },
+        "fcu_get_args_ms": {
+          "n": 512,
+          "mean": 0.008791462890625,
+          "p50": 0.0070625,
+          "p95": 0.0141214,
+          "p99": 0.023404929999999997,
+          "max": 0.027018,
+          "min": 0.005169
+        },
+        "save_head_ms": {
+          "n": 512,
+          "mean": 1.177640544921875,
+          "p50": 1.0871374999999999,
+          "p95": 1.52594285,
+          "p99": 4.220836999999999,
+          "max": 4.886521,
+          "min": 0.780165
+        },
+        "set_head_ms": {
+          "n": 512,
+          "mean": 0.329160623046875,
+          "p50": 0.3257575,
+          "p95": 0.45737015,
+          "p99": 0.6522284899999999,
+          "max": 0.834445,
+          "min": 0.102542
+        },
+        "save_head_root_db_ms": {
+          "n": 512,
+          "mean": 0.743406859375,
+          "p50": 0.64486,
+          "p95": 0.9595034499999999,
+          "p99": 3.59317026,
+          "max": 4.306291,
+          "min": 0.510068
+        },
+        "prune_atts_from_pool_ms": {
+          "n": 512,
+          "mean": 0.8293746796875,
+          "p50": 0.6379710000000001,
+          "p95": 1.8726181999999998,
+          "p99": 2.19898045,
+          "max": 2.788797,
+          "min": 0.407911
+        },
+        "prune_op_pools_ms": {
+          "n": 512,
+          "mean": 0.00141832421875,
+          "p50": 0.0011705,
+          "p95": 0.002483,
+          "p99": 0.004582419999999994,
+          "max": 0.008474,
+          "min": 0.000746
+        },
+        "report_post_block_ms": {
+          "n": 512,
+          "mean": 0.092962798828125,
+          "p50": 0.084207,
+          "p95": 0.14991675,
+          "p99": 0.18440236999999993,
+          "max": 0.210797,
+          "min": 0.063248
+        },
+        "update_checkpoints_ms": {
+          "n": 512,
+          "mean": 16.485028521484374,
+          "p50": 0.003061,
+          "p95": 0.0057089,
+          "p99": 503.4456258499999,
+          "max": 686.260273,
+          "min": 0.00174
+        },
+        "data_availability_ms": {
+          "n": 512,
+          "mean": 0.001949029296875,
+          "p50": 0.001838,
+          "p95": 0.00255815,
+          "p99": 0.00393669999999999,
+          "max": 0.019774,
+          "min": 0.001311
+        },
+        "execution_new_payload_ms": {
+          "n": 512,
+          "mean": 0.01703680859375,
+          "p50": 0.017131,
+          "p95": 0.02502905,
+          "p99": 0.03668688999999996,
+          "max": 0.045704,
+          "min": 0.006859
+        },
+        "bls_ms": {
+          "n": 512,
+          "mean": 3.435362021484375,
+          "p50": 2.967938,
+          "p95": 5.22529615,
+          "p99": 12.79426356,
+          "max": 14.395001,
+          "min": 2.258492
+        },
+        "bls_calls_per_block": 3.515625,
+        "bls_fraction_of_total": 0.02378036907913793,
+        "bls_api_counts": {
+          "single_verify": 776,
+          "fast_aggregate_verify": 512,
+          "verify_multiple_signatures": 512
+        },
+        "state_transition_fraction_of_total": 0.4968975760405162
+      },
+      "rep1": {
+        "n": 128,
+        "total_ms": {
+          "n": 128,
+          "mean": 146.7413385390625,
+          "p50": 97.2984145,
+          "p95": 248.20311284999997,
+          "p99": 1002.72235463,
+          "max": 1079.344777,
+          "min": 84.374238
+        },
+        "idle_wait_ms": {
+          "n": 128,
+          "mean": 50.0139159453125,
+          "p50": 2.5175955,
+          "p95": 11.9907744,
+          "p99": 1500.12674283,
+          "max": 1553.092843,
+          "min": 0.119658
+        },
+        "gossip_proposer_signature_ms": {
+          "n": 128,
+          "mean": 0.803515375,
+          "p50": 0.742008,
+          "p95": 0.9702063999999997,
+          "p99": 1.8020459400000002,
+          "max": 1.932506,
+          "min": 0.69229
+        },
+        "receive_block_ms": {
+          "n": 128,
+          "mean": 145.9378231640625,
+          "p50": 96.557395,
+          "p95": 247.27998584999995,
+          "p99": 1001.7540937800001,
+          "max": 1077.534583,
+          "min": 83.646363
+        },
+        "state_transition_ms": {
+          "n": 128,
+          "mean": 73.1251527265625,
+          "p50": 46.986001,
+          "p95": 179.33937004999993,
+          "p99": 372.6096440100002,
+          "max": 680.07789,
+          "min": 41.106899
+        },
+        "validate_execution_and_consensus_ms": {
+          "n": 128,
+          "mean": 73.1596869609375,
+          "p50": 47.013892,
+          "p95": 179.38358939999992,
+          "p99": 372.6490218000001,
+          "max": 680.123164,
+          "min": 41.135833
+        },
+        "get_prestate_ms": {
+          "n": 128,
+          "mean": 0.2150195625,
+          "p50": 0.18780000000000002,
+          "p95": 0.48756259999999996,
+          "p99": 0.54317792,
+          "max": 0.61423,
+          "min": 0.056249
+        },
+        "save_post_state_ms": {
+          "n": 128,
+          "mean": 6.42996584375,
+          "p50": 5.646412,
+          "p95": 11.800421499999993,
+          "p99": 16.288553820000008,
+          "max": 17.318009,
+          "min": 1.359819
+        },
+        "post_block_process_ms": {
+          "n": 128,
+          "mean": 47.911245984375,
+          "p50": 40.939205,
+          "p95": 64.06812604999995,
+          "p99": 156.16040982000018,
+          "max": 306.950288,
+          "min": 38.736296
+        },
+        "forkchoice_insert_ms": {
+          "n": 128,
+          "mean": 2.284956203125,
+          "p50": 0.0527765,
+          "p95": 0.09732949999999994,
+          "p99": 65.65960156000007,
+          "max": 109.431063,
+          "min": 0.016099
+        },
+        "forkchoice_attestations_ms": {
+          "n": 128,
+          "mean": 7.0432078203125,
+          "p50": 4.251265500000001,
+          "p95": 8.0951379,
+          "p99": 12.274052550000004,
+          "max": 267.314161,
+          "min": 3.799982
+        },
+        "forkchoice_head_ms": {
+          "n": 128,
+          "mean": 36.457053453125,
+          "p50": 33.820972,
+          "p95": 49.42402145,
+          "p99": 50.53867455,
+          "max": 60.829356,
+          "min": 33.202482
+        },
+        "send_fcu_and_save_head_ms": {
+          "n": 128,
+          "mean": 2.0968681875,
+          "p50": 1.89615,
+          "p95": 3.4474248499999987,
+          "p99": 5.306190300000003,
+          "max": 5.759313,
+          "min": 1.294228
+        },
+        "fcu_get_args_ms": {
+          "n": 128,
+          "mean": 0.0087969609375,
+          "p50": 0.0069805,
+          "p95": 0.013605649999999997,
+          "p99": 0.017354070000000006,
+          "max": 0.067627,
+          "min": 0.005331
+        },
+        "save_head_ms": {
+          "n": 128,
+          "mean": 1.2050184531249999,
+          "p50": 1.1096525,
+          "p95": 1.703277899999999,
+          "p99": 3.457389180000008,
+          "max": 4.669771,
+          "min": 0.830551
+        },
+        "set_head_ms": {
+          "n": 128,
+          "mean": 0.3593789765625,
+          "p50": 0.34096150000000003,
+          "p95": 0.6303251999999998,
+          "p99": 0.7656654900000001,
+          "max": 0.770943,
+          "min": 0.154657
+        },
+        "save_head_root_db_ms": {
+          "n": 128,
+          "mean": 0.7374821328125,
+          "p50": 0.629818,
+          "p95": 0.94826775,
+          "p99": 3.0750538400000083,
+          "max": 4.33084,
+          "min": 0.508556
+        },
+        "prune_atts_from_pool_ms": {
+          "n": 128,
+          "mean": 0.87323425,
+          "p50": 0.723302,
+          "p95": 2.1064533999999995,
+          "p99": 2.566757470000001,
+          "max": 3.494137,
+          "min": 0.411051
+        },
+        "prune_op_pools_ms": {
+          "n": 128,
+          "mean": 0.001452171875,
+          "p50": 0.0011849999999999999,
+          "p95": 0.0024032999999999997,
+          "p99": 0.003625730000000001,
+          "max": 0.012306,
+          "min": 0.000812
+        },
+        "report_post_block_ms": {
+          "n": 128,
+          "mean": 0.0957520546875,
+          "p50": 0.08346,
+          "p95": 0.15976115,
+          "p99": 0.17910721000000004,
+          "max": 0.190482,
+          "min": 0.064629
+        },
+        "update_checkpoints_ms": {
+          "n": 128,
+          "mean": 17.450434515625,
+          "p50": 0.0028380000000000002,
+          "p95": 0.0054028999999999995,
+          "p99": 539.3333610600002,
+          "max": 681.768343,
+          "min": 0.001858
+        },
+        "data_availability_ms": {
+          "n": 128,
+          "mean": 0.001796109375,
+          "p50": 0.001718,
+          "p95": 0.002385699999999999,
+          "p99": 0.0030105700000000006,
+          "max": 0.006358,
+          "min": 0.0012
+        },
+        "execution_new_payload_ms": {
+          "n": 128,
+          "mean": 0.0153914453125,
+          "p50": 0.0160215,
+          "p95": 0.024134549999999998,
+          "p99": 0.030845080000000018,
+          "max": 0.036503,
+          "min": 0.00203
+        },
+        "bls_ms": {
+          "n": 128,
+          "mean": 3.5021850625,
+          "p50": 2.9903804999999997,
+          "p95": 5.29946905,
+          "p99": 12.653780090000001,
+          "max": 13.231048,
+          "min": 2.302483
+        },
+        "bls_calls_per_block": 3.515625,
+        "bls_fraction_of_total": 0.023866383511063037,
+        "bls_api_counts": {
+          "single_verify": 194,
+          "fast_aggregate_verify": 128,
+          "verify_multiple_signatures": 128
+        },
+        "state_transition_fraction_of_total": 0.49832687540257514
+      },
+      "epoch_boundary": {
+        "n": 20,
+        "total_ms": {
+          "n": 20,
+          "mean": 946.87731635,
+          "p50": 892.3538085,
+          "p95": 1098.5596349500004,
+          "p99": 1390.6254757899994,
+          "max": 1463.641936,
+          "min": 870.79333
+        },
+        "idle_wait_ms": {
+          "n": 20,
+          "mean": 0.50003355,
+          "p50": 0.49590049999999997,
+          "p95": 0.8015491,
+          "p99": 0.80814742,
+          "max": 0.809797,
+          "min": 0.230909
+        },
+        "gossip_proposer_signature_ms": {
+          "n": 20,
+          "mean": 1.7749698999999999,
+          "p50": 1.8000205,
+          "p95": 1.92230015,
+          "p99": 1.93046483,
+          "max": 1.932506,
+          "min": 1.521458
+        },
+        "receive_block_ms": {
+          "n": 20,
+          "mean": 945.10234645,
+          "p50": 890.5483899999999,
+          "p95": 1096.7537780500004,
+          "p99": 1388.8855428099996,
+          "max": 1461.918484,
+          "min": 869.085265
+        },
+        "state_transition_ms": {
+          "n": 20,
+          "mean": 350.15625045,
+          "p50": 331.6537315,
+          "p95": 396.3774841000002,
+          "p99": 581.7802000199997,
+          "max": 628.130879,
+          "min": 325.291958
+        },
+        "validate_execution_and_consensus_ms": {
+          "n": 20,
+          "mean": 350.1966931,
+          "p50": 331.68964700000004,
+          "p95": 396.41850915000015,
+          "p99": 581.8235970299996,
+          "max": 628.174869,
+          "min": 325.323778
+        },
+        "get_prestate_ms": {
+          "n": 20,
+          "mean": 0.528883,
+          "p50": 0.528763,
+          "p95": 0.6257315000000001,
+          "p99": 0.6527951,
+          "max": 0.659561,
+          "min": 0.428704
+        },
+        "save_post_state_ms": {
+          "n": 20,
+          "mean": 11.7910816,
+          "p50": 9.888492,
+          "p95": 26.03098335,
+          "p99": 26.31667267,
+          "max": 26.388095,
+          "min": 4.598084
+        },
+        "post_block_process_ms": {
+          "n": 20,
+          "mean": 40.58298585,
+          "p50": 39.744841,
+          "p95": 41.851956500000014,
+          "p99": 54.62583129999997,
+          "max": 57.8193,
+          "min": 38.665728
+        },
+        "forkchoice_insert_ms": {
+          "n": 20,
+          "mean": 0.0543187,
+          "p50": 0.0537515,
+          "p95": 0.0769702,
+          "p99": 0.08129004,
+          "max": 0.08237,
+          "min": 0.03272
+        },
+        "forkchoice_attestations_ms": {
+          "n": 20,
+          "mean": 4.31385225,
+          "p50": 4.0970534999999995,
+          "p95": 4.8403269500000015,
+          "p99": 6.132174189999998,
+          "max": 6.455136,
+          "min": 3.782098
+        },
+        "forkchoice_head_ms": {
+          "n": 20,
+          "mean": 34.4879648,
+          "p50": 33.7484745,
+          "p95": 35.10195975000001,
+          "p99": 46.23709594999998,
+          "max": 49.02088,
+          "min": 32.903905
+        },
+        "send_fcu_and_save_head_ms": {
+          "n": 20,
+          "mean": 1.69787365,
+          "p50": 1.6306245000000001,
+          "p95": 2.2349331500000003,
+          "p99": 2.3480538299999996,
+          "max": 2.376334,
+          "min": 1.397258
+        },
+        "fcu_get_args_ms": {
+          "n": 20,
+          "mean": 0.00833365,
+          "p50": 0.0072115,
+          "p95": 0.013261950000000002,
+          "p99": 0.015237189999999996,
+          "max": 0.015731,
+          "min": 0.00583
+        },
+        "save_head_ms": {
+          "n": 20,
+          "mean": 1.06550935,
+          "p50": 1.0655245,
+          "p95": 1.2704427,
+          "p99": 1.3222701399999999,
+          "max": 1.335227,
+          "min": 0.844812
+        },
+        "set_head_ms": {
+          "n": 20,
+          "mean": 0.27332405,
+          "p50": 0.261899,
+          "p95": 0.3697276000000001,
+          "p99": 0.47423671999999983,
+          "max": 0.500364,
+          "min": 0.172584
+        },
+        "save_head_root_db_ms": {
+          "n": 20,
+          "mean": 0.69762295,
+          "p50": 0.7095400000000001,
+          "p95": 0.8768432,
+          "p99": 0.9299398399999999,
+          "max": 0.943214,
+          "min": 0.525546
+        },
+        "prune_atts_from_pool_ms": {
+          "n": 20,
+          "mean": 0.6135573,
+          "p50": 0.5596235,
+          "p95": 0.9472551000000001,
+          "p99": 1.01170462,
+          "max": 1.027817,
+          "min": 0.420083
+        },
+        "prune_op_pools_ms": {
+          "n": 20,
+          "mean": 0.00421525,
+          "p50": 0.0036425,
+          "p95": 0.008665600000000002,
+          "p99": 0.011577919999999995,
+          "max": 0.012306,
+          "min": 0.001979
+        },
+        "report_post_block_ms": {
+          "n": 20,
+          "mean": 0.13235025,
+          "p50": 0.127559,
+          "p95": 0.1854929,
+          "p99": 0.19348658,
+          "max": 0.195485,
+          "min": 0.09182
+        },
+        "update_checkpoints_ms": {
+          "n": 20,
+          "mean": 533.60064485,
+          "p50": 497.9975975,
+          "p95": 681.9929394999999,
+          "p99": 685.4068063,
+          "max": 686.260273,
+          "min": 491.579645
+        },
+        "data_availability_ms": {
+          "n": 20,
+          "mean": 0.0019045,
+          "p50": 0.0018715,
+          "p95": 0.002431,
+          "p99": 0.0024918,
+          "max": 0.002507,
+          "min": 0.001431
+        },
+        "execution_new_payload_ms": {
+          "n": 20,
+          "mean": 0.0163453,
+          "p50": 0.0178925,
+          "p95": 0.021720950000000003,
+          "p99": 0.023984989999999998,
+          "max": 0.024551,
+          "min": 0.008762
+        },
+        "bls_ms": {
+          "n": 20,
+          "mean": 3.0251118999999997,
+          "p50": 2.8392790000000003,
+          "p95": 3.9575809000000004,
+          "p99": 4.48153858,
+          "max": 4.612528,
+          "min": 2.302483
+        },
+        "bls_calls_per_block": 3.0,
+        "bls_fraction_of_total": 0.003194829834620106,
+        "bls_api_counts": {
+          "single_verify": 20,
+          "fast_aggregate_verify": 20,
+          "verify_multiple_signatures": 20
+        },
+        "state_transition_fraction_of_total": 0.3698010760251116
+      },
+      "non_boundary": {
+        "n": 620,
+        "total_ms": {
+          "n": 620,
+          "mean": 119.0482894580645,
+          "p50": 95.9206285,
+          "p95": 185.48421264999993,
+          "p99": 272.4772974099993,
+          "max": 1298.109846,
+          "min": 81.694195
+        },
+        "idle_wait_ms": {
+          "n": 620,
+          "mean": 55.3602574483871,
+          "p50": 2.4841655,
+          "p95": 11.939524799999997,
+          "p99": 1538.5053395799996,
+          "max": 2108.446152,
+          "min": 0.080283
+        },
+        "gossip_proposer_signature_ms": {
+          "n": 620,
+          "mean": 0.7637095661290323,
+          "p50": 0.740711,
+          "p95": 0.9236231,
+          "p99": 1.0019439499999996,
+          "max": 1.199082,
+          "min": 0.682733
+        },
+        "receive_block_ms": {
+          "n": 620,
+          "mean": 118.28457989193548,
+          "p50": 95.1343505,
+          "p95": 184.74111869999993,
+          "p99": 271.78379064999933,
+          "max": 1297.376173,
+          "min": 80.964276
+        },
+        "state_transition_ms": {
+          "n": 620,
+          "mean": 63.080197159677425,
+          "p50": 46.820586500000005,
+          "p95": 123.39522949999997,
+          "p99": 220.66155962999943,
+          "max": 748.676173,
+          "min": 40.325815
+        },
+        "validate_execution_and_consensus_ms": {
+          "n": 620,
+          "mean": 63.11356273870968,
+          "p50": 46.845994000000005,
+          "p95": 123.41771984999997,
+          "p99": 220.6867715499994,
+          "max": 748.713878,
+          "min": 40.350066
+        },
+        "get_prestate_ms": {
+          "n": 620,
+          "mean": 0.1862969870967742,
+          "p50": 0.1638385,
+          "p95": 0.352334,
+          "p99": 0.5181581599999996,
+          "max": 0.620919,
+          "min": 0.055737
+        },
+        "save_post_state_ms": {
+          "n": 620,
+          "mean": 6.166932879032258,
+          "p50": 5.5913155,
+          "p95": 11.231787599999999,
+          "p99": 14.997229219999998,
+          "max": 23.481578,
+          "min": 1.342712
+        },
+        "post_block_process_ms": {
+          "n": 620,
+          "mean": 48.20444398387097,
+          "p50": 40.5116995,
+          "p95": 60.819189149999964,
+          "p99": 151.90546010999992,
+          "max": 582.28325,
+          "min": 38.28718
+        },
+        "forkchoice_insert_ms": {
+          "n": 620,
+          "mean": 2.2025952241935483,
+          "p50": 0.052733,
+          "p95": 0.10338879999999984,
+          "p99": 71.6458063899999,
+          "max": 109.431063,
+          "min": 0.016099
+        },
+        "forkchoice_attestations_ms": {
+          "n": 620,
+          "mean": 8.395913398387096,
+          "p50": 4.190614,
+          "p95": 7.9234979,
+          "p99": 17.59989542999966,
+          "max": 533.811862,
+          "min": 3.726011
+        },
+        "forkchoice_head_ms": {
+          "n": 620,
+          "mean": 35.526316537096776,
+          "p50": 33.7627745,
+          "p95": 48.903126,
+          "p99": 50.595842789999985,
+          "max": 60.829356,
+          "min": 33.008182
+        },
+        "send_fcu_and_save_head_ms": {
+          "n": 620,
+          "mean": 2.0509114564516127,
+          "p50": 1.844073,
+          "p95": 3.225779499999999,
+          "p99": 5.590062359999996,
+          "max": 6.156279,
+          "min": 1.291267
+        },
+        "fcu_get_args_ms": {
+          "n": 620,
+          "mean": 0.008807366129032258,
+          "p50": 0.007037,
+          "p95": 0.0141166,
+          "p99": 0.023401969999999998,
+          "max": 0.067627,
+          "min": 0.005169
+        },
+        "save_head_ms": {
+          "n": 620,
+          "mean": 1.186909893548387,
+          "p50": 1.0960364999999999,
+          "p95": 1.5751740499999993,
+          "p99": 4.213324999999995,
+          "max": 4.886521,
+          "min": 0.780165
+        },
+        "set_head_ms": {
+          "n": 620,
+          "mean": 0.3372004306451613,
+          "p50": 0.3296125,
+          "p95": 0.5220723499999997,
+          "p99": 0.7468825699999995,
+          "max": 0.834445,
+          "min": 0.102542
+        },
+        "save_head_root_db_ms": {
+          "n": 620,
+          "mean": 0.7436605903225807,
+          "p50": 0.6388214999999999,
+          "p95": 0.9663248499999982,
+          "p99": 3.628054289999998,
+          "max": 4.33084,
+          "min": 0.508556
+        },
+        "prune_atts_from_pool_ms": {
+          "n": 620,
+          "mean": 0.8453914096774192,
+          "p50": 0.6653895000000001,
+          "p95": 1.8922820999999999,
+          "p99": 2.2888749799999974,
+          "max": 3.494137,
+          "min": 0.407911
+        },
+        "prune_op_pools_ms": {
+          "n": 620,
+          "mean": 0.0013350887096774194,
+          "p50": 0.001164,
+          "p95": 0.0020659999999999993,
+          "p99": 0.0029127599999999947,
+          "max": 0.007313,
+          "min": 0.000746
+        },
+        "report_post_block_ms": {
+          "n": 620,
+          "mean": 0.09226808225806452,
+          "p50": 0.0832925,
+          "p95": 0.15034454999999988,
+          "p99": 0.17534000999999974,
+          "max": 0.210797,
+          "min": 0.063248
+        },
+        "update_checkpoints_ms": {
+          "n": 620,
+          "mean": 0.003189232258064516,
+          "p50": 0.0029955,
+          "p95": 0.004734549999999999,
+          "p99": 0.0064153799999999836,
+          "max": 0.017969,
+          "min": 0.00174
+        },
+        "data_availability_ms": {
+          "n": 620,
+          "mean": 0.0019188951612903228,
+          "p50": 0.0018115,
+          "p95": 0.0025464499999999996,
+          "p99": 0.00387829999999996,
+          "max": 0.019774,
+          "min": 0.0012
+        },
+        "execution_new_payload_ms": {
+          "n": 620,
+          "mean": 0.016719427419354838,
+          "p50": 0.016883,
+          "p95": 0.024969449999999994,
+          "p99": 0.03601355999999986,
+          "max": 0.045704,
+          "min": 0.00203
+        },
+        "bls_ms": {
+          "n": 620,
+          "mean": 3.462391620967742,
+          "p50": 2.9694355,
+          "p95": 5.2501128,
+          "p99": 12.788295239999997,
+          "max": 14.395001,
+          "min": 2.258492
+        },
+        "bls_calls_per_block": 3.532258064516129,
+        "bls_fraction_of_total": 0.02908392583152058,
+        "bls_api_counts": {
+          "single_verify": 950,
+          "fast_aggregate_verify": 620,
+          "verify_multiple_signatures": 620
+        },
+        "state_transition_fraction_of_total": 0.5298706722022898
+      },
+      "finalized_moved": {
+        "n": 0,
+        "total_ms": {
+          "n": 0
+        },
+        "idle_wait_ms": {
+          "n": 0
+        },
+        "gossip_proposer_signature_ms": {
+          "n": 0
+        },
+        "receive_block_ms": {
+          "n": 0
+        },
+        "state_transition_ms": {
+          "n": 0
+        },
+        "validate_execution_and_consensus_ms": {
+          "n": 0
+        },
+        "get_prestate_ms": {
+          "n": 0
+        },
+        "save_post_state_ms": {
+          "n": 0
+        },
+        "post_block_process_ms": {
+          "n": 0
+        },
+        "forkchoice_insert_ms": {
+          "n": 0
+        },
+        "forkchoice_attestations_ms": {
+          "n": 0
+        },
+        "forkchoice_head_ms": {
+          "n": 0
+        },
+        "send_fcu_and_save_head_ms": {
+          "n": 0
+        },
+        "fcu_get_args_ms": {
+          "n": 0
+        },
+        "save_head_ms": {
+          "n": 0
+        },
+        "set_head_ms": {
+          "n": 0
+        },
+        "save_head_root_db_ms": {
+          "n": 0
+        },
+        "prune_atts_from_pool_ms": {
+          "n": 0
+        },
+        "prune_op_pools_ms": {
+          "n": 0
+        },
+        "report_post_block_ms": {
+          "n": 0
+        },
+        "update_checkpoints_ms": {
+          "n": 0
+        },
+        "data_availability_ms": {
+          "n": 0
+        },
+        "execution_new_payload_ms": {
+          "n": 0
+        },
+        "bls_ms": {
+          "n": 0
+        },
+        "bls_calls_per_block": null,
+        "bls_fraction_of_total": null,
+        "bls_api_counts": {},
+        "state_transition_fraction_of_total": null
+      },
+      "per_rep_total_ms": {
+        "1": {
+          "n": 128,
+          "mean": 146.7413385390625,
+          "p50": 97.2984145,
+          "p95": 248.20311284999997,
+          "p99": 1002.72235463,
+          "max": 1079.344777,
+          "min": 84.374238
+        },
+        "2": {
+          "n": 128,
+          "mean": 140.8425538515625,
+          "p50": 94.3795415,
+          "p95": 248.85639214999966,
+          "p99": 954.9268182400003,
+          "max": 1287.783074,
+          "min": 82.964344
+        },
+        "3": {
+          "n": 128,
+          "mean": 144.2882764921875,
+          "p50": 96.627816,
+          "p95": 236.38898499999976,
+          "p99": 974.4646601800002,
+          "max": 1198.638848,
+          "min": 82.973516
+        },
+        "4": {
+          "n": 128,
+          "mean": 147.2170921640625,
+          "p50": 97.273472,
+          "p95": 237.2113061499998,
+          "p99": 1162.4573961600013,
+          "max": 1463.641936,
+          "min": 81.694195
+        },
+        "5": {
+          "n": 128,
+          "mean": 145.5004716953125,
+          "p50": 98.5096995,
+          "p95": 244.16193339999992,
+          "p99": 958.3121548500003,
+          "max": 1298.109846,
+          "min": 82.476548
+        }
+      }
+    },
+    {
+      "label": "blst-b",
+      "backend": "blst",
+      "backend_requested": "blst",
+      "trace_enabled": true,
+      "gomaxprocs": 4,
+      "num_cpu": 4,
+      "reps": 5,
+      "blocks_per_rep": 128,
+      "blocks": 640,
+      "accepted": 640,
+      "rejected": 0,
+      "post_state_match_all": true,
+      "tampered": {
+        "proposer": {
+          "n": 5,
+          "rejected": 5,
+          "rejected_at": [
+            "gossip_proposer_signature"
+          ],
+          "errors": [
+            "invalid signature"
+          ],
+          "total_ms": {
+            "n": 5,
+            "mean": 1.4059834,
+            "p50": 1.390271,
+            "p95": 1.5332295999999999,
+            "p99": 1.55796352,
+            "max": 1.564147,
+            "min": 1.283301
+          },
+          "state_transition_ms": {
+            "n": 0
+          },
+          "bls_ms": {
+            "n": 5,
+            "mean": 1.2407888,
+            "p50": 1.228947,
+            "p95": 1.3490167999999998,
+            "p99": 1.37103296,
+            "max": 1.376537,
+            "min": 1.146584
+          },
+          "bls_calls": {
+            "single_verify": 5
+          }
+        },
+        "attestation": {
+          "n": 5,
+          "rejected": 5,
+          "rejected_at": [
+            "receive_block"
+          ],
+          "errors": [
+            "validator execution and consensus: failed to validate consensus state transition function: could not batch verify signature: some signatures are invalid. details:\nsignature 'attestation signature' is "
+          ],
+          "total_ms": {
+            "n": 5,
+            "mean": 231.58783739999998,
+            "p50": 230.66429,
+            "p95": 237.7191452,
+            "p99": 239.05155464,
+            "max": 239.384657,
+            "min": 227.493965
+          },
+          "state_transition_ms": {
+            "n": 5,
+            "mean": 231.2462162,
+            "p50": 230.341177,
+            "p95": 237.360734,
+            "p99": 238.6912556,
+            "max": 239.023886,
+            "min": 227.14202
+          },
+          "bls_ms": {
+            "n": 5,
+            "mean": 30.838034399999998,
+            "p50": 30.970404,
+            "p95": 31.0494606,
+            "p99": 31.05768332,
+            "max": 31.059739,
+            "min": 30.359951
+          },
+          "bls_calls": {
+            "single_verify": 125,
+            "fast_aggregate_verify": 5,
+            "verify_multiple_signatures": 5
+          }
+        }
+      },
+      "rep_summaries": [
+        {
+          "kind": "rep_summary",
+          "backend": "blst",
+          "rep": 1,
+          "blocks": 128,
+          "warmup_blocks": 32,
+          "warmup_ns": 41056229846,
+          "accepted": 128,
+          "rejected": 0,
+          "tamper_rejected": true,
+          "tamper_error": "invalid signature",
+          "tamper_attestation_rejected": true,
+          "tamper_attestation_error": "validator execution and consensus: failed to validate consensus state transition function: could not batch verify signature: some signatures are invalid. details:\nsignature 'attestation signature' is invalid. signature: 0x9623690eb5155cdf255b62861aea015de7463fb40b07addc82a759b3a6bd7e03dfb1ac28eb72be98d07db5c5c86c09b31254b02ce8740348ac11c35271d0f6c38994089cdd4ac52fa92688a84ddd4862c7981367f0f893e1b99cf6b46c7e8a74, public key: 0x8643193e1a5c8d43ea8d5e909fc7d409e56a8d63911122fa8e169e2cc61ac11a8dee29d31121263dee82d94bde4e276a, message: 0x46b9edc51fe8b82fad3353a13debf460f08776bd5f4afcc1886fd3c4eb286efb",
+          "head_root": "0xf16107df178797554d63c9be782a7d519b4eb4d08b19f028e02edb77db657c59",
+          "head_slot": 15063200,
+          "head_state_root": "0xf8d57c9af75cc056f966b91d9c490ff1b82e128864e8ee29ac21294f1711c746",
+          "fc_finalized_epoch": 470723,
+          "fc_justified_epoch": 470724,
+          "setup_ns": 6660189840,
+          "replay_ns": 27644795827,
+          "origin_slot": 15063040,
+          "origin_root": "0x8a4003085a96a0b93ba4755cabaf7625dc86e65355a0679375171bb8d0085076",
+          "validators": 2345862,
+          "hostname": "i3-host",
+          "go_version": "go1.25.8"
+        },
+        {
+          "kind": "rep_summary",
+          "backend": "blst",
+          "rep": 2,
+          "blocks": 128,
+          "warmup_blocks": 32,
+          "warmup_ns": 9527113699,
+          "accepted": 128,
+          "rejected": 0,
+          "tamper_rejected": true,
+          "tamper_error": "invalid signature",
+          "tamper_attestation_rejected": true,
+          "tamper_attestation_error": "validator execution and consensus: failed to validate consensus state transition function: could not batch verify signature: some signatures are invalid. details:\nsignature 'attestation signature' is invalid. signature: 0x9623690eb5155cdf255b62861aea015de7463fb40b07addc82a759b3a6bd7e03dfb1ac28eb72be98d07db5c5c86c09b31254b02ce8740348ac11c35271d0f6c38994089cdd4ac52fa92688a84ddd4862c7981367f0f893e1b99cf6b46c7e8a74, public key: 0x8643193e1a5c8d43ea8d5e909fc7d409e56a8d63911122fa8e169e2cc61ac11a8dee29d31121263dee82d94bde4e276a, message: 0x46b9edc51fe8b82fad3353a13debf460f08776bd5f4afcc1886fd3c4eb286efb",
+          "head_root": "0xf16107df178797554d63c9be782a7d519b4eb4d08b19f028e02edb77db657c59",
+          "head_slot": 15063200,
+          "head_state_root": "0xf8d57c9af75cc056f966b91d9c490ff1b82e128864e8ee29ac21294f1711c746",
+          "fc_finalized_epoch": 470723,
+          "fc_justified_epoch": 470724,
+          "setup_ns": 3334082345,
+          "replay_ns": 27717559700,
+          "origin_slot": 15063040,
+          "origin_root": "0x8a4003085a96a0b93ba4755cabaf7625dc86e65355a0679375171bb8d0085076",
+          "validators": 2345862,
+          "hostname": "i3-host",
+          "go_version": "go1.25.8"
+        },
+        {
+          "kind": "rep_summary",
+          "backend": "blst",
+          "rep": 3,
+          "blocks": 128,
+          "warmup_blocks": 32,
+          "warmup_ns": 9556584727,
+          "accepted": 128,
+          "rejected": 0,
+          "tamper_rejected": true,
+          "tamper_error": "invalid signature",
+          "tamper_attestation_rejected": true,
+          "tamper_attestation_error": "validator execution and consensus: failed to validate consensus state transition function: could not batch verify signature: some signatures are invalid. details:\nsignature 'attestation signature' is invalid. signature: 0x9623690eb5155cdf255b62861aea015de7463fb40b07addc82a759b3a6bd7e03dfb1ac28eb72be98d07db5c5c86c09b31254b02ce8740348ac11c35271d0f6c38994089cdd4ac52fa92688a84ddd4862c7981367f0f893e1b99cf6b46c7e8a74, public key: 0x8643193e1a5c8d43ea8d5e909fc7d409e56a8d63911122fa8e169e2cc61ac11a8dee29d31121263dee82d94bde4e276a, message: 0x46b9edc51fe8b82fad3353a13debf460f08776bd5f4afcc1886fd3c4eb286efb",
+          "head_root": "0xf16107df178797554d63c9be782a7d519b4eb4d08b19f028e02edb77db657c59",
+          "head_slot": 15063200,
+          "head_state_root": "0xf8d57c9af75cc056f966b91d9c490ff1b82e128864e8ee29ac21294f1711c746",
+          "fc_finalized_epoch": 470723,
+          "fc_justified_epoch": 470724,
+          "setup_ns": 3413702232,
+          "replay_ns": 28135832578,
+          "origin_slot": 15063040,
+          "origin_root": "0x8a4003085a96a0b93ba4755cabaf7625dc86e65355a0679375171bb8d0085076",
+          "validators": 2345862,
+          "hostname": "i3-host",
+          "go_version": "go1.25.8"
+        },
+        {
+          "kind": "rep_summary",
+          "backend": "blst",
+          "rep": 4,
+          "blocks": 128,
+          "warmup_blocks": 32,
+          "warmup_ns": 9276689375,
+          "accepted": 128,
+          "rejected": 0,
+          "tamper_rejected": true,
+          "tamper_error": "invalid signature",
+          "tamper_attestation_rejected": true,
+          "tamper_attestation_error": "validator execution and consensus: failed to validate consensus state transition function: could not batch verify signature: some signatures are invalid. details:\nsignature 'attestation signature' is invalid. signature: 0x9623690eb5155cdf255b62861aea015de7463fb40b07addc82a759b3a6bd7e03dfb1ac28eb72be98d07db5c5c86c09b31254b02ce8740348ac11c35271d0f6c38994089cdd4ac52fa92688a84ddd4862c7981367f0f893e1b99cf6b46c7e8a74, public key: 0x8643193e1a5c8d43ea8d5e909fc7d409e56a8d63911122fa8e169e2cc61ac11a8dee29d31121263dee82d94bde4e276a, message: 0x46b9edc51fe8b82fad3353a13debf460f08776bd5f4afcc1886fd3c4eb286efb",
+          "head_root": "0xf16107df178797554d63c9be782a7d519b4eb4d08b19f028e02edb77db657c59",
+          "head_slot": 15063200,
+          "head_state_root": "0xf8d57c9af75cc056f966b91d9c490ff1b82e128864e8ee29ac21294f1711c746",
+          "fc_finalized_epoch": 470723,
+          "fc_justified_epoch": 470724,
+          "setup_ns": 3360380119,
+          "replay_ns": 27921051083,
+          "origin_slot": 15063040,
+          "origin_root": "0x8a4003085a96a0b93ba4755cabaf7625dc86e65355a0679375171bb8d0085076",
+          "validators": 2345862,
+          "hostname": "i3-host",
+          "go_version": "go1.25.8"
+        },
+        {
+          "kind": "rep_summary",
+          "backend": "blst",
+          "rep": 5,
+          "blocks": 128,
+          "warmup_blocks": 32,
+          "warmup_ns": 9787455366,
+          "accepted": 128,
+          "rejected": 0,
+          "tamper_rejected": true,
+          "tamper_error": "invalid signature",
+          "tamper_attestation_rejected": true,
+          "tamper_attestation_error": "validator execution and consensus: failed to validate consensus state transition function: could not batch verify signature: some signatures are invalid. details:\nsignature 'attestation signature' is invalid. signature: 0x9623690eb5155cdf255b62861aea015de7463fb40b07addc82a759b3a6bd7e03dfb1ac28eb72be98d07db5c5c86c09b31254b02ce8740348ac11c35271d0f6c38994089cdd4ac52fa92688a84ddd4862c7981367f0f893e1b99cf6b46c7e8a74, public key: 0x8643193e1a5c8d43ea8d5e909fc7d409e56a8d63911122fa8e169e2cc61ac11a8dee29d31121263dee82d94bde4e276a, message: 0x46b9edc51fe8b82fad3353a13debf460f08776bd5f4afcc1886fd3c4eb286efb",
+          "head_root": "0xf16107df178797554d63c9be782a7d519b4eb4d08b19f028e02edb77db657c59",
+          "head_slot": 15063200,
+          "head_state_root": "0xf8d57c9af75cc056f966b91d9c490ff1b82e128864e8ee29ac21294f1711c746",
+          "fc_finalized_epoch": 470723,
+          "fc_justified_epoch": 470724,
+          "setup_ns": 3313972021,
+          "replay_ns": 27406470634,
+          "origin_slot": 15063040,
+          "origin_root": "0x8a4003085a96a0b93ba4755cabaf7625dc86e65355a0679375171bb8d0085076",
+          "validators": 2345862,
+          "hostname": "i3-host",
+          "go_version": "go1.25.8"
+        }
+      ],
+      "all": {
+        "n": 640,
+        "total_ms": {
+          "n": 640,
+          "mean": 158.93540582656252,
+          "p50": 108.6272455,
+          "p95": 270.03355324999995,
+          "p99": 1000.4123580500002,
+          "max": 1441.780558,
+          "min": 93.250809
+        },
+        "idle_wait_ms": {
+          "n": 640,
+          "mean": 52.4466189359375,
+          "p50": 2.485181,
+          "p95": 12.760467799999969,
+          "p99": 1524.7500219300002,
+          "max": 2086.046414,
+          "min": 0.091225
+        },
+        "gossip_proposer_signature_ms": {
+          "n": 640,
+          "mean": 1.2780312859375,
+          "p50": 1.119192,
+          "p95": 2.24835295,
+          "p99": 2.36759375,
+          "max": 2.613481,
+          "min": 1.05771
+        },
+        "receive_block_ms": {
+          "n": 640,
+          "mean": 157.657374540625,
+          "p50": 107.49899500000001,
+          "p95": 268.77095249999996,
+          "p99": 998.1965913300002,
+          "max": 1439.675863,
+          "min": 91.973068
+        },
+        "state_transition_ms": {
+          "n": 640,
+          "mean": 85.213857596875,
+          "p50": 58.889134999999996,
+          "p95": 206.8285375499999,
+          "p99": 358.2347072900001,
+          "max": 717.97589,
+          "min": 51.100632
+        },
+        "validate_execution_and_consensus_ms": {
+          "n": 640,
+          "mean": 85.2463081234375,
+          "p50": 58.9147085,
+          "p95": 206.9072634999999,
+          "p99": 358.27327521000007,
+          "max": 718.000366,
+          "min": 51.126801
+        },
+        "get_prestate_ms": {
+          "n": 640,
+          "mean": 0.1997799640625,
+          "p50": 0.171936,
+          "p95": 0.44067909999999993,
+          "p99": 0.58531891,
+          "max": 0.809219,
+          "min": 0.059686
+        },
+        "save_post_state_ms": {
+          "n": 640,
+          "mean": 6.899680153125,
+          "p50": 6.1861595000000005,
+          "p95": 12.38613469999999,
+          "p99": 18.265578480000006,
+          "max": 28.235914,
+          "min": 1.446551
+        },
+        "post_block_process_ms": {
+          "n": 640,
+          "mean": 47.35718985,
+          "p50": 40.355528,
+          "p95": 62.24135794999997,
+          "p99": 136.10507923000011,
+          "max": 528.530421,
+          "min": 38.052257
+        },
+        "forkchoice_insert_ms": {
+          "n": 640,
+          "mean": 2.0416308734375,
+          "p50": 0.053731,
+          "p95": 0.09615474999999996,
+          "p99": 69.42654242000009,
+          "max": 86.907082,
+          "min": 0.017529
+        },
+        "forkchoice_attestations_ms": {
+          "n": 640,
+          "mean": 7.7720376375,
+          "p50": 4.2034065,
+          "p95": 7.975329749999999,
+          "p99": 16.508430750000088,
+          "max": 488.504674,
+          "min": 3.738506
+        },
+        "forkchoice_head_ms": {
+          "n": 640,
+          "mean": 35.4495593796875,
+          "p50": 33.621776,
+          "p95": 48.73832495,
+          "p99": 51.0127434,
+          "max": 53.02844,
+          "min": 32.917361
+        },
+        "send_fcu_and_save_head_ms": {
+          "n": 640,
+          "mean": 2.065043075,
+          "p50": 1.830133,
+          "p95": 3.3905433999999985,
+          "p99": 5.8287483500000015,
+          "max": 6.160678,
+          "min": 1.217186
+        },
+        "fcu_get_args_ms": {
+          "n": 640,
+          "mean": 0.0094158640625,
+          "p50": 0.0075185,
+          "p95": 0.01533529999999998,
+          "p99": 0.022761770000000018,
+          "max": 0.125565,
+          "min": 0.004927
+        },
+        "save_head_ms": {
+          "n": 640,
+          "mean": 1.1961039375,
+          "p50": 1.0983095,
+          "p95": 1.6070323499999979,
+          "p99": 4.485328530000001,
+          "max": 4.83992,
+          "min": 0.748589
+        },
+        "set_head_ms": {
+          "n": 640,
+          "mean": 0.341978403125,
+          "p50": 0.3282975,
+          "p95": 0.5482872999999999,
+          "p99": 0.7040582200000001,
+          "max": 0.879788,
+          "min": 0.099001
+        },
+        "save_head_root_db_ms": {
+          "n": 640,
+          "mean": 0.74508375625,
+          "p50": 0.6407754999999999,
+          "p95": 1.0304063999999997,
+          "p99": 3.967613650000001,
+          "max": 4.249802,
+          "min": 0.513818
+        },
+        "prune_atts_from_pool_ms": {
+          "n": 640,
+          "mean": 0.8499028484375,
+          "p50": 0.6708685,
+          "p95": 1.9699091999999998,
+          "p99": 2.314632610000001,
+          "max": 2.863077,
+          "min": 0.399379
+        },
+        "prune_op_pools_ms": {
+          "n": 640,
+          "mean": 0.0014763999999999999,
+          "p50": 0.0012055,
+          "p95": 0.002545799999999999,
+          "p99": 0.0044231700000000014,
+          "max": 0.031125,
+          "min": 0.000752
+        },
+        "report_post_block_ms": {
+          "n": 640,
+          "mean": 0.093087721875,
+          "p50": 0.083064,
+          "p95": 0.15834320000000002,
+          "p99": 0.17716492000000003,
+          "max": 0.222297,
+          "min": 0.063764
+        },
+        "update_checkpoints_ms": {
+          "n": 640,
+          "mean": 17.0873998296875,
+          "p50": 0.003088,
+          "p95": 0.005807999999999999,
+          "p99": 534.2010130600002,
+          "max": 931.107213,
+          "min": 0.001849
+        },
+        "data_availability_ms": {
+          "n": 640,
+          "mean": 0.0020452812500000002,
+          "p50": 0.0018305,
+          "p95": 0.0028557499999999985,
+          "p99": 0.00789624,
+          "max": 0.010571,
+          "min": 0.001242
+        },
+        "execution_new_payload_ms": {
+          "n": 640,
+          "mean": 0.0161984015625,
+          "p50": 0.0165435,
+          "p95": 0.024410749999999995,
+          "p99": 0.03180766000000002,
+          "max": 0.046727,
+          "min": 0.001918
+        },
+        "bls_ms": {
+          "n": 640,
+          "mean": 6.272043734375,
+          "p50": 5.7385485,
+          "p95": 10.5840842,
+          "p99": 22.81777651,
+          "max": 25.026926,
+          "min": 3.731286
+        },
+        "bls_calls_per_block": 3.515625,
+        "bls_fraction_of_total": 0.039462847826489574,
+        "bls_api_counts": {
+          "single_verify": 970,
+          "fast_aggregate_verify": 640,
+          "verify_multiple_signatures": 640
+        },
+        "state_transition_fraction_of_total": 0.5361540253017267
+      },
+      "warm_reps_ge2": {
+        "n": 512,
+        "total_ms": {
+          "n": 512,
+          "mean": 159.55175299804688,
+          "p50": 108.78967349999999,
+          "p95": 270.38480325,
+          "p99": 1004.0091834499999,
+          "max": 1441.780558,
+          "min": 93.250809
+        },
+        "idle_wait_ms": {
+          "n": 512,
+          "mean": 52.06010201953125,
+          "p50": 2.472859,
+          "p95": 14.049408699999985,
+          "p99": 1527.1240615699999,
+          "max": 1897.648353,
+          "min": 0.091225
+        },
+        "gossip_proposer_signature_ms": {
+          "n": 512,
+          "mean": 1.27956446484375,
+          "p50": 1.117979,
+          "p95": 2.2498938,
+          "p99": 2.3612116199999997,
+          "max": 2.523615,
+          "min": 1.05771
+        },
+        "receive_block_ms": {
+          "n": 512,
+          "mean": 158.27218853320312,
+          "p50": 107.66447600000001,
+          "p95": 269.1994045,
+          "p99": 1001.7793461699998,
+          "max": 1439.675863,
+          "min": 91.973068
+        },
+        "state_transition_ms": {
+          "n": 512,
+          "mean": 85.34369325585938,
+          "p50": 58.871461,
+          "p95": 207.58875794999997,
+          "p99": 353.72973277999995,
+          "max": 717.97589,
+          "min": 51.1646
+        },
+        "validate_execution_and_consensus_ms": {
+          "n": 512,
+          "mean": 85.37578008398438,
+          "p50": 58.8923245,
+          "p95": 207.66192349999997,
+          "p99": 353.77357503999997,
+          "max": 718.000366,
+          "min": 51.186898
+        },
+        "get_prestate_ms": {
+          "n": 512,
+          "mean": 0.196731201171875,
+          "p50": 0.1677115,
+          "p95": 0.43406609999999984,
+          "p99": 0.5814333299999999,
+          "max": 0.659069,
+          "min": 0.059686
+        },
+        "save_post_state_ms": {
+          "n": 512,
+          "mean": 6.88455703515625,
+          "p50": 6.185505,
+          "p95": 12.641946549999998,
+          "p99": 17.93384713,
+          "max": 27.242147,
+          "min": 1.446551
+        },
+        "post_block_process_ms": {
+          "n": 512,
+          "mean": 47.671442232421875,
+          "p50": 40.367118500000004,
+          "p95": 62.9010286,
+          "p99": 138.40792471999987,
+          "max": 528.530421,
+          "min": 38.052257
+        },
+        "forkchoice_insert_ms": {
+          "n": 512,
+          "mean": 2.054858271484375,
+          "p50": 0.0542185,
+          "p95": 0.09799619999999998,
+          "p99": 71.29406457999991,
+          "max": 86.243795,
+          "min": 0.018241
+        },
+        "forkchoice_attestations_ms": {
+          "n": 512,
+          "mean": 7.987090244140625,
+          "p50": 4.1983049999999995,
+          "p95": 7.916349649999999,
+          "p99": 18.30932774999991,
+          "max": 488.504674,
+          "min": 3.738506
+        },
+        "forkchoice_head_ms": {
+          "n": 512,
+          "mean": 35.540723900390624,
+          "p50": 33.648512,
+          "p95": 48.75577255,
+          "p99": 50.25045094,
+          "max": 53.02844,
+          "min": 32.917361
+        },
+        "send_fcu_and_save_head_ms": {
+          "n": 512,
+          "mean": 2.059661693359375,
+          "p50": 1.816669,
+          "p95": 3.37391425,
+          "p99": 5.846230149999999,
+          "max": 6.160678,
+          "min": 1.217186
+        },
+        "fcu_get_args_ms": {
+          "n": 512,
+          "mean": 0.0094449765625,
+          "p50": 0.0075465,
+          "p95": 0.01493725,
+          "p99": 0.02311372999999998,
+          "max": 0.125565,
+          "min": 0.004927
+        },
+        "save_head_ms": {
+          "n": 512,
+          "mean": 1.191948984375,
+          "p50": 1.0879815000000002,
+          "p95": 1.6250991499999994,
+          "p99": 4.55919197,
+          "max": 4.83992,
+          "min": 0.748589
+        },
+        "set_head_ms": {
+          "n": 512,
+          "mean": 0.33686924609375,
+          "p50": 0.32417399999999996,
+          "p95": 0.5392101499999998,
+          "p99": 0.7059067799999998,
+          "max": 0.798053,
+          "min": 0.099001
+        },
+        "save_head_root_db_ms": {
+          "n": 512,
+          "mean": 0.7475633359375,
+          "p50": 0.641877,
+          "p95": 1.0331216,
+          "p99": 3.990003849999999,
+          "max": 4.249802,
+          "min": 0.513818
+        },
+        "prune_atts_from_pool_ms": {
+          "n": 512,
+          "mean": 0.84866765234375,
+          "p50": 0.670693,
+          "p95": 1.9622398499999998,
+          "p99": 2.27376032,
+          "max": 2.863077,
+          "min": 0.399379
+        },
+        "prune_op_pools_ms": {
+          "n": 512,
+          "mean": 0.0015061953125,
+          "p50": 0.0012345,
+          "p95": 0.0025202499999999995,
+          "p99": 0.004262679999999994,
+          "max": 0.031125,
+          "min": 0.000845
+        },
+        "report_post_block_ms": {
+          "n": 512,
+          "mean": 0.093800037109375,
+          "p50": 0.083532,
+          "p95": 0.1583608,
+          "p99": 0.17560982,
+          "max": 0.222297,
+          "min": 0.063764
+        },
+        "update_checkpoints_ms": {
+          "n": 512,
+          "mean": 17.235340408203125,
+          "p50": 0.0031525,
+          "p95": 0.00580315,
+          "p99": 534.7434172499997,
+          "max": 931.107213,
+          "min": 0.001922
+        },
+        "data_availability_ms": {
+          "n": 512,
+          "mean": 0.0020866015625,
+          "p50": 0.0018445,
+          "p95": 0.0029678499999999997,
+          "p99": 0.007962819999999999,
+          "max": 0.010571,
+          "min": 0.001242
+        },
+        "execution_new_payload_ms": {
+          "n": 512,
+          "mean": 0.0165168515625,
+          "p50": 0.016765500000000003,
+          "p95": 0.02454995,
+          "p99": 0.03220133999999998,
+          "max": 0.046727,
+          "min": 0.006391
+        },
+        "bls_ms": {
+          "n": 512,
+          "mean": 6.298167240234375,
+          "p50": 5.744861,
+          "p95": 10.662542299999998,
+          "p99": 22.990412179999993,
+          "max": 25.026926,
+          "min": 3.731286
+        },
+        "bls_calls_per_block": 3.515625,
+        "bls_fraction_of_total": 0.03947413376468181,
+        "bls_api_counts": {
+          "single_verify": 776,
+          "fast_aggregate_verify": 512,
+          "verify_multiple_signatures": 512
+        },
+        "state_transition_fraction_of_total": 0.5348966191358868
+      },
+      "rep1": {
+        "n": 128,
+        "total_ms": {
+          "n": 128,
+          "mean": 156.470017140625,
+          "p50": 108.2562955,
+          "p95": 246.74308184999978,
+          "p99": 970.3005079300001,
+          "max": 1015.142141,
+          "min": 93.346862
+        },
+        "idle_wait_ms": {
+          "n": 128,
+          "mean": 53.9926866015625,
+          "p50": 2.508864,
+          "p95": 11.232248749999984,
+          "p99": 1497.78735994,
+          "max": 2086.046414,
+          "min": 0.103667
+        },
+        "gossip_proposer_signature_ms": {
+          "n": 128,
+          "mean": 1.2718985703125,
+          "p50": 1.1208745,
+          "p95": 2.1996992499999997,
+          "p99": 2.3514590600000003,
+          "max": 2.613481,
+          "min": 1.066972
+        },
+        "receive_block_ms": {
+          "n": 128,
+          "mean": 155.1981185703125,
+          "p50": 107.0589375,
+          "p95": 245.4686291499998,
+          "p99": 968.1318445400001,
+          "max": 1013.855371,
+          "min": 92.268492
+        },
+        "state_transition_ms": {
+          "n": 128,
+          "mean": 84.6945149609375,
+          "p50": 59.340412,
+          "p95": 188.3752530499997,
+          "p99": 357.45867533000006,
+          "max": 688.218647,
+          "min": 51.100632
+        },
+        "validate_execution_and_consensus_ms": {
+          "n": 128,
+          "mean": 84.72842028125,
+          "p50": 59.361481,
+          "p95": 188.40703889999972,
+          "p99": 357.49118922,
+          "max": 688.259819,
+          "min": 51.126801
+        },
+        "get_prestate_ms": {
+          "n": 128,
+          "mean": 0.211975015625,
+          "p50": 0.190983,
+          "p95": 0.45839569999999974,
+          "p99": 0.5962756600000001,
+          "max": 0.809219,
+          "min": 0.067934
+        },
+        "save_post_state_ms": {
+          "n": 128,
+          "mean": 6.960172625,
+          "p50": 6.282712500000001,
+          "p95": 11.63611145,
+          "p99": 22.49357392000003,
+          "max": 28.235914,
+          "min": 1.513612
+        },
+        "post_block_process_ms": {
+          "n": 128,
+          "mean": 46.1001803203125,
+          "p50": 40.321495,
+          "p95": 61.10450244999999,
+          "p99": 122.14129090000012,
+          "max": 308.950681,
+          "min": 38.631746
+        },
+        "forkchoice_insert_ms": {
+          "n": 128,
+          "mean": 1.98872128125,
+          "p50": 0.0523215,
+          "p95": 0.07103419999999998,
+          "p99": 54.5613687,
+          "max": 86.907082,
+          "min": 0.017529
+        },
+        "forkchoice_attestations_ms": {
+          "n": 128,
+          "mean": 6.9118272109375,
+          "p50": 4.245798000000001,
+          "p95": 8.018836949999999,
+          "p99": 11.65688594,
+          "max": 269.618292,
+          "min": 3.823834
+        },
+        "forkchoice_head_ms": {
+          "n": 128,
+          "mean": 35.084901296875,
+          "p50": 33.497142499999995,
+          "p95": 47.51798494999999,
+          "p99": 51.20801395,
+          "max": 51.410999,
+          "min": 33.011919
+        },
+        "send_fcu_and_save_head_ms": {
+          "n": 128,
+          "mean": 2.0865686015625,
+          "p50": 1.9031514999999999,
+          "p95": 3.408257699999999,
+          "p99": 5.238801140000005,
+          "max": 5.92077,
+          "min": 1.281386
+        },
+        "fcu_get_args_ms": {
+          "n": 128,
+          "mean": 0.0092994140625,
+          "p50": 0.007182,
+          "p95": 0.016440549999999998,
+          "p99": 0.02105519000000001,
+          "max": 0.031793,
+          "min": 0.004983
+        },
+        "save_head_ms": {
+          "n": 128,
+          "mean": 1.21272375,
+          "p50": 1.1288355,
+          "p95": 1.5646822499999995,
+          "p99": 3.9024005300000075,
+          "max": 4.430872,
+          "min": 0.831254
+        },
+        "set_head_ms": {
+          "n": 128,
+          "mean": 0.36241503125,
+          "p50": 0.35212049999999995,
+          "p95": 0.5854850999999998,
+          "p99": 0.6484984900000001,
+          "max": 0.879788,
+          "min": 0.11963
+        },
+        "save_head_root_db_ms": {
+          "n": 128,
+          "mean": 0.7351654375,
+          "p50": 0.6383395000000001,
+          "p95": 0.9654470499999992,
+          "p99": 3.1051170500000094,
+          "max": 4.079008,
+          "min": 0.517908
+        },
+        "prune_atts_from_pool_ms": {
+          "n": 128,
+          "mean": 0.8548436328125,
+          "p50": 0.6820355,
+          "p95": 1.937957599999999,
+          "p99": 2.392924120000001,
+          "max": 2.622751,
+          "min": 0.408592
+        },
+        "prune_op_pools_ms": {
+          "n": 128,
+          "mean": 0.00135721875,
+          "p50": 0.0011229999999999999,
+          "p95": 0.0024906499999999983,
+          "p99": 0.004747160000000001,
+          "max": 0.005264,
+          "min": 0.000752
+        },
+        "report_post_block_ms": {
+          "n": 128,
+          "mean": 0.0902384609375,
+          "p50": 0.0818525,
+          "p95": 0.15215739999999997,
+          "p99": 0.18680936000000006,
+          "max": 0.216121,
+          "min": 0.064119
+        },
+        "update_checkpoints_ms": {
+          "n": 128,
+          "mean": 16.495637515625,
+          "p50": 0.002765,
+          "p95": 0.006305449999999991,
+          "p99": 520.1980963500001,
+          "max": 587.964935,
+          "min": 0.001849
+        },
+        "data_availability_ms": {
+          "n": 128,
+          "mean": 0.00188,
+          "p50": 0.0017805,
+          "p95": 0.0024126499999999997,
+          "p99": 0.0030824500000000013,
+          "max": 0.006718,
+          "min": 0.001332
+        },
+        "execution_new_payload_ms": {
+          "n": 128,
+          "mean": 0.0149246015625,
+          "p50": 0.015864999999999997,
+          "p95": 0.0229297,
+          "p99": 0.029664000000000006,
+          "max": 0.035367,
+          "min": 0.001918
+        },
+        "bls_ms": {
+          "n": 128,
+          "mean": 6.1675497109375,
+          "p50": 5.725569999999999,
+          "p95": 8.83427795,
+          "p99": 22.545299560000004,
+          "max": 22.839769,
+          "min": 3.770114
+        },
+        "bls_calls_per_block": 3.515625,
+        "bls_fraction_of_total": 0.03941681495052506,
+        "bls_api_counts": {
+          "single_verify": 194,
+          "fast_aggregate_verify": 128,
+          "verify_multiple_signatures": 128
+        },
+        "state_transition_fraction_of_total": 0.541282710315163
+      },
+      "epoch_boundary": {
+        "n": 20,
+        "total_ms": {
+          "n": 20,
+          "mean": 957.2334084500001,
+          "p50": 918.9382284999999,
+          "p95": 1057.9479815500003,
+          "p99": 1365.0140427099996,
+          "max": 1441.780558,
+          "min": 889.747698
+        },
+        "idle_wait_ms": {
+          "n": 20,
+          "mean": 0.5621447500000001,
+          "p50": 0.55183,
+          "p95": 0.9070644000000001,
+          "p99": 1.0159176799999998,
+          "max": 1.043131,
+          "min": 0.202959
+        },
+        "gossip_proposer_signature_ms": {
+          "n": 20,
+          "mean": 2.26519985,
+          "p50": 2.2717745000000003,
+          "p95": 2.5118216999999996,
+          "p99": 2.52125634,
+          "max": 2.523615,
+          "min": 1.984203
+        },
+        "receive_block_ms": {
+          "n": 20,
+          "mean": 954.9682086,
+          "p50": 916.8512499999999,
+          "p95": 1055.6145294000003,
+          "p99": 1362.8635962799995,
+          "max": 1439.675863,
+          "min": 887.664697
+        },
+        "state_transition_ms": {
+          "n": 20,
+          "mean": 346.4691993,
+          "p50": 345.25690199999997,
+          "p95": 361.44108235000004,
+          "p99": 371.80669727,
+          "max": 374.398101,
+          "min": 335.611747
+        },
+        "validate_execution_and_consensus_ms": {
+          "n": 20,
+          "mean": 346.50653375,
+          "p50": 345.28702699999997,
+          "p95": 361.4763398,
+          "p99": 371.84100395999997,
+          "max": 374.43217,
+          "min": 335.653345
+        },
+        "get_prestate_ms": {
+          "n": 20,
+          "mean": 0.5391802,
+          "p50": 0.5441765000000001,
+          "p95": 0.62673955,
+          "p99": 0.6526031099999999,
+          "max": 0.659069,
+          "min": 0.428667
+        },
+        "save_post_state_ms": {
+          "n": 20,
+          "mean": 11.72937365,
+          "p50": 9.4050875,
+          "p95": 27.29183535,
+          "p99": 28.04709827,
+          "max": 28.235914,
+          "min": 3.530916
+        },
+        "post_block_process_ms": {
+          "n": 20,
+          "mean": 40.18304655,
+          "p50": 39.4879055,
+          "p95": 41.159493350000005,
+          "p99": 51.49375066999998,
+          "max": 54.077315,
+          "min": 38.569673
+        },
+        "forkchoice_insert_ms": {
+          "n": 20,
+          "mean": 0.05306115,
+          "p50": 0.0532665,
+          "p95": 0.07593795,
+          "p99": 0.07804999,
+          "max": 0.078578,
+          "min": 0.031072
+        },
+        "forkchoice_attestations_ms": {
+          "n": 20,
+          "mean": 4.30315435,
+          "p50": 4.1086725,
+          "p95": 4.748422350000001,
+          "p99": 5.935654069999998,
+          "max": 6.232462,
+          "min": 4.03145
+        },
+        "forkchoice_head_ms": {
+          "n": 20,
+          "mean": 34.12825255,
+          "p50": 33.600975000000005,
+          "p95": 34.56308970000001,
+          "p99": 43.38578833999998,
+          "max": 45.591463,
+          "min": 32.923303
+        },
+        "send_fcu_and_save_head_ms": {
+          "n": 20,
+          "mean": 1.66842725,
+          "p50": 1.662964,
+          "p95": 2.059406,
+          "p99": 2.1295843999999997,
+          "max": 2.147129,
+          "min": 1.364443
+        },
+        "fcu_get_args_ms": {
+          "n": 20,
+          "mean": 0.0090328,
+          "p50": 0.0073495,
+          "p95": 0.015258,
+          "p99": 0.016017999999999998,
+          "max": 0.016208,
+          "min": 0.005914
+        },
+        "save_head_ms": {
+          "n": 20,
+          "mean": 1.0451121,
+          "p50": 1.0440795,
+          "p95": 1.2809127,
+          "p99": 1.28929854,
+          "max": 1.291395,
+          "min": 0.818174
+        },
+        "set_head_ms": {
+          "n": 20,
+          "mean": 0.2801709,
+          "p50": 0.2532185,
+          "p95": 0.3746405000000001,
+          "p99": 0.4920376999999998,
+          "max": 0.521387,
+          "min": 0.181268
+        },
+        "save_head_root_db_ms": {
+          "n": 20,
+          "mean": 0.67154355,
+          "p50": 0.6635949999999999,
+          "p95": 0.85199535,
+          "p99": 0.86709427,
+          "max": 0.870869,
+          "min": 0.519605
+        },
+        "prune_atts_from_pool_ms": {
+          "n": 20,
+          "mean": 0.6039415499999999,
+          "p50": 0.573556,
+          "p95": 0.8527393,
+          "p99": 0.8756046599999999,
+          "max": 0.881321,
+          "min": 0.41537
+        },
+        "prune_op_pools_ms": {
+          "n": 20,
+          "mean": 0.0050862,
+          "p50": 0.003764,
+          "p95": 0.006557050000000018,
+          "p99": 0.02621140999999997,
+          "max": 0.031125,
+          "min": 0.002672
+        },
+        "report_post_block_ms": {
+          "n": 20,
+          "mean": 0.15005045,
+          "p50": 0.144424,
+          "p95": 0.2164298,
+          "p99": 0.22112356,
+          "max": 0.222297,
+          "min": 0.086265
+        },
+        "update_checkpoints_ms": {
+          "n": 20,
+          "mean": 546.6955213,
+          "p50": 501.82412,
+          "p95": 638.8281553000003,
+          "p99": 872.6514014599996,
+          "max": 931.107213,
+          "min": 493.75539
+        },
+        "data_availability_ms": {
+          "n": 20,
+          "mean": 0.00218595,
+          "p50": 0.0018189999999999999,
+          "p95": 0.0033490500000000036,
+          "p99": 0.007013009999999995,
+          "max": 0.007929,
+          "min": 0.001523
+        },
+        "execution_new_payload_ms": {
+          "n": 20,
+          "mean": 0.016143499999999998,
+          "p50": 0.017076,
+          "p95": 0.021934550000000004,
+          "p99": 0.02358451,
+          "max": 0.023997,
+          "min": 0.00876
+        },
+        "bls_ms": {
+          "n": 20,
+          "mean": 5.331084150000001,
+          "p50": 5.2100124999999995,
+          "p95": 6.696713650000002,
+          "p99": 9.408646729999996,
+          "max": 10.08663,
+          "min": 3.743087
+        },
+        "bls_calls_per_block": 3.0,
+        "bls_fraction_of_total": 0.005569262525670053,
+        "bls_api_counts": {
+          "single_verify": 20,
+          "fast_aggregate_verify": 20,
+          "verify_multiple_signatures": 20
+        },
+        "state_transition_fraction_of_total": 0.361948503093953
+      },
+      "non_boundary": {
+        "n": 620,
+        "total_ms": {
+          "n": 620,
+          "mean": 133.1838573548387,
+          "p50": 108.2021795,
+          "p95": 197.5129184,
+          "p99": 311.44265995999865,
+          "max": 1260.817364,
+          "min": 93.250809
+        },
+        "idle_wait_ms": {
+          "n": 620,
+          "mean": 54.120311651612894,
+          "p50": 2.4909475,
+          "p95": 13.476230299999935,
+          "p99": 1526.4457645299997,
+          "max": 2086.046414,
+          "min": 0.091225
+        },
+        "gossip_proposer_signature_ms": {
+          "n": 620,
+          "mean": 1.2461871387096775,
+          "p50": 1.117396,
+          "p95": 2.2145974,
+          "p99": 2.30194318,
+          "max": 2.613481,
+          "min": 1.05771
+        },
+        "receive_block_ms": {
+          "n": 620,
+          "mean": 131.93767021612905,
+          "p50": 106.89995400000001,
+          "p95": 196.32746265,
+          "p99": 309.97596025999854,
+          "max": 1259.526787,
+          "min": 91.973068
+        },
+        "state_transition_ms": {
+          "n": 620,
+          "mean": 76.78626592903227,
+          "p50": 58.724478500000004,
+          "p95": 143.72386134999985,
+          "p99": 257.8296635899984,
+          "max": 717.97589,
+          "min": 51.100632
+        },
+        "validate_execution_and_consensus_ms": {
+          "n": 620,
+          "mean": 76.81855890967742,
+          "p50": 58.747083,
+          "p95": 143.75403389999985,
+          "p99": 257.85875879999844,
+          "max": 718.000366,
+          "min": 51.126801
+        },
+        "get_prestate_ms": {
+          "n": 620,
+          "mean": 0.18883156935483872,
+          "p50": 0.168948,
+          "p95": 0.3589118999999997,
+          "p99": 0.5067457599999982,
+          "max": 0.809219,
+          "min": 0.059686
+        },
+        "save_post_state_ms": {
+          "n": 620,
+          "mean": 6.743883588709678,
+          "p50": 6.082756,
+          "p95": 12.208042349999996,
+          "p99": 17.260900439999993,
+          "max": 24.602923,
+          "min": 1.446551
+        },
+        "post_block_process_ms": {
+          "n": 620,
+          "mean": 47.58861382741935,
+          "p50": 40.4111335,
+          "p95": 62.8614654,
+          "p99": 137.81758782999952,
+          "max": 528.530421,
+          "min": 38.052257
+        },
+        "forkchoice_insert_ms": {
+          "n": 620,
+          "mean": 2.1057782838709675,
+          "p50": 0.053766499999999995,
+          "p95": 0.0970137999999999,
+          "p99": 70.76048681999963,
+          "max": 86.907082,
+          "min": 0.017529
+        },
+        "forkchoice_attestations_ms": {
+          "n": 620,
+          "mean": 7.883937098387096,
+          "p50": 4.205151000000001,
+          "p95": 7.988967149999998,
+          "p99": 17.794785749999647,
+          "max": 488.504674,
+          "min": 3.738506
+        },
+        "forkchoice_head_ms": {
+          "n": 620,
+          "mean": 35.49218218064516,
+          "p50": 33.624212,
+          "p95": 48.780182450000005,
+          "p99": 51.047251399999986,
+          "max": 53.02844,
+          "min": 32.917361
+        },
+        "send_fcu_and_save_head_ms": {
+          "n": 620,
+          "mean": 2.077837133870968,
+          "p50": 1.8456730000000001,
+          "p95": 3.4247775999999996,
+          "p99": 5.841235349999997,
+          "max": 6.160678,
+          "min": 1.217186
+        },
+        "fcu_get_args_ms": {
+          "n": 620,
+          "mean": 0.009428220967741936,
+          "p50": 0.00753,
+          "p95": 0.01533529999999998,
+          "p99": 0.02301316999999993,
+          "max": 0.125565,
+          "min": 0.004927
+        },
+        "save_head_ms": {
+          "n": 620,
+          "mean": 1.2009746419354839,
+          "p50": 1.098806,
+          "p95": 1.65019645,
+          "p99": 4.503183129999996,
+          "max": 4.83992,
+          "min": 0.748589
+        },
+        "set_head_ms": {
+          "n": 620,
+          "mean": 0.3439721935483871,
+          "p50": 0.3318405,
+          "p95": 0.5498641,
+          "p99": 0.7053786199999996,
+          "max": 0.879788,
+          "min": 0.099001
+        },
+        "save_head_root_db_ms": {
+          "n": 620,
+          "mean": 0.7474560209677419,
+          "p50": 0.6407754999999999,
+          "p95": 1.0372516499999997,
+          "p99": 3.9836066499999956,
+          "max": 4.249802,
+          "min": 0.513818
+        },
+        "prune_atts_from_pool_ms": {
+          "n": 620,
+          "mean": 0.8578370838709678,
+          "p50": 0.6873775,
+          "p95": 1.9731804499999999,
+          "p99": 2.3279328099999965,
+          "max": 2.863077,
+          "min": 0.399379
+        },
+        "prune_op_pools_ms": {
+          "n": 620,
+          "mean": 0.0013599548387096775,
+          "p50": 0.0011935000000000001,
+          "p95": 0.002234899999999999,
+          "p99": 0.0028161099999999984,
+          "max": 0.010116,
+          "min": 0.000752
+        },
+        "report_post_block_ms": {
+          "n": 620,
+          "mean": 0.09125021451612904,
+          "p50": 0.08275750000000001,
+          "p95": 0.15391264999999998,
+          "p99": 0.17265531999999997,
+          "max": 0.202345,
+          "min": 0.063764
+        },
+        "update_checkpoints_ms": {
+          "n": 620,
+          "mean": 0.0032668790322580646,
+          "p50": 0.0030645000000000004,
+          "p95": 0.00479005,
+          "p99": 0.006798819999999999,
+          "max": 0.029362,
+          "min": 0.001849
+        },
+        "data_availability_ms": {
+          "n": 620,
+          "mean": 0.002040743548387097,
+          "p50": 0.0018315,
+          "p95": 0.00284735,
+          "p99": 0.007841769999999998,
+          "max": 0.010571,
+          "min": 0.001242
+        },
+        "execution_new_payload_ms": {
+          "n": 620,
+          "mean": 0.016200172580645163,
+          "p50": 0.0165305,
+          "p95": 0.024464849999999996,
+          "p99": 0.03208885999999993,
+          "max": 0.046727,
+          "min": 0.001918
+        },
+        "bls_ms": {
+          "n": 620,
+          "mean": 6.302397269354839,
+          "p50": 5.752307,
+          "p95": 10.620536699999995,
+          "p99": 22.829054709999998,
+          "max": 25.026926,
+          "min": 3.731286
+        },
+        "bls_calls_per_block": 3.532258064516129,
+        "bls_fraction_of_total": 0.04732102969929385,
+        "bls_api_counts": {
+          "single_verify": 950,
+          "fast_aggregate_verify": 620,
+          "verify_multiple_signatures": 620
+        },
+        "state_transition_fraction_of_total": 0.5765433398167195
+      },
+      "finalized_moved": {
+        "n": 0,
+        "total_ms": {
+          "n": 0
+        },
+        "idle_wait_ms": {
+          "n": 0
+        },
+        "gossip_proposer_signature_ms": {
+          "n": 0
+        },
+        "receive_block_ms": {
+          "n": 0
+        },
+        "state_transition_ms": {
+          "n": 0
+        },
+        "validate_execution_and_consensus_ms": {
+          "n": 0
+        },
+        "get_prestate_ms": {
+          "n": 0
+        },
+        "save_post_state_ms": {
+          "n": 0
+        },
+        "post_block_process_ms": {
+          "n": 0
+        },
+        "forkchoice_insert_ms": {
+          "n": 0
+        },
+        "forkchoice_attestations_ms": {
+          "n": 0
+        },
+        "forkchoice_head_ms": {
+          "n": 0
+        },
+        "send_fcu_and_save_head_ms": {
+          "n": 0
+        },
+        "fcu_get_args_ms": {
+          "n": 0
+        },
+        "save_head_ms": {
+          "n": 0
+        },
+        "set_head_ms": {
+          "n": 0
+        },
+        "save_head_root_db_ms": {
+          "n": 0
+        },
+        "prune_atts_from_pool_ms": {
+          "n": 0
+        },
+        "prune_op_pools_ms": {
+          "n": 0
+        },
+        "report_post_block_ms": {
+          "n": 0
+        },
+        "update_checkpoints_ms": {
+          "n": 0
+        },
+        "data_availability_ms": {
+          "n": 0
+        },
+        "execution_new_payload_ms": {
+          "n": 0
+        },
+        "bls_ms": {
+          "n": 0
+        },
+        "bls_calls_per_block": null,
+        "bls_fraction_of_total": null,
+        "bls_api_counts": {},
+        "state_transition_fraction_of_total": null
+      },
+      "per_rep_total_ms": {
+        "1": {
+          "n": 128,
+          "mean": 156.470017140625,
+          "p50": 108.2562955,
+          "p95": 246.74308184999978,
+          "p99": 970.3005079300001,
+          "max": 1015.142141,
+          "min": 93.346862
+        },
+        "2": {
+          "n": 128,
+          "mean": 159.1909744453125,
+          "p50": 109.193408,
+          "p95": 260.42151044999974,
+          "p99": 999.7884722500005,
+          "max": 1260.817364,
+          "min": 93.868747
+        },
+        "3": {
+          "n": 128,
+          "mean": 160.90777353125,
+          "p50": 109.9913955,
+          "p95": 231.02669904999965,
+          "p99": 1134.5498662000011,
+          "max": 1441.780558,
+          "min": 93.272604
+        },
+        "4": {
+          "n": 128,
+          "mean": 160.00016953125,
+          "p50": 109.31963400000001,
+          "p95": 283.96454659999984,
+          "p99": 979.4309109500005,
+          "max": 1257.107675,
+          "min": 93.843719
+        },
+        "5": {
+          "n": 128,
+          "mean": 158.108094484375,
+          "p50": 107.703674,
+          "p95": 247.57696429999984,
+          "p99": 953.2554691600001,
+          "max": 992.576417,
+          "min": 93.250809
+        }
+      }
+    }
+  ],
+  "cross": {
+    "pairs_compared": 1920,
+    "mismatches": [],
+    "final_heads": {
+      "blst-a/rep1": [
+        "0xf16107df178797554d63c9be782a7d519b4eb4d08b19f028e02edb77db657c59",
+        "0xf8d57c9af75cc056f966b91d9c490ff1b82e128864e8ee29ac21294f1711c746",
+        15063200
+      ],
+      "blst-a/rep2": [
+        "0xf16107df178797554d63c9be782a7d519b4eb4d08b19f028e02edb77db657c59",
+        "0xf8d57c9af75cc056f966b91d9c490ff1b82e128864e8ee29ac21294f1711c746",
+        15063200
+      ],
+      "blst-a/rep3": [
+        "0xf16107df178797554d63c9be782a7d519b4eb4d08b19f028e02edb77db657c59",
+        "0xf8d57c9af75cc056f966b91d9c490ff1b82e128864e8ee29ac21294f1711c746",
+        15063200
+      ],
+      "blst-a/rep4": [
+        "0xf16107df178797554d63c9be782a7d519b4eb4d08b19f028e02edb77db657c59",
+        "0xf8d57c9af75cc056f966b91d9c490ff1b82e128864e8ee29ac21294f1711c746",
+        15063200
+      ],
+      "blst-a/rep5": [
+        "0xf16107df178797554d63c9be782a7d519b4eb4d08b19f028e02edb77db657c59",
+        "0xf8d57c9af75cc056f966b91d9c490ff1b82e128864e8ee29ac21294f1711c746",
+        15063200
+      ],
+      "opt-a/rep1": [
+        "0xf16107df178797554d63c9be782a7d519b4eb4d08b19f028e02edb77db657c59",
+        "0xf8d57c9af75cc056f966b91d9c490ff1b82e128864e8ee29ac21294f1711c746",
+        15063200
+      ],
+      "opt-a/rep2": [
+        "0xf16107df178797554d63c9be782a7d519b4eb4d08b19f028e02edb77db657c59",
+        "0xf8d57c9af75cc056f966b91d9c490ff1b82e128864e8ee29ac21294f1711c746",
+        15063200
+      ],
+      "opt-a/rep3": [
+        "0xf16107df178797554d63c9be782a7d519b4eb4d08b19f028e02edb77db657c59",
+        "0xf8d57c9af75cc056f966b91d9c490ff1b82e128864e8ee29ac21294f1711c746",
+        15063200
+      ],
+      "opt-a/rep4": [
+        "0xf16107df178797554d63c9be782a7d519b4eb4d08b19f028e02edb77db657c59",
+        "0xf8d57c9af75cc056f966b91d9c490ff1b82e128864e8ee29ac21294f1711c746",
+        15063200
+      ],
+      "opt-a/rep5": [
+        "0xf16107df178797554d63c9be782a7d519b4eb4d08b19f028e02edb77db657c59",
+        "0xf8d57c9af75cc056f966b91d9c490ff1b82e128864e8ee29ac21294f1711c746",
+        15063200
+      ],
+      "opt-b/rep1": [
+        "0xf16107df178797554d63c9be782a7d519b4eb4d08b19f028e02edb77db657c59",
+        "0xf8d57c9af75cc056f966b91d9c490ff1b82e128864e8ee29ac21294f1711c746",
+        15063200
+      ],
+      "opt-b/rep2": [
+        "0xf16107df178797554d63c9be782a7d519b4eb4d08b19f028e02edb77db657c59",
+        "0xf8d57c9af75cc056f966b91d9c490ff1b82e128864e8ee29ac21294f1711c746",
+        15063200
+      ],
+      "opt-b/rep3": [
+        "0xf16107df178797554d63c9be782a7d519b4eb4d08b19f028e02edb77db657c59",
+        "0xf8d57c9af75cc056f966b91d9c490ff1b82e128864e8ee29ac21294f1711c746",
+        15063200
+      ],
+      "opt-b/rep4": [
+        "0xf16107df178797554d63c9be782a7d519b4eb4d08b19f028e02edb77db657c59",
+        "0xf8d57c9af75cc056f966b91d9c490ff1b82e128864e8ee29ac21294f1711c746",
+        15063200
+      ],
+      "opt-b/rep5": [
+        "0xf16107df178797554d63c9be782a7d519b4eb4d08b19f028e02edb77db657c59",
+        "0xf8d57c9af75cc056f966b91d9c490ff1b82e128864e8ee29ac21294f1711c746",
+        15063200
+      ],
+      "blst-b/rep1": [
+        "0xf16107df178797554d63c9be782a7d519b4eb4d08b19f028e02edb77db657c59",
+        "0xf8d57c9af75cc056f966b91d9c490ff1b82e128864e8ee29ac21294f1711c746",
+        15063200
+      ],
+      "blst-b/rep2": [
+        "0xf16107df178797554d63c9be782a7d519b4eb4d08b19f028e02edb77db657c59",
+        "0xf8d57c9af75cc056f966b91d9c490ff1b82e128864e8ee29ac21294f1711c746",
+        15063200
+      ],
+      "blst-b/rep3": [
+        "0xf16107df178797554d63c9be782a7d519b4eb4d08b19f028e02edb77db657c59",
+        "0xf8d57c9af75cc056f966b91d9c490ff1b82e128864e8ee29ac21294f1711c746",
+        15063200
+      ],
+      "blst-b/rep4": [
+        "0xf16107df178797554d63c9be782a7d519b4eb4d08b19f028e02edb77db657c59",
+        "0xf8d57c9af75cc056f966b91d9c490ff1b82e128864e8ee29ac21294f1711c746",
+        15063200
+      ],
+      "blst-b/rep5": [
+        "0xf16107df178797554d63c9be782a7d519b4eb4d08b19f028e02edb77db657c59",
+        "0xf8d57c9af75cc056f966b91d9c490ff1b82e128864e8ee29ac21294f1711c746",
+        15063200
+      ]
+    },
+    "distinct_final_head_states": 1
+  }
+}

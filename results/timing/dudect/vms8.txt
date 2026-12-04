@@ -1,0 +1,10 @@
+kernel=vms8
+target=avxpos4_vms8_accumulate (n=8, pk_grpchk=0, sig_grpchk=1; Prysm opt_accumulate call)
+lanes=8 coefficient_bits=64 traces=200000 warmup=1000 seed=0xdecafbad12345678 threshold=10.0
+class0_fixed: n=100000 mean=1904929.9 median=1901542 var=1663216085.8
+class1_random: n=100000 mean=1904593.6 median=1901544 var=818268931.4
+t_raw=2.1346 abs_t_raw=2.1346
+t_crop_max=2.9675 abs_t_crop_max=2.9675 at_crop=63 quantile=0.9882 threshold_cycles=2036520 samples_kept=197650
+t_second_order=2.0348 abs_t_second_order=2.0348
+max_abs_t=2.9675 result=PASS(no leakage detected)
+measure_seconds=320 sink=4851038

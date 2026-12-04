@@ -1,0 +1,84 @@
+goos: linux
+goarch: amd64
+pkg: github.com/OffchainLabs/prysm/v7/crypto/bls/blst
+cpu: AMD Ryzen 9 9950X3D 16-Core Processor          
+BenchmarkVMSPolicy
+BenchmarkVMSPolicy/backend=blst/n=1/policy=default
+BenchmarkVMSPolicy/backend=blst/n=1/policy=default-32         	    3979	    899944 ns/op	         1.000 inputs/op	    4787 B/op	      26 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=1/policy=default-32         	    4005	    902223 ns/op	         1.000 inputs/op	    4784 B/op	      26 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=1/policy=default-32         	    3975	    900622 ns/op	         1.000 inputs/op	    4784 B/op	      26 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=1/policy=default-32         	    4003	    898612 ns/op	         1.000 inputs/op	    4784 B/op	      26 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=1/policy=default-32         	    4003	    899537 ns/op	         1.000 inputs/op	    4784 B/op	      26 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=2/policy=default
+BenchmarkVMSPolicy/backend=blst/n=2/policy=default-32         	    3655	    930901 ns/op	         2.000 inputs/op	    9146 B/op	      38 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=2/policy=default-32         	    3507	    935443 ns/op	         2.000 inputs/op	    9137 B/op	      38 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=2/policy=default-32         	    3904	    938558 ns/op	         2.000 inputs/op	    9140 B/op	      38 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=2/policy=default-32         	    3756	    935466 ns/op	         2.000 inputs/op	    9129 B/op	      38 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=2/policy=default-32         	    3912	    933266 ns/op	         2.000 inputs/op	    9129 B/op	      38 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=3/policy=default
+BenchmarkVMSPolicy/backend=blst/n=3/policy=default-32         	    3727	    957679 ns/op	         3.000 inputs/op	   13496 B/op	      49 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=3/policy=default-32         	    3687	    958815 ns/op	         3.000 inputs/op	   13483 B/op	      49 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=3/policy=default-32         	    3817	    957809 ns/op	         3.000 inputs/op	   13482 B/op	      49 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=3/policy=default-32         	    3690	    958025 ns/op	         3.000 inputs/op	   13486 B/op	      49 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=3/policy=default-32         	    3372	    953479 ns/op	         3.000 inputs/op	   13483 B/op	      49 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=4/policy=default
+BenchmarkVMSPolicy/backend=blst/n=4/policy=default-32         	    3582	    975200 ns/op	         4.000 inputs/op	   17821 B/op	      61 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=4/policy=default-32         	    3550	    978290 ns/op	         4.000 inputs/op	   17812 B/op	      61 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=4/policy=default-32         	    3350	    984850 ns/op	         4.000 inputs/op	   17813 B/op	      61 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=4/policy=default-32         	    3656	    984415 ns/op	         4.000 inputs/op	   17808 B/op	      61 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=4/policy=default-32         	    3752	   1000284 ns/op	         4.000 inputs/op	   17809 B/op	      61 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=6/policy=default
+BenchmarkVMSPolicy/backend=blst/n=6/policy=default-32         	    3373	   1092243 ns/op	         6.000 inputs/op	   26500 B/op	      84 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=6/policy=default-32         	    3283	   1074731 ns/op	         6.000 inputs/op	   26493 B/op	      84 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=6/policy=default-32         	    3156	   1079209 ns/op	         6.000 inputs/op	   26496 B/op	      84 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=6/policy=default-32         	    3020	   1082715 ns/op	         6.000 inputs/op	   26490 B/op	      84 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=6/policy=default-32         	    3339	   1075748 ns/op	         6.000 inputs/op	   26488 B/op	      84 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=8/policy=default
+BenchmarkVMSPolicy/backend=blst/n=8/policy=default-32         	    2868	   1191104 ns/op	         8.000 inputs/op	   35190 B/op	     107 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=8/policy=default-32         	    2958	   1197998 ns/op	         8.000 inputs/op	   35169 B/op	     107 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=8/policy=default-32         	    3285	   1177637 ns/op	         8.000 inputs/op	   35169 B/op	     107 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=8/policy=default-32         	    2962	   1239610 ns/op	         8.000 inputs/op	   35172 B/op	     107 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=8/policy=default-32         	    2961	   1263844 ns/op	         8.000 inputs/op	   35169 B/op	     107 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=12/policy=default
+BenchmarkVMSPolicy/backend=blst/n=12/policy=default-32        	    2671	   1339047 ns/op	        12.00 inputs/op	   52539 B/op	     153 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=12/policy=default-32        	    2668	   1327308 ns/op	        12.00 inputs/op	   52538 B/op	     153 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=12/policy=default-32        	    2673	   1278523 ns/op	        12.00 inputs/op	   52541 B/op	     153 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=12/policy=default-32        	    2805	   1265411 ns/op	        12.00 inputs/op	   52537 B/op	     153 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=12/policy=default-32        	    2732	   1272758 ns/op	        12.00 inputs/op	   52533 B/op	     153 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=16/policy=default
+BenchmarkVMSPolicy/backend=blst/n=16/policy=default-32        	    2656	   1370651 ns/op	        16.00 inputs/op	   69929 B/op	     200 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=16/policy=default-32        	    2614	   1386993 ns/op	        16.00 inputs/op	   69903 B/op	     200 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=16/policy=default-32        	    2640	   1362578 ns/op	        16.00 inputs/op	   69904 B/op	     200 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=16/policy=default-32        	    2641	   1361581 ns/op	        16.00 inputs/op	   69911 B/op	     200 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=16/policy=default-32        	    2628	   1365871 ns/op	        16.00 inputs/op	   69913 B/op	     200 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=24/policy=default
+BenchmarkVMSPolicy/backend=blst/n=24/policy=default-32        	    2449	   1544797 ns/op	        24.00 inputs/op	  105041 B/op	     292 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=24/policy=default-32        	    2019	   1521652 ns/op	        24.00 inputs/op	  105043 B/op	     292 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=24/policy=default-32        	    2437	   1563715 ns/op	        24.00 inputs/op	  105032 B/op	     292 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=24/policy=default-32        	    2509	   1485197 ns/op	        24.00 inputs/op	  105032 B/op	     292 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=24/policy=default-32        	    2204	   1472219 ns/op	        24.00 inputs/op	  105040 B/op	     292 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=32/policy=default
+BenchmarkVMSPolicy/backend=blst/n=32/policy=default-32        	    2185	   1647115 ns/op	        32.00 inputs/op	  135509 B/op	     379 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=32/policy=default-32        	    2245	   1649163 ns/op	        32.00 inputs/op	  135505 B/op	     379 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=32/policy=default-32        	    2103	   1638628 ns/op	        32.00 inputs/op	  135506 B/op	     379 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=32/policy=default-32        	    2116	   1660468 ns/op	        32.00 inputs/op	  135495 B/op	     379 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=32/policy=default-32        	    2107	   1661044 ns/op	        32.00 inputs/op	  135488 B/op	     379 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=48/policy=default
+BenchmarkVMSPolicy/backend=blst/n=48/policy=default-32        	    1695	   2122452 ns/op	        48.00 inputs/op	  140565 B/op	     468 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=48/policy=default-32        	    1713	   2139570 ns/op	        48.00 inputs/op	  140559 B/op	     468 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=48/policy=default-32        	    1713	   2133928 ns/op	        48.00 inputs/op	  140564 B/op	     468 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=48/policy=default-32        	    1665	   2127889 ns/op	        48.00 inputs/op	  140556 B/op	     468 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=48/policy=default-32        	    1722	   2138290 ns/op	        48.00 inputs/op	  140563 B/op	     468 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=64/policy=default
+BenchmarkVMSPolicy/backend=blst/n=64/policy=default-32        	    1435	   2484935 ns/op	        64.00 inputs/op	  145235 B/op	     557 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=64/policy=default-32        	    1465	   2483351 ns/op	        64.00 inputs/op	  145230 B/op	     557 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=64/policy=default-32        	    1474	   2469162 ns/op	        64.00 inputs/op	  145244 B/op	     557 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=64/policy=default-32        	    1465	   2484642 ns/op	        64.00 inputs/op	  145229 B/op	     557 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=64/policy=default-32        	    1474	   2486672 ns/op	        64.00 inputs/op	  145244 B/op	     557 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=128/policy=default
+BenchmarkVMSPolicy/backend=blst/n=128/policy=default-32       	     892	   3986337 ns/op	       128.0 inputs/op	  164606 B/op	     914 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=128/policy=default-32       	     914	   3955729 ns/op	       128.0 inputs/op	  164599 B/op	     914 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=128/policy=default-32       	     906	   3979158 ns/op	       128.0 inputs/op	  164593 B/op	     914 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=128/policy=default-32       	     898	   3980424 ns/op	       128.0 inputs/op	  164595 B/op	     914 allocs/op
+BenchmarkVMSPolicy/backend=blst/n=128/policy=default-32       	     909	   3975282 ns/op	       128.0 inputs/op	  164602 B/op	     914 allocs/op
+PASS

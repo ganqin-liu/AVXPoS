@@ -1,0 +1,19 @@
+=== RUN   TestReplayHarness
+    replay_harness_test.go:350: replay backend=opt requested=opt trace=true gomaxprocs=4 warmup=32 blocks=128 reps=5 tamper=64 origin_slot=15063040
+    replay_harness_test.go:450: rep 1: service ready in 6.706509716s (origin slot 15063040, head 0x8a4003085a96a0b93ba4755cabaf7625dc86e65355a0679375171bb8d0085076)
+    replay_harness_test.go:470: rep 1: warm-up of 32 blocks via ReceiveBlockBatch in 17.147378148s, head slot 15063072
+    replay_harness_test.go:553: rep 1: 128 accepted, 0 rejected, tamper_rejected=true head slot 15063200 root 0xf16107df178797554d63c9be782a7d519b4eb4d08b19f028e02edb77db657c59 state 0xf8d57c9af75cc056f966b91d9c490ff1b82e128864e8ee29ac21294f1711c746 replay 25.855811809s
+    replay_harness_test.go:450: rep 2: service ready in 3.466609706s (origin slot 15063040, head 0x8a4003085a96a0b93ba4755cabaf7625dc86e65355a0679375171bb8d0085076)
+    replay_harness_test.go:470: rep 2: warm-up of 32 blocks via ReceiveBlockBatch in 9.060561043s, head slot 15063072
+    replay_harness_test.go:553: rep 2: 128 accepted, 0 rejected, tamper_rejected=true head slot 15063200 root 0xf16107df178797554d63c9be782a7d519b4eb4d08b19f028e02edb77db657c59 state 0xf8d57c9af75cc056f966b91d9c490ff1b82e128864e8ee29ac21294f1711c746 replay 26.006335064s
+    replay_harness_test.go:450: rep 3: service ready in 3.290424387s (origin slot 15063040, head 0x8a4003085a96a0b93ba4755cabaf7625dc86e65355a0679375171bb8d0085076)
+    replay_harness_test.go:470: rep 3: warm-up of 32 blocks via ReceiveBlockBatch in 9.158138862s, head slot 15063072
+    replay_harness_test.go:553: rep 3: 128 accepted, 0 rejected, tamper_rejected=true head slot 15063200 root 0xf16107df178797554d63c9be782a7d519b4eb4d08b19f028e02edb77db657c59 state 0xf8d57c9af75cc056f966b91d9c490ff1b82e128864e8ee29ac21294f1711c746 replay 25.426294512s
+    replay_harness_test.go:450: rep 4: service ready in 3.124631476s (origin slot 15063040, head 0x8a4003085a96a0b93ba4755cabaf7625dc86e65355a0679375171bb8d0085076)
+    replay_harness_test.go:470: rep 4: warm-up of 32 blocks via ReceiveBlockBatch in 9.001067939s, head slot 15063072
+    replay_harness_test.go:553: rep 4: 128 accepted, 0 rejected, tamper_rejected=true head slot 15063200 root 0xf16107df178797554d63c9be782a7d519b4eb4d08b19f028e02edb77db657c59 state 0xf8d57c9af75cc056f966b91d9c490ff1b82e128864e8ee29ac21294f1711c746 replay 26.934194606s
+    replay_harness_test.go:450: rep 5: service ready in 3.58433038s (origin slot 15063040, head 0x8a4003085a96a0b93ba4755cabaf7625dc86e65355a0679375171bb8d0085076)
+    replay_harness_test.go:470: rep 5: warm-up of 32 blocks via ReceiveBlockBatch in 8.728779914s, head slot 15063072
+    replay_harness_test.go:553: rep 5: 128 accepted, 0 rejected, tamper_rejected=true head slot 15063200 root 0xf16107df178797554d63c9be782a7d519b4eb4d08b19f028e02edb77db657c59 state 0xf8d57c9af75cc056f966b91d9c490ff1b82e128864e8ee29ac21294f1711c746 replay 26.127585585s
+--- PASS: TestReplayHarness (206.81s)
+PASS

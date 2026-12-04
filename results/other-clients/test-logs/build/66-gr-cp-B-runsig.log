@@ -1,0 +1,95 @@
+# date: 2026-11-16T09:09:30Z
+# env: AVXPOS_LIB=opt AVXPOS_OPT_LIB=$WORK/clients-bench-r52/port/native/libavxpos4_opt.a
++ bash $WORK/clients-bench-r52/client-path/scripts/run_spec_tests.sh avxpos transition_functions run-sig
++ [avxpos/transition_functions/run-sig] start 2026-11-16 17:09:30 rustc=rustc 1.95.0 (59807616e 2026-04-14) features=bls/avxpos
++ command: cargo test --config http.ssl-version.max="tlsv1.2" --config http.ssl-version.min="tlsv1.2" --offline -p transition_functions --features bls/avxpos --lib
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.59s
+     Running unittests src/lib.rs (target/debug/deps/transition_functions-dad976ec5c1da993)
+
+running 32 tests
+test combined::spec_tests::altair_minimal_sanity_consensus_spec_tests_tests_minimal_altair_sanity_blocks_pyspec_tests_invalid_all_zeroed_sig ... ok
+test combined::spec_tests::altair_minimal_sanity_consensus_spec_tests_tests_minimal_altair_sanity_blocks_pyspec_tests_invalid_incorrect_block_sig ... AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=1 n=2 path=avxpos-native native=Some(false) blst_reference=false agree=true
+ok
+test combined::spec_tests::altair_minimal_sanity_consensus_spec_tests_tests_minimal_altair_sanity_blocks_pyspec_tests_invalid_incorrect_proposer_index_sig_from_expected_proposer ... AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=2 n=2 path=avxpos-native native=Some(false) blst_reference=false agree=true
+ok
+test combined::spec_tests::altair_minimal_sanity_consensus_spec_tests_tests_minimal_altair_sanity_blocks_pyspec_tests_invalid_incorrect_proposer_index_sig_from_proposer_index ... AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=3 n=2 path=avxpos-native native=Some(false) blst_reference=false agree=true
+ok
+test combined::spec_tests::bellatrix_minimal_sanity_consensus_spec_tests_tests_minimal_bellatrix_sanity_blocks_pyspec_tests_invalid_all_zeroed_sig ... ok
+test combined::spec_tests::bellatrix_minimal_sanity_consensus_spec_tests_tests_minimal_bellatrix_sanity_blocks_pyspec_tests_invalid_incorrect_block_sig ... AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=4 n=2 path=avxpos-native native=Some(false) blst_reference=false agree=true
+ok
+test combined::spec_tests::bellatrix_minimal_sanity_consensus_spec_tests_tests_minimal_bellatrix_sanity_blocks_pyspec_tests_invalid_incorrect_proposer_index_sig_from_expected_proposer ... AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=5 n=2 path=avxpos-native native=Some(false) blst_reference=false agree=true
+ok
+test combined::spec_tests::bellatrix_minimal_sanity_consensus_spec_tests_tests_minimal_bellatrix_sanity_blocks_pyspec_tests_invalid_incorrect_proposer_index_sig_from_proposer_index ... AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=6 n=2 path=avxpos-native native=Some(false) blst_reference=false agree=true
+ok
+test combined::spec_tests::capella_minimal_sanity_consensus_spec_tests_tests_minimal_capella_sanity_blocks_pyspec_tests_invalid_all_zeroed_sig ... ok
+test combined::spec_tests::capella_minimal_sanity_consensus_spec_tests_tests_minimal_capella_sanity_blocks_pyspec_tests_invalid_incorrect_block_sig ... AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=7 n=2 path=avxpos-native native=Some(false) blst_reference=false agree=true
+ok
+test combined::spec_tests::capella_minimal_sanity_consensus_spec_tests_tests_minimal_capella_sanity_blocks_pyspec_tests_invalid_incorrect_proposer_index_sig_from_expected_proposer ... AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=8 n=2 path=avxpos-native native=Some(false) blst_reference=false agree=true
+ok
+test combined::spec_tests::capella_minimal_sanity_consensus_spec_tests_tests_minimal_capella_sanity_blocks_pyspec_tests_invalid_incorrect_proposer_index_sig_from_proposer_index ... AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=9 n=2 path=avxpos-native native=Some(false) blst_reference=false agree=true
+ok
+test combined::spec_tests::deneb_minimal_sanity_consensus_spec_tests_tests_minimal_deneb_sanity_blocks_pyspec_tests_invalid_all_zeroed_sig ... ok
+test combined::spec_tests::deneb_minimal_sanity_consensus_spec_tests_tests_minimal_deneb_sanity_blocks_pyspec_tests_invalid_incorrect_block_sig ... AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=10 n=2 path=avxpos-native native=Some(false) blst_reference=false agree=true
+ok
+test combined::spec_tests::deneb_minimal_sanity_consensus_spec_tests_tests_minimal_deneb_sanity_blocks_pyspec_tests_invalid_incorrect_proposer_index_sig_from_expected_proposer ... AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=11 n=2 path=avxpos-native native=Some(false) blst_reference=false agree=true
+ok
+test combined::spec_tests::deneb_minimal_sanity_consensus_spec_tests_tests_minimal_deneb_sanity_blocks_pyspec_tests_invalid_incorrect_proposer_index_sig_from_proposer_index ... AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=12 n=2 path=avxpos-native native=Some(false) blst_reference=false agree=true
+ok
+test combined::spec_tests::electra_minimal_sanity_consensus_spec_tests_tests_minimal_electra_sanity_blocks_pyspec_tests_invalid_all_zeroed_sig ... ok
+test combined::spec_tests::electra_minimal_sanity_consensus_spec_tests_tests_minimal_electra_sanity_blocks_pyspec_tests_invalid_incorrect_block_sig ... AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=13 n=2 path=avxpos-native native=Some(false) blst_reference=false agree=true
+ok
+test combined::spec_tests::electra_minimal_sanity_consensus_spec_tests_tests_minimal_electra_sanity_blocks_pyspec_tests_invalid_incorrect_proposer_index_sig_from_expected_proposer ... AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=14 n=2 path=avxpos-native native=Some(false) blst_reference=false agree=true
+ok
+test combined::spec_tests::electra_minimal_sanity_consensus_spec_tests_tests_minimal_electra_sanity_blocks_pyspec_tests_invalid_incorrect_proposer_index_sig_from_proposer_index ... AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=15 n=2 path=avxpos-native native=Some(false) blst_reference=false agree=true
+ok
+test combined::spec_tests::fulu_minimal_sanity_consensus_spec_tests_tests_minimal_fulu_sanity_blocks_pyspec_tests_invalid_all_zeroed_sig ... ok
+test combined::spec_tests::fulu_minimal_sanity_consensus_spec_tests_tests_minimal_fulu_sanity_blocks_pyspec_tests_invalid_incorrect_block_sig ... AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=16 n=2 path=avxpos-native native=Some(false) blst_reference=false agree=true
+ok
+test combined::spec_tests::fulu_minimal_sanity_consensus_spec_tests_tests_minimal_fulu_sanity_blocks_pyspec_tests_invalid_incorrect_proposer_index_sig_from_expected_proposer ... AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=17 n=2 path=avxpos-native native=Some(false) blst_reference=false agree=true
+ok
+test combined::spec_tests::fulu_minimal_sanity_consensus_spec_tests_tests_minimal_fulu_sanity_blocks_pyspec_tests_invalid_incorrect_proposer_index_sig_from_proposer_index ... AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=18 n=2 path=avxpos-native native=Some(false) blst_reference=false agree=true
+ok
+test combined::spec_tests::gloas_minimal_sanity_consensus_spec_tests_tests_minimal_gloas_sanity_blocks_pyspec_tests_invalid_all_zeroed_sig ... ok
+test combined::spec_tests::gloas_minimal_sanity_consensus_spec_tests_tests_minimal_gloas_sanity_blocks_pyspec_tests_invalid_incorrect_block_sig ... AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=19 n=2 path=avxpos-native native=Some(false) blst_reference=false agree=true
+ok
+test combined::spec_tests::gloas_minimal_sanity_consensus_spec_tests_tests_minimal_gloas_sanity_blocks_pyspec_tests_invalid_incorrect_proposer_index_sig_from_expected_proposer ... AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=20 n=2 path=avxpos-native native=Some(false) blst_reference=false agree=true
+ok
+test combined::spec_tests::gloas_minimal_sanity_consensus_spec_tests_tests_minimal_gloas_sanity_blocks_pyspec_tests_invalid_incorrect_proposer_index_sig_from_proposer_index ... AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=21 n=2 path=avxpos-native native=Some(false) blst_reference=false agree=true
+ok
+test combined::spec_tests::phase0_minimal_sanity_consensus_spec_tests_tests_minimal_phase0_sanity_blocks_pyspec_tests_invalid_all_zeroed_sig ... ok
+test combined::spec_tests::phase0_minimal_sanity_consensus_spec_tests_tests_minimal_phase0_sanity_blocks_pyspec_tests_invalid_incorrect_block_sig ... AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=22 n=2 path=avxpos-native native=Some(false) blst_reference=false agree=true
+ok
+test combined::spec_tests::phase0_minimal_sanity_consensus_spec_tests_tests_minimal_phase0_sanity_blocks_pyspec_tests_invalid_incorrect_proposer_index_sig_from_expected_proposer ... AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=23 n=2 path=avxpos-native native=Some(false) blst_reference=false agree=true
+ok
+test combined::spec_tests::phase0_minimal_sanity_consensus_spec_tests_tests_minimal_phase0_sanity_blocks_pyspec_tests_invalid_incorrect_proposer_index_sig_from_proposer_index ... AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=24 n=2 path=avxpos-native native=Some(false) blst_reference=false agree=true
+ok
+
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 1258 filtered out; finished in 0.26s
+
+EXIT_CODE=0
++ [avxpos/transition_functions/run-sig] end 2026-11-16 17:09:31 elapsed_s=1
+SCRIPT_RC=0

@@ -1,0 +1,42 @@
+diff -ru --exclude __pycache__ src-v4/blockchain/replay_harness_test.go src/blockchain/replay_harness_test.go
+--- src-v4/blockchain/replay_harness_test.go
++++ src/blockchain/replay_harness_test.go
+@@ -59,6 +59,15 @@
+ // heuristics (hot-state-to-DB saving, committee cache sizing) in the live
+ // regime and makes fork choice treat the block as timely (proposer boost).
+ //
++// Slot tick (v5): a live node runs fork choice's on_tick (Service.NewSlot:
++// reset the proposer boost, at epoch starts pull up unrealized checkpoints and
++// prune) at the start of every slot from the attestation routine, which the
++// harness does not start. v4 therefore left the first measured block's
++// proposer boost in place until the node was pruned at finalization, after
++// which every head computation logged "invalid proposer boost root" (head
++// unaffected: single chain). v5 calls NewSlot(slot) before each block, i.e.
++// the tick at the start of the block's slot.
++//
+ // Run:  PRYSM_BLS_BACKEND=blst|opt [PRYSM_BLS_TRACE_FILE=...] \
+ //       prysm-blockchain-replay.test -test.run '^TestReplayHarness$' -test.v -test.count=1
+ 
+@@ -470,6 +479,8 @@
+ 	for i, rb := range measured {
+ 		// v4: the block (and its tampered copies) arrive replayIntoSlot into their own slot.
+ 		setReplayClock(s, fcs, rb.block.Block().Slot(), replayIntoSlot)
++		// v5: the slot tick a live node ran at the start of this slot (not timed).
++		require.NoError(t, s.NewSlot(ctx, rb.block.Block().Slot()), "new slot tick")
+ 		if i == tamperIdx && i+warmup > 0 {
+ 			prev := blocks[warmup+i-1].block
+ 			// (a) well-formed but wrong proposer signature (the previous block's
+diff -ru --exclude __pycache__ src-v4/i3_timing.sh src/i3_timing.sh
+--- src-v4/i3_timing.sh
++++ src/i3_timing.sh
+@@ -4,6 +4,10 @@
+ # repetition, BLS tracer on (1 s flush). Order blst, opt, then opt, blst to
+ # expose drift. Keep the i3 otherwise idle.
+ #   bash i3_timing.sh [N=128] [REPS=5]
++# Duration (v5 harness, Zen 5 reference: 0.06-0.08 s per block, 5-18 s warm-up
++# per repetition, 335 MB origin state load per repetition): expect roughly
++# 30-45 min for 4 runs x 5 reps on the i3 (v1-v4 estimates of ~1 h or more were
++# dominated by the fcu_get_args clock artefact fixed in v4).
+ set -euo pipefail
+ SRC=$WORK/replay-harness/src
+ export REPLAY_ROOT=${REPLAY_ROOT:-$WORK/build/replay}

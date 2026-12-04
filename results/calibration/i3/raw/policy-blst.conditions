@@ -1,0 +1,12 @@
+idle ok: load=0.34 heavy=0 waited=150s
+--- conditions[before] 2026-11-16 22:20:39 ---
+no_turbo=0 governor=powersave epp=performance
+loadavg: 0.34 1.62 1.37 1/558 3754466
+MHz: 3400.000 3400.000 3400.049 3290.829 
+temp: 20000 44050 39050 36050 37050 32050 40050 50050 37000 48000 
+cmd: GOMAXPROCS=4 PRYSM_BLS_BACKEND=blst  $WORK/exp3/build/prysm-blst-production.test -test.run ^$ -test.bench BenchmarkVMSPolicy$ -test.benchtime 3s -test.count 1 -test.benchmem -test.v
+--- conditions[after] 2026-11-16 22:24:33 ---
+no_turbo=0 governor=powersave epp=performance
+loadavg: 2.60 1.99 1.56 1/563 3754770
+MHz: 3399.804 3269.370 3400.044 3400.000 
+temp: 20000 84050 44050 38050 39050 32050 43050 74050 37000 73000 

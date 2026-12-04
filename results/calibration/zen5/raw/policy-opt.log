@@ -1,0 +1,268 @@
+goos: linux
+goarch: amd64
+pkg: github.com/OffchainLabs/prysm/v7/crypto/bls/blst
+cpu: AMD Ryzen 9 9950X3D 16-Core Processor          
+BenchmarkVMSPolicy
+time="2026-11-16T14:16:43Z" level=info msg="AVX worker calibration finished" backend=opt duration=37.144937198s gomaxprocs=32 non_default=5 sizes=65
+    worker_calibration_test.go:234: calibration: 37.144937198s, table [0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 15 16 16 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 14 14 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0]
+BenchmarkVMSPolicy/backend=opt/n=1/policy=default
+BenchmarkVMSPolicy/backend=opt/n=1/policy=default-32         	    7665	    470493 ns/op	         1.000 inputs/op	     105 B/op	       6 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=1/policy=calibrate
+BenchmarkVMSPolicy/backend=opt/n=1/policy=calibrate-32       	    7626	    470546 ns/op	         1.000 inputs/op	     105 B/op	       6 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=1/policy=calibrate#01
+BenchmarkVMSPolicy/backend=opt/n=1/policy=calibrate#01-32    	    7665	    469985 ns/op	         1.000 inputs/op	     105 B/op	       6 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=1/policy=default#01
+BenchmarkVMSPolicy/backend=opt/n=1/policy=default#01-32      	    7603	    470061 ns/op	         1.000 inputs/op	     105 B/op	       6 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=1/policy=default#02
+BenchmarkVMSPolicy/backend=opt/n=1/policy=default#02-32      	    7662	    470606 ns/op	         1.000 inputs/op	     105 B/op	       6 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=1/policy=calibrate#02
+BenchmarkVMSPolicy/backend=opt/n=1/policy=calibrate#02-32    	    7668	    470855 ns/op	         1.000 inputs/op	     105 B/op	       6 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=1/policy=calibrate#03
+BenchmarkVMSPolicy/backend=opt/n=1/policy=calibrate#03-32    	    7627	    470204 ns/op	         1.000 inputs/op	     105 B/op	       6 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=1/policy=default#03
+BenchmarkVMSPolicy/backend=opt/n=1/policy=default#03-32      	    7659	    470114 ns/op	         1.000 inputs/op	     105 B/op	       6 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=1/policy=default#04
+BenchmarkVMSPolicy/backend=opt/n=1/policy=default#04-32      	    7662	    469503 ns/op	         1.000 inputs/op	     105 B/op	       6 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=1/policy=calibrate#04
+BenchmarkVMSPolicy/backend=opt/n=1/policy=calibrate#04-32    	    7682	    469450 ns/op	         1.000 inputs/op	     105 B/op	       6 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=2/policy=default
+BenchmarkVMSPolicy/backend=opt/n=2/policy=default-32         	    7488	    483696 ns/op	         2.000 inputs/op	     716 B/op	      19 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=2/policy=calibrate
+BenchmarkVMSPolicy/backend=opt/n=2/policy=calibrate-32       	    7429	    484902 ns/op	         2.000 inputs/op	     716 B/op	      19 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=2/policy=calibrate#01
+BenchmarkVMSPolicy/backend=opt/n=2/policy=calibrate#01-32    	    7430	    485082 ns/op	         2.000 inputs/op	     716 B/op	      19 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=2/policy=default#01
+BenchmarkVMSPolicy/backend=opt/n=2/policy=default#01-32      	    7453	    482467 ns/op	         2.000 inputs/op	     715 B/op	      19 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=2/policy=default#02
+BenchmarkVMSPolicy/backend=opt/n=2/policy=default#02-32      	    7413	    484816 ns/op	         2.000 inputs/op	     716 B/op	      19 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=2/policy=calibrate#02
+BenchmarkVMSPolicy/backend=opt/n=2/policy=calibrate#02-32    	    7459	    494039 ns/op	         2.000 inputs/op	     715 B/op	      19 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=2/policy=calibrate#03
+BenchmarkVMSPolicy/backend=opt/n=2/policy=calibrate#03-32    	    7101	    489027 ns/op	         2.000 inputs/op	     716 B/op	      19 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=2/policy=default#03
+BenchmarkVMSPolicy/backend=opt/n=2/policy=default#03-32      	    7350	    488850 ns/op	         2.000 inputs/op	     716 B/op	      19 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=2/policy=default#04
+BenchmarkVMSPolicy/backend=opt/n=2/policy=default#04-32      	    7478	    484174 ns/op	         2.000 inputs/op	     715 B/op	      19 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=2/policy=calibrate#04
+BenchmarkVMSPolicy/backend=opt/n=2/policy=calibrate#04-32    	    7442	    484684 ns/op	         2.000 inputs/op	     715 B/op	      19 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=3/policy=default
+BenchmarkVMSPolicy/backend=opt/n=3/policy=default-32         	    7339	    491430 ns/op	         3.000 inputs/op	     996 B/op	      26 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=3/policy=calibrate
+BenchmarkVMSPolicy/backend=opt/n=3/policy=calibrate-32       	    7214	    499515 ns/op	         3.000 inputs/op	     996 B/op	      26 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=3/policy=calibrate#01
+BenchmarkVMSPolicy/backend=opt/n=3/policy=calibrate#01-32    	    6883	    496434 ns/op	         3.000 inputs/op	     996 B/op	      26 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=3/policy=default#01
+BenchmarkVMSPolicy/backend=opt/n=3/policy=default#01-32      	    6931	    495742 ns/op	         3.000 inputs/op	     996 B/op	      26 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=3/policy=default#02
+BenchmarkVMSPolicy/backend=opt/n=3/policy=default#02-32      	    7326	    494586 ns/op	         3.000 inputs/op	     996 B/op	      26 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=3/policy=calibrate#02
+BenchmarkVMSPolicy/backend=opt/n=3/policy=calibrate#02-32    	    7083	    497886 ns/op	         3.000 inputs/op	     996 B/op	      26 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=3/policy=calibrate#03
+BenchmarkVMSPolicy/backend=opt/n=3/policy=calibrate#03-32    	    7111	    493885 ns/op	         3.000 inputs/op	     996 B/op	      26 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=3/policy=default#03
+BenchmarkVMSPolicy/backend=opt/n=3/policy=default#03-32      	    6938	    494749 ns/op	         3.000 inputs/op	     996 B/op	      26 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=3/policy=default#04
+BenchmarkVMSPolicy/backend=opt/n=3/policy=default#04-32      	    7314	    496317 ns/op	         3.000 inputs/op	     996 B/op	      26 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=3/policy=calibrate#04
+BenchmarkVMSPolicy/backend=opt/n=3/policy=calibrate#04-32    	    6790	    496777 ns/op	         3.000 inputs/op	     996 B/op	      26 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=4/policy=default
+BenchmarkVMSPolicy/backend=opt/n=4/policy=default-32         	    6843	    517214 ns/op	         4.000 inputs/op	    1262 B/op	      31 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=4/policy=calibrate
+BenchmarkVMSPolicy/backend=opt/n=4/policy=calibrate-32       	    6933	    509846 ns/op	         4.000 inputs/op	    1262 B/op	      31 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=4/policy=calibrate#01
+BenchmarkVMSPolicy/backend=opt/n=4/policy=calibrate#01-32    	    6957	    508920 ns/op	         4.000 inputs/op	    1262 B/op	      31 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=4/policy=default#01
+BenchmarkVMSPolicy/backend=opt/n=4/policy=default#01-32      	    7214	    513691 ns/op	         4.000 inputs/op	    1262 B/op	      31 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=4/policy=default#02
+BenchmarkVMSPolicy/backend=opt/n=4/policy=default#02-32      	    6775	    514565 ns/op	         4.000 inputs/op	    1262 B/op	      31 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=4/policy=calibrate#02
+BenchmarkVMSPolicy/backend=opt/n=4/policy=calibrate#02-32    	    6840	    503808 ns/op	         4.000 inputs/op	    1262 B/op	      31 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=4/policy=calibrate#03
+BenchmarkVMSPolicy/backend=opt/n=4/policy=calibrate#03-32    	    7273	    502114 ns/op	         4.000 inputs/op	    1262 B/op	      31 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=4/policy=default#03
+BenchmarkVMSPolicy/backend=opt/n=4/policy=default#03-32      	    6804	    509732 ns/op	         4.000 inputs/op	    1262 B/op	      31 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=4/policy=default#04
+BenchmarkVMSPolicy/backend=opt/n=4/policy=default#04-32      	    6981	    508611 ns/op	         4.000 inputs/op	    1262 B/op	      31 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=4/policy=calibrate#04
+BenchmarkVMSPolicy/backend=opt/n=4/policy=calibrate#04-32    	    7035	    512907 ns/op	         4.000 inputs/op	    1262 B/op	      31 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=6/policy=default
+BenchmarkVMSPolicy/backend=opt/n=6/policy=default-32         	    6536	    531937 ns/op	         6.000 inputs/op	    1861 B/op	      44 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=6/policy=calibrate
+BenchmarkVMSPolicy/backend=opt/n=6/policy=calibrate-32       	    6307	    527902 ns/op	         6.000 inputs/op	    1861 B/op	      44 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=6/policy=calibrate#01
+BenchmarkVMSPolicy/backend=opt/n=6/policy=calibrate#01-32    	    6595	    532187 ns/op	         6.000 inputs/op	    1861 B/op	      44 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=6/policy=default#01
+BenchmarkVMSPolicy/backend=opt/n=6/policy=default#01-32      	    6420	    543580 ns/op	         6.000 inputs/op	    1861 B/op	      44 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=6/policy=default#02
+BenchmarkVMSPolicy/backend=opt/n=6/policy=default#02-32      	    6526	    524499 ns/op	         6.000 inputs/op	    1861 B/op	      44 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=6/policy=calibrate#02
+BenchmarkVMSPolicy/backend=opt/n=6/policy=calibrate#02-32    	    6391	    536168 ns/op	         6.000 inputs/op	    1861 B/op	      44 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=6/policy=calibrate#03
+BenchmarkVMSPolicy/backend=opt/n=6/policy=calibrate#03-32    	    6392	    533038 ns/op	         6.000 inputs/op	    1861 B/op	      44 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=6/policy=default#03
+BenchmarkVMSPolicy/backend=opt/n=6/policy=default#03-32      	    6784	    529906 ns/op	         6.000 inputs/op	    1860 B/op	      44 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=6/policy=default#04
+BenchmarkVMSPolicy/backend=opt/n=6/policy=default#04-32      	    5916	    530598 ns/op	         6.000 inputs/op	    1861 B/op	      44 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=6/policy=calibrate#04
+BenchmarkVMSPolicy/backend=opt/n=6/policy=calibrate#04-32    	    6756	    536302 ns/op	         6.000 inputs/op	    1861 B/op	      44 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=8/policy=default
+BenchmarkVMSPolicy/backend=opt/n=8/policy=default-32         	    5944	    594174 ns/op	         8.000 inputs/op	    2416 B/op	      55 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=8/policy=calibrate
+BenchmarkVMSPolicy/backend=opt/n=8/policy=calibrate-32       	    5730	    601013 ns/op	         8.000 inputs/op	    2414 B/op	      55 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=8/policy=calibrate#01
+BenchmarkVMSPolicy/backend=opt/n=8/policy=calibrate#01-32    	    5680	    596258 ns/op	         8.000 inputs/op	    2414 B/op	      55 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=8/policy=default#01
+BenchmarkVMSPolicy/backend=opt/n=8/policy=default#01-32      	    5865	    596083 ns/op	         8.000 inputs/op	    2414 B/op	      55 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=8/policy=default#02
+BenchmarkVMSPolicy/backend=opt/n=8/policy=default#02-32      	    5685	    608335 ns/op	         8.000 inputs/op	    2414 B/op	      55 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=8/policy=calibrate#02
+BenchmarkVMSPolicy/backend=opt/n=8/policy=calibrate#02-32    	    5644	    596113 ns/op	         8.000 inputs/op	    2414 B/op	      55 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=8/policy=calibrate#03
+BenchmarkVMSPolicy/backend=opt/n=8/policy=calibrate#03-32    	    5838	    603215 ns/op	         8.000 inputs/op	    2416 B/op	      55 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=8/policy=default#03
+BenchmarkVMSPolicy/backend=opt/n=8/policy=default#03-32      	    5826	    600278 ns/op	         8.000 inputs/op	    2414 B/op	      55 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=8/policy=default#04
+BenchmarkVMSPolicy/backend=opt/n=8/policy=default#04-32      	    5691	    606811 ns/op	         8.000 inputs/op	    2414 B/op	      55 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=8/policy=calibrate#04
+BenchmarkVMSPolicy/backend=opt/n=8/policy=calibrate#04-32    	    5736	    621145 ns/op	         8.000 inputs/op	    2414 B/op	      55 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=12/policy=default
+BenchmarkVMSPolicy/backend=opt/n=12/policy=default-32        	    5436	    654865 ns/op	        12.00 inputs/op	    3527 B/op	      77 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=12/policy=calibrate
+BenchmarkVMSPolicy/backend=opt/n=12/policy=calibrate-32      	    5499	    616275 ns/op	        12.00 inputs/op	    3527 B/op	      77 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=12/policy=calibrate#01
+BenchmarkVMSPolicy/backend=opt/n=12/policy=calibrate#01-32   	    5516	    621022 ns/op	        12.00 inputs/op	    3527 B/op	      77 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=12/policy=default#01
+BenchmarkVMSPolicy/backend=opt/n=12/policy=default#01-32     	    5607	    613962 ns/op	        12.00 inputs/op	    3527 B/op	      77 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=12/policy=default#02
+BenchmarkVMSPolicy/backend=opt/n=12/policy=default#02-32     	    5482	    638580 ns/op	        12.00 inputs/op	    3527 B/op	      77 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=12/policy=calibrate#02
+BenchmarkVMSPolicy/backend=opt/n=12/policy=calibrate#02-32   	    5510	    653969 ns/op	        12.00 inputs/op	    3527 B/op	      77 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=12/policy=calibrate#03
+BenchmarkVMSPolicy/backend=opt/n=12/policy=calibrate#03-32   	    5472	    654916 ns/op	        12.00 inputs/op	    3527 B/op	      77 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=12/policy=default#03
+BenchmarkVMSPolicy/backend=opt/n=12/policy=default#03-32     	    5485	    639868 ns/op	        12.00 inputs/op	    3527 B/op	      77 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=12/policy=default#04
+BenchmarkVMSPolicy/backend=opt/n=12/policy=default#04-32     	    5550	    639688 ns/op	        12.00 inputs/op	    3527 B/op	      77 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=12/policy=calibrate#04
+BenchmarkVMSPolicy/backend=opt/n=12/policy=calibrate#04-32   	    5832	    644398 ns/op	        12.00 inputs/op	    3526 B/op	      77 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=16/policy=default
+BenchmarkVMSPolicy/backend=opt/n=16/policy=default-32        	    5302	    669491 ns/op	        16.00 inputs/op	    4627 B/op	      98 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=16/policy=calibrate
+BenchmarkVMSPolicy/backend=opt/n=16/policy=calibrate-32      	    5220	    671234 ns/op	        16.00 inputs/op	    4627 B/op	      98 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=16/policy=calibrate#01
+BenchmarkVMSPolicy/backend=opt/n=16/policy=calibrate#01-32   	    5355	    677309 ns/op	        16.00 inputs/op	    4627 B/op	      98 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=16/policy=default#01
+BenchmarkVMSPolicy/backend=opt/n=16/policy=default#01-32     	    5359	    669078 ns/op	        16.00 inputs/op	    4627 B/op	      98 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=16/policy=default#02
+BenchmarkVMSPolicy/backend=opt/n=16/policy=default#02-32     	    5215	    668285 ns/op	        16.00 inputs/op	    4627 B/op	      98 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=16/policy=calibrate#02
+BenchmarkVMSPolicy/backend=opt/n=16/policy=calibrate#02-32   	    5403	    670645 ns/op	        16.00 inputs/op	    4627 B/op	      98 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=16/policy=calibrate#03
+BenchmarkVMSPolicy/backend=opt/n=16/policy=calibrate#03-32   	    5361	    672727 ns/op	        16.00 inputs/op	    4627 B/op	      98 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=16/policy=default#03
+BenchmarkVMSPolicy/backend=opt/n=16/policy=default#03-32     	    5377	    672382 ns/op	        16.00 inputs/op	    4627 B/op	      98 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=16/policy=default#04
+BenchmarkVMSPolicy/backend=opt/n=16/policy=default#04-32     	    5356	    673044 ns/op	        16.00 inputs/op	    4627 B/op	      98 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=16/policy=calibrate#04
+BenchmarkVMSPolicy/backend=opt/n=16/policy=calibrate#04-32   	    5365	    671962 ns/op	        16.00 inputs/op	    4627 B/op	      98 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=24/policy=default
+BenchmarkVMSPolicy/backend=opt/n=24/policy=default-32        	    4926	    805848 ns/op	        24.00 inputs/op	    6841 B/op	     141 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=24/policy=calibrate
+BenchmarkVMSPolicy/backend=opt/n=24/policy=calibrate-32      	    4920	    736130 ns/op	        24.00 inputs/op	    6843 B/op	     141 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=24/policy=calibrate#01
+BenchmarkVMSPolicy/backend=opt/n=24/policy=calibrate#01-32   	    4902	    731517 ns/op	        24.00 inputs/op	    6842 B/op	     141 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=24/policy=default#01
+BenchmarkVMSPolicy/backend=opt/n=24/policy=default#01-32     	    4964	    732973 ns/op	        24.00 inputs/op	    6842 B/op	     141 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=24/policy=default#02
+BenchmarkVMSPolicy/backend=opt/n=24/policy=default#02-32     	    4743	    734985 ns/op	        24.00 inputs/op	    6844 B/op	     141 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=24/policy=calibrate#02
+BenchmarkVMSPolicy/backend=opt/n=24/policy=calibrate#02-32   	    4894	    836209 ns/op	        24.00 inputs/op	    6842 B/op	     141 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=24/policy=calibrate#03
+BenchmarkVMSPolicy/backend=opt/n=24/policy=calibrate#03-32   	    4454	    801540 ns/op	        24.00 inputs/op	    6841 B/op	     141 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=24/policy=default#03
+BenchmarkVMSPolicy/backend=opt/n=24/policy=default#03-32     	    4935	    839848 ns/op	        24.00 inputs/op	    6841 B/op	     141 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=24/policy=default#04
+BenchmarkVMSPolicy/backend=opt/n=24/policy=default#04-32     	    3361	    898951 ns/op	        24.00 inputs/op	    6840 B/op	     141 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=24/policy=calibrate#04
+BenchmarkVMSPolicy/backend=opt/n=24/policy=calibrate#04-32   	    4890	    768720 ns/op	        24.00 inputs/op	    6842 B/op	     141 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=32/policy=default
+BenchmarkVMSPolicy/backend=opt/n=32/policy=default-32        	    4297	    879575 ns/op	        32.00 inputs/op	    9041 B/op	     182 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=32/policy=calibrate
+BenchmarkVMSPolicy/backend=opt/n=32/policy=calibrate-32      	    4579	    786343 ns/op	        32.00 inputs/op	    4771 B/op	     116 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=32/policy=calibrate#01
+BenchmarkVMSPolicy/backend=opt/n=32/policy=calibrate#01-32   	    4635	    781604 ns/op	        32.00 inputs/op	    4771 B/op	     116 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=32/policy=default#01
+BenchmarkVMSPolicy/backend=opt/n=32/policy=default#01-32     	    4237	    897702 ns/op	        32.00 inputs/op	    9041 B/op	     182 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=32/policy=default#02
+BenchmarkVMSPolicy/backend=opt/n=32/policy=default#02-32     	    4382	    861607 ns/op	        32.00 inputs/op	    9042 B/op	     182 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=32/policy=calibrate#02
+BenchmarkVMSPolicy/backend=opt/n=32/policy=calibrate#02-32   	    4695	    780363 ns/op	        32.00 inputs/op	    4771 B/op	     116 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=32/policy=calibrate#03
+BenchmarkVMSPolicy/backend=opt/n=32/policy=calibrate#03-32   	    4633	    778546 ns/op	        32.00 inputs/op	    4771 B/op	     116 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=32/policy=default#03
+BenchmarkVMSPolicy/backend=opt/n=32/policy=default#03-32     	    4384	    877726 ns/op	        32.00 inputs/op	    9036 B/op	     182 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=32/policy=default#04
+BenchmarkVMSPolicy/backend=opt/n=32/policy=default#04-32     	    3925	    892223 ns/op	        32.00 inputs/op	    9037 B/op	     182 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=32/policy=calibrate#04
+BenchmarkVMSPolicy/backend=opt/n=32/policy=calibrate#04-32   	    4632	    778971 ns/op	        32.00 inputs/op	    4771 B/op	     116 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=48/policy=default
+BenchmarkVMSPolicy/backend=opt/n=48/policy=default-32        	    4104	    858732 ns/op	        48.00 inputs/op	    7061 B/op	     168 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=48/policy=calibrate
+BenchmarkVMSPolicy/backend=opt/n=48/policy=calibrate-32      	    4202	    878264 ns/op	        48.00 inputs/op	    7060 B/op	     168 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=48/policy=calibrate#01
+BenchmarkVMSPolicy/backend=opt/n=48/policy=calibrate#01-32   	    4226	    900737 ns/op	        48.00 inputs/op	    7060 B/op	     168 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=48/policy=default#01
+BenchmarkVMSPolicy/backend=opt/n=48/policy=default#01-32     	    3914	    997114 ns/op	        48.00 inputs/op	    7058 B/op	     168 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=48/policy=default#02
+BenchmarkVMSPolicy/backend=opt/n=48/policy=default#02-32     	    4210	    894987 ns/op	        48.00 inputs/op	    7060 B/op	     168 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=48/policy=calibrate#02
+BenchmarkVMSPolicy/backend=opt/n=48/policy=calibrate#02-32   	    3190	   1003138 ns/op	        48.00 inputs/op	    7060 B/op	     168 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=48/policy=calibrate#03
+BenchmarkVMSPolicy/backend=opt/n=48/policy=calibrate#03-32   	    4250	    915457 ns/op	        48.00 inputs/op	    7060 B/op	     168 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=48/policy=default#03
+BenchmarkVMSPolicy/backend=opt/n=48/policy=default#03-32     	    4099	    927728 ns/op	        48.00 inputs/op	    7061 B/op	     168 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=48/policy=default#04
+BenchmarkVMSPolicy/backend=opt/n=48/policy=default#04-32     	    4117	    928603 ns/op	        48.00 inputs/op	    7061 B/op	     168 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=48/policy=calibrate#04
+BenchmarkVMSPolicy/backend=opt/n=48/policy=calibrate#04-32   	    3878	    853847 ns/op	        48.00 inputs/op	    7059 B/op	     168 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=64/policy=default
+BenchmarkVMSPolicy/backend=opt/n=64/policy=default-32        	    3338	   1095748 ns/op	        64.00 inputs/op	    9337 B/op	     219 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=64/policy=calibrate
+BenchmarkVMSPolicy/backend=opt/n=64/policy=calibrate-32      	    2803	   1113272 ns/op	        64.00 inputs/op	    9340 B/op	     219 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=64/policy=calibrate#01
+BenchmarkVMSPolicy/backend=opt/n=64/policy=calibrate#01-32   	    2898	   1102126 ns/op	        64.00 inputs/op	    9339 B/op	     219 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=64/policy=default#01
+BenchmarkVMSPolicy/backend=opt/n=64/policy=default#01-32     	    3300	   1048018 ns/op	        64.00 inputs/op	    9338 B/op	     219 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=64/policy=default#02
+BenchmarkVMSPolicy/backend=opt/n=64/policy=default#02-32     	    3321	   1043397 ns/op	        64.00 inputs/op	    9338 B/op	     219 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=64/policy=calibrate#02
+BenchmarkVMSPolicy/backend=opt/n=64/policy=calibrate#02-32   	    3519	   1060305 ns/op	        64.00 inputs/op	    9335 B/op	     219 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=64/policy=calibrate#03
+BenchmarkVMSPolicy/backend=opt/n=64/policy=calibrate#03-32   	    3709	   1043453 ns/op	        64.00 inputs/op	    9344 B/op	     219 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=64/policy=default#03
+BenchmarkVMSPolicy/backend=opt/n=64/policy=default#03-32     	    3688	   1052723 ns/op	        64.00 inputs/op	    9343 B/op	     219 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=64/policy=default#04
+BenchmarkVMSPolicy/backend=opt/n=64/policy=default#04-32     	    3162	   1032839 ns/op	        64.00 inputs/op	    9335 B/op	     219 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=64/policy=calibrate#04
+BenchmarkVMSPolicy/backend=opt/n=64/policy=calibrate#04-32   	    3657	   1057303 ns/op	        64.00 inputs/op	    9338 B/op	     219 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=128/policy=default
+BenchmarkVMSPolicy/backend=opt/n=128/policy=default-32       	    2730	   1380510 ns/op	       128.0 inputs/op	    9930 B/op	     292 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=128/policy=calibrate
+BenchmarkVMSPolicy/backend=opt/n=128/policy=calibrate-32     	    2275	   1408134 ns/op	       128.0 inputs/op	    9928 B/op	     292 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=128/policy=calibrate#01
+BenchmarkVMSPolicy/backend=opt/n=128/policy=calibrate#01-32  	    2498	   1416880 ns/op	       128.0 inputs/op	    9929 B/op	     292 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=128/policy=default#01
+BenchmarkVMSPolicy/backend=opt/n=128/policy=default#01-32    	    2720	   1400545 ns/op	       128.0 inputs/op	    9931 B/op	     292 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=128/policy=default#02
+BenchmarkVMSPolicy/backend=opt/n=128/policy=default#02-32    	    2662	   1399800 ns/op	       128.0 inputs/op	    9932 B/op	     292 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=128/policy=calibrate#02
+BenchmarkVMSPolicy/backend=opt/n=128/policy=calibrate#02-32  	    2497	   1421674 ns/op	       128.0 inputs/op	    9929 B/op	     292 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=128/policy=calibrate#03
+BenchmarkVMSPolicy/backend=opt/n=128/policy=calibrate#03-32  	    2593	   1388399 ns/op	       128.0 inputs/op	    9927 B/op	     292 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=128/policy=default#03
+BenchmarkVMSPolicy/backend=opt/n=128/policy=default#03-32    	    2658	   1434598 ns/op	       128.0 inputs/op	    9926 B/op	     292 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=128/policy=default#04
+BenchmarkVMSPolicy/backend=opt/n=128/policy=default#04-32    	    2658	   1376051 ns/op	       128.0 inputs/op	    9926 B/op	     292 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=128/policy=calibrate#04
+BenchmarkVMSPolicy/backend=opt/n=128/policy=calibrate#04-32  	    2397	   1420632 ns/op	       128.0 inputs/op	    9932 B/op	     292 allocs/op
+PASS

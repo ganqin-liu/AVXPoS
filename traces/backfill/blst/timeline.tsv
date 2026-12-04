@@ -1,0 +1,2 @@
+configuration	batch_size	workers	process_start_unix	head_ready_unix	first_batch_unix	last_batch_unix	complete_unix	end_unix	batches	blocks	status
+blst-b128-w2	128	2	1794220765	1794220943	1794221163	1794228064		1794228086	101	12890	target_reached

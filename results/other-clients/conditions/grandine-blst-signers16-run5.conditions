@@ -1,0 +1,78 @@
+# grandine-blst-signers16-run5 | backend=blst (blst = client's blst 0.3.16; r52 = earlier optimized library, archive 6189c33c, port-r52 binary; rev = revision library opt-lib/fi@36d61b9, archive 3b24c15a)
+2026-11-14 00:22:58 no foreign benchmark running (waited 0s)
+2026-11-14 00:24:28 idle ok: load=0.30 heavy=0 waited=90s
+2026-11-14 00:24:28 no foreign benchmark running (waited 0s)
+2026-11-14 00:24:28 turbo state: no_turbo=0 (turbo ON), no toggle needed
+--- conditions[before] 2026-11-14 00:24:28 ---
+no_turbo=0 intel_pstate=active
+cpu0 governor=powersave epp=performance cur_khz=3400000
+cpu1 governor=performance epp=performance cur_khz=1175084
+cpu2 governor=powersave epp=performance cur_khz=3400225
+cpu3 governor=powersave epp=performance cur_khz=3320322
+loadavg: 0.30 0.59 0.65 1/576 2664136
+MHz: 3294.144 3400.126 3394.323 3400.000 
+temp_mC: 20000 40050 35050 33050 33050 32050 36050 45050 38000 44000 
+cmd: GRANDINE_BLS_BENCH_MS=2000 GRANDINE_BLS_BENCH_SIZES=8,32,128 GRANDINE_BLS_BENCH_SIGNERS=16 $WORK/clients-bench-r52/bin/multi_verify_bench-blst > $WORK/clients-bench-r52/results/grandine/blst-signers16-run5.csv
+binary_sha256: c3d69bf736cc439bce881496947f7c549c3865f14223cf76320b4b7517d0e4c6
+--- conditions[after] 2026-11-14 00:24:36 ---
+no_turbo=0 intel_pstate=active
+cpu0 governor=powersave epp=performance cur_khz=3342557
+cpu1 governor=performance epp=performance cur_khz=3334963
+cpu2 governor=powersave epp=performance cur_khz=3400000
+cpu3 governor=powersave epp=performance cur_khz=2139331
+loadavg: 0.60 0.65 0.66 1/574 2664237
+MHz: 3400.000 3114.051 2975.161 1923.022 
+temp_mC: 20000 57050 35050 32050 33050 32050 37050 57050 35000 54000 
+rc=0 wall_s=7.7 csv_lines=4
+# grandine-blst-signers16-run5 | backend=blst (blst = client's blst 0.3.16; r52 = earlier optimized library, archive 6189c33c, port-r52 binary; rev = revision library opt-lib/fi@36d61b9, archive 3b24c15a)
+2026-11-15 19:24:13 no foreign benchmark running (waited 0s)
+2026-11-15 19:25:13 idle ok: load=0.37 heavy=0 waited=60s
+2026-11-15 19:25:13 no foreign benchmark running (waited 0s)
+2026-11-15 19:25:13 turbo state: no_turbo=0 (turbo ON), no toggle needed
+--- conditions[before] 2026-11-15 19:25:13 ---
+no_turbo=0 intel_pstate=active
+cpu0 governor=powersave epp=performance cur_khz=2382439
+cpu1 governor=performance epp=performance cur_khz=3292495
+cpu2 governor=powersave epp=performance cur_khz=3338095
+cpu3 governor=powersave epp=performance cur_khz=3400000
+loadavg: 0.37 0.55 0.61 1/564 3280266
+MHz: 3400.000 3400.000 3400.000 3227.494 
+temp_mC: 20000 44050 37050 34050 34050 32050 38050 53050 34000 53000 
+cmd: GRANDINE_BLS_BENCH_MS=2000 GRANDINE_BLS_BENCH_SIZES=8,32,128 GRANDINE_BLS_BENCH_SIGNERS=16 $WORK/clients-bench-r52/bin/multi_verify_bench-blst > $WORK/clients-bench-r52/results/grandine/blst-signers16-run5.csv
+binary_sha256: c3d69bf736cc439bce881496947f7c549c3865f14223cf76320b4b7517d0e4c6
+--- conditions[after] 2026-11-15 19:25:20 ---
+no_turbo=0 intel_pstate=active
+cpu0 governor=powersave epp=performance cur_khz=3400000
+cpu1 governor=performance epp=performance cur_khz=3320480
+cpu2 governor=powersave epp=performance cur_khz=3400054
+cpu3 governor=powersave epp=performance cur_khz=3400000
+loadavg: 0.68 0.62 0.63 1/563 3280367
+MHz: 2794.776 3400.000 3369.682 3261.244 
+temp_mC: 20000 60050 37050 34050 34050 32050 38050 62050 34000 60000 
+rc=0 wall_s=7.6 csv_lines=4
+# grandine-blst-signers16-run5 | backend=blst (blst = client's blst 0.3.16; r52 = earlier optimized library, archive 6189c33c, port-r52 binary; rev = revision library opt-lib/fi@36d61b9, archive 3b24c15a)
+2026-11-16 17:33:38 no foreign benchmark running (waited 0s)
+2026-11-16 17:34:38 idle ok: load=0.38 heavy=0 waited=60s
+2026-11-16 17:34:38 no foreign benchmark running (waited 0s)
+2026-11-16 17:34:38 turbo state: no_turbo=0 (turbo ON), no toggle needed
+--- conditions[before] 2026-11-16 17:34:38 ---
+no_turbo=0 intel_pstate=active
+cpu0 governor=powersave epp=performance cur_khz=3340071
+cpu1 governor=performance epp=performance cur_khz=3308371
+cpu2 governor=powersave epp=performance cur_khz=2885102
+cpu3 governor=powersave epp=performance cur_khz=3400000
+loadavg: 0.38 0.63 0.90 1/562 3709377
+MHz: 3283.769 3400.000 3406.159 3206.320 
+temp_mC: 20000 40050 36050 33050 34050 32050 37050 46050 34000 45000 
+cmd: GRANDINE_BLS_BENCH_MS=2000 GRANDINE_BLS_BENCH_SIZES=8,32,128 GRANDINE_BLS_BENCH_SIGNERS=16 $WORK/clients-bench-r52/bin/multi_verify_bench-blst > $WORK/clients-bench-r52/results/grandine/blst-signers16-run5.csv
+binary_sha256: c3d69bf736cc439bce881496947f7c549c3865f14223cf76320b4b7517d0e4c6
+--- conditions[after] 2026-11-16 17:34:46 ---
+no_turbo=0 intel_pstate=active
+cpu0 governor=powersave epp=performance cur_khz=3018554
+cpu1 governor=performance epp=performance cur_khz=3400000
+cpu2 governor=powersave epp=performance cur_khz=3403349
+cpu3 governor=powersave epp=performance cur_khz=3258347
+loadavg: 0.48 0.64 0.91 1/563 3709483
+MHz: 3375.451 3400.000 2048.428 3399.917 
+temp_mC: 20000 56050 35050 33050 33050 32050 37050 56050 34000 55000 
+rc=0 wall_s=7.6 csv_lines=4

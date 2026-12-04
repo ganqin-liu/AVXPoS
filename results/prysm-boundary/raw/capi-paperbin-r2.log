@@ -1,0 +1,19 @@
+coreverify aligned msg_len=32 dst_len=43 iter=10000
+blst_core_verify_pk_in_g1 cycles = 4119114
+core_verify_pk_in_g1_v2 cycles = 2329426
+core_verify_pk_in_g1_vec cycles = 2425680
+v2 speedup = 1.768
+vec speedup = 1.698
+
+aggregate aligned n=2..8 iter=500
+blst and vec rows use scalar-mul aggregate and include P2 signature uncompress inside the timed loop.
+mav row uses current compressed MAV range path and includes scalar mul/hash/miller as that path does.
+n, blst_chk_n_mul_n_aggr_uncompress_commit, pairing_chk_n_mul_n_aggr_pk_in_g1_vec_uncompress_commit, mav_compressed_range_commit
+2, 4730775 (2365388/item), 3114921 (1557460/item), 2523703 (1261852/item)
+3, 6928686 (2309562/item), 4592186 (1530729/item), 3678995 (1226332/item)
+4, 9134613 (2283653/item), 6062872 (1515718/item), 3870211 (967553/item)
+5, 11334808 (2266962/item), 7529629 (1505926/item), 5717296 (1143459/item)
+6, 13556856 (2259476/item), 9012619 (1502103/item), 6196269 (1032712/item)
+7, 15740214 (2248602/item), 10479590 (1497084/item), 6534092 (933442/item)
+8, 17960395 (2245049/item), 11959864 (1494983/item), 6536666 (817083/item)
+sink = 0

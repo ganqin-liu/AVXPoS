@@ -1,0 +1,2 @@
+$LIBRARY/build/correctness/e72b8906e66bb77286a70785be7d270109c0f752483e6f0aa4080763503091c1/test_hash1
+PASS hash1: 421 isogeny/cofactor stages, 476 hashes vs scalar/R48/RFC; E-prime exceptions, pole, full curve/torsion, lazy fields, aliases and guards

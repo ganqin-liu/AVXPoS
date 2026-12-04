@@ -1,0 +1,7 @@
+# date: 2026-11-15T08:10:15Z
+# rustc: rustc 1.97.1 (8bab26f4f 2026-07-14)
+# env: AVXPOS_LIB=opt AVXPOS_OPT_LIB=$WORK/clients-bench-r52/port/native/libavxpos4_opt.a AVXPOS4_INCLUDE=$WORK/clients-bench-r52/port/native/include
++ cargo build --locked --offline --release -p bls --example signature_set_bench --no-default-features --features supranational
+   Compiling bls v0.2.0 ($WORK/clients-bench-r52/src/lighthouse/crypto/bls)
+    Finished `release` profile [optimized] target(s) in 0.94s
+EXIT_CODE=0

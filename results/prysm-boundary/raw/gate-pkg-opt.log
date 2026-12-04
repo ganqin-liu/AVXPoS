@@ -1,0 +1,51 @@
+=== RUN   TestDisallowZeroSecretKeys
+=== RUN   TestDisallowZeroSecretKeys/blst
+--- PASS: TestDisallowZeroSecretKeys (0.00s)
+    --- PASS: TestDisallowZeroSecretKeys/blst (0.00s)
+=== RUN   TestDisallowZeroPublicKeys
+=== RUN   TestDisallowZeroPublicKeys/blst
+--- PASS: TestDisallowZeroPublicKeys (0.00s)
+    --- PASS: TestDisallowZeroPublicKeys/blst (0.00s)
+=== RUN   TestDisallowZeroPublicKeys_AggregatePubkeys
+=== RUN   TestDisallowZeroPublicKeys_AggregatePubkeys/blst
+--- PASS: TestDisallowZeroPublicKeys_AggregatePubkeys (0.00s)
+    --- PASS: TestDisallowZeroPublicKeys_AggregatePubkeys/blst (0.00s)
+=== RUN   TestCopySignatureSet
+=== RUN   TestCopySignatureSet/blst
+--- PASS: TestCopySignatureSet (0.00s)
+    --- PASS: TestCopySignatureSet/blst (0.00s)
+=== RUN   TestVerifyVerbosely_AllSignaturesValid
+--- PASS: TestVerifyVerbosely_AllSignaturesValid (0.00s)
+=== RUN   TestVerifyVerbosely_SomeSignaturesInvalid
+--- PASS: TestVerifyVerbosely_SomeSignaturesInvalid (0.01s)
+=== RUN   TestVerifyVerbosely_VerificationThrowsError
+--- PASS: TestVerifyVerbosely_VerificationThrowsError (0.00s)
+=== RUN   TestSignatureBatch_RemoveDuplicates
+=== RUN   TestSignatureBatch_RemoveDuplicates/empty_batch
+=== RUN   TestSignatureBatch_RemoveDuplicates/valid_duplicates_in_batch
+=== RUN   TestSignatureBatch_RemoveDuplicates/valid_duplicates_in_batch_with_multiple_messages
+=== RUN   TestSignatureBatch_RemoveDuplicates/no_duplicates_in_batch_with_multiple_messages
+=== RUN   TestSignatureBatch_RemoveDuplicates/valid_duplicates_and_invalid_duplicates_in_batch_with_multiple_messages
+=== RUN   TestSignatureBatch_RemoveDuplicates/valid_duplicates_and_invalid_duplicates_with_signature,pubkey,message_in_batch_with_multiple_messages
+--- PASS: TestSignatureBatch_RemoveDuplicates (0.08s)
+    --- PASS: TestSignatureBatch_RemoveDuplicates/empty_batch (0.00s)
+    --- PASS: TestSignatureBatch_RemoveDuplicates/valid_duplicates_in_batch (0.01s)
+    --- PASS: TestSignatureBatch_RemoveDuplicates/valid_duplicates_in_batch_with_multiple_messages (0.02s)
+    --- PASS: TestSignatureBatch_RemoveDuplicates/no_duplicates_in_batch_with_multiple_messages (0.02s)
+    --- PASS: TestSignatureBatch_RemoveDuplicates/valid_duplicates_and_invalid_duplicates_in_batch_with_multiple_messages (0.02s)
+    --- PASS: TestSignatureBatch_RemoveDuplicates/valid_duplicates_and_invalid_duplicates_with_signature,pubkey,message_in_batch_with_multiple_messages (0.02s)
+=== RUN   TestSignatureBatch_AggregateBatch
+=== RUN   TestSignatureBatch_AggregateBatch/empty_batch
+=== RUN   TestSignatureBatch_AggregateBatch/mismatch_number_of_signatures_and_messages_in_batch
+=== RUN   TestSignatureBatch_AggregateBatch/valid_signatures_in_batch
+=== RUN   TestSignatureBatch_AggregateBatch/invalid_signatures_in_batch
+=== RUN   TestSignatureBatch_AggregateBatch/valid_aggregates_in_batch_with_multiple_messages
+=== RUN   TestSignatureBatch_AggregateBatch/common_and_uncommon_messages_in_batch_with_multiple_messages
+--- PASS: TestSignatureBatch_AggregateBatch (0.06s)
+    --- PASS: TestSignatureBatch_AggregateBatch/empty_batch (0.00s)
+    --- PASS: TestSignatureBatch_AggregateBatch/mismatch_number_of_signatures_and_messages_in_batch (0.00s)
+    --- PASS: TestSignatureBatch_AggregateBatch/valid_signatures_in_batch (0.01s)
+    --- PASS: TestSignatureBatch_AggregateBatch/invalid_signatures_in_batch (0.01s)
+    --- PASS: TestSignatureBatch_AggregateBatch/valid_aggregates_in_batch_with_multiple_messages (0.02s)
+    --- PASS: TestSignatureBatch_AggregateBatch/common_and_uncommon_messages_in_batch_with_multiple_messages (0.02s)
+PASS

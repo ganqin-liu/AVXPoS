@@ -1,0 +1,6 @@
+# date: 2026-11-15T08:09:25Z
+# rustc: rustc 1.97.1 (8bab26f4f 2026-07-14)
+# env: AVXPOS_LIB=opt AVXPOS_OPT_LIB=$WORK/clients-bench-r52/port/native/libavxpos4_opt.a AVXPOS4_INCLUDE=$WORK/clients-bench-r52/port/native/include
++ cargo clean --locked --offline -p avxpos_backend -p bls
+     Removed 393 files, 223.1MiB total
+EXIT_CODE=0

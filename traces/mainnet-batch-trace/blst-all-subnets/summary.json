@@ -1,0 +1,298 @@
+{
+  "apis": {
+    "fast_aggregate_verify": {
+      "calls": 480,
+      "duration_ns": {
+        "count": 480,
+        "max": 4806879,
+        "min": 749363,
+        "p50": 935740,
+        "p90": 1041698,
+        "p95": 1118945,
+        "p99": 1390367
+      },
+      "items": 243959,
+      "outcomes": {
+        "valid": 480
+      },
+      "public_keys": {
+        "count": 480,
+        "max": 510,
+        "min": 392,
+        "p50": 510,
+        "p90": 510,
+        "p95": 510,
+        "p99": 510
+      },
+      "sizes": {
+        "count": 480,
+        "max": 510,
+        "min": 392,
+        "p50": 510,
+        "p90": 510,
+        "p95": 510,
+        "p99": 510
+      },
+      "total_duration_ns": 449318371
+    },
+    "single_verify": {
+      "calls": 556,
+      "duration_ns": {
+        "count": 556,
+        "max": 1085738,
+        "min": 575716,
+        "p50": 595505,
+        "p90": 628886,
+        "p95": 726901,
+        "p99": 937441
+      },
+      "items": 556,
+      "outcomes": {
+        "valid": 556
+      },
+      "public_keys": {
+        "count": 556,
+        "max": 1,
+        "min": 1,
+        "p50": 1,
+        "p90": 1,
+        "p95": 1,
+        "p99": 1
+      },
+      "sizes": {
+        "count": 556,
+        "max": 1,
+        "min": 1,
+        "p50": 1,
+        "p90": 1,
+        "p95": 1,
+        "p99": 1
+      },
+      "total_duration_ns": 340556884
+    },
+    "verify_multiple_signatures": {
+      "calls": 281005,
+      "duration_ns": {
+        "count": 281005,
+        "max": 570170422,
+        "min": 888992,
+        "p50": 919036,
+        "p90": 984412,
+        "p95": 1181715,
+        "p99": 1456610
+      },
+      "items": 534000,
+      "outcomes": {
+        "valid": 281005
+      },
+      "public_keys": {
+        "count": 281005,
+        "max": 24949,
+        "min": 1,
+        "p50": 1,
+        "p90": 2,
+        "p95": 3,
+        "p99": 7
+      },
+      "sizes": {
+        "count": 281005,
+        "max": 24949,
+        "min": 1,
+        "p50": 1,
+        "p90": 2,
+        "p95": 3,
+        "p99": 7
+      },
+      "thresholds": {
+        "1000": {
+          "call_fraction": 0.00014590487713741747,
+          "calls": 41,
+          "item_fraction": 0.2264494382022472,
+          "items": 120924
+        },
+        "128": {
+          "call_fraction": 0.00047330118681162257,
+          "calls": 133,
+          "item_fraction": 0.3023932584269663,
+          "items": 161478
+        },
+        "50": {
+          "call_fraction": 0.0007152897635273394,
+          "calls": 201,
+          "item_fraction": 0.3115374531835206,
+          "items": 166361
+        },
+        "512": {
+          "call_fraction": 0.0002704578210352129,
+          "calls": 76,
+          "item_fraction": 0.2734887640449438,
+          "items": 146043
+        }
+      },
+      "total_duration_ns": 271386659648
+    }
+  },
+  "backends": {
+    "blst": 843436
+  },
+  "backfill": {
+    "batch_sizes": {
+      "count": 0,
+      "max": 0,
+      "min": 0,
+      "p50": 0,
+      "p90": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "batches": 0,
+    "blocks": 0,
+    "duration_ns": {
+      "count": 0,
+      "max": 0,
+      "min": 0,
+      "p50": 0,
+      "p90": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "duration_ns_per_block": {
+      "count": 0,
+      "max": 0,
+      "min": 0,
+      "p50": 0,
+      "p90": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "outcomes": {},
+    "sources": {},
+    "total_duration_ns": 0
+  },
+  "dropped_events": 0,
+  "events": 843436,
+  "fallback": {
+    "checks": 0,
+    "duration_ns": {
+      "count": 0,
+      "max": 0,
+      "min": 0,
+      "p50": 0,
+      "p90": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "events": 0,
+    "invalid_items": 0,
+    "items": 0,
+    "outcomes": {}
+  },
+  "first_time_unix_ns": 1785420628173779833,
+  "gossip": {
+    "after_aggregation": {
+      "count": 280400,
+      "max": 83,
+      "min": 1,
+      "p50": 1,
+      "p90": 2,
+      "p95": 3,
+      "p99": 7
+    },
+    "after_dedup": {
+      "count": 280400,
+      "max": 1000,
+      "min": 1,
+      "p50": 12,
+      "p90": 62,
+      "p95": 85,
+      "p99": 161
+    },
+    "batches": 280400,
+    "before_dedup": {
+      "count": 280400,
+      "max": 1000,
+      "min": 1,
+      "p50": 12,
+      "p90": 62,
+      "p95": 85,
+      "p99": 162
+    },
+    "description_counts": {
+      "aggregator": 39502,
+      "attestation": 6821887,
+      "selection_proof": 39502,
+      "sync_aggregator": 1494,
+      "sync_committee": 84525,
+      "sync_contribution": 1494,
+      "sync_selection_proof": 1494
+    },
+    "duration_ns": {
+      "count": 280400,
+      "max": 223547275,
+      "min": 895503,
+      "p50": 1145181,
+      "p90": 1499992,
+      "p95": 1667033,
+      "p99": 2372056
+    },
+    "flush_reasons": {
+      "limit": 4,
+      "timer": 280396
+    },
+    "outcomes": {
+      "valid": 280400
+    },
+    "queue_wait_p50_ns": {
+      "count": 280400,
+      "max": 169512032,
+      "min": 1573,
+      "p50": 2758427,
+      "p90": 4689472,
+      "p95": 5046173,
+      "p99": 5552336
+    },
+    "queue_wait_p95_ns": {
+      "count": 280400,
+      "max": 213821502,
+      "min": 1573,
+      "p50": 4082904,
+      "p90": 5162289,
+      "p95": 5394934,
+      "p99": 5779107
+    },
+    "requests": {
+      "count": 280400,
+      "max": 1000,
+      "min": 1,
+      "p50": 12,
+      "p90": 61,
+      "p95": 84,
+      "p99": 160
+    }
+  },
+  "kinds": {
+    "bls_api": 282041,
+    "gossip_batch": 280400,
+    "signature_batch": 280995
+  },
+  "last_time_unix_ns": 1785424371957970941,
+  "malformed_lines": 0,
+  "outcomes": {
+    "valid": 843436
+  },
+  "schema": 1,
+  "slots": {
+    "duration_ns": {
+      "count": 306,
+      "max": 1424456543,
+      "min": 3513014,
+      "p50": 905054200,
+      "p90": 1124328651,
+      "p95": 1176686868,
+      "p99": 1374937196
+    },
+    "slot_interval_ns": 12000000000,
+    "slots": 306,
+    "total_duration_ns": 272176534903
+  }
+}

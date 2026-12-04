@@ -1,0 +1,36 @@
+goos: linux
+goarch: amd64
+pkg: github.com/OffchainLabs/prysm/v7/crypto/bls/blst
+cpu: Intel(R) Core(TM) i3-1005G1 CPU @ 1.20GHz
+BenchmarkVerifyMultipleSignatures_SmallBatches
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=2
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=2-4         	    3782	    951699 ns/op	         2.000 inputs/op	     112 B/op	       7 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=2-4         	    3783	    950970 ns/op	         2.000 inputs/op	     112 B/op	       7 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=2-4         	    3787	    954277 ns/op	         2.000 inputs/op	     112 B/op	       7 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=2-4         	    3787	    949281 ns/op	         2.000 inputs/op	     112 B/op	       7 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=2-4         	    3784	    953461 ns/op	         2.000 inputs/op	     112 B/op	       7 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=3
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=3-4         	    2925	   1233486 ns/op	         3.000 inputs/op	     120 B/op	       8 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=3-4         	    2920	   1230786 ns/op	         3.000 inputs/op	     120 B/op	       8 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=3-4         	    2931	   1229584 ns/op	         3.000 inputs/op	     120 B/op	       8 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=3-4         	    2930	   1234024 ns/op	         3.000 inputs/op	     120 B/op	       8 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=3-4         	    2937	   1226012 ns/op	         3.000 inputs/op	     120 B/op	       8 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=4
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=4-4         	    2756	   1307719 ns/op	         4.000 inputs/op	     128 B/op	       9 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=4-4         	    2733	   1313087 ns/op	         4.000 inputs/op	     128 B/op	       9 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=4-4         	    2742	   1312688 ns/op	         4.000 inputs/op	     128 B/op	       9 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=4-4         	    2732	   1312070 ns/op	         4.000 inputs/op	     128 B/op	       9 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=4-4         	    2733	   1312259 ns/op	         4.000 inputs/op	     128 B/op	       9 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=6
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=6-4         	    2006	   1786575 ns/op	         6.000 inputs/op	     145 B/op	      11 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=6-4         	    2020	   1782838 ns/op	         6.000 inputs/op	     145 B/op	      11 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=6-4         	    2010	   1785473 ns/op	         6.000 inputs/op	     145 B/op	      11 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=6-4         	    2008	   1789700 ns/op	         6.000 inputs/op	     145 B/op	      11 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=6-4         	    2020	   1783585 ns/op	         6.000 inputs/op	     145 B/op	      11 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=8
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=8-4         	    1797	   1997688 ns/op	         8.000 inputs/op	     169 B/op	      14 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=8-4         	    1798	   2000875 ns/op	         8.000 inputs/op	     169 B/op	      14 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=8-4         	    1803	   1994293 ns/op	         8.000 inputs/op	     169 B/op	      14 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=8-4         	    1798	   1998732 ns/op	         8.000 inputs/op	     169 B/op	      14 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=8-4         	    1806	   1989870 ns/op	         8.000 inputs/op	     168 B/op	      14 allocs/op
+PASS

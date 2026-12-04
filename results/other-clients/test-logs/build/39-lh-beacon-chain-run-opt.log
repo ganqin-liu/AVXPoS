@@ -1,0 +1,23 @@
+# date: 2026-11-15T08:13:54Z
++ (cd beacon_node/beacon_chain && $WORK/clients-bench-r52/src/lighthouse/target/release/deps/beacon_chain_tests-6371996c8c5d9c22 --exact attestation_verification::aggregated_gossip_verification attestation_verification::unaggregated_gossip_verification attestation_verification::attestation_verification_use_head_state_fork attestation_verification::aggregated_attestation_verification_use_head_state_fork attestation_verification::verify_aggregate_for_gossip_doppelganger_detection block_verification::chain_segment_full_segment block_verification::chain_segment_varying_chunk_size block_verification::invalid_signature_block_proposal block_verification::invalid_signature_randao_reveal block_verification::invalid_signature_proposer_slashing block_verification::invalid_signature_attester_slashing block_verification::invalid_signature_attestation block_verification::invalid_signature_deposit block_verification::invalid_signature_exit sync_committee_verification::aggregated_gossip_verification)
+
+running 15 tests
+test attestation_verification::aggregated_attestation_verification_use_head_state_fork ... ok
+test attestation_verification::attestation_verification_use_head_state_fork ... ok
+test attestation_verification::unaggregated_gossip_verification ... ok
+test attestation_verification::aggregated_gossip_verification ... ok
+test attestation_verification::verify_aggregate_for_gossip_doppelganger_detection ... ok
+test block_verification::chain_segment_full_segment ... ok
+test block_verification::invalid_signature_attestation ... ok
+test block_verification::invalid_signature_attester_slashing ... ok
+test block_verification::invalid_signature_block_proposal ... ok
+test block_verification::invalid_signature_deposit ... ok
+test block_verification::invalid_signature_exit ... ok
+test block_verification::invalid_signature_proposer_slashing ... ok
+test block_verification::invalid_signature_randao_reveal ... ok
+test block_verification::chain_segment_varying_chunk_size ... ok
+test sync_committee_verification::aggregated_gossip_verification ... ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 202 filtered out; finished in 36.51s
+
+EXIT_CODE=0

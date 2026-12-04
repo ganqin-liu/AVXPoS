@@ -1,0 +1,37 @@
+# date: 2026-11-16T09:07:41Z
+# env: AVXPOS_LIB=opt AVXPOS_OPT_LIB=$WORK/clients-bench-r52/port/native/libavxpos4_opt.a
++ bash $WORK/clients-bench-r52/client-path/scripts/run_client_path_tests.sh avxpos build
++ [avxpos/build] start 2026-11-16 17:07:41 rustc=rustc 1.95.0 (59807616e 2026-04-14) features=bls/avxpos
+   Compiling avxpos_backend v0.1.0 ($WORK/clients-bench-r52/src/grandine/bls/avxpos_backend)
+   Compiling bls-blst v0.0.0 ($WORK/clients-bench-r52/src/grandine/bls/bls-blst)
+   Compiling bls v0.0.0 ($WORK/clients-bench-r52/src/grandine/bls)
+   Compiling types v0.0.0 ($WORK/clients-bench-r52/src/grandine/types)
+   Compiling prometheus_metrics v0.1.0 ($WORK/clients-bench-r52/src/grandine/prometheus_metrics)
+   Compiling shuffling v0.0.0 ($WORK/clients-bench-r52/src/grandine/shuffling)
+   Compiling execution_engine v0.0.0 ($WORK/clients-bench-r52/src/grandine/execution_engine)
+   Compiling deposit_tree v0.0.0 ($WORK/clients-bench-r52/src/grandine/deposit_tree)
+   Compiling pubkey_cache v0.0.0 ($WORK/clients-bench-r52/src/grandine/pubkey_cache)
+   Compiling helper_functions v0.0.0 ($WORK/clients-bench-r52/src/grandine/helper_functions)
+   Compiling transition_functions v0.0.0 ($WORK/clients-bench-r52/src/grandine/transition_functions)
+   Compiling genesis v0.0.0 ($WORK/clients-bench-r52/src/grandine/genesis)
+   Compiling interop v0.0.0 ($WORK/clients-bench-r52/src/grandine/interop)
+   Compiling factory v0.0.0 ($WORK/clients-bench-r52/src/grandine/factory)
+warning: extern crate `deposit_tree` is unused in crate `avxpos_client_path`
+  |
+  = help: remove the dependency or add `use deposit_tree as _;` to the crate root
+  = note: requested on the command line with `-W unused-crate-dependencies`
+
+warning: extern crate `itertools` is unused in crate `avxpos_client_path`
+  |
+  = help: remove the dependency or add `use itertools as _;` to the crate root
+
+warning: extern crate `typenum` is unused in crate `avxpos_client_path`
+  |
+  = help: remove the dependency or add `use typenum as _;` to the crate root
+
+warning: `factory` (test "avxpos_client_path") generated 3 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 34.38s
+  Executable tests/avxpos_client_path.rs (target/debug/deps/avxpos_client_path-594e426e7f1b6fff)
+EXIT_CODE=0
++ [avxpos/build] end 2026-11-16 17:08:15 elapsed_s=34
+SCRIPT_RC=0

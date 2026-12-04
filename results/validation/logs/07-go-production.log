@@ -1,0 +1,140 @@
+=== RUN   TestBackendFinalRuntimeFallback
+    backend4_fallback_test.go:17: unsupported-ISA subprocess only
+--- SKIP: TestBackendFinalRuntimeFallback (0.00s)
+=== RUN   TestSelectBackend
+=== RUN   TestSelectBackend/default
+=== RUN   TestSelectBackend/explicit_portable
+=== RUN   TestSelectBackend/unknown_backend
+=== RUN   TestSelectBackend/avx_available
+=== RUN   TestSelectBackend/avx_unavailable
+=== RUN   TestSelectBackend/opt_available
+=== RUN   TestSelectBackend/opt_unavailable
+=== RUN   TestSelectBackend/trimmed_opt
+=== RUN   TestSelectBackend/trimmed_case-insensitive_avx
+--- PASS: TestSelectBackend (0.00s)
+    --- PASS: TestSelectBackend/default (0.00s)
+    --- PASS: TestSelectBackend/explicit_portable (0.00s)
+    --- PASS: TestSelectBackend/unknown_backend (0.00s)
+    --- PASS: TestSelectBackend/avx_available (0.00s)
+    --- PASS: TestSelectBackend/avx_unavailable (0.00s)
+    --- PASS: TestSelectBackend/opt_available (0.00s)
+    --- PASS: TestSelectBackend/opt_unavailable (0.00s)
+    --- PASS: TestSelectBackend/trimmed_opt (0.00s)
+    --- PASS: TestSelectBackend/trimmed_case-insensitive_avx (0.00s)
+=== RUN   TestAVXBackendAvailabilityMatchesRuntimeFeatures
+--- PASS: TestAVXBackendAvailabilityMatchesRuntimeFeatures (0.00s)
+=== RUN   TestSignVerify
+--- PASS: TestSignVerify (0.00s)
+=== RUN   TestAggregateVerify
+--- PASS: TestAggregateVerify (0.06s)
+=== RUN   TestAggregateVerify_CompressedSignatures
+--- PASS: TestAggregateVerify_CompressedSignatures (0.07s)
+=== RUN   TestFastAggregateVerify
+--- PASS: TestFastAggregateVerify (0.06s)
+=== RUN   TestVerifyCompressed
+--- PASS: TestVerifyCompressed (0.00s)
+=== RUN   TestVerifySingleSignature_InvalidSignature
+--- PASS: TestVerifySingleSignature_InvalidSignature (0.00s)
+=== RUN   TestVerifySingleSignature_ValidSignature
+--- PASS: TestVerifySingleSignature_ValidSignature (0.00s)
+=== RUN   TestMultipleSignatureVerification
+--- PASS: TestMultipleSignatureVerification (0.07s)
+=== RUN   TestFastAggregateVerify_ReturnsFalseOnEmptyPubKeyList
+--- PASS: TestFastAggregateVerify_ReturnsFalseOnEmptyPubKeyList (0.00s)
+=== RUN   TestEth2FastAggregateVerify
+--- PASS: TestEth2FastAggregateVerify (0.06s)
+=== RUN   TestEth2FastAggregateVerify_ReturnsFalseOnEmptyPubKeyList
+--- PASS: TestEth2FastAggregateVerify_ReturnsFalseOnEmptyPubKeyList (0.00s)
+=== RUN   TestEth2FastAggregateVerify_ReturnsTrueOnG2PointAtInfinity
+--- PASS: TestEth2FastAggregateVerify_ReturnsTrueOnG2PointAtInfinity (0.00s)
+=== RUN   TestSignatureFromBytes
+=== RUN   TestSignatureFromBytes/Nil
+=== RUN   TestSignatureFromBytes/Empty
+=== RUN   TestSignatureFromBytes/Short
+=== RUN   TestSignatureFromBytes/Long
+=== RUN   TestSignatureFromBytes/Bad
+=== RUN   TestSignatureFromBytes/Not_in_group
+=== RUN   TestSignatureFromBytes/Good
+--- PASS: TestSignatureFromBytes (0.00s)
+    --- PASS: TestSignatureFromBytes/Nil (0.00s)
+    --- PASS: TestSignatureFromBytes/Empty (0.00s)
+    --- PASS: TestSignatureFromBytes/Short (0.00s)
+    --- PASS: TestSignatureFromBytes/Long (0.00s)
+    --- PASS: TestSignatureFromBytes/Bad (0.00s)
+    --- PASS: TestSignatureFromBytes/Not_in_group (0.00s)
+    --- PASS: TestSignatureFromBytes/Good (0.00s)
+=== RUN   TestSignatureFromBytesNoValidation
+=== RUN   TestSignatureFromBytesNoValidation/Nil
+=== RUN   TestSignatureFromBytesNoValidation/Empty
+=== RUN   TestSignatureFromBytesNoValidation/Short
+=== RUN   TestSignatureFromBytesNoValidation/Long
+=== RUN   TestSignatureFromBytesNoValidation/Bad
+=== RUN   TestSignatureFromBytesNoValidation/Not_in_group
+=== RUN   TestSignatureFromBytesNoValidation/Good
+--- PASS: TestSignatureFromBytesNoValidation (0.00s)
+    --- PASS: TestSignatureFromBytesNoValidation/Nil (0.00s)
+    --- PASS: TestSignatureFromBytesNoValidation/Empty (0.00s)
+    --- PASS: TestSignatureFromBytesNoValidation/Short (0.00s)
+    --- PASS: TestSignatureFromBytesNoValidation/Long (0.00s)
+    --- PASS: TestSignatureFromBytesNoValidation/Bad (0.00s)
+    --- PASS: TestSignatureFromBytesNoValidation/Not_in_group (0.00s)
+    --- PASS: TestSignatureFromBytesNoValidation/Good (0.00s)
+=== RUN   TestMultipleSignatureFromBytes
+=== RUN   TestMultipleSignatureFromBytes/Nil
+=== RUN   TestMultipleSignatureFromBytes/Empty
+=== RUN   TestMultipleSignatureFromBytes/Short
+=== RUN   TestMultipleSignatureFromBytes/Long
+=== RUN   TestMultipleSignatureFromBytes/Bad
+=== RUN   TestMultipleSignatureFromBytes/Good
+--- PASS: TestMultipleSignatureFromBytes (0.00s)
+    --- PASS: TestMultipleSignatureFromBytes/Nil (0.00s)
+    --- PASS: TestMultipleSignatureFromBytes/Empty (0.00s)
+    --- PASS: TestMultipleSignatureFromBytes/Short (0.00s)
+    --- PASS: TestMultipleSignatureFromBytes/Long (0.00s)
+    --- PASS: TestMultipleSignatureFromBytes/Bad (0.00s)
+    --- PASS: TestMultipleSignatureFromBytes/Good (0.00s)
+=== RUN   TestCopy
+--- PASS: TestCopy (0.00s)
+=== RUN   TestPublicKeyFromBytes
+=== RUN   TestPublicKeyFromBytes/Nil
+=== RUN   TestPublicKeyFromBytes/Empty
+=== RUN   TestPublicKeyFromBytes/Short
+=== RUN   TestPublicKeyFromBytes/Long
+=== RUN   TestPublicKeyFromBytes/Bad
+=== RUN   TestPublicKeyFromBytes/Good
+--- PASS: TestPublicKeyFromBytes (0.00s)
+    --- PASS: TestPublicKeyFromBytes/Nil (0.00s)
+    --- PASS: TestPublicKeyFromBytes/Empty (0.00s)
+    --- PASS: TestPublicKeyFromBytes/Short (0.00s)
+    --- PASS: TestPublicKeyFromBytes/Long (0.00s)
+    --- PASS: TestPublicKeyFromBytes/Bad (0.00s)
+    --- PASS: TestPublicKeyFromBytes/Good (0.00s)
+=== RUN   TestPublicKey_Copy
+--- PASS: TestPublicKey_Copy (0.00s)
+=== RUN   TestPublicKey_Aggregate
+--- PASS: TestPublicKey_Aggregate (0.00s)
+=== RUN   TestPublicKey_Aggregation_NoCorruption
+--- PASS: TestPublicKey_Aggregation_NoCorruption (0.02s)
+=== RUN   TestPublicKeysEmpty
+--- PASS: TestPublicKeysEmpty (0.00s)
+=== RUN   TestMarshalUnmarshal
+--- PASS: TestMarshalUnmarshal (0.00s)
+=== RUN   TestSecretKeyFromBytes
+=== RUN   TestSecretKeyFromBytes/Nil
+=== RUN   TestSecretKeyFromBytes/Empty
+=== RUN   TestSecretKeyFromBytes/Short
+=== RUN   TestSecretKeyFromBytes/Long
+=== RUN   TestSecretKeyFromBytes/Bad
+=== RUN   TestSecretKeyFromBytes/Good
+--- PASS: TestSecretKeyFromBytes (0.00s)
+    --- PASS: TestSecretKeyFromBytes/Nil (0.00s)
+    --- PASS: TestSecretKeyFromBytes/Empty (0.00s)
+    --- PASS: TestSecretKeyFromBytes/Short (0.00s)
+    --- PASS: TestSecretKeyFromBytes/Long (0.00s)
+    --- PASS: TestSecretKeyFromBytes/Bad (0.00s)
+    --- PASS: TestSecretKeyFromBytes/Good (0.00s)
+=== RUN   TestSerialize
+--- PASS: TestSerialize (0.00s)
+=== RUN   TestZeroKey
+--- PASS: TestZeroKey (0.00s)
+PASS

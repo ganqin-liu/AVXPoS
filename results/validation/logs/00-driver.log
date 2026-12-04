@@ -1,0 +1,67 @@
+=== 2026-11-15T18:53:38Z copy revision library (excluding build/results)
+c7c073734c179d9b3a7b3cb511cdbf5386442f49 Failure-path benchmark: n=780, the largest pending-path VMS call of the re-run recovery episodes
+=== 2026-11-15T18:53:38Z check-generated
+rc=0
+=== 2026-11-15T18:53:40Z build trace (library + Go trace test binary)
+rc=0
+83e1e0fe4cdd228eaef6dd89ab8c8c8d133fcea73c550cd5c9d9cf00c91fe6fd  build/go/libavxpos4_vms8.a
+=== 2026-11-15T18:55:01Z validate_avxpos4.py --sanitizers (C tests, archive audit, Go ^TestOpt, ASan/UBSan/LSan)
+rc=0
+PASS ASan/UBSan test_subgroup1
+PASS ASan/UBSan test_pmul1
+PASS ASan/UBSan test_frontend1_compat
+PASS ASan/UBSan test_aggregate_projective
+PASS ASan/UBSan test_vms8
+=== 2026-11-15T18:57:26Z build race
+rc=0
+=== 2026-11-15T18:57:31Z run race ^TestOpt
+rc=0
+10
+0
+0
+=== 2026-11-15T18:57:50Z build production
+rc=0
+=== 2026-11-15T18:57:54Z run production selection
+rc=0
+27
+1
+0
+=== 2026-11-15T18:57:54Z install campaign tests (published files) into the copy
+3a24c8c43ea2b4d8be1c025b4e0b06c6af8ea675c416ef4a7ffafb82686b0f16  $WORK/validation-campaign/avxpos4/integration/prysm/crypto/bls/blst/backend4_campaign_test.go
+02f49a63b5f088e6a25156a8dd61eaff0fc6ed5eaca395fa161d788bb7b5b942  $WORK/validation-campaign/avxpos4/integration/prysm/crypto/bls/blst/backend4_campaign_fuzz_test.go
+vet rc=0
+=== 2026-11-15T18:57:54Z build campaign trace + race binaries
+rc=0
+rc=0
+0d8acbf42d444a75ba699ec580c0b862bdea742027d2e029aa3df9f0e2f2a2b7  $WORK/validation-campaign/avxpos4/build/prysm4-campaign/prysm-blst-race.test
+dc1b13e7b1cfc8c2951cc4ff2fa404491b070aab3b600521719343c656b7caf0  $WORK/validation-campaign/avxpos4/build/prysm4-campaign/prysm-blst-trace.test
+83e1e0fe4cdd228eaef6dd89ab8c8c8d133fcea73c550cd5c9d9cf00c91fe6fd  $WORK/validation-campaign/avxpos4/build/go/libavxpos4_vms8.a
+=== 2026-11-15T18:58:03Z quick smoke
+quick rc=0
+    backend4_campaign_test.go:378: CAMPAIGN campaign-matrix: cases=395 passed=395 failed=0 retries=380 retries_ok=380 oracle=395 blst_api=171 early=190 late=190
+    backend4_campaign_test.go:413: CAMPAIGN campaign-inactive-lanes: cases=126 passed=126 failed=0 retries=112 retries_ok=112 oracle=126 blst_api=126 early=56 late=56
+=== 2026-11-15T18:58:27Z full matrix + inactive lanes (trace build)
+rc=0
+    backend4_campaign_test.go:378: CAMPAIGN campaign-matrix: cases=9575 passed=9575 failed=0 retries=9400 retries_ok=9400 oracle=9575 blst_api=2191 early=4700 late=4700
+    backend4_campaign_test.go:413: CAMPAIGN campaign-inactive-lanes: cases=315 passed=315 failed=0 retries=280 retries_ok=280 oracle=315 blst_api=315 early=140 late=140
+=== 2026-11-15T19:29:36Z full matrix + inactive lanes (race build, cgocheck2)
+rc=0
+    backend4_campaign_test.go:378: CAMPAIGN campaign-matrix: cases=9575 passed=9575 failed=0 retries=9400 retries_ok=9400 oracle=9575 blst_api=2191 early=4700 late=4700
+    backend4_campaign_test.go:413: CAMPAIGN campaign-inactive-lanes: cases=315 passed=315 failed=0 retries=280 retries_ok=280 oracle=315 blst_api=315 early=140 late=140
+0
+=== 2026-11-15T20:00:59Z fuzz cache before: FuzzCampaignEncoding FuzzCampaignVMS 
+FuzzCampaignVMS pre-existing entries: 83
+FuzzCampaignEncoding pre-existing entries: 21
+=== 2026-11-15T20:00:59Z fuzz FuzzCampaignVMS 30m
+rc=0
+fuzz: elapsed: 30m1s, execs: 161676 (0/sec), new interesting: 12 (total: 100)
+PASS
+ok  	github.com/OffchainLabs/prysm/v7/crypto/bls/blst	1801.350s
+=== 2026-11-15T20:31:03Z fuzz FuzzCampaignEncoding 30m
+rc=0
+fuzz: elapsed: 30m1s, execs: 1674658 (0/sec), new interesting: 0 (total: 25)
+PASS
+ok  	github.com/OffchainLabs/prysm/v7/crypto/bls/blst	1801.338s
+FuzzCampaignVMS corpus entries now: 95
+FuzzCampaignEncoding corpus entries now: 21
+=== 2026-11-15T21:01:06Z done

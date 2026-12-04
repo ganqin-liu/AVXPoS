@@ -1,0 +1,141 @@
+Breakpoint 1 at 0x622d1
+Breakpoint 2 at 0x65cf0
+Breakpoint 3 at 0x65d10
+Function "pairing_chk_n_mul_n_aggr_compressed_sig_pk_in_g1_mloop_n_msg32_scalar64_vec" not defined.
+Breakpoint 4 (pairing_chk_n_mul_n_aggr_compressed_sig_pk_in_g1_mloop_n_msg32_scalar64_vec) pending.
+Function "pairing_finalverify_vec" not defined.
+Breakpoint 5 (pairing_finalverify_vec) pending.
+Function "avx_pairing_finalverify_ctx" not defined.
+Breakpoint 6 (avx_pairing_finalverify_ctx) pending.
+Function "avx_pairing_commit_ctx" not defined.
+Breakpoint 7 (avx_pairing_commit_ctx) pending.
+Breakpoint 8 at 0x54540
+Breakpoint 9 at 0x54620
+Function "avxpos_grandine_accumulate_range" not defined.
+Breakpoint 10 (avxpos_grandine_accumulate_range) pending.
+Function "avxpos_grandine_finalverify" not defined.
+Breakpoint 11 (avxpos_grandine_finalverify) pending.
+[Thread debugging using libthread_db enabled]
+Using host libthread_db library "/lib/x86_64-linux-gnu/libthread_db.so.1".
+backend,batch_size,signers_per_set,iterations,total_ms,ns_per_batch,ns_per_signature
+avxpos,1,1,7,27.274,3896294.0,3896294.0
+[Switching to Thread 0x7ffff7bff640 (LWP 3510740)]
+[Switching to Thread 0x7ffff79fe640 (LWP 3510741)]
+[Switching to Thread 0x7ffff7bff640 (LWP 3510740)]
+[Switching to Thread 0x7ffff79fe640 (LWP 3510741)]
+[Switching to Thread 0x7ffff7bff640 (LWP 3510740)]
+[Switching to Thread 0x7ffff7f857c0 (LWP 3510737)]
+[Switching to Thread 0x7ffff79fe640 (LWP 3510742)]
+[Switching to Thread 0x7ffff7bff640 (LWP 3510743)]
+[Switching to Thread 0x7ffff79fe640 (LWP 3510742)]
+[Switching to Thread 0x7ffff7bff640 (LWP 3510743)]
+[Switching to Thread 0x7ffff79fe640 (LWP 3510742)]
+[Switching to Thread 0x7ffff7f857c0 (LWP 3510737)]
+[Switching to Thread 0x7ffff7bff640 (LWP 3510744)]
+[Switching to Thread 0x7ffff79fe640 (LWP 3510745)]
+[Switching to Thread 0x7ffff7bff640 (LWP 3510744)]
+[Switching to Thread 0x7ffff79fe640 (LWP 3510745)]
+[Switching to Thread 0x7ffff7bff640 (LWP 3510744)]
+[Switching to Thread 0x7ffff7f857c0 (LWP 3510737)]
+[Switching to Thread 0x7ffff79fe640 (LWP 3510746)]
+[Switching to Thread 0x7ffff7bff640 (LWP 3510747)]
+[Switching to Thread 0x7ffff79fe640 (LWP 3510746)]
+[Switching to Thread 0x7ffff7bff640 (LWP 3510747)]
+[Switching to Thread 0x7ffff79fe640 (LWP 3510746)]
+[Switching to Thread 0x7ffff7f857c0 (LWP 3510737)]
+[Switching to Thread 0x7ffff7bff640 (LWP 3510748)]
+[Switching to Thread 0x7ffff79fe640 (LWP 3510749)]
+[Switching to Thread 0x7ffff7bff640 (LWP 3510748)]
+[Switching to Thread 0x7ffff79fe640 (LWP 3510749)]
+[Switching to Thread 0x7ffff7bff640 (LWP 3510748)]
+[Switching to Thread 0x7ffff7f857c0 (LWP 3510737)]
+[Switching to Thread 0x7ffff79fe640 (LWP 3510750)]
+[Switching to Thread 0x7ffff7bff640 (LWP 3510751)]
+[Switching to Thread 0x7ffff79fe640 (LWP 3510750)]
+[Switching to Thread 0x7ffff7bff640 (LWP 3510751)]
+[Switching to Thread 0x7ffff79fe640 (LWP 3510750)]
+[Switching to Thread 0x7ffff7f857c0 (LWP 3510737)]
+[Switching to Thread 0x7ffff7bff640 (LWP 3510752)]
+[Switching to Thread 0x7ffff79fe640 (LWP 3510753)]
+[Switching to Thread 0x7ffff7bff640 (LWP 3510752)]
+[Switching to Thread 0x7ffff79fe640 (LWP 3510753)]
+[Switching to Thread 0x7ffff7bff640 (LWP 3510752)]
+[Switching to Thread 0x7ffff7f857c0 (LWP 3510737)]
+avxpos,5,1,4,25.399,6349758.2,1269951.6
+[Switching to Thread 0x7ffff79fe640 (LWP 3510754)]
+[Switching to Thread 0x7ffff7bff640 (LWP 3510755)]
+[Switching to Thread 0x7ffff79fe640 (LWP 3510754)]
+[Switching to Thread 0x7ffff7bff640 (LWP 3510755)]
+[Switching to Thread 0x7ffff79fe640 (LWP 3510754)]
+[Switching to Thread 0x7ffff7f857c0 (LWP 3510737)]
+[Switching to Thread 0x7ffff7bff640 (LWP 3510756)]
+[Switching to Thread 0x7ffff79fe640 (LWP 3510757)]
+[Switching to Thread 0x7ffff7bff640 (LWP 3510756)]
+[Switching to Thread 0x7ffff79fe640 (LWP 3510757)]
+[Switching to Thread 0x7ffff7bff640 (LWP 3510756)]
+[Switching to Thread 0x7ffff7f857c0 (LWP 3510737)]
+[Switching to Thread 0x7ffff79fe640 (LWP 3510758)]
+[Switching to Thread 0x7ffff7bff640 (LWP 3510759)]
+[Switching to Thread 0x7ffff79fe640 (LWP 3510758)]
+[Switching to Thread 0x7ffff7bff640 (LWP 3510759)]
+[Switching to Thread 0x7ffff79fe640 (LWP 3510758)]
+[Switching to Thread 0x7ffff7f857c0 (LWP 3510737)]
+[Switching to Thread 0x7ffff7bff640 (LWP 3510760)]
+[Switching to Thread 0x7ffff79fe640 (LWP 3510761)]
+[Switching to Thread 0x7ffff7bff640 (LWP 3510760)]
+[Switching to Thread 0x7ffff79fe640 (LWP 3510761)]
+[Switching to Thread 0x7ffff7bff640 (LWP 3510760)]
+[Switching to Thread 0x7ffff7f857c0 (LWP 3510737)]
+[Switching to Thread 0x7ffff79fe640 (LWP 3510762)]
+[Switching to Thread 0x7ffff7bff640 (LWP 3510763)]
+[Switching to Thread 0x7ffff79fe640 (LWP 3510762)]
+[Switching to Thread 0x7ffff7bff640 (LWP 3510763)]
+[Switching to Thread 0x7ffff79fe640 (LWP 3510762)]
+[Switching to Thread 0x7ffff7f857c0 (LWP 3510737)]
+[Switching to Thread 0x7ffff7bff640 (LWP 3510764)]
+[Switching to Thread 0x7ffff79fe640 (LWP 3510765)]
+[Switching to Thread 0x7ffff7bff640 (LWP 3510764)]
+[Switching to Thread 0x7ffff79fe640 (LWP 3510765)]
+[Switching to Thread 0x7ffff7bff640 (LWP 3510764)]
+[Switching to Thread 0x7ffff7f857c0 (LWP 3510737)]
+avxpos,17,1,3,26.342,8780507.0,516500.4
+[Inferior 1 (process 3510737) exited normally]
+Num     Type           Disp Enb Address            What
+1       breakpoint     keep y   0x00005555555b62d1 <avxpos4_vms8_accumulate+17>
+	breakpoint already hit 36 times
+        silent
+        continue
+2       breakpoint     keep y   0x00005555555b9cf0 <avxpos4_vms8_finalverify>
+	breakpoint already hit 23 times
+        silent
+        continue
+3       breakpoint     keep y   0x00005555555b9d10 <avxpos4_vms8_commit>
+	breakpoint already hit 59 times
+        silent
+        continue
+4       breakpoint     keep y   <PENDING>          pairing_chk_n_mul_n_aggr_compressed_sig_pk_in_g1_mloop_n_msg32_scalar64_vec
+        silent
+        continue
+5       breakpoint     keep y   <PENDING>          pairing_finalverify_vec
+        silent
+        continue
+6       breakpoint     keep y   <PENDING>          avx_pairing_finalverify_ctx
+        silent
+        continue
+7       breakpoint     keep y   <PENDING>          avx_pairing_commit_ctx
+        silent
+        continue
+8       breakpoint     keep y   0x00005555555a8540 <avxpos_lighthouse_accumulate_range>
+	breakpoint already hit 36 times
+        silent
+        continue
+9       breakpoint     keep y   0x00005555555a8620 <avxpos_lighthouse_finalverify>
+	breakpoint already hit 23 times
+        silent
+        continue
+10      breakpoint     keep y   <PENDING>          avxpos_grandine_accumulate_range
+        silent
+        continue
+11      breakpoint     keep y   <PENDING>          avxpos_grandine_finalverify
+        silent
+        continue

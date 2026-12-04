@@ -1,0 +1,4 @@
+backend,batch_size,signers_per_set,iterations,total_ms,ns_per_batch,ns_per_signature
+blst,8,16,561,2009.292,3581625.0,447703.1
+blst,32,16,176,1995.821,11339891.8,354371.6
+blst,128,16,46,1965.113,42719847.0,333748.8

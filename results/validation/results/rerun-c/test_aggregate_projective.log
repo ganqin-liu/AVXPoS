@@ -1,0 +1,2 @@
+$WORK/validation-campaign/avxpos4/build/correctness/f8d26840eb0325536fb06c00a97940dbe52e5c63f6b4381452a40cf0a8914c6b/test_aggregate_projective
+PASS projective aggregation: 639 BLST/full-curve/cancellation/partition/alias/guard checks; sole final inverse and malloc failure

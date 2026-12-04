@@ -1,0 +1,4 @@
+--- old-r1 geth_cpu=22.7 2026-11-16 09:44:50 boost=0 gov=performance load=0.10 0.12 0.09 1/1189 241671 MHz: 2122 avg
+--- new-r1 geth_cpu=22.7 2026-11-16 09:45:05 boost=0 gov=performance load=0.30 0.16 0.10 1/1197 241760 MHz: 2239 avg
+--- old-r2 geth_cpu=22.7 2026-11-16 09:45:21 boost=0 gov=performance load=0.54 0.22 0.12 1/1190 241842 MHz: 1781 avg
+--- new-r2 geth_cpu=22.7 2026-11-16 09:45:36 boost=0 gov=performance load=0.64 0.26 0.14 1/1190 241926 MHz: 2240 avg

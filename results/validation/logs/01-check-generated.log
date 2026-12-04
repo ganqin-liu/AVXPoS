@@ -1,0 +1,61 @@
+python3 scripts/gen_kernels.py --check
+Verified 356 inverse-radix kernels: 332 native, 24 adapters.
+python3 scripts/gen_boundary.py --check
+Boundary conversion source verified.
+python3 scripts/gen_point8.py --check
+Verified 4 wide-range fields, 38 SOP kernels, 84 point kernels
+python3 scripts/gen_point8_selection.py --check
+Verified eight measured point selections
+python3 scripts/gen_jacobian8.py --check
+Verified 57 native complete Jacobian point candidates
+python3 scripts/gen_jacobian8_selection.py --check
+Verified eight measured Jacobian point selections
+python3 scripts/gen_jacobian8_add.py --check
+Verified 44 native Jacobian unequal-ADD candidates
+python3 scripts/gen_jacobian8_add_selection.py --check
+Verified four unequal-ADD API selections (selected_on_recorded_host)
+python3 scripts/gen_point4.py --check
+Verified 5 four-point field profiles, 60 point schedules
+python3 scripts/gen_point4_boundary.py --check
+Four-Fp R384 boundary verified
+python3 scripts/gen_point4_selection.py --check
+Four-point selected APIs verified
+python3 scripts/gen_point2.py --check
+Verified 8 field profiles and 60 two-point schedules
+python3 scripts/gen_point1.py --check
+Verified 10 field profiles and 39 one-point schedules
+python3 scripts/gen_point1_selection.py --check
+One-point selected APIs verified
+python3 scripts/gen_point2_boundary.py --check
+Two-Fp R384 boundary verified
+python3 scripts/gen_point2_selection.py --check
+Two-point selected APIs verified
+python3 scripts/gen_frontend4.py --check
+Verified native four-point constants, lane helpers and fixed chains
+python3 scripts/gen_hash4.py --check
+Verified four-point SWU/isogeny constants
+python3 scripts/gen_frontend2.py --check
+Verified native two-point constants, lane helpers and fixed chains
+python3 scripts/gen_frontend1.py --check
+Verified single-point constants and fixed-chain joins
+python3 scripts/gen_hash2.py --check
+Verified two-point SWU/isogeny constants
+python3 scripts/gen_artifact_point8_bench.py --check
+Verified 48 benchmark entry adapters
+python3 scripts/gen_decompress8.py --check
+Verified R52 decompression constants and reciprocal-sqrt chain: 376S + 81M
+python3 scripts/gen_subgroup8.py --check
+Verified R52 subgroup constants; |x| chain 63 DBL + 5 ADD, G1 joins 2/5 complete
+python3 scripts/gen_hash8.py --check
+Verified R52 G2 hash constants and rational isogeny coefficients
+python3 scripts/gen_hash8_vectors.py --check
+Verified five RFC 9380 J.10.1 vectors
+python3 scripts/gen_pmul8.py --check
+Verified R52 pmul constants and window inventory
+python3 scripts/gen_verify_data.py --check
+Verified verification constants
+python3 scripts/gen_pairing_r52.py --check
+python3 scripts/gen_pairing_r52_wide.py --check
+python3 scripts/gen_pairing_r52_layout.py --check
+python3 scripts/gen_vms8_route.py --reference $ARTIFACT/src/aggregate_avx.c --check
+Verified VMS routes: one/two/four/eight-point stages, complete G2 sums and the pairing adapter

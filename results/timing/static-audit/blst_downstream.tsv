@@ -1,0 +1,11 @@
+object:function	insns	cond_jumps	cmov_set	calls
+server.o:blst_p2_add_or_double	3	0	0	
+server.o:POINTonE2_dadd	276	2	0	__stack_chk_fail add_mod_384x mul_by_3_mod_384x mulx_mont_384x sqrx_mont_384x sub_mod_384x vec_is_zero_16x vec_select_288
+server.o:blst_p1s_to_affine	314	11	4	__stack_chk_fail mulx_mont_384 sqrx_mont_384 vec_is_zero_16x vec_select_48
+server.o:reciprocal_fp	72	2	0	__stack_chk_fail ctx_inverse_mod_384 mulx_mont_384 redcx_mont_384 vec_is_equal_16x vec_is_zero_16x
+server.o:blst_p1_affine_is_inf	7	0	0	vec_is_zero_16x
+server.o:blst_p2_affine_is_inf	7	0	0	vec_is_zero_16x
+assembly.o:vec_is_zero_16x	19	1	1	
+assembly.o:vec_select_48	29	0	0	
+assembly.o:vec_select_96	49	0	0	
+assembly.o:vec_select_288	119	0	0	

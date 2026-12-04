@@ -1,0 +1,158 @@
+{
+ "label": "S:opt-native-default-n8",
+ "mode": "native",
+ "verifies": 875,
+ "tsc_mhz": 1190.4000369101404,
+ "rows": [
+  {
+   "stage": "decompression (G2 signatures)",
+   "ctx": "acc",
+   "calls": 4.0,
+   "us": 299.8505216166626
+  },
+  {
+   "stage": "subgroup check (G2 signatures)",
+   "ctx": "acc",
+   "calls": 4.0,
+   "us": 303.03921583422857
+  },
+  {
+   "stage": "subgroup check (G1 keys; expected 0: pk_grpchk=0)",
+   "ctx": "acc",
+   "calls": 0.0,
+   "us": 0.0
+  },
+  {
+   "stage": "hash-to-curve (G2)",
+   "ctx": "acc",
+   "calls": 4.0,
+   "us": 1069.1147508366662
+  },
+  {
+   "stage": "hash point normalization (batch to affine)",
+   "ctx": "acc",
+   "calls": 4.0,
+   "us": 37.6440800539869
+  },
+  {
+   "stage": "scalar mult G2 signatures (+ lane sum)",
+   "ctx": "acc",
+   "calls": 4.0,
+   "us": 481.03101811102425
+  },
+  {
+   "stage": "scalar mult G1 keys",
+   "ctx": "acc",
+   "calls": 4.0,
+   "us": 282.69727330059857
+  },
+  {
+   "stage": "G1 normalization (batch to affine)",
+   "ctx": "acc",
+   "calls": 4.0,
+   "us": 26.54401703410573
+  },
+  {
+   "stage": "Miller loops (range terms)",
+   "ctx": "acc",
+   "calls": 4.0,
+   "us": 1598.9068033420792
+  },
+  {
+   "stage": "GT accumulation into context",
+   "ctx": "acc",
+   "calls": 0.0,
+   "us": 0.0
+  },
+  {
+   "stage": "BLST per-item aggregate (blst mode only)",
+   "ctx": "acc",
+   "calls": 0.0,
+   "us": 0.0
+  },
+  {
+   "stage": "final verify: signature-term Miller",
+   "ctx": "fin",
+   "calls": 1.0,
+   "us": 136.27930165003156
+  },
+  {
+   "stage": "final verify: GT combine + final exponentiation",
+   "ctx": "fin",
+   "calls": 1.0,
+   "us": 239.36850928308888
+  },
+  {
+   "stage": "final verify: aggregate signature to affine",
+   "ctx": "fin",
+   "calls": 1.0,
+   "us": 0.056380566608210635
+  },
+  {
+   "stage": "commit (BLST, blst mode)",
+   "ctx": "commit",
+   "calls": 0.0,
+   "us": 0.0
+  },
+  {
+   "stage": "blst backend: decompression",
+   "ctx": "none",
+   "calls": 0.0,
+   "us": 0.0
+  },
+  {
+   "stage": "blst backend: per-item aggregate (subgroup+hash+scalar mult, buffered Miller)",
+   "ctx": "none",
+   "calls": 0.0,
+   "us": 0.0
+  },
+  {
+   "stage": "blst backend: commit (Miller of buffered pairs)",
+   "ctx": "none",
+   "calls": 0.0,
+   "us": 0.0
+  },
+  {
+   "stage": "blst backend: final verify",
+   "ctx": "none",
+   "calls": 0.0,
+   "us": 0.0
+  },
+  {
+   "stage": "context init (blst_pairing_init; malloc not included)",
+   "ctx": "none",
+   "calls": 5.0,
+   "us": 0.12943739998045456
+  },
+  {
+   "stage": "context merge (blst_pairing_merge)",
+   "ctx": "none",
+   "calls": 4.0,
+   "us": 19.726712137959627
+  },
+  {
+   "stage": "range glue (padding, copies, Jacobian adds, loop)",
+   "ctx": "derived",
+   "calls": 4.0,
+   "us": 3.280456887531818
+  },
+  {
+   "stage": "final-verify glue",
+   "ctx": "derived",
+   "calls": 1.0,
+   "us": 5.421787466297936
+  },
+  {
+   "stage": "commit total (outer)",
+   "ctx": "derived",
+   "calls": 6.0,
+   "us": 0.1299577532669316
+  }
+ ],
+ "phases": {
+  "ph0_init_to_acc": 5.223832403311407,
+  "ph1_acc_span": 1084.909130147245,
+  "ph2_acc_to_fin": 25.658261493213537,
+  "ph3_fin": 381.1259789660266
+ }
+}

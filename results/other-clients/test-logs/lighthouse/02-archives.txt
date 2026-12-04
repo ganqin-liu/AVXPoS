@@ -1,0 +1,3 @@
+21feb3648e1757f65184664c863cda58a6475313c99dfa4f45772b142a07750b  $WORK/clients-bench-r52/port/native/libavxpos4_opt.a
+83e1e0fe4cdd228eaef6dd89ab8c8c8d133fcea73c550cd5c9d9cf00c91fe6fd  $WORK/clients-bench-r52/port/native/libavxpos4_vms8.a
+c7c073734c179d9b3a7b3cb511cdbf5386442f49 Failure-path benchmark: n=780, the largest pending-path VMS call of the re-run recovery episodes

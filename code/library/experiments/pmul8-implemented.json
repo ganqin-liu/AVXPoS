@@ -1,0 +1,21 @@
+{
+  "radix": 52,
+  "groups": [
+    "G1",
+    "G2"
+  ],
+  "nbits": [
+    0,
+    512
+  ],
+  "windows": [
+    3,
+    4,
+    5,
+    6
+  ],
+  "algorithm": "Fixed signed radix-2^w Booth windows; full-table masked selection",
+  "addition": "Adjacent-multiple unequal ADD for precomputation; complete ADD for all accumulator joins",
+  "domain": "All curve points; no subgroup assumption",
+  "status": "implemented"
+}

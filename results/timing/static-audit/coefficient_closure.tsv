@@ -1,0 +1,36 @@
+object:function	insns	cond_jumps	cmov_set	indexed_mem	indirect_calls
+pmul8_boundary.o:avxpos4_p1_affine_pmul8	43	0	0	0	0
+pmul4_boundary.o:avxpos4_p1_affine_pmul4	169	0	0	0	0
+pmul2_boundary.o:avxpos4_p1_affine_pmul2	6	0	0	0	0
+frontend1_compat.o:avxpos4_p1_affine_pmul1_compat	97	0	0	0	0
+weighted_sum8.o:avxpos4_p2_affine_pmul_sum8	2	0	0	0	0
+weighted_sum4.o:avxpos4_p2_affine_pmul_sum4	45	0	0	0	0
+weighted_sum2.o:avxpos4_p2_affine_pmul_sum2	6	0	0	0	0
+pmul2_boundary.o:avxpos4_p2_affine_pmul2	6	0	0	0	0
+frontend1_compat.o:avxpos4_p2_affine_pmul1_compat	106	0	0	0	0
+jacobian8_r52.o:avxpos4_r52_g1_jac8_add_unified_sop2_product_comba_separate	1009	0	0	0	0
+jacobian8_r52.o:avxpos4_r52_g1_jac8_double_double_sop1_product_comba_separate	570	0	0	0	0
+jacobian8_add_r52.o:avxpos4_r52_g1_jac8_unequal_add_sop1_product_os_interleaved	754	0	0	0	0
+jacobian8_r52.o:avxpos4_r52_g2_jac8_add_unified_sop2_outer_karatsuba_comba_separate	1726	0	0	0	0
+jacobian8_r52.o:avxpos4_r52_g2_jac8_double_double_sop1_outer_karatsuba_comba_separate	835	0	0	0	0
+jacobian8_add_r52.o:avxpos4_r52_g2_jac8_unequal_add_sop1_outer_karatsuba_comba_separate	1139	0	0	0	0
+point4_g1vl_comba.o:avxpos4_r52_g1_4_g1vl_comba_unified_sop2	1090	0	0	0	0
+point4_g1vl_comba.o:avxpos4_r52_g1_4_g1vl_comba_double_sop1	526	0	0	0	0
+point4_g1vl_comba.o:avxpos4_r52_g1_4_g1vl_comba_add_sop1	719	0	0	0	0
+point4_g2packed_os.o:avxpos4_r52_g2_4_g2packed_os_unified_sop2	1035	0	0	0	0
+point4_g2packed_os.o:avxpos4_r52_g2_4_g2packed_os_double_sop1	570	0	0	0	0
+point4_g2packed_os.o:avxpos4_r52_g2_4_g2packed_os_add_sop1	766	0	0	0	0
+point2_g1fused_comba.o:avxpos4_r52_g1_2_g1fused_comba_fused_unified	1535	0	0	0	0
+point2_g1fused_comba.o:avxpos4_r52_g1_2_g1fused_comba_fused_sop1	812	0	0	0	0
+point2_g1fused_comba.o:avxpos4_r52_g1_2_g1fused_comba_fused_unequal_zsum	1340	0	0	0	0
+point2_g2fused_os.o:avxpos4_r52_g2_2_g2fused_os_fused_unified	1659	0	0	0	0
+point2_g2fused_os.o:avxpos4_r52_g2_2_g2fused_os_fused_sop1	884	0	0	0	0
+point2_g2fused_os.o:avxpos4_r52_g2_2_g2fused_os_fused_unequal_zsum	1428	0	0	0	0
+point1_g1compact_comba.o:avxpos4_r52_g1_1_g1compact_comba_quad_unified	1508	0	0	0	0
+point1_g1compact_comba.o:avxpos4_r52_g1_1_g1compact_comba_quad_double_direct	764	0	0	0	0
+point1_g1quad_comba.o:avxpos4_r52_g1_1_g1quad_comba_quad_unequal	1294	0	0	0	0
+point1_g2quad_comba.o:avxpos4_r52_g2_1_g2quad_comba_quad_unified	1573	0	0	0	0
+point1_g2fused_comba.o:avxpos4_r52_g2_1_g2fused_comba_fused_sop1	812	0	0	0	0
+point1_g2fused_comba.o:avxpos4_r52_g2_1_g2fused_comba_fused_unequal_zsum	1295	0	0	0	0
+# TOTAL functions=33 with_branch_like=0 cond_jumps=0 cmov_set=0 indexed_mem=0
+# EXTERNAL (BLST/libc): 

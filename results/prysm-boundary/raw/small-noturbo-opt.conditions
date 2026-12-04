@@ -1,0 +1,24 @@
+idle ok: load=0.44 heavy=0 waited=120s
+--- conditions[before] 2026-11-13 21:49:38 ---
+no_turbo=1 governor=powersave epp=performance
+loadavg: 0.44 1.83 1.80 1/568 2357004
+MHz: 743.115 1199.987 1200.000 1199.950 
+temp: 20000 39050 35050 33050 33050 32050 37050 38050 37000 36000 
+cmd: GOMAXPROCS=4 PRYSM_BLS_BACKEND=opt  $WORK/exp1-rev/build/prysm-blst-production.test -test.run ^$ -test.bench BenchmarkVerifyMultipleSignatures_SmallBatches$ -test.benchtime 3s -test.count 5 -test.benchmem -test.v
+--- conditions[after] 2026-11-13 21:52:39 ---
+no_turbo=1 governor=powersave epp=performance
+loadavg: 3.31 2.36 2.00 3/570 2357477
+MHz: 1199.987 1200.012 1199.980 1199.985 
+temp: 20000 53050 38050 33050 34050 32050 38050 51050 37000 51000 
+idle ok: load=0.41 heavy=0 waited=120s
+--- conditions[before] 2026-11-15 17:21:24 ---
+no_turbo=1 governor=powersave epp=performance
+loadavg: 0.41 1.88 1.80 2/561 3016381
+MHz: 1200.000 1200.000 1200.000 1199.987 
+temp: 20000 38050 34050 33050 33050 32050 36050 39050 35000 36000 
+cmd: GOMAXPROCS=4 PRYSM_BLS_BACKEND=opt  $WORK/exp1-rev/build/prysm-blst-production.test -test.run ^$ -test.bench BenchmarkVerifyMultipleSignatures_SmallBatches$ -test.benchtime 3s -test.count 5 -test.benchmem -test.v
+--- conditions[after] 2026-11-15 17:24:24 ---
+no_turbo=1 governor=powersave epp=performance
+loadavg: 3.06 2.24 1.94 1/563 3016489
+MHz: 1200.000 1200.000 1200.677 1200.000 
+temp: 20000 54050 38050 33050 34050 32050 38050 51050 39000 51000 

@@ -1,0 +1,60 @@
+{
+  "version": 2,
+  "state": "measured_selected",
+  "radix": 52,
+  "useful_points": 1,
+  "selections": [
+    {
+      "group": 1,
+      "coordinates": "jacobian",
+      "operation": "add",
+      "kernel": "r52_g1_1_g1compact_comba_quad_unified"
+    },
+    {
+      "group": 1,
+      "coordinates": "jacobian",
+      "operation": "double",
+      "kernel": "r52_g1_1_g1compact_comba_quad_double_direct"
+    },
+    {
+      "group": 1,
+      "coordinates": "jacobian",
+      "operation": "add_unequal",
+      "kernel": "r52_g1_1_g1quad_comba_quad_unequal"
+    },
+    {
+      "group": 2,
+      "coordinates": "jacobian",
+      "operation": "add",
+      "kernel": "r52_g2_1_g2quad_comba_quad_unified"
+    },
+    {
+      "group": 2,
+      "coordinates": "jacobian",
+      "operation": "double",
+      "kernel": "r52_g2_1_g2fused_comba_fused_sop1"
+    },
+    {
+      "group": 2,
+      "coordinates": "jacobian",
+      "operation": "add_unequal",
+      "kernel": "r52_g2_1_g2fused_comba_fused_unequal_zsum"
+    }
+  ],
+  "criterion": "G1 uses compact complete ADD and compact direct DBL from the twelve-round resident-native point-layer experiment; retain prior unequal ADD because its compact single-step candidate regresses. Evaluate native operators and ADD+5DBL against prior R52 and old all-vector v1. G2 retains the earlier selected kernels. No conversion or scalar-double criterion.",
+  "limitations": [
+    "G1 shuffle-only unequal ADD regresses about1.45% (11/12 slower); that candidate stays callable but unselected.",
+    "Candidate selection uses paired native timings. Final integrated library confirmation is reported separately in results/20261004-point1-compact/REPORT.md; do not combine cross-ELF percentages.",
+    "G2 choices remain the prior measured choices; no new G2 performance claim.",
+    "No subgroup, hash, pmul or VMS routing change."
+  ],
+  "evidence": {
+    "results/20261004-point1/candidates/measurements.csv": "3e66dddb9e3ebdc264127ae3bbfccec5cd51129e3c40b46b168c68aa3257ed1d",
+    "results/20261004-point1/chains/measurements.csv": "df230dff9904df5d1125a60f6ab9956c27a9ebcdf5a5e460936030f21c7f7ee6",
+    "results/20261004-point1/combined-chains/measurements.csv": "f710855514e1c083f1d68d2d3648705dee9066db6217ed8f98862b1e0b460885",
+    "results/20261004-point1/combined-boundary/measurements.csv": "8de13419ea01d6cec964f36fc7d3fac25536da1a2e9399196b7dbccdb24dab55",
+    "results/20261004-point1-compact/measurements.csv": "1823d9c9fcfeabbd420492bfffd85f2f13bf66f488fbf28b742a58a58bec0d98",
+    "results/20261004-point1-compact/comparisons.json": "2413c2db5611ab4bdb4ade2645fc4fdbb3e109c8883166d0141e8995ee9f8ceb"
+  },
+  "previous_selection": "build/point1-compact-20261004/baseline/point1-selection.json"
+}

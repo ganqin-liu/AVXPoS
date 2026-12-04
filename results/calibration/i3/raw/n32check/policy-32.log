@@ -1,0 +1,24 @@
+time="2026-11-16T13:15:44Z" level=info msg="AVX worker calibration finished" backend=opt duration=8.025182878s gomaxprocs=4 non_default=0 sizes=21
+goos: linux
+goarch: amd64
+pkg: github.com/OffchainLabs/prysm/v7/crypto/bls/blst
+cpu: Intel(R) Core(TM) i3-1005G1 CPU @ 1.20GHz
+BenchmarkVMSPolicy/backend=opt/n=32/policy=default-4         	    1034	   3479181 ns/op	        32.00 inputs/op	    1523 B/op	      63 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=32/policy=default-4         	    1033	   3487509 ns/op	        32.00 inputs/op	    1530 B/op	      63 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=32/policy=default-4         	    1032	   3491070 ns/op	        32.00 inputs/op	    1522 B/op	      63 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=32/policy=calibrate-4       	    1032	   3485708 ns/op	        32.00 inputs/op	    1521 B/op	      63 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=32/policy=calibrate-4       	    1018	   3508832 ns/op	        32.00 inputs/op	    1515 B/op	      63 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=32/policy=calibrate-4       	    1029	   3603049 ns/op	        32.00 inputs/op	    1521 B/op	      63 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=24/policy=default-4         	    1057	   3403411 ns/op	        24.00 inputs/op	    1185 B/op	      50 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=24/policy=default-4         	    1058	   3402221 ns/op	        24.00 inputs/op	    1190 B/op	      50 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=24/policy=default-4         	    1058	   3400692 ns/op	        24.00 inputs/op	    1190 B/op	      50 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=24/policy=calibrate-4       	    1057	   3401571 ns/op	        24.00 inputs/op	    1190 B/op	      50 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=24/policy=calibrate-4       	    1053	   3403117 ns/op	        24.00 inputs/op	    1190 B/op	      50 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=24/policy=calibrate-4       	    1057	   3401630 ns/op	        24.00 inputs/op	    1190 B/op	      50 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=32/policy=default#01-4      	    1034	   3478366 ns/op	        32.00 inputs/op	    1521 B/op	      63 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=32/policy=default#01-4      	    1036	   3482252 ns/op	        32.00 inputs/op	    1521 B/op	      63 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=32/policy=default#01-4      	    1021	   3491071 ns/op	        32.00 inputs/op	    1522 B/op	      63 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=32/policy=calibrate#01-4    	    1028	   3481980 ns/op	        32.00 inputs/op	    1521 B/op	      63 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=32/policy=calibrate#01-4    	    1034	   3482937 ns/op	        32.00 inputs/op	    1521 B/op	      63 allocs/op
+BenchmarkVMSPolicy/backend=opt/n=32/policy=calibrate#01-4    	    1032	   3495711 ns/op	        32.00 inputs/op	    1521 B/op	      63 allocs/op
+PASS

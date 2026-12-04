@@ -1,0 +1,9 @@
+$WORK/validation-campaign/avxpos4/build/correctness/f8d26840eb0325536fb06c00a97940dbe52e5c63f6b4381452a40cf0a8914c6b/sanitized/test_verify
+old aggregation mismatch: case=35 n=16, old_inf=0 want_inf=1 old_on_curve=1
+old aggregation mismatch: case=36 n=17, old_inf=0 want_inf=0 old_on_curve=1
+old aggregation mismatch: case=37 n=8, old_inf=0 want_inf=1 old_on_curve=0
+old aggregation mismatch: case=39 n=8, old_inf=0 want_inf=1 old_on_curve=0
+old aggregation mismatch: case=41 n=8, old_inf=0 want_inf=1 old_on_curve=1
+old aggregation mismatch: case=45 n=3, old_inf=0 want_inf=1 old_on_curve=1
+old aggregation mismatch: case=46 n=9, old_inf=0 want_inf=1 old_on_curve=1
+PASS SingleVerify/FAV: 4092 assertions; BLST oracle and regular-input original R48 control agreement, n=1..17 and boundaries through 1025, full-curve aggregation, aliases/guard pages, variable message/DST/augmentation, malformed/group/infinity/cancellation inputs, R52 production pairing dispatch with exact R48 Single/FAV branch counters, direct single-pairing contract vs BLST; 7 known read-only R48 aggregation counterexamples reproduced

@@ -1,0 +1,8 @@
+[2026-11-16 12:03:10] waiting for T1
+[2026-11-16 14:17:11] check rc=0 CHECK PASS window: 60 lane results equal blst
+turbo off requested -> no_turbo=1
+idle ok: load=0.21 heavy=0 waited=0s
+[2026-11-16 14:27:00] sweep rc=0
+turbo on requested -> no_turbo=0
+[2026-11-16 14:27:02] parse rc=0
+[2026-11-16 14:27:02] WINDOW ZD DONE

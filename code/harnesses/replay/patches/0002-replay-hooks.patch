@@ -1,0 +1,241 @@
+--- $WORK/replay/orig/beacon-chain/blockchain/receive_block.go
++++ $WORK/replay/avxpos4/integration/prysm/beacon-chain/blockchain/receive_block.go
+@@ -102,13 +102,17 @@
+ 		return errors.Wrap(err, "new ro block with root")
+ 	}
+ 
++	preStateStart := time.Now()
+ 	preState, err := s.GetBlockPreState(ctx, roblock)
++	replayObserve("get_prestate", preStateStart)
+ 	if err != nil {
+ 		return errors.Wrap(err, "could not get block's prestate")
+ 	}
+ 
+ 	currentCheckpoints := s.saveCurrentCheckpoints(preState)
++	vecStart := time.Now()
+ 	postState, isValidPayload, err := s.validateExecutionAndConsensus(ctx, preState, roblock)
++	replayObserve("validate_execution_and_consensus", vecStart)
+ 	if err != nil {
+ 		return errors.Wrap(err, "validator execution and consensus")
+ 	}
+@@ -124,32 +128,41 @@
+ 	// The rest of block processing takes a lock on forkchoice.
+ 	s.cfg.ForkChoiceStore.Lock()
+ 	defer s.cfg.ForkChoiceStore.Unlock()
++	saveStart := time.Now()
+ 	if err := s.savePostStateInfo(ctx, blockRoot, blockCopy, postState); err != nil {
+ 		return errors.Wrap(err, "could not save post state info")
+ 	}
++	replayObserve("save_post_state", saveStart)
+ 	args := &postBlockProcessConfig{
+ 		ctx:            ctx,
+ 		roblock:        roblock,
+ 		postState:      postState,
+ 		isValidPayload: isValidPayload,
+ 	}
++	pbpStart := time.Now()
+ 	if err := s.postBlockProcess(args); err != nil {
++		replayObserve("post_block_process", pbpStart)
+ 		err := errors.Wrap(err, "could not process block")
+ 		tracing.AnnotateError(span, err)
+ 		return errors.Wrap(err, "post block process")
+ 	}
++	replayObserve("post_block_process", pbpStart)
++	ucStart := time.Now()
+ 	if err := s.updateCheckpoints(ctx, currentCheckpoints, preState, postState, blockRoot); err != nil {
+ 		return errors.Wrap(err, "update checkpoints")
+ 	}
++	replayObserve("update_checkpoints", ucStart)
+ 	// If slasher is configured, forward the attestations in the block via an event feed for processing.
+ 	if s.slasherEnabled {
+ 		go s.sendBlockAttestationsToSlasher(blockCopy, preState)
+ 	}
+ 
+ 	// Handle post block operations such as pruning exits and bls messages if incoming block is the head
++	tailStart := time.Now()
+ 	if err := s.prunePostBlockOperationPools(ctx, blockCopy, blockRoot); err != nil {
+ 		log.WithError(err).Error("Could not prune canonical objects from pool ")
+ 	}
++	replayObserve("prune_op_pools", tailStart)
+ 
+ 	// Have we been finalizing? Should we start saving hot states to db?
+ 	if err := s.checkSaveHotStateDB(ctx); err != nil {
+@@ -160,7 +173,9 @@
+ 	if err := s.handleCaches(); err != nil {
+ 		return errors.Wrap(err, "handle caches")
+ 	}
++	reportStart := time.Now()
+ 	s.reportPostBlockProcessing(blockCopy, blockRoot, receivedTime, daWaitedTime)
++	replayObserve("report_post_block", reportStart)
+ 	return nil
+ }
+ 
+@@ -267,6 +282,7 @@
+ 		err = s.isDataAvailable(ctx, block)
+ 	}
+ 	elapsed := time.Since(start)
++	replayObserve("data_availability", start)
+ 	if err == nil {
+ 		dataAvailWaitedTime.Observe(float64(elapsed.Milliseconds()))
+ 	}
+@@ -550,6 +566,7 @@
+ 	}
+ 	stateTransitionStartTime := time.Now()
+ 	postState, err := transition.ExecuteStateTransition(ctx, preState, signed)
++	replayObserve("state_transition", stateTransitionStartTime)
+ 	if err != nil {
+ 		if ctx.Err() != nil || electra.IsExecutionRequestError(err) {
+ 			return nil, err
+@@ -645,7 +662,9 @@
+ 
+ // validateExecutionOnBlock notifies the engine of the incoming block execution payload and returns true if the payload is valid
+ func (s *Service) validateExecutionOnBlock(ctx context.Context, ver int, header interfaces.ExecutionData, block blocks.ROBlock) (bool, error) {
++	npStart := time.Now()
+ 	isValidPayload, err := s.notifyNewPayload(ctx, ver, header, block)
++	replayObserve("execution_new_payload", npStart)
+ 	if err != nil {
+ 		s.cfg.ForkChoiceStore.Lock()
+ 		err = s.handleInvalidExecutionError(ctx, err, block.Root(), block.Block().ParentRoot(), [32]byte(header.BlockHash()))
+--- $WORK/replay/orig/beacon-chain/blockchain/process_block.go
++++ $WORK/replay/avxpos4/integration/prysm/beacon-chain/blockchain/process_block.go
+@@ -73,16 +73,20 @@
+ 	defer reportProcessingTime(startTime)
+ 	defer reportAttestationInclusion(cfg.roblock.Block())
+ 
++	fcInsertStart := time.Now()
+ 	err := s.cfg.ForkChoiceStore.InsertNode(ctx, cfg.postState, cfg.roblock)
++	replayObserve("forkchoice_insert", fcInsertStart)
+ 	if err != nil {
+ 		// Do not use parent context in the event it deadlined
+ 		ctx = trace.NewContext(context.Background(), span)
+ 		s.rollbackBlock(ctx, cfg.roblock.Root())
+ 		return errors.Wrapf(err, "could not insert block %d to fork choice store", cfg.roblock.Block().Slot())
+ 	}
++	fcAttStart := time.Now()
+ 	if err := s.handleBlockAttestations(ctx, cfg.roblock.Block(), cfg.postState); err != nil {
+ 		return errors.Wrap(err, "could not handle block's attestations")
+ 	}
++	replayObserve("forkchoice_attestations", fcAttStart)
+ 	if err := s.handleBlockPayloadAttestations(ctx, cfg.roblock.Block(), cfg.postState); err != nil {
+ 		return errors.Wrap(err, "could not handle block's payload attestations")
+ 	}
+@@ -101,12 +105,15 @@
+ 		log.WithError(err).Warn("Could not update head")
+ 	}
+ 	newBlockHeadElapsedTime.Observe(float64(time.Since(start).Milliseconds()))
++	replayObserve("forkchoice_head", start)
+ 	if cfg.headRoot != cfg.roblock.Root() {
+ 		s.logNonCanonicalBlockReceived(cfg.roblock.Root(), cfg.headRoot)
+ 		return nil
+ 	}
+ 	if cfg.roblock.Version() < version.Gloas {
++		fcuStart := time.Now()
+ 		s.sendFCU(cfg)
++		replayObserve("send_fcu_and_save_head", fcuStart)
+ 	} else if s.isNewHead(cfg.headRoot) {
+ 		if err := s.saveHead(ctx, cfg.headRoot, cfg.roblock, cfg.postState); err != nil {
+ 			log.WithError(err).Error("Could not save head")
+@@ -326,6 +333,9 @@
+ 		if len(kzgCommitments) == 0 {
+ 			return nil
+ 		}
++		if f := replayDataColumnCheck; f != nil {
++			return f(ctx, avs, roBlock)
++		}
+ 		if err := s.areDataColumnsAvailable(ctx, roBlock.Root(), slot); err != nil {
+ 			return errors.Wrapf(err, "are data columns available for block %#x with slot %d", roBlock.Root(), slot)
+ 		}
+--- $WORK/replay/orig/beacon-chain/blockchain/forkchoice_update_execution.go
++++ $WORK/replay/avxpos4/integration/prysm/beacon-chain/blockchain/forkchoice_update_execution.go
+@@ -64,7 +64,9 @@
+ 		s.updateCachesPostBlockProcessing(cfg)
+ 		s.ForkChoicer().Lock()
+ 	}
++	fcuArgsStart := time.Now()
+ 	fcuArgs, err := s.getFCUArgs(cfg)
++	replayObserve("fcu_get_args", fcuArgsStart)
+ 	if err != nil {
+ 		log.WithError(err).Error("Could not get forkchoice update argument")
+ 		return
+@@ -82,10 +84,14 @@
+ 	}
+ 
+ 	if s.isNewHead(fcuArgs.headRoot) {
++		saveHeadStart := time.Now()
+ 		if err := s.saveHead(cfg.ctx, fcuArgs.headRoot, fcuArgs.headBlock, fcuArgs.headState); err != nil {
+ 			log.WithError(err).Error("Could not save head")
+ 		}
++		replayObserve("save_head", saveHeadStart)
++		pruneStart := time.Now()
+ 		s.pruneAttsFromPool(s.ctx, fcuArgs.headState, fcuArgs.headBlock)
++		replayObserve("prune_atts_from_pool", pruneStart)
+ 	}
+ }
+ 
+--- $WORK/replay/orig/beacon-chain/blockchain/head.go
++++ $WORK/replay/avxpos4/integration/prysm/beacon-chain/blockchain/head.go
+@@ -4,6 +4,7 @@
+ 	"bytes"
+ 	"context"
+ 	"fmt"
++	"time"
+ 
+ 	"github.com/OffchainLabs/prysm/v7/beacon-chain/core/feed"
+ 	statefeed "github.com/OffchainLabs/prysm/v7/beacon-chain/core/feed/state"
+@@ -158,14 +159,18 @@
+ 		optimistic: isOptimistic,
+ 		slot:       headBlock.Block().Slot(),
+ 	}
++	setHeadStart := time.Now()
+ 	if err := s.setHead(newHead); err != nil {
+ 		return errors.Wrap(err, "could not set head")
+ 	}
++	replayObserve("set_head", setHeadStart)
+ 
+ 	// Save the new head root to DB.
++	saveRootStart := time.Now()
+ 	if err := s.cfg.BeaconDB.SaveHeadBlockRoot(ctx, newHeadRoot); err != nil {
+ 		return errors.Wrap(err, "could not save head root in DB")
+ 	}
++	replayObserve("save_head_root_db", saveRootStart)
+ 
+ 	// Forward an event capturing a new chain head over a common event feed
+ 	// done in a goroutine to avoid blocking the critical runtime main routine.
+--- /dev/null
++++ $WORK/replay/avxpos4/integration/prysm/beacon-chain/blockchain/replay_hooks.go
+@@ -0,0 +1,35 @@
++package blockchain
++
++import (
++	"context"
++	"time"
++
++	"github.com/OffchainLabs/prysm/v7/beacon-chain/das"
++	consensusblocks "github.com/OffchainLabs/prysm/v7/consensus-types/blocks"
++)
++
++// replayStageObserver, when non-nil, receives the wall-clock duration of the
++// named stages inside ReceiveBlock (state transition, execution-engine call,
++// data-availability check, fork-choice insertion/attestations/head, post-state
++// save, checkpoint update). It is nil in production and is only set by the
++// fixed-input replay harness (replay_harness_test.go); the only cost on the
++// normal path is a nil check per stage. Stages may be observed concurrently
++// (validateExecutionAndConsensus runs the state transition and the engine
++// call in parallel goroutines), so the observer must be safe for concurrent use.
++var replayStageObserver func(stage string, d time.Duration)
++
++func replayObserve(stage string, start time.Time) {
++	if f := replayStageObserver; f != nil {
++		f(stage, time.Since(start))
++	}
++}
++
++// replayDataColumnCheck, when non-nil, replaces the Fulu data-column
++// availability wait of the batch (initial-sync) import path
++// (onBlockBatch -> areSidecarsAvailable -> areDataColumnsAvailable). Unlike
++// ReceiveBlock (handleDA), that path ignores the das.AvailabilityChecker passed
++// by the caller and blocks until the node's data-column storage holds the
++// custody columns of the block, which never happens in the harness (no gossip,
++// no column fetching). The harness routes the check through the same mocked
++// checker it uses for ReceiveBlock. nil in production (one nil check).
++var replayDataColumnCheck func(ctx context.Context, avs das.AvailabilityChecker, b consensusblocks.ROBlock) error

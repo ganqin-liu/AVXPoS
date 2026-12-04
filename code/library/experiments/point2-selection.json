@@ -1,0 +1,90 @@
+{
+  "version": 1,
+  "state": "measured_selected",
+  "platform": "Ice Lake; R52 C/driver GCC 13.3.0, existing RNS Clang 21.1.8 unchanged",
+  "criterion": "Keep native state layout constant through a chain. Among two-point layouts, select paired-product Jacobian by complete and unequal native ADD+5DBL (G1) / ADD+4DBL (G2) chains, seven paired rounds, with one-import-per-operand/export boundary confirmation. Within each selected state layout choose the lowest candidate median per operation. Homogeneous uses its measured native layout and per-operation schedule.",
+  "caveats": [
+    "G2 unequal boundary chain fused versus packed wins 5/7 rounds, median 1.45%; native/complete-chain evidence is stronger.",
+    "Standalone R384-boundary Jacobian operations are slower than actual old2 controls; selection is for native chains.",
+    "Comparisons combine formula, field schedule and layout. Fused SOP Y has two REDCs; G2 fused Comba wide square reuses OS helper.",
+    "Near ties retained: G2 fused OS SOP1 DBL versus Comba 3M4S is 0.423% fewer cycles, 4/7; G2 homogeneous OS DBL versus Comba is 1.307%, 4/7. Lowest sample median is the selection rule, not proof of a stable unique single-operation optimum."
+  ],
+  "useful_points": 2,
+  "selections": [
+    {
+      "group": 1,
+      "coordinates": "homogeneous",
+      "operation": "add",
+      "kernel": "r52_g1_2_g1vl_comba_rcb7",
+      "layout": 0
+    },
+    {
+      "group": 1,
+      "coordinates": "homogeneous",
+      "operation": "double",
+      "kernel": "r52_g1_2_g1vl_comba_rcb9",
+      "layout": 0
+    },
+    {
+      "group": 1,
+      "coordinates": "jacobian",
+      "operation": "add",
+      "kernel": "r52_g1_2_g1fused_comba_fused_unified",
+      "layout": 2
+    },
+    {
+      "group": 1,
+      "coordinates": "jacobian",
+      "operation": "double",
+      "kernel": "r52_g1_2_g1fused_comba_fused_sop1",
+      "layout": 2
+    },
+    {
+      "group": 1,
+      "coordinates": "jacobian",
+      "operation": "add_unequal",
+      "kernel": "r52_g1_2_g1fused_comba_fused_unequal_zsum",
+      "layout": 2
+    },
+    {
+      "group": 2,
+      "coordinates": "homogeneous",
+      "operation": "add",
+      "kernel": "r52_g2_2_g2packed_os_rcb7",
+      "layout": 1
+    },
+    {
+      "group": 2,
+      "coordinates": "homogeneous",
+      "operation": "double",
+      "kernel": "r52_g2_2_g2packed_os_rcb9",
+      "layout": 1
+    },
+    {
+      "group": 2,
+      "coordinates": "jacobian",
+      "operation": "add",
+      "kernel": "r52_g2_2_g2fused_os_fused_unified",
+      "layout": 2
+    },
+    {
+      "group": 2,
+      "coordinates": "jacobian",
+      "operation": "double",
+      "kernel": "r52_g2_2_g2fused_os_fused_sop1",
+      "layout": 2
+    },
+    {
+      "group": 2,
+      "coordinates": "jacobian",
+      "operation": "add_unequal",
+      "kernel": "r52_g2_2_g2fused_os_fused_unequal_zsum",
+      "layout": 2
+    }
+  ],
+  "evidence": {
+    "results/20261004-point2/candidates/summary.json": "339f969b23b01dcd63bfbd6e8436e74fbab0a7f2b1b519a5838506de47865b92",
+    "results/20261004-point2/chains/summary.json": "b92fa8b9a5c62653930509984fa91e17c43322e2a908623225c09a7e99822419",
+    "results/20261004-point2/boundary-chains/summary.json": "1521e79844e4af497f33d734841d80604ba9fcce8a7d2f71b4c25e6eefeed3f1"
+  }
+}

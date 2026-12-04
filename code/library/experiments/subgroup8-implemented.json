@@ -1,0 +1,64 @@
+{
+  "state": "implemented",
+  "radix": 52,
+  "instances": 8,
+  "coordinates": "Jacobian",
+  "x": "-15132376222941642752",
+  "subgroup_order": "52435875175126190479447740508185965837690552500527637822603658699938581184513",
+  "g1_cofactor": "76329603384216526031706109802092473003",
+  "g2_cofactor": "305502333931268344200999753193121504214466019254188142667664032982267604182971884026507427359259977847832272839041616661285803823378372096355777062779109",
+  "chain": {
+    "scalar": "15132376222941642752",
+    "doubles": 63,
+    "joins": [
+      {
+        "coefficient": 2,
+        "doubles_after": 2,
+        "g1_gcd_equal": 1,
+        "g2_gcd_equal": 1
+      },
+      {
+        "coefficient": 12,
+        "doubles_after": 3,
+        "g1_gcd_equal": 11,
+        "g2_gcd_equal": 1
+      },
+      {
+        "coefficient": 104,
+        "doubles_after": 9,
+        "g1_gcd_equal": 1,
+        "g2_gcd_equal": 1
+      },
+      {
+        "coefficient": 53760,
+        "doubles_after": 32,
+        "g1_gcd_equal": 1,
+        "g2_gcd_equal": 1
+      },
+      {
+        "coefficient": 230901736800256,
+        "doubles_after": 16,
+        "g1_gcd_equal": 3,
+        "g2_gcd_equal": 1
+      }
+    ],
+    "g1_adds": "3 unequal + 2 complete per pass; two passes",
+    "g2_adds": "5 unequal; one pass"
+  },
+  "beta_standard": "0x1a0111ea397fe699ec02408663d4de85aa0d857d89759ad4897d29650fb85f9b409427eb4f49fffd8bfd00000000aaac",
+  "psi_x_standard": [
+    "0x0",
+    "0x1a0111ea397fe699ec02408663d4de85aa0d857d89759ad4897d29650fb85f9b409427eb4f49fffd8bfd00000000aaad"
+  ],
+  "psi_y_standard": [
+    "0x135203e60180a68ee2e9c448d77a2cd91c3dedd930b1cf60ef396489f61eb45e304466cf3e67fa0af1ee7b04121bdea2",
+    "0x6af0e0437ff400b6831e36d6bd17ffe48395dabc2d3435e77f76e17009241c5ee67992f72ec05f4c81084fbede3cc09"
+  ],
+  "criteria": {
+    "g1": "-[x^2]P == (beta^2*X,Y,Z)",
+    "g2": "[x]P == psi(P)"
+  },
+  "domain": "On-curve points, including non-subgroup and infinity; no on-curve test",
+  "boundary": "canonical R384 affine; 1..8 points; aggregate bool; reject infinity",
+  "note": "Validation and measurements are separate in subgroup8-status.json"
+}

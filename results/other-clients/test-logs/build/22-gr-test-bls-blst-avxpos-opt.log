@@ -1,0 +1,31 @@
+# date: 2026-11-16T09:07:07Z
+# env: AVXPOS_LIB=opt AVXPOS_OPT_LIB=$WORK/clients-bench-r52/port/native/libavxpos4_opt.a
++ cargo test --config http.ssl-version.max="tlsv1.2" --config http.ssl-version.min="tlsv1.2" --offline -p bls-blst --features avxpos -- --nocapture
+   Compiling bls-blst v0.0.0 ($WORK/clients-bench-r52/src/grandine/bls/bls-blst)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 1.37s
+     Running unittests src/lib.rs (target/debug/deps/bls_blst-f1032805018bb27c)
+
+running 12 tests
+test signature::avxpos_tests::multi_verify_rejects_infinity_signature ... ok
+test signature::avxpos_tests::multi_verify_rejects_infinity_public_key ... ok
+test signature::avxpos_tests::multi_verify_fails_with_one_wrong_message ... ok
+test signature::avxpos_tests::multi_verify_succeeds_with_aggregated_public_keys ... ok
+test signature::avxpos_tests::multi_verify_with_non_32_byte_messages_falls_back_to_blst ... ok
+avxpos_backend::available() = true
+test signature::avxpos_tests::reports_native_availability ... ok
+test signature::tests::signature_verify_fails_on_incorrect_public_key ... ok
+test signature::avxpos_tests::multi_verify_rejects_signature_outside_g2_subgroup ... ok
+test signature::tests::signature_verify_fails_on_incorrect_signature ... ok
+test signature::tests::signature_verify_succeeds_on_correct_triple ... ok
+test signature::avxpos_tests::multi_verify_fails_with_one_wrong_signature ... ok
+test signature::avxpos_tests::multi_verify_succeeds_on_correct_batches ... ok
+
+test result: ok. 12 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.08s
+
+   Doc-tests bls_blst
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+EXIT_CODE=0

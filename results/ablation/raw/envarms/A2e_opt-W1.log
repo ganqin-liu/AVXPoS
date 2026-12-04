@@ -1,0 +1,62 @@
+goos: linux
+goarch: amd64
+pkg: github.com/OffchainLabs/prysm/v7/crypto/bls/blst
+cpu: Intel(R) Core(TM) i3-1005G1 CPU @ 1.20GHz
+BenchmarkVerifyMultipleSignatures_Attestations
+BenchmarkVerifyMultipleSignatures_Attestations-4   	     147	  24273339 ns/op	   37019 B/op	     682 allocs/op
+BenchmarkVerifyMultipleSignatures_Attestations-4   	     141	  25224325 ns/op	   36225 B/op	     680 allocs/op
+BenchmarkVerifyMultipleSignatures_Attestations-4   	     147	  24208909 ns/op	   35842 B/op	     680 allocs/op
+BenchmarkVerifyMultipleSignatures_Attestations-4   	     144	  24925777 ns/op	   35706 B/op	     680 allocs/op
+BenchmarkVerifyMultipleSignatures_Attestations-4   	     147	  24225991 ns/op	   35842 B/op	     680 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=1
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=1-4         	    4488	    778325 ns/op	         1.000 inputs/op	     104 B/op	       6 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=1-4         	    4634	    779415 ns/op	         1.000 inputs/op	     104 B/op	       6 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=1-4         	    4614	    776764 ns/op	         1.000 inputs/op	     104 B/op	       6 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=1-4         	    4633	    777595 ns/op	         1.000 inputs/op	     104 B/op	       6 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=1-4         	    4598	    779546 ns/op	         1.000 inputs/op	     104 B/op	       6 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=3
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=3-4         	    3138	   1147353 ns/op	         3.000 inputs/op	     992 B/op	      26 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=3-4         	    3135	   1149443 ns/op	         3.000 inputs/op	     992 B/op	      26 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=3-4         	    3139	   1149480 ns/op	         3.000 inputs/op	     992 B/op	      26 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=3-4         	    3135	   1147809 ns/op	         3.000 inputs/op	     992 B/op	      26 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=3-4         	    3132	   1147715 ns/op	         3.000 inputs/op	     992 B/op	      26 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=4
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=4-4         	    3026	   1192640 ns/op	         4.000 inputs/op	    1258 B/op	      31 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=4-4         	    3021	   1192895 ns/op	         4.000 inputs/op	    1258 B/op	      31 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=4-4         	    3027	   1191821 ns/op	         4.000 inputs/op	    1258 B/op	      31 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=4-4         	    3016	   1191470 ns/op	         4.000 inputs/op	    1258 B/op	      31 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=4-4         	    3024	   1192649 ns/op	         4.000 inputs/op	    1258 B/op	      31 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=6
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=6-4         	    1986	   1789829 ns/op	         6.000 inputs/op	    1855 B/op	      44 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=6-4         	    2037	   1787274 ns/op	         6.000 inputs/op	    1855 B/op	      44 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=6-4         	    1988	   1795192 ns/op	         6.000 inputs/op	    1855 B/op	      44 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=6-4         	    2004	   1783894 ns/op	         6.000 inputs/op	    1855 B/op	      44 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=6-4         	    1982	   1797459 ns/op	         6.000 inputs/op	    1855 B/op	      44 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=8
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=8-4         	    1856	   1941244 ns/op	         8.000 inputs/op	    2409 B/op	      55 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=8-4         	    1854	   1943336 ns/op	         8.000 inputs/op	    2409 B/op	      55 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=8-4         	    1845	   1946464 ns/op	         8.000 inputs/op	    2409 B/op	      55 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=8-4         	    1848	   1945190 ns/op	         8.000 inputs/op	    2409 B/op	      55 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=8-4         	    1828	   1945083 ns/op	         8.000 inputs/op	    2408 B/op	      55 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=16
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=16-4        	    1041	   3446514 ns/op	        16.00 inputs/op	    4616 B/op	      98 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=16-4        	    1046	   3453832 ns/op	        16.00 inputs/op	    4616 B/op	      98 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=16-4        	    1044	   3457792 ns/op	        16.00 inputs/op	    4613 B/op	      98 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=16-4        	    1044	   3452839 ns/op	        16.00 inputs/op	    4616 B/op	      98 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=16-4        	    1038	   3446933 ns/op	        16.00 inputs/op	    4616 B/op	      98 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=32
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=32-4        	     558	   6423634 ns/op	        32.00 inputs/op	    9015 B/op	     182 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=32-4        	     560	   6418323 ns/op	        32.00 inputs/op	    9015 B/op	     182 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=32-4        	     560	   6423129 ns/op	        32.00 inputs/op	    9015 B/op	     182 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=32-4        	     561	   6424657 ns/op	        32.00 inputs/op	    9015 B/op	     182 allocs/op
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=32-4        	     559	   6421998 ns/op	        32.00 inputs/op	    9015 B/op	     182 allocs/op
+BenchmarkRealVerifyPath_BackendCompare
+    bls_benchmark_test.go:266: active backend: opt
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=1000
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=1000-4         	      18	 194718011 ns/op	      1000 inputs/op	  307984 B/op	    5217 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=1000-4         	      18	 194513521 ns/op	      1000 inputs/op	  274637 B/op	    5170 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=1000-4         	      18	 194474227 ns/op	      1000 inputs/op	  275060 B/op	    5171 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=1000-4         	      18	 194396283 ns/op	      1000 inputs/op	  286016 B/op	    5170 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=1000-4         	      18	 193720441 ns/op	      1000 inputs/op	  286014 B/op	    5170 allocs/op
+PASS

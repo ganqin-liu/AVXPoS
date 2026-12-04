@@ -1,0 +1,248 @@
+ABLWRAP FATAL unknown ABL_VMS_KERNEL=bogus
+SIGABRT: abort
+PC=0x7f6e1ec9691c m=0 sigcode=18446744073709551610
+signal arrived during cgo execution
+
+goroutine 67 gp=0xc0000cc8c0 m=0 mp=0x2777fe0 [syscall]:
+runtime.cgocall(0x10b2ef0, 0xc0001d0fd0)
+	/usr/local/go/src/runtime/cgocall.go:167 +0x4b fp=0xc0001d0fa8 sp=0xc0001d0f70 pc=0x48162b
+github.com/OffchainLabs/prysm/v7/crypto/bls/blst/avxbridge._Cfunc_opt_commit(0x32b8300)
+	_cgo_gotypes.go:662 +0x45 fp=0xc0001d0fd0 sp=0xc0001d0fa8 pc=0x656ea5
+github.com/OffchainLabs/prysm/v7/crypto/bls/blst/avxbridge.(*pairingCtx).commit.func1(...)
+	$LIBRARY/integration/prysm/crypto/bls/blst/avxbridge/bridge4.go:90
+github.com/OffchainLabs/prysm/v7/crypto/bls/blst/avxbridge.(*pairingCtx).commit(0x26eb500?)
+	$LIBRARY/integration/prysm/crypto/bls/blst/avxbridge/bridge4.go:90 +0x4d fp=0xc0001d1008 sp=0xc0001d0fd0 pc=0x65b4ed
+github.com/OffchainLabs/prysm/v7/crypto/bls/blst/avxbridge.multipleAggregateVerifyMinPkCompressedSigs({0xc0002dc000, 0x2580, 0x2580}, 0xc0002de600, {0xc0001f2000, 0x54fb5d?, 0x80}, {0xc000198380, 0x320, 0x320}, ...)
+	$LIBRARY/integration/prysm/crypto/bls/blst/avxbridge/bridge.go:929 +0x152 fp=0xc0001d11f0 sp=0xc0001d1008 pc=0x65a112
+github.com/OffchainLabs/prysm/v7/crypto/bls/blst/avxbridge.MultipleAggregateVerifyMinPkCompressedSigs4({0xc0002dc000, 0x2580, 0x2580}, 0xc0002de600, {0xc0001f2000, 0x64, 0x80}, {0xc000198380, 0x320, 0x320}, ...)
+	$LIBRARY/integration/prysm/crypto/bls/blst/avxbridge/bridge4.go:124 +0x189 fp=0xc0001d12d0 sp=0xc0001d11f0 pc=0x65b929
+github.com/OffchainLabs/prysm/v7/crypto/bls/blst.multipleVerifyWithAVXMinPk({0xc00020aa88, 0x64, 0x64?}, {0xc0001f2000, 0x64, 0x80}, {0xc0001d1900, 0x64, 0x8?})
+	$LIBRARY/integration/prysm/crypto/bls/blst/signature_avx_enabled.go:306 +0x60b fp=0xc0001d14c0 sp=0xc0001d12d0 pc=0xc8784b
+github.com/OffchainLabs/prysm/v7/crypto/bls/blst.VerifyMultipleSignatures({0xc00020aa88, 0x64, 0x64}, {0xc0001f2000, 0x64, 0x80}, {0xc0001d1900, 0x64, 0x64})
+	$LIBRARY/integration/prysm/crypto/bls/blst/signature.go:283 +0x2b6 fp=0xc0001d17a0 sp=0xc0001d14c0 pc=0xc85a76
+github.com/OffchainLabs/prysm/v7/crypto/bls/blst.TestMultipleSignatureVerification(0xc00022c000)
+	$LIBRARY/integration/prysm/crypto/bls/blst/signature_test.go:132 +0x4d4 fp=0xc0001d1f70 sp=0xc0001d17a0 pc=0xc92c34
+testing.tRunner(0xc00022c000, 0x1aa7f10)
+	/usr/local/go/src/testing/testing.go:1934 +0xea fp=0xc0001d1fc0 sp=0xc0001d1f70 pc=0x563e8a
+testing.(*T).Run.gowrap1()
+	/usr/local/go/src/testing/testing.go:1997 +0x25 fp=0xc0001d1fe0 sp=0xc0001d1fc0 pc=0x564fe5
+runtime.goexit({})
+	/usr/local/go/src/runtime/asm_amd64.s:1693 +0x1 fp=0xc0001d1fe8 sp=0xc0001d1fe0 pc=0x48d581
+created by testing.(*T).Run in goroutine 1
+	/usr/local/go/src/testing/testing.go:1997 +0x465
+
+goroutine 1 gp=0xc000002380 m=nil [chan receive]:
+runtime.gopark(0x3006e1f2a5f30?, 0x3006dd501a788?, 0x88?, 0xa7?, 0x7f6e1f2a5f30?)
+	/usr/local/go/src/runtime/proc.go:460 +0xce fp=0xc0000c1998 sp=0xc0000c1978 pc=0x484e4e
+runtime.chanrecv(0xc000170180, 0xc0000c1a7f, 0x1)
+	/usr/local/go/src/runtime/chan.go:667 +0x473 fp=0xc0000c1a10 sp=0xc0000c1998 pc=0x418593
+runtime.chanrecv1(0x2773a80?, 0x1c439a0?)
+	/usr/local/go/src/runtime/chan.go:509 +0x12 fp=0xc0000c1a38 sp=0xc0000c1a10 pc=0x4180f2
+testing.(*T).Run(0xc000002000, {0x19904b6?, 0xc0000c1b30?}, 0x1aa7f10)
+	/usr/local/go/src/testing/testing.go:2005 +0x485 fp=0xc0000c1b10 sp=0xc0000c1a38 pc=0x564e65
+testing.runTests.func1(0xc000002000)
+	/usr/local/go/src/testing/testing.go:2477 +0x37 fp=0xc0000c1b50 sp=0xc0000c1b10 pc=0x567217
+testing.tRunner(0xc000002000, 0xc0000c1c70)
+	/usr/local/go/src/testing/testing.go:1934 +0xea fp=0xc0000c1ba0 sp=0xc0000c1b50 pc=0x563e8a
+testing.runTests(0xc00052e2d0, {0x26d7ce0, 0x21, 0x21}, {0x7?, 0xc000522ac0?, 0x0?})
+	/usr/local/go/src/testing/testing.go:2475 +0x4b4 fp=0xc0000c1ca0 sp=0xc0000c1ba0 pc=0x5670f4
+testing.(*M).Run(0xc000182460)
+	/usr/local/go/src/testing/testing.go:2337 +0x63a fp=0xc0000c1ed0 sp=0xc0000c1ca0 pc=0x565a9a
+main.main()
+	_testmain.go:157 +0x9b fp=0xc0000c1f50 sp=0xc0000c1ed0 pc=0x10529db
+runtime.main()
+	/usr/local/go/src/runtime/proc.go:285 +0x29d fp=0xc0000c1fe0 sp=0xc0000c1f50 pc=0x44e47d
+runtime.goexit({})
+	/usr/local/go/src/runtime/asm_amd64.s:1693 +0x1 fp=0xc0000c1fe8 sp=0xc0000c1fe0 pc=0x48d581
+
+goroutine 2 gp=0xc000002e00 m=nil [force gc (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/usr/local/go/src/runtime/proc.go:460 +0xce fp=0xc000062fa8 sp=0xc000062f88 pc=0x484e4e
+runtime.goparkunlock(...)
+	/usr/local/go/src/runtime/proc.go:466
+runtime.forcegchelper()
+	/usr/local/go/src/runtime/proc.go:373 +0xb3 fp=0xc000062fe0 sp=0xc000062fa8 pc=0x44e7b3
+runtime.goexit({})
+	/usr/local/go/src/runtime/asm_amd64.s:1693 +0x1 fp=0xc000062fe8 sp=0xc000062fe0 pc=0x48d581
+created by runtime.init.7 in goroutine 1
+	/usr/local/go/src/runtime/proc.go:361 +0x1a
+
+goroutine 3 gp=0xc000003340 m=nil [GC sweep wait]:
+runtime.gopark(0x1?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/usr/local/go/src/runtime/proc.go:460 +0xce fp=0xc000063780 sp=0xc000063760 pc=0x484e4e
+runtime.goparkunlock(...)
+	/usr/local/go/src/runtime/proc.go:466
+runtime.bgsweep(0xc00007c000)
+	/usr/local/go/src/runtime/mgcsweep.go:323 +0xdf fp=0xc0000637c8 sp=0xc000063780 pc=0x43589f
+runtime.gcenable.gowrap1()
+	/usr/local/go/src/runtime/mgc.go:212 +0x25 fp=0xc0000637e0 sp=0xc0000637c8 pc=0x4298a5
+runtime.goexit({})
+	/usr/local/go/src/runtime/asm_amd64.s:1693 +0x1 fp=0xc0000637e8 sp=0xc0000637e0 pc=0x48d581
+created by runtime.gcenable in goroutine 1
+	/usr/local/go/src/runtime/mgc.go:212 +0x66
+
+goroutine 4 gp=0xc000003500 m=nil [GC scavenge wait]:
+runtime.gopark(0x10000?, 0x1c05168?, 0x0?, 0x0?, 0x0?)
+	/usr/local/go/src/runtime/proc.go:460 +0xce fp=0xc000063f78 sp=0xc000063f58 pc=0x484e4e
+runtime.goparkunlock(...)
+	/usr/local/go/src/runtime/proc.go:466
+runtime.(*scavengerState).park(0x2775440)
+	/usr/local/go/src/runtime/mgcscavenge.go:425 +0x49 fp=0xc000063fa8 sp=0xc000063f78 pc=0x433329
+runtime.bgscavenge(0xc00007c000)
+	/usr/local/go/src/runtime/mgcscavenge.go:658 +0x59 fp=0xc000063fc8 sp=0xc000063fa8 pc=0x4338d9
+runtime.gcenable.gowrap2()
+	/usr/local/go/src/runtime/mgc.go:213 +0x25 fp=0xc000063fe0 sp=0xc000063fc8 pc=0x429845
+runtime.goexit({})
+	/usr/local/go/src/runtime/asm_amd64.s:1693 +0x1 fp=0xc000063fe8 sp=0xc000063fe0 pc=0x48d581
+created by runtime.gcenable in goroutine 1
+	/usr/local/go/src/runtime/mgc.go:213 +0xa5
+
+goroutine 5 gp=0xc000003a40 m=nil [GOMAXPROCS updater (idle)]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/usr/local/go/src/runtime/proc.go:460 +0xce fp=0xc000064788 sp=0xc000064768 pc=0x484e4e
+runtime.goparkunlock(...)
+	/usr/local/go/src/runtime/proc.go:466
+runtime.updateMaxProcsGoroutine()
+	/usr/local/go/src/runtime/proc.go:6720 +0xe7 fp=0xc0000647e0 sp=0xc000064788 pc=0x45c887
+runtime.goexit({})
+	/usr/local/go/src/runtime/asm_amd64.s:1693 +0x1 fp=0xc0000647e8 sp=0xc0000647e0 pc=0x48d581
+created by runtime.defaultGOMAXPROCSUpdateEnable in goroutine 1
+	/usr/local/go/src/runtime/proc.go:6708 +0x37
+
+goroutine 6 gp=0xc0000cc000 m=nil [finalizer wait]:
+runtime.gopark(0x45d855?, 0x420ce5?, 0xb8?, 0x1?, 0xc000002380?)
+	/usr/local/go/src/runtime/proc.go:460 +0xce fp=0xc000062620 sp=0xc000062600 pc=0x484e4e
+runtime.runFinalizers()
+	/usr/local/go/src/runtime/mfinal.go:210 +0x107 fp=0xc0000627e0 sp=0xc000062620 pc=0x4287a7
+runtime.goexit({})
+	/usr/local/go/src/runtime/asm_amd64.s:1693 +0x1 fp=0xc0000627e8 sp=0xc0000627e0 pc=0x48d581
+created by runtime.createfing in goroutine 1
+	/usr/local/go/src/runtime/mfinal.go:172 +0x3d
+
+goroutine 7 gp=0xc0000ccc40 m=nil [cleanup wait]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/usr/local/go/src/runtime/proc.go:460 +0xce fp=0xc000064f68 sp=0xc000064f48 pc=0x484e4e
+runtime.goparkunlock(...)
+	/usr/local/go/src/runtime/proc.go:466
+runtime.(*cleanupQueue).dequeue(0x2775ca0)
+	/usr/local/go/src/runtime/mcleanup.go:439 +0xc5 fp=0xc000064fa0 sp=0xc000064f68 pc=0x4254a5
+runtime.runCleanups()
+	/usr/local/go/src/runtime/mcleanup.go:635 +0x45 fp=0xc000064fe0 sp=0xc000064fa0 pc=0x425b65
+runtime.goexit({})
+	/usr/local/go/src/runtime/asm_amd64.s:1693 +0x1 fp=0xc000064fe8 sp=0xc000064fe0 pc=0x48d581
+created by runtime.(*cleanupQueue).createGs in goroutine 1
+	/usr/local/go/src/runtime/mcleanup.go:589 +0xa5
+
+goroutine 34 gp=0xc0000cd500 m=nil [GC worker (idle)]:
+runtime.gopark(0xc000378201?, 0xc0000cd500?, 0xa8?, 0x57?, 0x417f48?)
+	/usr/local/go/src/runtime/proc.go:460 +0xce fp=0xc000065738 sp=0xc000065718 pc=0x484e4e
+runtime.gcBgMarkWorker(0xc00015e0e0)
+	/usr/local/go/src/runtime/mgc.go:1463 +0xeb fp=0xc0000657c8 sp=0xc000065738 pc=0x42bf8b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/usr/local/go/src/runtime/mgc.go:1373 +0x25 fp=0xc0000657e0 sp=0xc0000657c8 pc=0x42be65
+runtime.goexit({})
+	/usr/local/go/src/runtime/asm_amd64.s:1693 +0x1 fp=0xc0000657e8 sp=0xc0000657e0 pc=0x48d581
+created by runtime.gcBgMarkStartWorkers in goroutine 1
+	/usr/local/go/src/runtime/mgc.go:1373 +0x105
+
+goroutine 10 gp=0xc0000cd6c0 m=nil [GC worker (idle)]:
+runtime.gopark(0xa3e8ab9982762?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/usr/local/go/src/runtime/proc.go:460 +0xce fp=0xc000065f38 sp=0xc000065f18 pc=0x484e4e
+runtime.gcBgMarkWorker(0xc00015e0e0)
+	/usr/local/go/src/runtime/mgc.go:1463 +0xeb fp=0xc000065fc8 sp=0xc000065f38 pc=0x42bf8b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/usr/local/go/src/runtime/mgc.go:1373 +0x25 fp=0xc000065fe0 sp=0xc000065fc8 pc=0x42be65
+runtime.goexit({})
+	/usr/local/go/src/runtime/asm_amd64.s:1693 +0x1 fp=0xc000065fe8 sp=0xc000065fe0 pc=0x48d581
+created by runtime.gcBgMarkStartWorkers in goroutine 1
+	/usr/local/go/src/runtime/mgc.go:1373 +0x105
+
+goroutine 19 gp=0xc000402380 m=nil [GC worker (idle)]:
+runtime.gopark(0xa3e8ab9a41489?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/usr/local/go/src/runtime/proc.go:460 +0xce fp=0xc00005e738 sp=0xc00005e718 pc=0x484e4e
+runtime.gcBgMarkWorker(0xc00015e0e0)
+	/usr/local/go/src/runtime/mgc.go:1463 +0xeb fp=0xc00005e7c8 sp=0xc00005e738 pc=0x42bf8b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/usr/local/go/src/runtime/mgc.go:1373 +0x25 fp=0xc00005e7e0 sp=0xc00005e7c8 pc=0x42be65
+runtime.goexit({})
+	/usr/local/go/src/runtime/asm_amd64.s:1693 +0x1 fp=0xc00005e7e8 sp=0xc00005e7e0 pc=0x48d581
+created by runtime.gcBgMarkStartWorkers in goroutine 1
+	/usr/local/go/src/runtime/mgc.go:1373 +0x105
+
+goroutine 35 gp=0xc000102700 m=nil [GC worker (idle)]:
+runtime.gopark(0xa3e8ab9a7a16f?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/usr/local/go/src/runtime/proc.go:460 +0xce fp=0xc000079f38 sp=0xc000079f18 pc=0x484e4e
+runtime.gcBgMarkWorker(0xc00015e0e0)
+	/usr/local/go/src/runtime/mgc.go:1463 +0xeb fp=0xc000079fc8 sp=0xc000079f38 pc=0x42bf8b
+runtime.gcBgMarkStartWorkers.gowrap1()
+	/usr/local/go/src/runtime/mgc.go:1373 +0x25 fp=0xc000079fe0 sp=0xc000079fc8 pc=0x42be65
+runtime.goexit({})
+	/usr/local/go/src/runtime/asm_amd64.s:1693 +0x1 fp=0xc000079fe8 sp=0xc000079fe0 pc=0x48d581
+created by runtime.gcBgMarkStartWorkers in goroutine 1
+	/usr/local/go/src/runtime/mgc.go:1373 +0x105
+
+goroutine 11 gp=0xc000402700 m=nil [chan receive]:
+runtime.gopark(0x0?, 0x0?, 0x0?, 0x0?, 0x0?)
+	/usr/local/go/src/runtime/proc.go:460 +0xce fp=0xc000503ee8 sp=0xc000503ec8 pc=0x484e4e
+runtime.chanrecv(0xc0000c6b60, 0xc000503fa8, 0x1)
+	/usr/local/go/src/runtime/chan.go:667 +0x473 fp=0xc000503f60 sp=0xc000503ee8 pc=0x418593
+runtime.chanrecv1(0x0?, 0x0?)
+	/usr/local/go/src/runtime/chan.go:509 +0x12 fp=0xc000503f88 sp=0xc000503f60 pc=0x4180f2
+github.com/OffchainLabs/prysm/v7/cache/nonblocking.(*LRU[...]).handleGetRequests(0x1c35d00)
+	$LIBRARY/integration/prysm/cache/nonblocking/lru.go:138 +0x45 fp=0xc000503fc0 sp=0xc000503f88 pc=0xc960c5
+github.com/OffchainLabs/prysm/v7/cache/nonblocking.NewLRU[...].gowrap1()
+	$LIBRARY/integration/prysm/cache/nonblocking/lru.go:41 +0x25 fp=0xc000503fe0 sp=0xc000503fc0 pc=0xc97185
+runtime.goexit({})
+	/usr/local/go/src/runtime/asm_amd64.s:1693 +0x1 fp=0xc000503fe8 sp=0xc000503fe0 pc=0x48d581
+created by github.com/OffchainLabs/prysm/v7/cache/nonblocking.NewLRU[...] in goroutine 1
+	$LIBRARY/integration/prysm/cache/nonblocking/lru.go:41 +0x167
+
+goroutine 48 gp=0xc000102c40 m=nil [select]:
+runtime.gopark(0xc000453f90?, 0x2?, 0xa8?, 0xb8?, 0xc000453f84?)
+	/usr/local/go/src/runtime/proc.go:460 +0xce fp=0xc000453e10 sp=0xc000453df0 pc=0x484e4e
+runtime.selectgo(0xc000453f90, 0xc000453f80, 0xc000244620?, 0x0, 0x0?, 0x1)
+	/usr/local/go/src/runtime/select.go:351 +0x8b7 fp=0xc000453f50 sp=0xc000453e10 pc=0x461497
+github.com/patrickmn/go-cache.(*janitor).Run(0xc0002b8190, 0xc0003a2300)
+	$GOPATH/pkg/mod/github.com/patrickmn/go-cache@v2.1.0+incompatible/cache.go:1079 +0x7b fp=0xc000453fc0 sp=0xc000453f50 pc=0xf2073b
+github.com/patrickmn/go-cache.runJanitor.gowrap1()
+	$GOPATH/pkg/mod/github.com/patrickmn/go-cache@v2.1.0+incompatible/cache.go:1099 +0x25 fp=0xc000453fe0 sp=0xc000453fc0 pc=0xf208e5
+runtime.goexit({})
+	/usr/local/go/src/runtime/asm_amd64.s:1693 +0x1 fp=0xc000453fe8 sp=0xc000453fe0 pc=0x48d581
+created by github.com/patrickmn/go-cache.runJanitor in goroutine 1
+	$GOPATH/pkg/mod/github.com/patrickmn/go-cache@v2.1.0+incompatible/cache.go:1099 +0xdb
+
+goroutine 51 gp=0xc0000cc380 m=nil [select]:
+runtime.gopark(0xc00044ff90?, 0x2?, 0xa8?, 0xb8?, 0xc00044ff84?)
+	/usr/local/go/src/runtime/proc.go:460 +0xce fp=0xc00044fe10 sp=0xc00044fdf0 pc=0x484e4e
+runtime.selectgo(0xc00044ff90, 0xc00044ff80, 0xc000244700?, 0x0, 0x0?, 0x1)
+	/usr/local/go/src/runtime/select.go:351 +0x8b7 fp=0xc00044ff50 sp=0xc00044fe10 pc=0x461497
+github.com/patrickmn/go-cache.(*janitor).Run(0xc0002b81c0, 0xc0003a23c0)
+	$GOPATH/pkg/mod/github.com/patrickmn/go-cache@v2.1.0+incompatible/cache.go:1079 +0x7b fp=0xc00044ffc0 sp=0xc00044ff50 pc=0xf2073b
+github.com/patrickmn/go-cache.runJanitor.gowrap1()
+	$GOPATH/pkg/mod/github.com/patrickmn/go-cache@v2.1.0+incompatible/cache.go:1099 +0x25 fp=0xc00044ffe0 sp=0xc00044ffc0 pc=0xf208e5
+runtime.goexit({})
+	/usr/local/go/src/runtime/asm_amd64.s:1693 +0x1 fp=0xc00044ffe8 sp=0xc00044ffe0 pc=0x48d581
+created by github.com/patrickmn/go-cache.runJanitor in goroutine 1
+	$GOPATH/pkg/mod/github.com/patrickmn/go-cache@v2.1.0+incompatible/cache.go:1099 +0xdb
+
+rax    0x0
+rbx    0x7f6e1f2e5740
+rcx    0x7f6e1ec9691c
+rdx    0x6
+rdi    0x322d10
+rsi    0x322d10
+rbp    0x322d10
+rsp    0x7ffcaba81290
+r8     0x7ffcaba81360
+r9     0x7fffffff
+r10    0x8
+r11    0x246
+r12    0x6
+r13    0x16
+r14    0xc0000cc8c0
+r15    0xffffffffffffffff
+rip    0x7f6e1ec9691c
+rflags 0x246
+cs     0x33
+fs     0x0
+gs     0x0

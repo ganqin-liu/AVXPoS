@@ -1,0 +1,68 @@
+host i3-host 2026-11-14 05:40:12
+d4cf778a5d9c4679f3a52edfae99e32f9e0913c2ab748976271600e1337ee8f9  $WORK/load-harness/i3-work/build/sync-harness.test
+2026-11-14 05:40:13 IDLE OK matrix-r2-opt load1=0.33 waited=0s
+2026-11-14 05:40:13 turbo already ON (no_turbo=0), not written
+== before matrix-r2-opt 2026-11-14 05:40:13
+uptime:  05:40:13 up 31 days, 19:12,  5 users,  load average: 0.33, 3.09, 3.55
+no_turbo=0
+governor:  1 performance 3 powersave 
+epp:  4 performance 
+mhz: 3334 3303 1638 3394
+competing: 
+== after matrix-r2-opt 2026-11-14 05:51:17
+uptime:  05:51:17 up 31 days, 19:23,  5 users,  load average: 8.72, 7.06, 5.19
+no_turbo=0
+governor:  1 performance 3 powersave 
+epp:  4 performance 
+mhz: 3399 3194 3400 1046
+competing: 
+2026-11-14 05:54:17 IDLE OK matrix-r2-blst load1=0.45 waited=180s
+2026-11-14 05:54:17 turbo already ON (no_turbo=0), not written
+== before matrix-r2-blst 2026-11-14 05:54:17
+uptime:  05:54:17 up 31 days, 19:26,  5 users,  load average: 0.45, 3.88, 4.28
+no_turbo=0
+governor:  1 performance 3 powersave 
+epp:  4 performance 
+mhz: 3399 3400 2975 3400
+competing: 
+== after matrix-r2-blst 2026-11-14 06:07:31
+uptime:  06:07:31 up 31 days, 19:39,  5 users,  load average: 5.25, 4.66, 4.36
+no_turbo=0
+governor:  1 performance 3 powersave 
+epp:  4 performance 
+mhz: 3400 3400 2947 3405
+competing: 
+host i3-host 2026-11-16 00:46:19
+64ea9d373ce93bbe8bdaddf1a410d9f3c1d1b6081dff14a0b28f17ab652e30ff  $WORK/load-harness/i3-work/build/sync-harness.test
+2026-11-16 00:46:20 IDLE OK matrix-r2-opt load1=0.12 waited=0s
+2026-11-16 00:46:20 turbo already ON (no_turbo=0), not written
+== before matrix-r2-opt 2026-11-16 00:46:20
+uptime:  00:46:20 up 33 days, 14:18,  3 users,  load average: 0.12, 2.82, 3.45
+no_turbo=0
+governor:  1 performance 3 powersave 
+epp:  4 performance 
+mhz: 3400 3399 2841 3397
+competing: 
+== after matrix-r2-opt 2026-11-16 00:57:24
+uptime:  00:57:24 up 33 days, 14:29,  3 users,  load average: 10.62, 7.23, 5.12
+no_turbo=0
+governor:  1 performance 3 powersave 
+epp:  4 performance 
+mhz: 3400 3398 3400 2861
+competing: 
+2026-11-16 01:00:54 IDLE OK matrix-r2-blst load1=0.32 waited=210s
+2026-11-16 01:00:54 turbo already ON (no_turbo=0), not written
+== before matrix-r2-blst 2026-11-16 01:00:54
+uptime:  01:00:54 up 33 days, 14:32,  3 users,  load average: 0.32, 3.59, 4.08
+no_turbo=0
+governor:  1 performance 3 powersave 
+epp:  4 performance 
+mhz: 3317 3394 1468 3400
+competing: 
+== after matrix-r2-blst 2026-11-16 01:13:58
+uptime:  01:13:58 up 33 days, 14:45,  3 users,  load average: 3.98, 4.09, 4.03
+no_turbo=0
+governor:  1 performance 3 powersave 
+epp:  4 performance 
+mhz: 3400 3400 3405 2964
+competing: 

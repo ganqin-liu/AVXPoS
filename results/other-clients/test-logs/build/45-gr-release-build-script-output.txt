@@ -1,0 +1,7 @@
+== target/release/build/avxpos_backend-5fa76bf4ed576117//output
+cargo:rerun-if-changed=$WORK/clients-bench-r52/port/native/libavxpos4_opt.a
+cargo:rerun-if-changed=$WORK/clients-bench-r52/port/native/include/avxpos4_vms8.h
+cargo:rustc-link-lib=static=avxpos_grandine
+cargo:rustc-link-search=native=$WORK/clients-bench-r52/src/grandine/target/release/build/avxpos_backend-5fa76bf4ed576117/out
+cargo:rustc-link-search=native=$WORK/clients-bench-r52/port/native
+cargo:rustc-link-lib=static=avxpos4_opt

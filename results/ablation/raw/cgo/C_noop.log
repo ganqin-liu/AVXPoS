@@ -1,0 +1,13 @@
+goos: linux
+goarch: amd64
+pkg: github.com/OffchainLabs/prysm/v7/crypto/bls/blst
+cpu: Intel(R) Core(TM) i3-1005G1 CPU @ 1.20GHz
+BenchmarkSingleVerifyAligned
+    verify_aligned_benchmark_test.go:30: active backend: opt
+BenchmarkSingleVerifyAligned/AVXBridgeCgoNoop
+BenchmarkSingleVerifyAligned/AVXBridgeCgoNoop-4         	21479694	        55.83 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSingleVerifyAligned/AVXBridgeCgoNoop-4         	21325400	        56.31 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSingleVerifyAligned/AVXBridgeCgoNoop-4         	21387974	        56.11 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSingleVerifyAligned/AVXBridgeCgoNoop-4         	21387400	        56.08 ns/op	       0 B/op	       0 allocs/op
+BenchmarkSingleVerifyAligned/AVXBridgeCgoNoop-4         	21313822	        56.17 ns/op	       0 B/op	       0 allocs/op
+PASS

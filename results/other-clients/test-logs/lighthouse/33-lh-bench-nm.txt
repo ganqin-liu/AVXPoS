@@ -1,0 +1,7 @@
+00000000000622c0 T avxpos4_vms8_accumulate
+0000000000065d10 T avxpos4_vms8_commit
+0000000000065cf0 T avxpos4_vms8_finalverify
+0000000000054540 T avxpos_lighthouse_accumulate_range
+0000000000054620 T avxpos_lighthouse_finalverify
+0000000000054650 T avxpos_lighthouse_free_context
+0000000000054610 T avxpos_lighthouse_merge_contexts

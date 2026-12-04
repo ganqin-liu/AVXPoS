@@ -1,0 +1,664 @@
+{
+  "kernels": [
+    {
+      "name": "r51_g1_jac8_unequal_add_plain",
+      "symbol": "avxpos4_r51_g1_jac8_unequal_add_plain",
+      "operation": "add_unequal",
+      "formula": "add_plain",
+      "sop": "none",
+      "radix": 51,
+      "group": 1,
+      "words": 192,
+      "field_operations": {
+        "M": 12,
+        "S": 4,
+        "SOP": 0
+      }
+    },
+    {
+      "name": "r51_g1_jac8_unequal_add_zsum_plain",
+      "symbol": "avxpos4_r51_g1_jac8_unequal_add_zsum_plain",
+      "operation": "add_unequal",
+      "formula": "add_zsum_plain",
+      "sop": "none",
+      "radix": 51,
+      "group": 1,
+      "words": 192,
+      "field_operations": {
+        "M": 11,
+        "S": 5,
+        "SOP": 0
+      }
+    },
+    {
+      "name": "r51_g1_jac8_unequal_add_sop1_product_kc_separate",
+      "symbol": "avxpos4_r51_g1_jac8_unequal_add_sop1_product_kc_separate",
+      "operation": "add_unequal",
+      "formula": "add_sop1",
+      "sop": "r51_fp1_sop_product_kc_separate",
+      "radix": 51,
+      "group": 1,
+      "words": 192,
+      "field_operations": {
+        "M": 10,
+        "S": 4,
+        "SOP": 1
+      }
+    },
+    {
+      "name": "r51_g1_jac8_unequal_add_zsum_sop1_product_kc_separate",
+      "symbol": "avxpos4_r51_g1_jac8_unequal_add_zsum_sop1_product_kc_separate",
+      "operation": "add_unequal",
+      "formula": "add_zsum_sop1",
+      "sop": "r51_fp1_sop_product_kc_separate",
+      "radix": 51,
+      "group": 1,
+      "words": 192,
+      "field_operations": {
+        "M": 9,
+        "S": 5,
+        "SOP": 1
+      }
+    },
+    {
+      "name": "r51_g1_jac8_unequal_add_sop2_product_kc_separate",
+      "symbol": "avxpos4_r51_g1_jac8_unequal_add_sop2_product_kc_separate",
+      "operation": "add_unequal",
+      "formula": "add_sop2",
+      "sop": "r51_fp1_sop_product_kc_separate",
+      "radix": 51,
+      "group": 1,
+      "words": 192,
+      "field_operations": {
+        "M": 9,
+        "S": 4,
+        "SOP": 2
+      }
+    },
+    {
+      "name": "r51_g1_jac8_unequal_add_zsum_sop2_product_kc_separate",
+      "symbol": "avxpos4_r51_g1_jac8_unequal_add_zsum_sop2_product_kc_separate",
+      "operation": "add_unequal",
+      "formula": "add_zsum_sop2",
+      "sop": "r51_fp1_sop_product_kc_separate",
+      "radix": 51,
+      "group": 1,
+      "words": 192,
+      "field_operations": {
+        "M": 8,
+        "S": 5,
+        "SOP": 2
+      }
+    },
+    {
+      "name": "r51_g1_jac8_unequal_add_sop1_product_comba_separate",
+      "symbol": "avxpos4_r51_g1_jac8_unequal_add_sop1_product_comba_separate",
+      "operation": "add_unequal",
+      "formula": "add_sop1",
+      "sop": "r51_fp1_sop_product_comba_separate",
+      "radix": 51,
+      "group": 1,
+      "words": 192,
+      "field_operations": {
+        "M": 10,
+        "S": 4,
+        "SOP": 1
+      }
+    },
+    {
+      "name": "r51_g1_jac8_unequal_add_zsum_sop1_product_comba_separate",
+      "symbol": "avxpos4_r51_g1_jac8_unequal_add_zsum_sop1_product_comba_separate",
+      "operation": "add_unequal",
+      "formula": "add_zsum_sop1",
+      "sop": "r51_fp1_sop_product_comba_separate",
+      "radix": 51,
+      "group": 1,
+      "words": 192,
+      "field_operations": {
+        "M": 9,
+        "S": 5,
+        "SOP": 1
+      }
+    },
+    {
+      "name": "r51_g1_jac8_unequal_add_sop2_product_comba_separate",
+      "symbol": "avxpos4_r51_g1_jac8_unequal_add_sop2_product_comba_separate",
+      "operation": "add_unequal",
+      "formula": "add_sop2",
+      "sop": "r51_fp1_sop_product_comba_separate",
+      "radix": 51,
+      "group": 1,
+      "words": 192,
+      "field_operations": {
+        "M": 9,
+        "S": 4,
+        "SOP": 2
+      }
+    },
+    {
+      "name": "r51_g1_jac8_unequal_add_zsum_sop2_product_comba_separate",
+      "symbol": "avxpos4_r51_g1_jac8_unequal_add_zsum_sop2_product_comba_separate",
+      "operation": "add_unequal",
+      "formula": "add_zsum_sop2",
+      "sop": "r51_fp1_sop_product_comba_separate",
+      "radix": 51,
+      "group": 1,
+      "words": 192,
+      "field_operations": {
+        "M": 8,
+        "S": 5,
+        "SOP": 2
+      }
+    },
+    {
+      "name": "r51_g2_jac8_unequal_add_plain",
+      "symbol": "avxpos4_r51_g2_jac8_unequal_add_plain",
+      "operation": "add_unequal",
+      "formula": "add_plain",
+      "sop": "none",
+      "radix": 51,
+      "group": 2,
+      "words": 384,
+      "field_operations": {
+        "M": 12,
+        "S": 4,
+        "SOP": 0
+      }
+    },
+    {
+      "name": "r51_g2_jac8_unequal_add_zsum_plain",
+      "symbol": "avxpos4_r51_g2_jac8_unequal_add_zsum_plain",
+      "operation": "add_unequal",
+      "formula": "add_zsum_plain",
+      "sop": "none",
+      "radix": 51,
+      "group": 2,
+      "words": 384,
+      "field_operations": {
+        "M": 11,
+        "S": 5,
+        "SOP": 0
+      }
+    },
+    {
+      "name": "r51_g2_jac8_unequal_add_sop1_outer_karatsuba_comba_separate",
+      "symbol": "avxpos4_r51_g2_jac8_unequal_add_sop1_outer_karatsuba_comba_separate",
+      "operation": "add_unequal",
+      "formula": "add_sop1",
+      "sop": "r51_fp2_sop_outer_karatsuba_comba_separate",
+      "radix": 51,
+      "group": 2,
+      "words": 384,
+      "field_operations": {
+        "M": 10,
+        "S": 4,
+        "SOP": 1
+      }
+    },
+    {
+      "name": "r51_g2_jac8_unequal_add_zsum_sop1_outer_karatsuba_comba_separate",
+      "symbol": "avxpos4_r51_g2_jac8_unequal_add_zsum_sop1_outer_karatsuba_comba_separate",
+      "operation": "add_unequal",
+      "formula": "add_zsum_sop1",
+      "sop": "r51_fp2_sop_outer_karatsuba_comba_separate",
+      "radix": 51,
+      "group": 2,
+      "words": 384,
+      "field_operations": {
+        "M": 9,
+        "S": 5,
+        "SOP": 1
+      }
+    },
+    {
+      "name": "r51_g2_jac8_unequal_add_sop2_outer_karatsuba_comba_separate",
+      "symbol": "avxpos4_r51_g2_jac8_unequal_add_sop2_outer_karatsuba_comba_separate",
+      "operation": "add_unequal",
+      "formula": "add_sop2",
+      "sop": "r51_fp2_sop_outer_karatsuba_comba_separate",
+      "radix": 51,
+      "group": 2,
+      "words": 384,
+      "field_operations": {
+        "M": 9,
+        "S": 4,
+        "SOP": 2
+      }
+    },
+    {
+      "name": "r51_g2_jac8_unequal_add_zsum_sop2_outer_karatsuba_comba_separate",
+      "symbol": "avxpos4_r51_g2_jac8_unequal_add_zsum_sop2_outer_karatsuba_comba_separate",
+      "operation": "add_unequal",
+      "formula": "add_zsum_sop2",
+      "sop": "r51_fp2_sop_outer_karatsuba_comba_separate",
+      "radix": 51,
+      "group": 2,
+      "words": 384,
+      "field_operations": {
+        "M": 8,
+        "S": 5,
+        "SOP": 2
+      }
+    },
+    {
+      "name": "r51_g2_jac8_unequal_add_sop1_outer_karatsuba_kc_separate",
+      "symbol": "avxpos4_r51_g2_jac8_unequal_add_sop1_outer_karatsuba_kc_separate",
+      "operation": "add_unequal",
+      "formula": "add_sop1",
+      "sop": "r51_fp2_sop_outer_karatsuba_kc_separate",
+      "radix": 51,
+      "group": 2,
+      "words": 384,
+      "field_operations": {
+        "M": 10,
+        "S": 4,
+        "SOP": 1
+      }
+    },
+    {
+      "name": "r51_g2_jac8_unequal_add_zsum_sop1_outer_karatsuba_kc_separate",
+      "symbol": "avxpos4_r51_g2_jac8_unequal_add_zsum_sop1_outer_karatsuba_kc_separate",
+      "operation": "add_unequal",
+      "formula": "add_zsum_sop1",
+      "sop": "r51_fp2_sop_outer_karatsuba_kc_separate",
+      "radix": 51,
+      "group": 2,
+      "words": 384,
+      "field_operations": {
+        "M": 9,
+        "S": 5,
+        "SOP": 1
+      }
+    },
+    {
+      "name": "r51_g2_jac8_unequal_add_sop2_outer_karatsuba_kc_separate",
+      "symbol": "avxpos4_r51_g2_jac8_unequal_add_sop2_outer_karatsuba_kc_separate",
+      "operation": "add_unequal",
+      "formula": "add_sop2",
+      "sop": "r51_fp2_sop_outer_karatsuba_kc_separate",
+      "radix": 51,
+      "group": 2,
+      "words": 384,
+      "field_operations": {
+        "M": 9,
+        "S": 4,
+        "SOP": 2
+      }
+    },
+    {
+      "name": "r51_g2_jac8_unequal_add_zsum_sop2_outer_karatsuba_kc_separate",
+      "symbol": "avxpos4_r51_g2_jac8_unequal_add_zsum_sop2_outer_karatsuba_kc_separate",
+      "operation": "add_unequal",
+      "formula": "add_zsum_sop2",
+      "sop": "r51_fp2_sop_outer_karatsuba_kc_separate",
+      "radix": 51,
+      "group": 2,
+      "words": 384,
+      "field_operations": {
+        "M": 8,
+        "S": 5,
+        "SOP": 2
+      }
+    },
+    {
+      "name": "r52_g1_jac8_unequal_add_plain",
+      "symbol": "avxpos4_r52_g1_jac8_unequal_add_plain",
+      "operation": "add_unequal",
+      "formula": "add_plain",
+      "sop": "none",
+      "radix": 52,
+      "group": 1,
+      "words": 192,
+      "field_operations": {
+        "M": 12,
+        "S": 4,
+        "SOP": 0
+      }
+    },
+    {
+      "name": "r52_g1_jac8_unequal_add_zsum_plain",
+      "symbol": "avxpos4_r52_g1_jac8_unequal_add_zsum_plain",
+      "operation": "add_unequal",
+      "formula": "add_zsum_plain",
+      "sop": "none",
+      "radix": 52,
+      "group": 1,
+      "words": 192,
+      "field_operations": {
+        "M": 11,
+        "S": 5,
+        "SOP": 0
+      }
+    },
+    {
+      "name": "r52_g1_jac8_unequal_add_sop1_product_comba_separate",
+      "symbol": "avxpos4_r52_g1_jac8_unequal_add_sop1_product_comba_separate",
+      "operation": "add_unequal",
+      "formula": "add_sop1",
+      "sop": "r52_fp1_sop_product_comba_separate",
+      "radix": 52,
+      "group": 1,
+      "words": 192,
+      "field_operations": {
+        "M": 10,
+        "S": 4,
+        "SOP": 1
+      }
+    },
+    {
+      "name": "r52_g1_jac8_unequal_add_zsum_sop1_product_comba_separate",
+      "symbol": "avxpos4_r52_g1_jac8_unequal_add_zsum_sop1_product_comba_separate",
+      "operation": "add_unequal",
+      "formula": "add_zsum_sop1",
+      "sop": "r52_fp1_sop_product_comba_separate",
+      "radix": 52,
+      "group": 1,
+      "words": 192,
+      "field_operations": {
+        "M": 9,
+        "S": 5,
+        "SOP": 1
+      }
+    },
+    {
+      "name": "r52_g1_jac8_unequal_add_sop2_product_comba_separate",
+      "symbol": "avxpos4_r52_g1_jac8_unequal_add_sop2_product_comba_separate",
+      "operation": "add_unequal",
+      "formula": "add_sop2",
+      "sop": "r52_fp1_sop_product_comba_separate",
+      "radix": 52,
+      "group": 1,
+      "words": 192,
+      "field_operations": {
+        "M": 9,
+        "S": 4,
+        "SOP": 2
+      }
+    },
+    {
+      "name": "r52_g1_jac8_unequal_add_zsum_sop2_product_comba_separate",
+      "symbol": "avxpos4_r52_g1_jac8_unequal_add_zsum_sop2_product_comba_separate",
+      "operation": "add_unequal",
+      "formula": "add_zsum_sop2",
+      "sop": "r52_fp1_sop_product_comba_separate",
+      "radix": 52,
+      "group": 1,
+      "words": 192,
+      "field_operations": {
+        "M": 8,
+        "S": 5,
+        "SOP": 2
+      }
+    },
+    {
+      "name": "r52_g1_jac8_unequal_add_sop1_product_os_interleaved",
+      "symbol": "avxpos4_r52_g1_jac8_unequal_add_sop1_product_os_interleaved",
+      "operation": "add_unequal",
+      "formula": "add_sop1",
+      "sop": "r52_fp1_sop_product_os_interleaved",
+      "radix": 52,
+      "group": 1,
+      "words": 192,
+      "field_operations": {
+        "M": 10,
+        "S": 4,
+        "SOP": 1
+      }
+    },
+    {
+      "name": "r52_g1_jac8_unequal_add_zsum_sop1_product_os_interleaved",
+      "symbol": "avxpos4_r52_g1_jac8_unequal_add_zsum_sop1_product_os_interleaved",
+      "operation": "add_unequal",
+      "formula": "add_zsum_sop1",
+      "sop": "r52_fp1_sop_product_os_interleaved",
+      "radix": 52,
+      "group": 1,
+      "words": 192,
+      "field_operations": {
+        "M": 9,
+        "S": 5,
+        "SOP": 1
+      }
+    },
+    {
+      "name": "r52_g1_jac8_unequal_add_sop2_product_os_interleaved",
+      "symbol": "avxpos4_r52_g1_jac8_unequal_add_sop2_product_os_interleaved",
+      "operation": "add_unequal",
+      "formula": "add_sop2",
+      "sop": "r52_fp1_sop_product_os_interleaved",
+      "radix": 52,
+      "group": 1,
+      "words": 192,
+      "field_operations": {
+        "M": 9,
+        "S": 4,
+        "SOP": 2
+      }
+    },
+    {
+      "name": "r52_g1_jac8_unequal_add_zsum_sop2_product_os_interleaved",
+      "symbol": "avxpos4_r52_g1_jac8_unequal_add_zsum_sop2_product_os_interleaved",
+      "operation": "add_unequal",
+      "formula": "add_zsum_sop2",
+      "sop": "r52_fp1_sop_product_os_interleaved",
+      "radix": 52,
+      "group": 1,
+      "words": 192,
+      "field_operations": {
+        "M": 8,
+        "S": 5,
+        "SOP": 2
+      }
+    },
+    {
+      "name": "r52_g1_jac8_unequal_add_sop1_product_os_separate",
+      "symbol": "avxpos4_r52_g1_jac8_unequal_add_sop1_product_os_separate",
+      "operation": "add_unequal",
+      "formula": "add_sop1",
+      "sop": "r52_fp1_sop_product_os_separate",
+      "radix": 52,
+      "group": 1,
+      "words": 192,
+      "field_operations": {
+        "M": 10,
+        "S": 4,
+        "SOP": 1
+      }
+    },
+    {
+      "name": "r52_g1_jac8_unequal_add_zsum_sop1_product_os_separate",
+      "symbol": "avxpos4_r52_g1_jac8_unequal_add_zsum_sop1_product_os_separate",
+      "operation": "add_unequal",
+      "formula": "add_zsum_sop1",
+      "sop": "r52_fp1_sop_product_os_separate",
+      "radix": 52,
+      "group": 1,
+      "words": 192,
+      "field_operations": {
+        "M": 9,
+        "S": 5,
+        "SOP": 1
+      }
+    },
+    {
+      "name": "r52_g1_jac8_unequal_add_sop2_product_os_separate",
+      "symbol": "avxpos4_r52_g1_jac8_unequal_add_sop2_product_os_separate",
+      "operation": "add_unequal",
+      "formula": "add_sop2",
+      "sop": "r52_fp1_sop_product_os_separate",
+      "radix": 52,
+      "group": 1,
+      "words": 192,
+      "field_operations": {
+        "M": 9,
+        "S": 4,
+        "SOP": 2
+      }
+    },
+    {
+      "name": "r52_g1_jac8_unequal_add_zsum_sop2_product_os_separate",
+      "symbol": "avxpos4_r52_g1_jac8_unequal_add_zsum_sop2_product_os_separate",
+      "operation": "add_unequal",
+      "formula": "add_zsum_sop2",
+      "sop": "r52_fp1_sop_product_os_separate",
+      "radix": 52,
+      "group": 1,
+      "words": 192,
+      "field_operations": {
+        "M": 8,
+        "S": 5,
+        "SOP": 2
+      }
+    },
+    {
+      "name": "r52_g2_jac8_unequal_add_plain",
+      "symbol": "avxpos4_r52_g2_jac8_unequal_add_plain",
+      "operation": "add_unequal",
+      "formula": "add_plain",
+      "sop": "none",
+      "radix": 52,
+      "group": 2,
+      "words": 384,
+      "field_operations": {
+        "M": 12,
+        "S": 4,
+        "SOP": 0
+      }
+    },
+    {
+      "name": "r52_g2_jac8_unequal_add_zsum_plain",
+      "symbol": "avxpos4_r52_g2_jac8_unequal_add_zsum_plain",
+      "operation": "add_unequal",
+      "formula": "add_zsum_plain",
+      "sop": "none",
+      "radix": 52,
+      "group": 2,
+      "words": 384,
+      "field_operations": {
+        "M": 11,
+        "S": 5,
+        "SOP": 0
+      }
+    },
+    {
+      "name": "r52_g2_jac8_unequal_add_sop1_outer_karatsuba_comba_separate",
+      "symbol": "avxpos4_r52_g2_jac8_unequal_add_sop1_outer_karatsuba_comba_separate",
+      "operation": "add_unequal",
+      "formula": "add_sop1",
+      "sop": "r52_fp2_sop_outer_karatsuba_comba_separate",
+      "radix": 52,
+      "group": 2,
+      "words": 384,
+      "field_operations": {
+        "M": 10,
+        "S": 4,
+        "SOP": 1
+      }
+    },
+    {
+      "name": "r52_g2_jac8_unequal_add_zsum_sop1_outer_karatsuba_comba_separate",
+      "symbol": "avxpos4_r52_g2_jac8_unequal_add_zsum_sop1_outer_karatsuba_comba_separate",
+      "operation": "add_unequal",
+      "formula": "add_zsum_sop1",
+      "sop": "r52_fp2_sop_outer_karatsuba_comba_separate",
+      "radix": 52,
+      "group": 2,
+      "words": 384,
+      "field_operations": {
+        "M": 9,
+        "S": 5,
+        "SOP": 1
+      }
+    },
+    {
+      "name": "r52_g2_jac8_unequal_add_sop2_outer_karatsuba_comba_separate",
+      "symbol": "avxpos4_r52_g2_jac8_unequal_add_sop2_outer_karatsuba_comba_separate",
+      "operation": "add_unequal",
+      "formula": "add_sop2",
+      "sop": "r52_fp2_sop_outer_karatsuba_comba_separate",
+      "radix": 52,
+      "group": 2,
+      "words": 384,
+      "field_operations": {
+        "M": 9,
+        "S": 4,
+        "SOP": 2
+      }
+    },
+    {
+      "name": "r52_g2_jac8_unequal_add_zsum_sop2_outer_karatsuba_comba_separate",
+      "symbol": "avxpos4_r52_g2_jac8_unequal_add_zsum_sop2_outer_karatsuba_comba_separate",
+      "operation": "add_unequal",
+      "formula": "add_zsum_sop2",
+      "sop": "r52_fp2_sop_outer_karatsuba_comba_separate",
+      "radix": 52,
+      "group": 2,
+      "words": 384,
+      "field_operations": {
+        "M": 8,
+        "S": 5,
+        "SOP": 2
+      }
+    },
+    {
+      "name": "r52_g2_jac8_unequal_add_sop1_outer_karatsuba_os_separate",
+      "symbol": "avxpos4_r52_g2_jac8_unequal_add_sop1_outer_karatsuba_os_separate",
+      "operation": "add_unequal",
+      "formula": "add_sop1",
+      "sop": "r52_fp2_sop_outer_karatsuba_os_separate",
+      "radix": 52,
+      "group": 2,
+      "words": 384,
+      "field_operations": {
+        "M": 10,
+        "S": 4,
+        "SOP": 1
+      }
+    },
+    {
+      "name": "r52_g2_jac8_unequal_add_zsum_sop1_outer_karatsuba_os_separate",
+      "symbol": "avxpos4_r52_g2_jac8_unequal_add_zsum_sop1_outer_karatsuba_os_separate",
+      "operation": "add_unequal",
+      "formula": "add_zsum_sop1",
+      "sop": "r52_fp2_sop_outer_karatsuba_os_separate",
+      "radix": 52,
+      "group": 2,
+      "words": 384,
+      "field_operations": {
+        "M": 9,
+        "S": 5,
+        "SOP": 1
+      }
+    },
+    {
+      "name": "r52_g2_jac8_unequal_add_sop2_outer_karatsuba_os_separate",
+      "symbol": "avxpos4_r52_g2_jac8_unequal_add_sop2_outer_karatsuba_os_separate",
+      "operation": "add_unequal",
+      "formula": "add_sop2",
+      "sop": "r52_fp2_sop_outer_karatsuba_os_separate",
+      "radix": 52,
+      "group": 2,
+      "words": 384,
+      "field_operations": {
+        "M": 9,
+        "S": 4,
+        "SOP": 2
+      }
+    },
+    {
+      "name": "r52_g2_jac8_unequal_add_zsum_sop2_outer_karatsuba_os_separate",
+      "symbol": "avxpos4_r52_g2_jac8_unequal_add_zsum_sop2_outer_karatsuba_os_separate",
+      "operation": "add_unequal",
+      "formula": "add_zsum_sop2",
+      "sop": "r52_fp2_sop_outer_karatsuba_os_separate",
+      "radix": 52,
+      "group": 2,
+      "words": 384,
+      "field_operations": {
+        "M": 8,
+        "S": 5,
+        "SOP": 2
+      }
+    }
+  ]
+}

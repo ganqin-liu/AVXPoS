@@ -1,0 +1,10 @@
+kernel=g2_4
+target=avxpos4_p2_affine_pmul_sum4 -> avxpos4_r52_g2_pmul4 + avxpos4_r52_g2_sum4
+lanes=4 coefficient_bits=64 traces=1000000 warmup=1000 seed=0xdecafbad12345678 threshold=10.0
+class0_fixed: n=500000 mean=133458.1 median=133034 var=31841436.2
+class1_random: n=500000 mean=133465.1 median=133035 var=111300565.6
+t_raw=-0.4130 abs_t_raw=0.4130
+t_crop_max=2.6146 abs_t_crop_max=2.6146 at_crop=74 quantile=0.9945 threshold_cycles=142292 samples_kept=996618
+t_second_order=-1.7273 abs_t_second_order=1.7273
+max_abs_t=2.6146 result=PASS(no leakage detected)
+measure_seconds=112 sink=833405

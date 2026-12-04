@@ -1,0 +1,5 @@
+# date: 2026-11-16T09:06:43Z
+# env: AVXPOS_LIB=opt AVXPOS_OPT_LIB=$WORK/clients-bench-r52/port/native/libavxpos4_opt.a
++ cargo clean --config http.ssl-version.max="tlsv1.2" --config http.ssl-version.min="tlsv1.2" --offline -p avxpos_backend -p bls-blst
+     Removed 730 files, 314.0MiB total
+EXIT_CODE=0

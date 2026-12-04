@@ -1,0 +1,139 @@
+goos: linux
+goarch: amd64
+pkg: github.com/OffchainLabs/prysm/v7/crypto/bls/blst
+cpu: AMD Ryzen 9 9950X3D 16-Core Processor          
+BenchmarkRealVerifyPath_BackendCompare
+    bls_benchmark_test.go:266: active backend: opt
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/Verify/n=1
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/Verify/n=1-32         	   10000	    357119 ns/op	         1.000 inputs/op	       0 B/op	       0 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/Verify/n=1-32         	   10000	    356596 ns/op	         1.000 inputs/op	       0 B/op	       0 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/Verify/n=1-32         	   10000	    356364 ns/op	         1.000 inputs/op	       0 B/op	       0 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/Verify/n=1-32         	   10000	    356588 ns/op	         1.000 inputs/op	       0 B/op	       0 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/Verify/n=1-32         	   10000	    356910 ns/op	         1.000 inputs/op	       0 B/op	       0 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/FAV/n=512
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/FAV/n=512-32          	    9212	    389942 ns/op	       512.0 inputs/op	     705 B/op	      19 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/FAV/n=512-32          	    9104	    391528 ns/op	       512.0 inputs/op	     697 B/op	      19 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/FAV/n=512-32          	    9258	    390553 ns/op	       512.0 inputs/op	     698 B/op	      19 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/FAV/n=512-32          	    9150	    390608 ns/op	       512.0 inputs/op	     695 B/op	      19 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/FAV/n=512-32          	    9104	    389849 ns/op	       512.0 inputs/op	     695 B/op	      19 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=50
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=50-32           	    3328	    943127 ns/op	        50.00 inputs/op	    7516 B/op	     175 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=50-32           	    4183	    913482 ns/op	        50.00 inputs/op	    7396 B/op	     175 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=50-32           	    3956	    916505 ns/op	        50.00 inputs/op	    7395 B/op	     175 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=50-32           	    3984	    949201 ns/op	        50.00 inputs/op	    7392 B/op	     175 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=50-32           	    4004	    898702 ns/op	        50.00 inputs/op	    7398 B/op	     175 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=100
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=100-32          	    3128	   1231251 ns/op	       100.0 inputs/op	    7855 B/op	     232 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=100-32          	    2754	   1225801 ns/op	       100.0 inputs/op	    7853 B/op	     232 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=100-32          	    3136	   1229411 ns/op	       100.0 inputs/op	    7852 B/op	     232 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=100-32          	    3105	   1151276 ns/op	       100.0 inputs/op	    7854 B/op	     232 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=100-32          	    3064	   1184056 ns/op	       100.0 inputs/op	    7854 B/op	     232 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=150
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=150-32          	    2316	   1550205 ns/op	       150.0 inputs/op	    6726 B/op	     265 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=150-32          	    2317	   1550830 ns/op	       150.0 inputs/op	    6711 B/op	     265 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=150-32          	    2304	   1553704 ns/op	       150.0 inputs/op	    6726 B/op	     265 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=150-32          	    2322	   1554653 ns/op	       150.0 inputs/op	    6726 B/op	     265 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=150-32          	    2313	   1551891 ns/op	       150.0 inputs/op	    6726 B/op	     265 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=200
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=200-32          	    2193	   1613343 ns/op	       200.0 inputs/op	    8781 B/op	     346 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=200-32          	    2229	   1613013 ns/op	       200.0 inputs/op	    8780 B/op	     346 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=200-32          	    2240	   2110941 ns/op	       200.0 inputs/op	    8778 B/op	     346 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=200-32          	    2234	   1926183 ns/op	       200.0 inputs/op	    8784 B/op	     346 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=200-32          	    2227	   1632459 ns/op	       200.0 inputs/op	    8778 B/op	     346 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=250
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=250-32          	    1858	   2130354 ns/op	       250.0 inputs/op	   11084 B/op	     431 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=250-32          	    1952	   2030657 ns/op	       250.0 inputs/op	   11088 B/op	     431 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=250-32          	    1479	   2190071 ns/op	       250.0 inputs/op	   11075 B/op	     431 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=250-32          	    1694	   1968260 ns/op	       250.0 inputs/op	   11076 B/op	     431 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=250-32          	    1912	   1965960 ns/op	       250.0 inputs/op	   11067 B/op	     431 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=300
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=300-32          	    1288	   2413742 ns/op	       300.0 inputs/op	    9737 B/op	     460 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=300-32          	    1580	   2293032 ns/op	       300.0 inputs/op	    9719 B/op	     460 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=300-32          	    1530	   2325327 ns/op	       300.0 inputs/op	    9721 B/op	     460 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=300-32          	    1582	   2472218 ns/op	       300.0 inputs/op	    9718 B/op	     460 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=300-32          	    1585	   2283415 ns/op	       300.0 inputs/op	    9718 B/op	     460 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=350
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=350-32          	    1491	   2722756 ns/op	       350.0 inputs/op	   11481 B/op	     537 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=350-32          	    1291	   2655171 ns/op	       350.0 inputs/op	   11498 B/op	     537 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=350-32          	    1492	   2597118 ns/op	       350.0 inputs/op	   11481 B/op	     537 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=350-32          	    1257	   2684376 ns/op	       350.0 inputs/op	   11489 B/op	     537 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=350-32          	    1314	   2611429 ns/op	       350.0 inputs/op	   11495 B/op	     537 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=400
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=400-32          	    1252	   3261883 ns/op	       400.0 inputs/op	   10673 B/op	     575 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=400-32          	    1305	   2790671 ns/op	       400.0 inputs/op	   10669 B/op	     575 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=400-32          	    1299	   2741748 ns/op	       400.0 inputs/op	   10669 B/op	     575 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=400-32          	    1316	   2836760 ns/op	       400.0 inputs/op	   10668 B/op	     575 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=400-32          	    1228	   3155572 ns/op	       400.0 inputs/op	   10675 B/op	     575 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=450
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=450-32          	    1017	   3160942 ns/op	       450.0 inputs/op	   12229 B/op	     648 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=450-32          	    1033	   3442649 ns/op	       450.0 inputs/op	   12226 B/op	     648 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=450-32          	     916	   3459525 ns/op	       450.0 inputs/op	   12247 B/op	     648 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=450-32          	    1063	   3421227 ns/op	       450.0 inputs/op	   12222 B/op	     648 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=450-32          	    1171	   3002633 ns/op	       450.0 inputs/op	   12208 B/op	     648 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=500
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=500-32          	     897	   3611127 ns/op	       500.0 inputs/op	   13458 B/op	     717 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=500-32          	    1117	   3325315 ns/op	       500.0 inputs/op	   13436 B/op	     717 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=500-32          	    1100	   3419352 ns/op	       500.0 inputs/op	   13445 B/op	     717 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=500-32          	    1021	   3559335 ns/op	       500.0 inputs/op	   13437 B/op	     717 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=500-32          	    1080	   3502532 ns/op	       500.0 inputs/op	   13442 B/op	     717 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=550
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=550-32          	     928	   3983156 ns/op	       550.0 inputs/op	   11574 B/op	     738 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=550-32          	     930	   3900948 ns/op	       550.0 inputs/op	   11574 B/op	     738 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=550-32          	     902	   3895427 ns/op	       550.0 inputs/op	   11579 B/op	     738 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=550-32          	     931	   3867595 ns/op	       550.0 inputs/op	   11574 B/op	     738 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=550-32          	     932	   3883079 ns/op	       550.0 inputs/op	   11573 B/op	     738 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=600
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=600-32          	     922	   3942458 ns/op	       600.0 inputs/op	   12577 B/op	     803 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=600-32          	     910	   4117933 ns/op	       600.0 inputs/op	   12431 B/op	     803 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=600-32          	     801	   4108897 ns/op	       600.0 inputs/op	   12607 B/op	     803 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=600-32          	     775	   4160362 ns/op	       600.0 inputs/op	   12614 B/op	     803 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=600-32          	     781	   4088596 ns/op	       600.0 inputs/op	   12613 B/op	     803 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=650
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=650-32          	     880	   4097860 ns/op	       650.0 inputs/op	   13824 B/op	     872 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=650-32          	     855	   4746505 ns/op	       650.0 inputs/op	   13819 B/op	     872 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=650-32          	     889	   4030051 ns/op	       650.0 inputs/op	   13810 B/op	     872 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=650-32          	     907	   4096184 ns/op	       650.0 inputs/op	   13805 B/op	     872 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=650-32          	     871	   4496460 ns/op	       650.0 inputs/op	   13815 B/op	     872 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=700
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=700-32          	     654	   4859994 ns/op	       700.0 inputs/op	   14877 B/op	     937 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=700-32          	     716	   4878461 ns/op	       700.0 inputs/op	   14851 B/op	     937 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=700-32          	     850	   4580613 ns/op	       700.0 inputs/op	   14824 B/op	     937 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=700-32          	     858	   4235895 ns/op	       700.0 inputs/op	   14822 B/op	     937 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=700-32          	     795	   4467137 ns/op	       700.0 inputs/op	   14842 B/op	     937 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=750
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=750-32          	     765	   4810712 ns/op	       750.0 inputs/op	   15844 B/op	    1003 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=750-32          	     819	   4606323 ns/op	       750.0 inputs/op	   15826 B/op	    1003 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=750-32          	     817	   4749995 ns/op	       750.0 inputs/op	   15827 B/op	    1003 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=750-32          	     715	   4790113 ns/op	       750.0 inputs/op	   15865 B/op	    1003 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=750-32          	     741	   4692057 ns/op	       750.0 inputs/op	   15854 B/op	    1003 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=800
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=800-32          	     715	   5108181 ns/op	       800.0 inputs/op	   14514 B/op	    1032 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=800-32          	     721	   4999982 ns/op	       800.0 inputs/op	   14511 B/op	    1032 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=800-32          	     715	   5062627 ns/op	       800.0 inputs/op	   14276 B/op	    1032 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=800-32          	     721	   5033928 ns/op	       800.0 inputs/op	   14512 B/op	    1032 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=800-32          	     708	   5287712 ns/op	       800.0 inputs/op	   14517 B/op	    1032 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=850
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=850-32          	     697	   5175031 ns/op	       850.0 inputs/op	   15507 B/op	    1097 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=850-32          	     661	   5165612 ns/op	       850.0 inputs/op	   15524 B/op	    1097 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=850-32          	     715	   5040588 ns/op	       850.0 inputs/op	   15499 B/op	    1097 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=850-32          	     717	   5081670 ns/op	       850.0 inputs/op	   15498 B/op	    1097 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=850-32          	     721	   5184089 ns/op	       850.0 inputs/op	   15259 B/op	    1097 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=900
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=900-32          	     668	   6020414 ns/op	       900.0 inputs/op	   16561 B/op	    1162 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=900-32          	     532	   6211740 ns/op	       900.0 inputs/op	   16620 B/op	    1162 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=900-32          	     658	   5307671 ns/op	       900.0 inputs/op	   16559 B/op	    1162 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=900-32          	     704	   5452410 ns/op	       900.0 inputs/op	   16534 B/op	    1162 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=900-32          	     690	   5319561 ns/op	       900.0 inputs/op	   16541 B/op	    1162 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=950
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=950-32          	     570	   5830633 ns/op	       950.0 inputs/op	   17300 B/op	    1223 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=950-32          	     622	   5586541 ns/op	       950.0 inputs/op	   17263 B/op	    1223 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=950-32          	     585	   5625140 ns/op	       950.0 inputs/op	   17289 B/op	    1223 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=950-32          	     649	   5628504 ns/op	       950.0 inputs/op	   17269 B/op	    1223 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=950-32          	     652	   6007531 ns/op	       950.0 inputs/op	   17267 B/op	    1223 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=1000
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=1000-32         	     513	   6017838 ns/op	      1000 inputs/op	   18332 B/op	    1288 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=1000-32         	     610	   5965320 ns/op	      1000 inputs/op	   18280 B/op	    1288 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=1000-32         	     594	   5995939 ns/op	      1000 inputs/op	   18290 B/op	    1288 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=1000-32         	     633	   5788893 ns/op	      1000 inputs/op	   17950 B/op	    1288 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/MAV/n=1000-32         	     604	   5981976 ns/op	      1000 inputs/op	   18285 B/op	    1288 allocs/op
+PASS

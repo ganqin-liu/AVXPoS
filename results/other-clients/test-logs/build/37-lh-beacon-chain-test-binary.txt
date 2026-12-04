@@ -1,0 +1,3 @@
+test binary: $WORK/clients-bench-r52/src/lighthouse/target/release/deps/beacon_chain_tests-6371996c8c5d9c22
+f7b32b8ec68c972c8e3fe65d7649cb8a92dc633fdaac2908ca0bef50935162ab  $WORK/clients-bench-r52/src/lighthouse/target/release/deps/beacon_chain_tests-6371996c8c5d9c22
+f7b32b8ec68c972c8e3fe65d7649cb8a92dc633fdaac2908ca0bef50935162ab  $WORK/clients-bench-r52/port/bin/beacon_chain_tests-avxpos-rev

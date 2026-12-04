@@ -1,0 +1,2 @@
+$LIBRARY/build/correctness/e72b8906e66bb77286a70785be7d270109c0f752483e6f0aa4080763503091c1/test_aggregate_projective
+PASS projective aggregation: 639 BLST/full-curve/cancellation/partition/alias/guard checks; sole final inverse and malloc failure

@@ -1,0 +1,10 @@
+--- conditions[window-before] 2026-11-16 14:17:14 ---
+no_turbo=1 governor=powersave epp=performance
+loadavg: 0.21 0.88 1.10 1/563 3500797
+MHz: 1200.000 1200.000 1200.000 1200.027 
+temp: 20000 43050 38050 37050 37050 32050 40050 42050 38000 39000 
+--- conditions[window-after] 2026-11-16 14:27:00 ---
+no_turbo=1 governor=powersave epp=performance
+loadavg: 1.00 1.00 1.05 1/562 3500931
+MHz: 1199.987 1200.000 400.000 1200.012 
+temp: 20000 42050 36050 33050 34050 32050 37050 41050 34000 40000 

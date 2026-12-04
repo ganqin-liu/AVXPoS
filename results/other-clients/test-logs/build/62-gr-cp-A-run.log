@@ -1,0 +1,1324 @@
+# date: 2026-11-16T09:08:15Z
+# env: AVXPOS_LIB=opt AVXPOS_OPT_LIB=$WORK/clients-bench-r52/port/native/libavxpos4_opt.a
++ bash $WORK/clients-bench-r52/client-path/scripts/run_client_path_tests.sh avxpos run
++ [avxpos/run] start 2026-11-16 17:08:15 rustc=rustc 1.95.0 (59807616e 2026-04-14) features=bls/avxpos
+warning: extern crate `deposit_tree` is unused in crate `avxpos_client_path`
+  |
+  = help: remove the dependency or add `use deposit_tree as _;` to the crate root
+  = note: requested on the command line with `-W unused-crate-dependencies`
+
+warning: extern crate `itertools` is unused in crate `avxpos_client_path`
+  |
+  = help: remove the dependency or add `use itertools as _;` to the crate root
+
+warning: extern crate `typenum` is unused in crate `avxpos_client_path`
+  |
+  = help: remove the dependency or add `use typenum as _;` to the crate root
+
+warning: `factory` (test "avxpos_client_path") generated 3 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 0.59s
+     Running tests/avxpos_client_path.rs (target/debug/deps/avxpos_client_path-594e426e7f1b6fff)
+
+running 15 tests
+test altair_attestation_batch ... CLIENT_PATH [altair] gossip attestation batch n=1: valid
+AVXPOS_TRACE   bridge: n=1 ranges=[(0, 1)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=1 n=1 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [altair] gossip attestation batch n=1: B2 wrong-message signature
+AVXPOS_TRACE   bridge: n=1 ranges=[(0, 1)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=2 n=1 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [altair] gossip attestation batch n=1: B3 non-G2 signature
+AVXPOS_TRACE   bridge: n=1 ranges=[(0, 1)] committed=0 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=3 n=1 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [altair] gossip attestation batch n=5: valid
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=4 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [altair] gossip attestation batch n=5: B1 swapped signatures
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=5 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [altair] gossip attestation batch n=5: B2 wrong-message signature
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=6 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [altair] gossip attestation batch n=5: B3 non-G2 signature
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=1 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=7 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [altair] gossip attestation batch n=24: valid
+AVXPOS_TRACE   bridge: n=24 ranges=[(0, 8), (8, 16), (16, 24)] committed=3 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=8 n=24 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [altair] gossip attestation batch n=24: B1 swapped signatures
+AVXPOS_TRACE   bridge: n=24 ranges=[(0, 8), (8, 16), (16, 24)] committed=3 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=9 n=24 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [altair] gossip attestation batch n=24: B2 wrong-message signature
+AVXPOS_TRACE   bridge: n=24 ranges=[(0, 8), (8, 16), (16, 24)] committed=3 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=10 n=24 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [altair] gossip attestation batch n=24: B3 non-G2 signature
+AVXPOS_TRACE   bridge: n=24 ranges=[(0, 8), (8, 16), (16, 24)] committed=2 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=11 n=24 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [altair] gossip attestation batch n=64: valid
+AVXPOS_TRACE   bridge: n=64 ranges=[(0, 16), (16, 32), (32, 48), (48, 64)] committed=4 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=12 n=64 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [altair] gossip attestation batch n=64: B1 swapped signatures
+AVXPOS_TRACE   bridge: n=64 ranges=[(0, 16), (16, 32), (32, 48), (48, 64)] committed=4 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=13 n=64 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [altair] gossip attestation batch n=64: B2 wrong-message signature
+AVXPOS_TRACE   bridge: n=64 ranges=[(0, 16), (16, 32), (32, 48), (48, 64)] committed=4 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=14 n=64 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [altair] gossip attestation batch n=64: B3 non-G2 signature
+AVXPOS_TRACE   bridge: n=64 ranges=[(0, 16), (16, 32), (32, 48), (48, 64)] committed=3 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=15 n=64 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [altair] attestation-batch cases passed
+ok
+test altair_state_transition ... CLIENT_PATH [altair] factory: genesis + blocks up to epoch 2
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=16 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=17 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=18 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=19 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=20 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=21 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=22 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=23 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=24 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=25 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=26 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=27 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=28 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=29 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=30 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=31 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [altair] replay: 16 blocks through untrusted_state_transition
+CLIENT_PATH [altair] replay block slot=1 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=32 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [altair] replay block slot=2 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=33 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [altair] replay block slot=3 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=34 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [altair] replay block slot=4 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=35 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [altair] replay block slot=5 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=36 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [altair] replay block slot=6 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=37 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [altair] replay block slot=7 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=38 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [altair] replay block slot=8 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=39 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [altair] replay block slot=9 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=40 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [altair] replay block slot=10 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=41 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [altair] replay block slot=11 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=42 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [altair] replay block slot=12 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=43 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [altair] replay block slot=13 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=44 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [altair] replay block slot=14 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=45 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [altair] replay block slot=15 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=46 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [altair] replay block slot=16 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=47 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [altair] replay ok: 16 blocks accepted
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=48 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [altair] positive control slot=10: re-built unchanged block accepted
+CLIENT_PATH [altair] negative case N1-block-signature-from-other-block (slot 10): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=49 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [altair] negative case N1-block-signature-from-other-block rejected: collection of multiple signatures is invalid
+CLIENT_PATH [altair] negative case N2-randao-wrong-epoch (slot 10): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=50 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [altair] negative case N2-randao-wrong-epoch rejected: collection of multiple signatures is invalid
+CLIENT_PATH [altair] negative case N3-attestation-signature-wrong-message (slot 10): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=51 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [altair] negative case N3-attestation-signature-wrong-message rejected: collection of multiple signatures is invalid
+CLIENT_PATH [altair] negative case N4-attestation-signature-not-in-G2 (slot 10): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=1 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=52 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [altair] negative case N4-attestation-signature-not-in-G2 rejected: collection of multiple signatures is invalid
+CLIENT_PATH [altair] negative case N5-attestation-signature-infinity (slot 10): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=1 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=53 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [altair] negative case N5-attestation-signature-infinity rejected: collection of multiple signatures is invalid
+CLIENT_PATH [altair] negative case N6-sync-aggregate-wrong-message (slot 10): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=54 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [altair] negative case N6-sync-aggregate-wrong-message rejected: collection of multiple signatures is invalid
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=55 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [altair] positive control slot=16: re-built unchanged block accepted
+CLIENT_PATH [altair] negative case N1-block-signature-from-other-block (slot 16): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=56 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [altair] negative case N1-block-signature-from-other-block rejected: collection of multiple signatures is invalid
+CLIENT_PATH [altair] negative case N2-randao-wrong-epoch (slot 16): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=57 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [altair] negative case N2-randao-wrong-epoch rejected: collection of multiple signatures is invalid
+CLIENT_PATH [altair] negative case N3-attestation-signature-wrong-message (slot 16): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=58 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [altair] negative case N3-attestation-signature-wrong-message rejected: collection of multiple signatures is invalid
+CLIENT_PATH [altair] negative case N4-attestation-signature-not-in-G2 (slot 16): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=1 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=59 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [altair] negative case N4-attestation-signature-not-in-G2 rejected: collection of multiple signatures is invalid
+CLIENT_PATH [altair] negative case N5-attestation-signature-infinity (slot 16): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=1 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=60 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [altair] negative case N5-attestation-signature-infinity rejected: collection of multiple signatures is invalid
+CLIENT_PATH [altair] negative case N6-sync-aggregate-wrong-message (slot 16): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=61 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [altair] negative case N6-sync-aggregate-wrong-message rejected: collection of multiple signatures is invalid
+CLIENT_PATH [altair] state-transition cases passed
+ok
+test bellatrix_attestation_batch ... CLIENT_PATH [bellatrix] gossip attestation batch n=1: valid
+AVXPOS_TRACE   bridge: n=1 ranges=[(0, 1)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=62 n=1 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [bellatrix] gossip attestation batch n=1: B2 wrong-message signature
+AVXPOS_TRACE   bridge: n=1 ranges=[(0, 1)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=63 n=1 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [bellatrix] gossip attestation batch n=1: B3 non-G2 signature
+AVXPOS_TRACE   bridge: n=1 ranges=[(0, 1)] committed=0 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=64 n=1 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [bellatrix] gossip attestation batch n=5: valid
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=65 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [bellatrix] gossip attestation batch n=5: B1 swapped signatures
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=66 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [bellatrix] gossip attestation batch n=5: B2 wrong-message signature
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=67 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [bellatrix] gossip attestation batch n=5: B3 non-G2 signature
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=1 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=68 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [bellatrix] gossip attestation batch n=24: valid
+AVXPOS_TRACE   bridge: n=24 ranges=[(0, 8), (8, 16), (16, 24)] committed=3 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=69 n=24 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [bellatrix] gossip attestation batch n=24: B1 swapped signatures
+AVXPOS_TRACE   bridge: n=24 ranges=[(0, 8), (8, 16), (16, 24)] committed=3 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=70 n=24 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [bellatrix] gossip attestation batch n=24: B2 wrong-message signature
+AVXPOS_TRACE   bridge: n=24 ranges=[(0, 8), (8, 16), (16, 24)] committed=3 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=71 n=24 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [bellatrix] gossip attestation batch n=24: B3 non-G2 signature
+AVXPOS_TRACE   bridge: n=24 ranges=[(0, 8), (8, 16), (16, 24)] committed=2 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=72 n=24 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [bellatrix] gossip attestation batch n=64: valid
+AVXPOS_TRACE   bridge: n=64 ranges=[(0, 16), (16, 32), (32, 48), (48, 64)] committed=4 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=73 n=64 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [bellatrix] gossip attestation batch n=64: B1 swapped signatures
+AVXPOS_TRACE   bridge: n=64 ranges=[(0, 16), (16, 32), (32, 48), (48, 64)] committed=4 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=74 n=64 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [bellatrix] gossip attestation batch n=64: B2 wrong-message signature
+AVXPOS_TRACE   bridge: n=64 ranges=[(0, 16), (16, 32), (32, 48), (48, 64)] committed=4 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=75 n=64 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [bellatrix] gossip attestation batch n=64: B3 non-G2 signature
+AVXPOS_TRACE   bridge: n=64 ranges=[(0, 16), (16, 32), (32, 48), (48, 64)] committed=3 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=76 n=64 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [bellatrix] attestation-batch cases passed
+ok
+test bellatrix_state_transition ... CLIENT_PATH [bellatrix] factory: genesis + blocks up to epoch 2
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=77 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=78 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=79 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=80 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=81 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=82 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=83 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=84 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=85 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=86 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=87 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=88 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=89 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=90 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=91 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=92 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [bellatrix] replay: 16 blocks through untrusted_state_transition
+CLIENT_PATH [bellatrix] replay block slot=1 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=93 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [bellatrix] replay block slot=2 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=94 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [bellatrix] replay block slot=3 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=95 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [bellatrix] replay block slot=4 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=96 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [bellatrix] replay block slot=5 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=97 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [bellatrix] replay block slot=6 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=98 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [bellatrix] replay block slot=7 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=99 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [bellatrix] replay block slot=8 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=100 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [bellatrix] replay block slot=9 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=101 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [bellatrix] replay block slot=10 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=102 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [bellatrix] replay block slot=11 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=103 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [bellatrix] replay block slot=12 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=104 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [bellatrix] replay block slot=13 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=105 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [bellatrix] replay block slot=14 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=106 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [bellatrix] replay block slot=15 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=107 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [bellatrix] replay block slot=16 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=108 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [bellatrix] replay ok: 16 blocks accepted
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=109 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [bellatrix] positive control slot=10: re-built unchanged block accepted
+CLIENT_PATH [bellatrix] negative case N1-block-signature-from-other-block (slot 10): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=110 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [bellatrix] negative case N1-block-signature-from-other-block rejected: collection of multiple signatures is invalid
+CLIENT_PATH [bellatrix] negative case N2-randao-wrong-epoch (slot 10): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=111 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [bellatrix] negative case N2-randao-wrong-epoch rejected: collection of multiple signatures is invalid
+CLIENT_PATH [bellatrix] negative case N3-attestation-signature-wrong-message (slot 10): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=112 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [bellatrix] negative case N3-attestation-signature-wrong-message rejected: collection of multiple signatures is invalid
+CLIENT_PATH [bellatrix] negative case N4-attestation-signature-not-in-G2 (slot 10): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=1 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=113 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [bellatrix] negative case N4-attestation-signature-not-in-G2 rejected: collection of multiple signatures is invalid
+CLIENT_PATH [bellatrix] negative case N5-attestation-signature-infinity (slot 10): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=1 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=114 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [bellatrix] negative case N5-attestation-signature-infinity rejected: collection of multiple signatures is invalid
+CLIENT_PATH [bellatrix] negative case N6-sync-aggregate-wrong-message (slot 10): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=115 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [bellatrix] negative case N6-sync-aggregate-wrong-message rejected: collection of multiple signatures is invalid
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=116 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [bellatrix] positive control slot=16: re-built unchanged block accepted
+CLIENT_PATH [bellatrix] negative case N1-block-signature-from-other-block (slot 16): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=117 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [bellatrix] negative case N1-block-signature-from-other-block rejected: collection of multiple signatures is invalid
+CLIENT_PATH [bellatrix] negative case N2-randao-wrong-epoch (slot 16): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=118 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [bellatrix] negative case N2-randao-wrong-epoch rejected: collection of multiple signatures is invalid
+CLIENT_PATH [bellatrix] negative case N3-attestation-signature-wrong-message (slot 16): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=119 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [bellatrix] negative case N3-attestation-signature-wrong-message rejected: collection of multiple signatures is invalid
+CLIENT_PATH [bellatrix] negative case N4-attestation-signature-not-in-G2 (slot 16): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=1 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=120 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [bellatrix] negative case N4-attestation-signature-not-in-G2 rejected: collection of multiple signatures is invalid
+CLIENT_PATH [bellatrix] negative case N5-attestation-signature-infinity (slot 16): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=1 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=121 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [bellatrix] negative case N5-attestation-signature-infinity rejected: collection of multiple signatures is invalid
+CLIENT_PATH [bellatrix] negative case N6-sync-aggregate-wrong-message (slot 16): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=122 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [bellatrix] negative case N6-sync-aggregate-wrong-message rejected: collection of multiple signatures is invalid
+CLIENT_PATH [bellatrix] state-transition cases passed
+ok
+test capella_attestation_batch ... CLIENT_PATH [capella] gossip attestation batch n=1: valid
+AVXPOS_TRACE   bridge: n=1 ranges=[(0, 1)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=123 n=1 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [capella] gossip attestation batch n=1: B2 wrong-message signature
+AVXPOS_TRACE   bridge: n=1 ranges=[(0, 1)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=124 n=1 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [capella] gossip attestation batch n=1: B3 non-G2 signature
+AVXPOS_TRACE   bridge: n=1 ranges=[(0, 1)] committed=0 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=125 n=1 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [capella] gossip attestation batch n=5: valid
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=126 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [capella] gossip attestation batch n=5: B1 swapped signatures
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=127 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [capella] gossip attestation batch n=5: B2 wrong-message signature
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=128 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [capella] gossip attestation batch n=5: B3 non-G2 signature
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=1 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=129 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [capella] gossip attestation batch n=24: valid
+AVXPOS_TRACE   bridge: n=24 ranges=[(0, 8), (8, 16), (16, 24)] committed=3 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=130 n=24 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [capella] gossip attestation batch n=24: B1 swapped signatures
+AVXPOS_TRACE   bridge: n=24 ranges=[(0, 8), (8, 16), (16, 24)] committed=3 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=131 n=24 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [capella] gossip attestation batch n=24: B2 wrong-message signature
+AVXPOS_TRACE   bridge: n=24 ranges=[(0, 8), (8, 16), (16, 24)] committed=3 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=132 n=24 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [capella] gossip attestation batch n=24: B3 non-G2 signature
+AVXPOS_TRACE   bridge: n=24 ranges=[(0, 8), (8, 16), (16, 24)] committed=2 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=133 n=24 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [capella] gossip attestation batch n=64: valid
+AVXPOS_TRACE   bridge: n=64 ranges=[(0, 16), (16, 32), (32, 48), (48, 64)] committed=4 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=134 n=64 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [capella] gossip attestation batch n=64: B1 swapped signatures
+AVXPOS_TRACE   bridge: n=64 ranges=[(0, 16), (16, 32), (32, 48), (48, 64)] committed=4 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=135 n=64 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [capella] gossip attestation batch n=64: B2 wrong-message signature
+AVXPOS_TRACE   bridge: n=64 ranges=[(0, 16), (16, 32), (32, 48), (48, 64)] committed=4 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=136 n=64 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [capella] gossip attestation batch n=64: B3 non-G2 signature
+AVXPOS_TRACE   bridge: n=64 ranges=[(0, 16), (16, 32), (32, 48), (48, 64)] committed=3 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=137 n=64 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [capella] attestation-batch cases passed
+ok
+test capella_state_transition ... CLIENT_PATH [capella] factory: genesis + blocks up to epoch 2
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=138 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=139 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=140 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=141 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=142 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=143 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=144 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=145 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=146 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=147 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=148 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=149 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=150 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=151 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=152 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=153 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [capella] replay: 16 blocks through untrusted_state_transition
+CLIENT_PATH [capella] replay block slot=1 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=154 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [capella] replay block slot=2 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=155 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [capella] replay block slot=3 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=156 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [capella] replay block slot=4 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=157 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [capella] replay block slot=5 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=158 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [capella] replay block slot=6 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=159 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [capella] replay block slot=7 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=160 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [capella] replay block slot=8 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=161 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [capella] replay block slot=9 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=162 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [capella] replay block slot=10 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=163 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [capella] replay block slot=11 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=164 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [capella] replay block slot=12 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=165 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [capella] replay block slot=13 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=166 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [capella] replay block slot=14 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=167 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [capella] replay block slot=15 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=168 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [capella] replay block slot=16 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=169 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [capella] replay ok: 16 blocks accepted
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=170 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [capella] positive control slot=10: re-built unchanged block accepted
+CLIENT_PATH [capella] negative case N1-block-signature-from-other-block (slot 10): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=171 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [capella] negative case N1-block-signature-from-other-block rejected: collection of multiple signatures is invalid
+CLIENT_PATH [capella] negative case N2-randao-wrong-epoch (slot 10): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=172 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [capella] negative case N2-randao-wrong-epoch rejected: collection of multiple signatures is invalid
+CLIENT_PATH [capella] negative case N3-attestation-signature-wrong-message (slot 10): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=173 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [capella] negative case N3-attestation-signature-wrong-message rejected: collection of multiple signatures is invalid
+CLIENT_PATH [capella] negative case N4-attestation-signature-not-in-G2 (slot 10): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=1 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=174 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [capella] negative case N4-attestation-signature-not-in-G2 rejected: collection of multiple signatures is invalid
+CLIENT_PATH [capella] negative case N5-attestation-signature-infinity (slot 10): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=1 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=175 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [capella] negative case N5-attestation-signature-infinity rejected: collection of multiple signatures is invalid
+CLIENT_PATH [capella] negative case N6-sync-aggregate-wrong-message (slot 10): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=176 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [capella] negative case N6-sync-aggregate-wrong-message rejected: collection of multiple signatures is invalid
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=177 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [capella] positive control slot=16: re-built unchanged block accepted
+CLIENT_PATH [capella] negative case N1-block-signature-from-other-block (slot 16): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=178 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [capella] negative case N1-block-signature-from-other-block rejected: collection of multiple signatures is invalid
+CLIENT_PATH [capella] negative case N2-randao-wrong-epoch (slot 16): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=179 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [capella] negative case N2-randao-wrong-epoch rejected: collection of multiple signatures is invalid
+CLIENT_PATH [capella] negative case N3-attestation-signature-wrong-message (slot 16): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=180 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [capella] negative case N3-attestation-signature-wrong-message rejected: collection of multiple signatures is invalid
+CLIENT_PATH [capella] negative case N4-attestation-signature-not-in-G2 (slot 16): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=1 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=181 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [capella] negative case N4-attestation-signature-not-in-G2 rejected: collection of multiple signatures is invalid
+CLIENT_PATH [capella] negative case N5-attestation-signature-infinity (slot 16): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=1 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=182 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [capella] negative case N5-attestation-signature-infinity rejected: collection of multiple signatures is invalid
+CLIENT_PATH [capella] negative case N6-sync-aggregate-wrong-message (slot 16): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=183 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [capella] negative case N6-sync-aggregate-wrong-message rejected: collection of multiple signatures is invalid
+CLIENT_PATH [capella] state-transition cases passed
+ok
+test deneb_attestation_batch ... CLIENT_PATH [deneb] gossip attestation batch n=1: valid
+AVXPOS_TRACE   bridge: n=1 ranges=[(0, 1)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=184 n=1 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [deneb] gossip attestation batch n=1: B2 wrong-message signature
+AVXPOS_TRACE   bridge: n=1 ranges=[(0, 1)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=185 n=1 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [deneb] gossip attestation batch n=1: B3 non-G2 signature
+AVXPOS_TRACE   bridge: n=1 ranges=[(0, 1)] committed=0 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=186 n=1 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [deneb] gossip attestation batch n=5: valid
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=187 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [deneb] gossip attestation batch n=5: B1 swapped signatures
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=188 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [deneb] gossip attestation batch n=5: B2 wrong-message signature
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=189 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [deneb] gossip attestation batch n=5: B3 non-G2 signature
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=1 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=190 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [deneb] gossip attestation batch n=24: valid
+AVXPOS_TRACE   bridge: n=24 ranges=[(0, 8), (8, 16), (16, 24)] committed=3 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=191 n=24 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [deneb] gossip attestation batch n=24: B1 swapped signatures
+AVXPOS_TRACE   bridge: n=24 ranges=[(0, 8), (8, 16), (16, 24)] committed=3 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=192 n=24 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [deneb] gossip attestation batch n=24: B2 wrong-message signature
+AVXPOS_TRACE   bridge: n=24 ranges=[(0, 8), (8, 16), (16, 24)] committed=3 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=193 n=24 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [deneb] gossip attestation batch n=24: B3 non-G2 signature
+AVXPOS_TRACE   bridge: n=24 ranges=[(0, 8), (8, 16), (16, 24)] committed=2 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=194 n=24 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [deneb] gossip attestation batch n=64: valid
+AVXPOS_TRACE   bridge: n=64 ranges=[(0, 16), (16, 32), (32, 48), (48, 64)] committed=4 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=195 n=64 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [deneb] gossip attestation batch n=64: B1 swapped signatures
+AVXPOS_TRACE   bridge: n=64 ranges=[(0, 16), (16, 32), (32, 48), (48, 64)] committed=4 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=196 n=64 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [deneb] gossip attestation batch n=64: B2 wrong-message signature
+AVXPOS_TRACE   bridge: n=64 ranges=[(0, 16), (16, 32), (32, 48), (48, 64)] committed=4 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=197 n=64 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [deneb] gossip attestation batch n=64: B3 non-G2 signature
+AVXPOS_TRACE   bridge: n=64 ranges=[(0, 16), (16, 32), (32, 48), (48, 64)] committed=3 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=198 n=64 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [deneb] attestation-batch cases passed
+ok
+test deneb_state_transition ... CLIENT_PATH [deneb] factory: genesis + blocks up to epoch 2
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=199 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=200 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=201 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=202 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=203 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=204 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=205 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=206 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=207 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=208 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=209 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=210 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=211 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=212 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=213 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=3 ranges=[(0, 3)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=214 n=3 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [deneb] replay: 16 blocks through untrusted_state_transition
+CLIENT_PATH [deneb] replay block slot=1 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=215 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [deneb] replay block slot=2 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=216 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [deneb] replay block slot=3 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=217 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [deneb] replay block slot=4 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=218 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [deneb] replay block slot=5 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=219 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [deneb] replay block slot=6 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=220 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [deneb] replay block slot=7 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=221 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [deneb] replay block slot=8 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=222 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [deneb] replay block slot=9 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=223 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [deneb] replay block slot=10 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=224 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [deneb] replay block slot=11 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=225 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [deneb] replay block slot=12 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=226 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [deneb] replay block slot=13 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=227 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [deneb] replay block slot=14 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=228 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [deneb] replay block slot=15 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=229 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [deneb] replay block slot=16 attestations=2
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=230 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [deneb] replay ok: 16 blocks accepted
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=231 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [deneb] positive control slot=10: re-built unchanged block accepted
+CLIENT_PATH [deneb] negative case N1-block-signature-from-other-block (slot 10): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=232 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [deneb] negative case N1-block-signature-from-other-block rejected: collection of multiple signatures is invalid
+CLIENT_PATH [deneb] negative case N2-randao-wrong-epoch (slot 10): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=233 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [deneb] negative case N2-randao-wrong-epoch rejected: collection of multiple signatures is invalid
+CLIENT_PATH [deneb] negative case N3-attestation-signature-wrong-message (slot 10): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=234 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [deneb] negative case N3-attestation-signature-wrong-message rejected: collection of multiple signatures is invalid
+CLIENT_PATH [deneb] negative case N4-attestation-signature-not-in-G2 (slot 10): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=1 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=235 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [deneb] negative case N4-attestation-signature-not-in-G2 rejected: collection of multiple signatures is invalid
+CLIENT_PATH [deneb] negative case N5-attestation-signature-infinity (slot 10): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=1 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=236 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [deneb] negative case N5-attestation-signature-infinity rejected: collection of multiple signatures is invalid
+CLIENT_PATH [deneb] negative case N6-sync-aggregate-wrong-message (slot 10): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=237 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [deneb] negative case N6-sync-aggregate-wrong-message rejected: collection of multiple signatures is invalid
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=238 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [deneb] positive control slot=16: re-built unchanged block accepted
+CLIENT_PATH [deneb] negative case N1-block-signature-from-other-block (slot 16): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=239 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [deneb] negative case N1-block-signature-from-other-block rejected: collection of multiple signatures is invalid
+CLIENT_PATH [deneb] negative case N2-randao-wrong-epoch (slot 16): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=240 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [deneb] negative case N2-randao-wrong-epoch rejected: collection of multiple signatures is invalid
+CLIENT_PATH [deneb] negative case N3-attestation-signature-wrong-message (slot 16): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=241 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [deneb] negative case N3-attestation-signature-wrong-message rejected: collection of multiple signatures is invalid
+CLIENT_PATH [deneb] negative case N4-attestation-signature-not-in-G2 (slot 16): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=1 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=242 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [deneb] negative case N4-attestation-signature-not-in-G2 rejected: collection of multiple signatures is invalid
+CLIENT_PATH [deneb] negative case N5-attestation-signature-infinity (slot 16): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=1 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=243 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [deneb] negative case N5-attestation-signature-infinity rejected: collection of multiple signatures is invalid
+CLIENT_PATH [deneb] negative case N6-sync-aggregate-wrong-message (slot 16): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=244 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [deneb] negative case N6-sync-aggregate-wrong-message rejected: collection of multiple signatures is invalid
+CLIENT_PATH [deneb] state-transition cases passed
+ok
+test electra_attestation_batch ... CLIENT_PATH [electra] gossip attestation batch n=1: valid
+AVXPOS_TRACE   bridge: n=1 ranges=[(0, 1)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=245 n=1 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [electra] gossip attestation batch n=1: B2 wrong-message signature
+AVXPOS_TRACE   bridge: n=1 ranges=[(0, 1)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=246 n=1 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [electra] gossip attestation batch n=1: B3 non-G2 signature
+AVXPOS_TRACE   bridge: n=1 ranges=[(0, 1)] committed=0 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=247 n=1 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [electra] gossip attestation batch n=5: valid
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=248 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [electra] gossip attestation batch n=5: B1 swapped signatures
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=249 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [electra] gossip attestation batch n=5: B2 wrong-message signature
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=250 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [electra] gossip attestation batch n=5: B3 non-G2 signature
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=1 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=251 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [electra] gossip attestation batch n=24: valid
+AVXPOS_TRACE   bridge: n=24 ranges=[(0, 8), (8, 16), (16, 24)] committed=3 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=252 n=24 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [electra] gossip attestation batch n=24: B1 swapped signatures
+AVXPOS_TRACE   bridge: n=24 ranges=[(0, 8), (8, 16), (16, 24)] committed=3 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=253 n=24 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [electra] gossip attestation batch n=24: B2 wrong-message signature
+AVXPOS_TRACE   bridge: n=24 ranges=[(0, 8), (8, 16), (16, 24)] committed=3 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=254 n=24 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [electra] gossip attestation batch n=24: B3 non-G2 signature
+AVXPOS_TRACE   bridge: n=24 ranges=[(0, 8), (8, 16), (16, 24)] committed=2 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=255 n=24 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [electra] gossip attestation batch n=64: valid
+AVXPOS_TRACE   bridge: n=64 ranges=[(0, 16), (16, 32), (32, 48), (48, 64)] committed=4 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=256 n=64 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [electra] gossip attestation batch n=64: B1 swapped signatures
+AVXPOS_TRACE   bridge: n=64 ranges=[(0, 16), (16, 32), (32, 48), (48, 64)] committed=4 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=257 n=64 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [electra] gossip attestation batch n=64: B2 wrong-message signature
+AVXPOS_TRACE   bridge: n=64 ranges=[(0, 16), (16, 32), (32, 48), (48, 64)] committed=4 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=258 n=64 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [electra] gossip attestation batch n=64: B3 non-G2 signature
+AVXPOS_TRACE   bridge: n=64 ranges=[(0, 16), (16, 32), (32, 48), (48, 64)] committed=3 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=259 n=64 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [electra] attestation-batch cases passed
+ok
+test electra_state_transition ... CLIENT_PATH [electra] factory: genesis + blocks up to epoch 2
+AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=260 n=2 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=261 n=2 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=262 n=2 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=263 n=2 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=264 n=2 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=265 n=2 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=266 n=2 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=267 n=2 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=268 n=2 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=269 n=2 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=270 n=2 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=271 n=2 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=272 n=2 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=273 n=2 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=274 n=2 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=275 n=2 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [electra] replay: 16 blocks through untrusted_state_transition
+CLIENT_PATH [electra] replay block slot=1 attestations=1
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=276 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [electra] replay block slot=2 attestations=1
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=277 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [electra] replay block slot=3 attestations=1
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=278 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [electra] replay block slot=4 attestations=1
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=279 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [electra] replay block slot=5 attestations=1
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=280 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [electra] replay block slot=6 attestations=1
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=281 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [electra] replay block slot=7 attestations=1
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=282 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [electra] replay block slot=8 attestations=1
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=283 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [electra] replay block slot=9 attestations=1
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=284 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [electra] replay block slot=10 attestations=1
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=285 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [electra] replay block slot=11 attestations=1
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=286 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [electra] replay block slot=12 attestations=1
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=287 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [electra] replay block slot=13 attestations=1
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=288 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [electra] replay block slot=14 attestations=1
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=289 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [electra] replay block slot=15 attestations=1
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=290 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [electra] replay block slot=16 attestations=1
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=291 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [electra] replay ok: 16 blocks accepted
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=292 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [electra] positive control slot=10: re-built unchanged block accepted
+CLIENT_PATH [electra] negative case N1-block-signature-from-other-block (slot 10): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=293 n=4 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [electra] negative case N1-block-signature-from-other-block rejected: collection of multiple signatures is invalid
+CLIENT_PATH [electra] negative case N2-randao-wrong-epoch (slot 10): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=294 n=4 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [electra] negative case N2-randao-wrong-epoch rejected: collection of multiple signatures is invalid
+CLIENT_PATH [electra] negative case N3-attestation-signature-wrong-message (slot 10): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=295 n=4 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [electra] negative case N3-attestation-signature-wrong-message rejected: collection of multiple signatures is invalid
+CLIENT_PATH [electra] negative case N4-attestation-signature-not-in-G2 (slot 10): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=0 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=296 n=4 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [electra] negative case N4-attestation-signature-not-in-G2 rejected: collection of multiple signatures is invalid
+CLIENT_PATH [electra] negative case N5-attestation-signature-infinity (slot 10): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=0 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=297 n=4 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [electra] negative case N5-attestation-signature-infinity rejected: collection of multiple signatures is invalid
+CLIENT_PATH [electra] negative case N6-sync-aggregate-wrong-message (slot 10): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=298 n=4 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [electra] negative case N6-sync-aggregate-wrong-message rejected: collection of multiple signatures is invalid
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=299 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [electra] positive control slot=16: re-built unchanged block accepted
+CLIENT_PATH [electra] negative case N1-block-signature-from-other-block (slot 16): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=300 n=4 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [electra] negative case N1-block-signature-from-other-block rejected: collection of multiple signatures is invalid
+CLIENT_PATH [electra] negative case N2-randao-wrong-epoch (slot 16): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=301 n=4 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [electra] negative case N2-randao-wrong-epoch rejected: collection of multiple signatures is invalid
+CLIENT_PATH [electra] negative case N3-attestation-signature-wrong-message (slot 16): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=302 n=4 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [electra] negative case N3-attestation-signature-wrong-message rejected: collection of multiple signatures is invalid
+CLIENT_PATH [electra] negative case N4-attestation-signature-not-in-G2 (slot 16): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=0 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=303 n=4 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [electra] negative case N4-attestation-signature-not-in-G2 rejected: collection of multiple signatures is invalid
+CLIENT_PATH [electra] negative case N5-attestation-signature-infinity (slot 16): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=0 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=304 n=4 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [electra] negative case N5-attestation-signature-infinity rejected: collection of multiple signatures is invalid
+CLIENT_PATH [electra] negative case N6-sync-aggregate-wrong-message (slot 16): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=305 n=4 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [electra] negative case N6-sync-aggregate-wrong-message rejected: collection of multiple signatures is invalid
+CLIENT_PATH [electra] state-transition cases passed
+ok
+test fulu_attestation_batch ... CLIENT_PATH [fulu] gossip attestation batch n=1: valid
+AVXPOS_TRACE   bridge: n=1 ranges=[(0, 1)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=306 n=1 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [fulu] gossip attestation batch n=1: B2 wrong-message signature
+AVXPOS_TRACE   bridge: n=1 ranges=[(0, 1)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=307 n=1 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [fulu] gossip attestation batch n=1: B3 non-G2 signature
+AVXPOS_TRACE   bridge: n=1 ranges=[(0, 1)] committed=0 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=308 n=1 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [fulu] gossip attestation batch n=5: valid
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=309 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [fulu] gossip attestation batch n=5: B1 swapped signatures
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=310 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [fulu] gossip attestation batch n=5: B2 wrong-message signature
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=311 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [fulu] gossip attestation batch n=5: B3 non-G2 signature
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=1 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=312 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [fulu] gossip attestation batch n=24: valid
+AVXPOS_TRACE   bridge: n=24 ranges=[(0, 8), (8, 16), (16, 24)] committed=3 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=313 n=24 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [fulu] gossip attestation batch n=24: B1 swapped signatures
+AVXPOS_TRACE   bridge: n=24 ranges=[(0, 8), (8, 16), (16, 24)] committed=3 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=314 n=24 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [fulu] gossip attestation batch n=24: B2 wrong-message signature
+AVXPOS_TRACE   bridge: n=24 ranges=[(0, 8), (8, 16), (16, 24)] committed=3 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=315 n=24 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [fulu] gossip attestation batch n=24: B3 non-G2 signature
+AVXPOS_TRACE   bridge: n=24 ranges=[(0, 8), (8, 16), (16, 24)] committed=2 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=316 n=24 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [fulu] gossip attestation batch n=64: valid
+AVXPOS_TRACE   bridge: n=64 ranges=[(0, 16), (16, 32), (32, 48), (48, 64)] committed=4 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=317 n=64 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [fulu] gossip attestation batch n=64: B1 swapped signatures
+AVXPOS_TRACE   bridge: n=64 ranges=[(0, 16), (16, 32), (32, 48), (48, 64)] committed=4 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=318 n=64 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [fulu] gossip attestation batch n=64: B2 wrong-message signature
+AVXPOS_TRACE   bridge: n=64 ranges=[(0, 16), (16, 32), (32, 48), (48, 64)] committed=4 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=319 n=64 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [fulu] gossip attestation batch n=64: B3 non-G2 signature
+AVXPOS_TRACE   bridge: n=64 ranges=[(0, 16), (16, 32), (32, 48), (48, 64)] committed=3 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=320 n=64 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [fulu] attestation-batch cases passed
+ok
+test fulu_state_transition ... CLIENT_PATH [fulu] factory: genesis + blocks up to epoch 2
+AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=321 n=2 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=322 n=2 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=323 n=2 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=324 n=2 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=325 n=2 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=326 n=2 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=327 n=2 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=328 n=2 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=329 n=2 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=330 n=2 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=331 n=2 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=332 n=2 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=333 n=2 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=334 n=2 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=335 n=2 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=336 n=2 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [fulu] replay: 16 blocks through untrusted_state_transition
+CLIENT_PATH [fulu] replay block slot=1 attestations=1
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=337 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [fulu] replay block slot=2 attestations=1
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=338 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [fulu] replay block slot=3 attestations=1
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=339 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [fulu] replay block slot=4 attestations=1
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=340 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [fulu] replay block slot=5 attestations=1
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=341 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [fulu] replay block slot=6 attestations=1
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=342 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [fulu] replay block slot=7 attestations=1
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=343 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [fulu] replay block slot=8 attestations=1
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=344 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [fulu] replay block slot=9 attestations=1
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=345 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [fulu] replay block slot=10 attestations=1
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=346 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [fulu] replay block slot=11 attestations=1
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=347 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [fulu] replay block slot=12 attestations=1
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=348 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [fulu] replay block slot=13 attestations=1
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=349 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [fulu] replay block slot=14 attestations=1
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=350 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [fulu] replay block slot=15 attestations=1
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=351 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [fulu] replay block slot=16 attestations=1
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=352 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [fulu] replay ok: 16 blocks accepted
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=353 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [fulu] positive control slot=10: re-built unchanged block accepted
+CLIENT_PATH [fulu] negative case N1-block-signature-from-other-block (slot 10): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=354 n=4 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [fulu] negative case N1-block-signature-from-other-block rejected: collection of multiple signatures is invalid
+CLIENT_PATH [fulu] negative case N2-randao-wrong-epoch (slot 10): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=355 n=4 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [fulu] negative case N2-randao-wrong-epoch rejected: collection of multiple signatures is invalid
+CLIENT_PATH [fulu] negative case N3-attestation-signature-wrong-message (slot 10): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=356 n=4 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [fulu] negative case N3-attestation-signature-wrong-message rejected: collection of multiple signatures is invalid
+CLIENT_PATH [fulu] negative case N4-attestation-signature-not-in-G2 (slot 10): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=0 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=357 n=4 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [fulu] negative case N4-attestation-signature-not-in-G2 rejected: collection of multiple signatures is invalid
+CLIENT_PATH [fulu] negative case N5-attestation-signature-infinity (slot 10): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=0 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=358 n=4 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [fulu] negative case N5-attestation-signature-infinity rejected: collection of multiple signatures is invalid
+CLIENT_PATH [fulu] negative case N6-sync-aggregate-wrong-message (slot 10): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=359 n=4 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [fulu] negative case N6-sync-aggregate-wrong-message rejected: collection of multiple signatures is invalid
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=360 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [fulu] positive control slot=16: re-built unchanged block accepted
+CLIENT_PATH [fulu] negative case N1-block-signature-from-other-block (slot 16): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=361 n=4 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [fulu] negative case N1-block-signature-from-other-block rejected: collection of multiple signatures is invalid
+CLIENT_PATH [fulu] negative case N2-randao-wrong-epoch (slot 16): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=362 n=4 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [fulu] negative case N2-randao-wrong-epoch rejected: collection of multiple signatures is invalid
+CLIENT_PATH [fulu] negative case N3-attestation-signature-wrong-message (slot 16): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=363 n=4 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [fulu] negative case N3-attestation-signature-wrong-message rejected: collection of multiple signatures is invalid
+CLIENT_PATH [fulu] negative case N4-attestation-signature-not-in-G2 (slot 16): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=0 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=364 n=4 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [fulu] negative case N4-attestation-signature-not-in-G2 rejected: collection of multiple signatures is invalid
+CLIENT_PATH [fulu] negative case N5-attestation-signature-infinity (slot 16): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=0 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=365 n=4 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [fulu] negative case N5-attestation-signature-infinity rejected: collection of multiple signatures is invalid
+CLIENT_PATH [fulu] negative case N6-sync-aggregate-wrong-message (slot 16): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=366 n=4 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [fulu] negative case N6-sync-aggregate-wrong-message rejected: collection of multiple signatures is invalid
+CLIENT_PATH [fulu] state-transition cases passed
+ok
+test non_subgroup_signature_decodes ... CLIENT_PATH non-G2 test point: 0x964f6f09193997e80bd3a86ddf249ef5c679af10a8d73a74ecfdfc6fc1781a96397f17514f7915ed5a2ada3baf5278940b7fb750ce0b89fa11f57e5c5872a41357df80e5067a54e8abd6b17cfe810a12ec732d534f67d54ee4c5ecf7a2e76a92
+ok
+test phase0_attestation_batch ... CLIENT_PATH [phase0] gossip attestation batch n=1: valid
+AVXPOS_TRACE   bridge: n=1 ranges=[(0, 1)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=367 n=1 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [phase0] gossip attestation batch n=1: B2 wrong-message signature
+AVXPOS_TRACE   bridge: n=1 ranges=[(0, 1)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=368 n=1 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [phase0] gossip attestation batch n=1: B3 non-G2 signature
+AVXPOS_TRACE   bridge: n=1 ranges=[(0, 1)] committed=0 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=369 n=1 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [phase0] gossip attestation batch n=5: valid
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=370 n=5 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [phase0] gossip attestation batch n=5: B1 swapped signatures
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=371 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [phase0] gossip attestation batch n=5: B2 wrong-message signature
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=2 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=372 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [phase0] gossip attestation batch n=5: B3 non-G2 signature
+AVXPOS_TRACE   bridge: n=5 ranges=[(0, 4), (4, 5)] committed=1 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=373 n=5 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [phase0] gossip attestation batch n=24: valid
+AVXPOS_TRACE   bridge: n=24 ranges=[(0, 8), (8, 16), (16, 24)] committed=3 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=374 n=24 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [phase0] gossip attestation batch n=24: B1 swapped signatures
+AVXPOS_TRACE   bridge: n=24 ranges=[(0, 8), (8, 16), (16, 24)] committed=3 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=375 n=24 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [phase0] gossip attestation batch n=24: B2 wrong-message signature
+AVXPOS_TRACE   bridge: n=24 ranges=[(0, 8), (8, 16), (16, 24)] committed=3 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=376 n=24 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [phase0] gossip attestation batch n=24: B3 non-G2 signature
+AVXPOS_TRACE   bridge: n=24 ranges=[(0, 8), (8, 16), (16, 24)] committed=2 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=377 n=24 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [phase0] gossip attestation batch n=64: valid
+AVXPOS_TRACE   bridge: n=64 ranges=[(0, 16), (16, 32), (32, 48), (48, 64)] committed=4 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=378 n=64 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [phase0] gossip attestation batch n=64: B1 swapped signatures
+AVXPOS_TRACE   bridge: n=64 ranges=[(0, 16), (16, 32), (32, 48), (48, 64)] committed=4 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=379 n=64 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [phase0] gossip attestation batch n=64: B2 wrong-message signature
+AVXPOS_TRACE   bridge: n=64 ranges=[(0, 16), (16, 32), (32, 48), (48, 64)] committed=4 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=380 n=64 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [phase0] gossip attestation batch n=64: B3 non-G2 signature
+AVXPOS_TRACE   bridge: n=64 ranges=[(0, 16), (16, 32), (32, 48), (48, 64)] committed=3 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=381 n=64 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [phase0] attestation-batch cases passed
+ok
+test phase0_state_transition ... CLIENT_PATH [phase0] factory: genesis + blocks up to epoch 2
+AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=382 n=2 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=383 n=2 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=384 n=2 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=385 n=2 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=386 n=2 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=387 n=2 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=388 n=2 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=389 n=2 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=390 n=2 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=391 n=2 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=392 n=2 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=393 n=2 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=394 n=2 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=395 n=2 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=396 n=2 path=avxpos-native native=Some(true) blst_reference=true agree=true
+AVXPOS_TRACE   bridge: n=2 ranges=[(0, 2)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=397 n=2 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [phase0] replay: 16 blocks through untrusted_state_transition
+CLIENT_PATH [phase0] replay block slot=1 attestations=2
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=398 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [phase0] replay block slot=2 attestations=2
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=399 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [phase0] replay block slot=3 attestations=2
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=400 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [phase0] replay block slot=4 attestations=2
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=401 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [phase0] replay block slot=5 attestations=2
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=402 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [phase0] replay block slot=6 attestations=2
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=403 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [phase0] replay block slot=7 attestations=2
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=404 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [phase0] replay block slot=8 attestations=2
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=405 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [phase0] replay block slot=9 attestations=2
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=406 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [phase0] replay block slot=10 attestations=2
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=407 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [phase0] replay block slot=11 attestations=2
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=408 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [phase0] replay block slot=12 attestations=2
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=409 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [phase0] replay block slot=13 attestations=2
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=410 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [phase0] replay block slot=14 attestations=2
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=411 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [phase0] replay block slot=15 attestations=2
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=412 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [phase0] replay block slot=16 attestations=2
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=413 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [phase0] replay ok: 16 blocks accepted
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=414 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [phase0] positive control slot=10: re-built unchanged block accepted
+CLIENT_PATH [phase0] negative case N1-block-signature-from-other-block (slot 10): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=415 n=4 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [phase0] negative case N1-block-signature-from-other-block rejected: collection of multiple signatures is invalid
+CLIENT_PATH [phase0] negative case N2-randao-wrong-epoch (slot 10): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=416 n=4 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [phase0] negative case N2-randao-wrong-epoch rejected: collection of multiple signatures is invalid
+CLIENT_PATH [phase0] negative case N3-attestation-signature-wrong-message (slot 10): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=417 n=4 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [phase0] negative case N3-attestation-signature-wrong-message rejected: collection of multiple signatures is invalid
+CLIENT_PATH [phase0] negative case N4-attestation-signature-not-in-G2 (slot 10): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=0 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=418 n=4 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [phase0] negative case N4-attestation-signature-not-in-G2 rejected: collection of multiple signatures is invalid
+CLIENT_PATH [phase0] negative case N5-attestation-signature-infinity (slot 10): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=0 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=419 n=4 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [phase0] negative case N5-attestation-signature-infinity rejected: collection of multiple signatures is invalid
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=420 n=4 path=avxpos-native native=Some(true) blst_reference=true agree=true
+CLIENT_PATH [phase0] positive control slot=16: re-built unchanged block accepted
+CLIENT_PATH [phase0] negative case N1-block-signature-from-other-block (slot 16): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=421 n=4 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [phase0] negative case N1-block-signature-from-other-block rejected: collection of multiple signatures is invalid
+CLIENT_PATH [phase0] negative case N2-randao-wrong-epoch (slot 16): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=422 n=4 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [phase0] negative case N2-randao-wrong-epoch rejected: collection of multiple signatures is invalid
+CLIENT_PATH [phase0] negative case N3-attestation-signature-wrong-message (slot 16): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=1 subgroup_rejected=false unavailable=false
+AVXPOS_TRACE call=423 n=4 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [phase0] negative case N3-attestation-signature-wrong-message rejected: collection of multiple signatures is invalid
+CLIENT_PATH [phase0] negative case N4-attestation-signature-not-in-G2 (slot 16): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=0 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=424 n=4 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [phase0] negative case N4-attestation-signature-not-in-G2 rejected: collection of multiple signatures is invalid
+CLIENT_PATH [phase0] negative case N5-attestation-signature-infinity (slot 16): untrusted_state_transition
+AVXPOS_TRACE   bridge: n=4 ranges=[(0, 4)] committed=0 subgroup_rejected=true unavailable=false
+AVXPOS_TRACE call=425 n=4 path=avxpos-native native=Some(false) blst_reference=false agree=true
+CLIENT_PATH [phase0] negative case N5-attestation-signature-infinity rejected: collection of multiple signatures is invalid
+CLIENT_PATH [phase0] state-transition cases passed
+ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 9.16s
+
+EXIT_CODE=0
++ [avxpos/run] end 2026-11-16 17:08:25 elapsed_s=10
+SCRIPT_RC=0

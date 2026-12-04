@@ -1,0 +1,30 @@
+idle ok load=0.35 waited=60s
+--- conditions[before] 2026-11-13T20:15:44Z ---
+no_turbo=0 governors=powersave performance powersave powersave 
+epp=performance performance performance performance 
+loadavg=0.35 0.67 0.82 1/570 2698424
+MHz=956.241 3400.000 3080.934 3400.038 
+temp_mC=20000 44050 38050 35050 36050 32050 39050 48050 38000 45000 
+foreign=[]
+--- conditions[after] 2026-11-13T20:15:46Z ---
+no_turbo=0 governors=powersave performance powersave powersave 
+epp=performance performance performance performance 
+loadavg=0.56 0.71 0.83 1/571 2698460
+MHz=2851.898 3400.000 700.046 3400.038 
+temp_mC=20000 46050 38050 35050 36050 32050 39050 56050 38000 57000 
+foreign=[]
+idle ok load=0.36 waited=60s
+--- conditions[before] 2026-11-15T15:12:21Z ---
+no_turbo=0 governors=powersave performance powersave powersave 
+epp=performance performance performance performance 
+loadavg=0.36 0.69 0.82 1/565 3301840
+MHz=3279.849 3400.000 3394.736 3400.042 
+temp_mC=20000 42050 38050 35050 36050 32050 39050 45050 36000 45000 
+foreign=[]
+--- conditions[after] 2026-11-15T15:12:23Z ---
+no_turbo=0 governors=powersave performance powersave powersave 
+epp=performance performance performance performance 
+loadavg=0.36 0.69 0.82 1/567 3301877
+MHz=2961.356 3400.000 1473.719 3399.961 
+temp_mC=20000 47050 38050 35050 35050 32050 39050 58050 37000 58000 
+foreign=[]

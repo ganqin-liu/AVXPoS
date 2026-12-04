@@ -1,0 +1,2 @@
+$LIBRARY/build/correctness/e72b8906e66bb77286a70785be7d270109c0f752483e6f0aa4080763503091c1/test_pairing_context
+PASS Pairing contexts: 19 adapter/R48/BLST comparisons; empty/pending/committed flags, both signature groups, external GT priority, no-signature and invalid-group branches, successive accumulates, old/new merges and buffered-tail flush

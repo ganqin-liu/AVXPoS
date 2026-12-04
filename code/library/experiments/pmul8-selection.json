@@ -1,0 +1,13 @@
+{
+  "radix": 52,
+  "nbits64": {
+    "G1": 4,
+    "G2": 4
+  },
+  "other_nbits": 5,
+  "reason": "Same-R52 windows3..6 sweep on native 64-bit operations; window4 has lowest G1/G2 median. Other bit lengths retain fixed window5; correctness checked, not performance-selected.",
+  "evidence": "results/icl-gcc13-pmul8-candidates-20261003.json",
+  "metadata_sha256": "b555bcd0a55fa32fd58cc6c60922addb512d668ee4f5d255f45e403cb0d4f242",
+  "exploratory_binary": "build/gcc-native/bench_pmul8_candidates",
+  "candidate_source": "results/pmul8-candidates-source.c"
+}

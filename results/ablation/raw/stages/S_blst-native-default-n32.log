@@ -1,0 +1,9 @@
+goos: linux
+goarch: amd64
+pkg: github.com/OffchainLabs/prysm/v7/crypto/bls/blst
+cpu: Intel(R) Core(TM) i3-1005G1 CPU @ 1.20GHz
+BenchmarkVerifyMultipleSignatures_SmallBatches
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=32
+ABLWRAP pid=3293471 mode=native timing=1
+BenchmarkVerifyMultipleSignatures_SmallBatches/n=32-4         	     200	  11535378 ns/op	        32.00 inputs/op	   22473 B/op	     211 allocs/op
+PASS

@@ -1,0 +1,8 @@
+=== RUN   TestWorkerCalibration_Small
+--- PASS: TestWorkerCalibration_Small (0.06s)
+=== RUN   TestWorkerCalibration_TablePreservesVerdicts
+--- PASS: TestWorkerCalibration_TablePreservesVerdicts (0.09s)
+=== RUN   TestWorkerCalibration_Report
+    worker_calibration_test.go:117: set PRYSM_CAL_REPORT=<file>
+--- SKIP: TestWorkerCalibration_Report (0.00s)
+PASS

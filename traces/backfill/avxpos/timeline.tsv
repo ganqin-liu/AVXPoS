@@ -1,0 +1,2 @@
+configuration	batch_size	workers	process_start_unix	head_ready_unix	first_batch_unix	last_batch_unix	complete_unix	end_unix	batches	blocks	status
+opt-b128-w2	128	2	1794733456	1794759417	1794759435	1794763680		1794763689	100	12762	target_reached

@@ -1,0 +1,4 @@
+backend,batch_size,signers_per_set,iterations,total_ms,ns_per_batch,ns_per_signature
+avxpos,8,16,947,1966.540,2076599.5,259574.9
+avxpos,32,16,345,2001.385,5801114.8,181284.8
+avxpos,128,16,99,1999.527,20197239.7,157790.9

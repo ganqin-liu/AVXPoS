@@ -1,0 +1,13 @@
+goos: linux
+goarch: amd64
+pkg: github.com/OffchainLabs/prysm/v7/crypto/bls/blst
+cpu: Intel(R) Core(TM) i3-1005G1 CPU @ 1.20GHz
+BenchmarkRealVerifyPath_BackendCompare
+    bls_benchmark_test.go:266: active backend: opt
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/FAV/n=512
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/FAV/n=512-4         	    1710	    699794 ns/op	       512.0 inputs/op	     732 B/op	      19 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/FAV/n=512-4         	    1717	    698587 ns/op	       512.0 inputs/op	     720 B/op	      19 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/FAV/n=512-4         	    1716	    699346 ns/op	       512.0 inputs/op	     718 B/op	      19 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/FAV/n=512-4         	    1712	    699063 ns/op	       512.0 inputs/op	     717 B/op	      19 allocs/op
+BenchmarkRealVerifyPath_BackendCompare/backend=opt/FAV/n=512-4         	    1714	    698862 ns/op	       512.0 inputs/op	     718 B/op	      19 allocs/op
+PASS

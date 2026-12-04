@@ -1,0 +1,2 @@
+$LIBRARY/build/correctness/e72b8906e66bb77286a70785be7d270109c0f752483e6f0aa4080763503091c1/sanitized/test_pmul1
+PASS pmul1: 65596 native checks, 6552 affine boundaries; every bit length 0..512, windows3..6/both scans, full curve/torsion/infinity, zero/null/max/random scalars, exact alias, lazy coordinates and guards

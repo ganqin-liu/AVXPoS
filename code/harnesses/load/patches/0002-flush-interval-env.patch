@@ -1,0 +1,42 @@
+--- a/beacon-chain/sync/batch_verifier.go
++++ b/beacon-chain/sync/batch_verifier.go
+@@ -2,7 +2,10 @@
+ 
+ import (
+ 	"context"
++	"os"
+ 	"sort"
++	"strconv"
++	"strings"
+ 	"time"
+ 
+ 	"github.com/OffchainLabs/prysm/v7/consensus-types/blocks"
+@@ -16,6 +19,19 @@
+ 
+ const signatureVerificationInterval = 5 * time.Millisecond
+ 
++// flushIntervalEnv optionally overrides the batch flush interval (milliseconds).
++// Unset, empty, non-numeric or non-positive values keep the 5 ms default.
++const flushIntervalEnv = "PRYSM_BLS_FLUSH_MS"
++
++func flushInterval() time.Duration {
++	if value := strings.TrimSpace(os.Getenv(flushIntervalEnv)); value != "" {
++		if ms, err := strconv.Atoi(value); err == nil && ms > 0 {
++			return time.Duration(ms) * time.Millisecond
++		}
++	}
++	return signatureVerificationInterval
++}
++
+ type signatureVerifier struct {
+ 	set        *bls.SignatureBatch
+ 	resChan    chan error
+@@ -31,7 +47,7 @@
+ // verifications of incoming messages from gossip.
+ func (s *Service) verifierRoutine() {
+ 	verifierBatch := make([]*signatureVerifier, 0)
+-	ticker := time.NewTicker(signatureVerificationInterval)
++	ticker := time.NewTicker(flushInterval())
+ 	for {
+ 		select {
+ 		case <-s.ctx.Done():

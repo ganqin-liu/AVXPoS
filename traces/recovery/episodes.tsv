@@ -1,0 +1,6 @@
+attempt	label	process_start_unix	trigger_unix	sync_at_trigger	gate_event_unix	gate_outcome	stop_unix	valid
+1	opt-default-delay4-a1	1794731141	1794731441	{"data":{"head_slot":"15658951","sync_distance":"0","is_syncing":false,"is_optimistic":false,"el_offline":false}}	1794731497	released	1794731570	1
+2	opt-default-delay4-a2	1794731600	1794731900	{"data":{"head_slot":"15658989","sync_distance":"0","is_syncing":false,"is_optimistic":false,"el_offline":false}}	1794731955	released	1794732026	1
+3	opt-default-delay4-a3	1794732056	1794732356	{"data":{"head_slot":"15659027","sync_distance":"0","is_syncing":false,"is_optimistic":false,"el_offline":false}}	1794732412	released	1794732486	1
+4	opt-default-delay4-a4	1794732516	1794732816	{"data":{"head_slot":"15659065","sync_distance":"1","is_syncing":false,"is_optimistic":false,"el_offline":false}}	1794732866	released	1794732938	1
+5	opt-default-delay4-a5	1794732968	1794733268	{"data":{"head_slot":"15659103","sync_distance":"0","is_syncing":false,"is_optimistic":false,"el_offline":false}}	1794733321	released	1794733395	1

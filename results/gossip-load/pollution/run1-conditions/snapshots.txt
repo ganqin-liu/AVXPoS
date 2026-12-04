@@ -1,0 +1,136 @@
+host i3-host kernel 6.8.0-138-generic cpu:  Intel(R) Core(TM) i3-1005G1 CPU @ 1.20GHz
+e2a5fdc41cb07e91cba10730cb8433f098173e4eba9fed554e0d3e1771ac882e  $WORK/load-harness/src/polluter_scoring_test.go
+af235da0c44c8f45563602a4758e2d19ea11d22b8490c54611269ed9c1b3862d  $WORK/load-harness/i3-work/build/p2p-scoring.test
+d4cf778a5d9c4679f3a52edfae99e32f9e0913c2ab748976271600e1337ee8f9  $WORK/load-harness/i3-work/build/sync-harness.test
+2026-11-14 05:09:24 IDLE OK matrix-blst load1=0.43 waited=120s
+2026-11-14 05:09:24 turbo already ON (no_turbo=0), not written
+== before matrix-blst 2026-11-14 05:09:24
+uptime:  05:09:24 up 31 days, 18:41,  5 users,  load average: 0.43, 1.44, 1.45
+no_turbo=0
+governor:  1 performance 3 powersave 
+epp:  4 performance 
+mhz: 3400 3320 2040 3397
+competing: 
+== after matrix-blst rc=0 2026-11-14 05:22:36
+uptime:  05:22:36 up 31 days, 18:54,  5 users,  load average: 4.85, 4.38, 3.12
+no_turbo=0
+governor:  1 performance 3 powersave 
+epp:  4 performance 
+mhz: 3400 3194 3400 1053
+competing: 
+2026-11-14 05:25:06 IDLE OK matrix-opt load1=0.39 waited=150s
+2026-11-14 05:25:06 turbo already ON (no_turbo=0), not written
+== before matrix-opt 2026-11-14 05:25:06
+uptime:  05:25:06 up 31 days, 18:56,  5 users,  load average: 0.39, 2.64, 2.65
+no_turbo=0
+governor:  1 performance 3 powersave 
+epp:  4 performance 
+mhz: 3399 3400 2908 3400
+competing: 
+== after matrix-opt rc=0 2026-11-14 05:36:07
+uptime:  05:36:07 up 31 days, 19:08,  5 users,  load average: 9.76, 6.83, 4.59
+no_turbo=0
+governor:  1 performance 3 powersave 
+epp:  4 performance 
+mhz: 3290 3400 1116 3397
+competing: 
+2026-11-14 05:39:14 IDLE OK scoring-flood0 load1=0.48 waited=150s
+2026-11-14 05:39:14 turbo already ON (no_turbo=0), not written
+== before scoring-flood0 2026-11-14 05:39:14
+uptime:  05:39:14 up 31 days, 19:11,  5 users,  load average: 0.48, 3.73, 3.78
+no_turbo=0
+governor:  1 performance 3 powersave 
+epp:  4 performance 
+mhz: 3400 3306 3399 1370
+competing: 
+== after scoring-flood0 rc=0 2026-11-14 05:39:46
+uptime:  05:39:46 up 31 days, 19:11,  5 users,  load average: 0.27, 3.32, 3.64
+no_turbo=0
+governor:  1 performance 3 powersave 
+epp:  4 performance 
+mhz: 3400 3278 3400 3038
+competing: 
+2026-11-14 05:39:46 IDLE OK scoring-flood1 load1=0.27 waited=0s
+2026-11-14 05:39:46 turbo already ON (no_turbo=0), not written
+== before scoring-flood1 2026-11-14 05:39:46
+uptime:  05:39:46 up 31 days, 19:11,  5 users,  load average: 0.27, 3.32, 3.64
+no_turbo=0
+governor:  1 performance 3 powersave 
+epp:  4 performance 
+mhz: 3400 3395 2897 3399
+competing: 
+== after scoring-flood1 rc=0 2026-11-14 05:40:12
+uptime:  05:40:12 up 31 days, 19:12,  5 users,  load average: 0.33, 3.09, 3.55
+no_turbo=0
+governor:  1 performance 3 powersave 
+epp:  4 performance 
+mhz: 3400 3400 1248 3400
+competing: 
+host i3-host kernel 6.8.0-138-generic cpu:  Intel(R) Core(TM) i3-1005G1 CPU @ 1.20GHz
+e2a5fdc41cb07e91cba10730cb8433f098173e4eba9fed554e0d3e1771ac882e  $WORK/load-harness/src/polluter_scoring_test.go
+2c8533ed5aacdc4c46e30e7d3379836f226cab17dfe6c341ed387145f71323db  $WORK/load-harness/i3-work/build/p2p-scoring.test
+64ea9d373ce93bbe8bdaddf1a410d9f3c1d1b6081dff14a0b28f17ab652e30ff  $WORK/load-harness/i3-work/build/sync-harness.test
+2026-11-16 00:09:57 IDLE OK matrix-blst load1=0.42 waited=120s
+2026-11-16 00:09:57 turbo already ON (no_turbo=0), not written
+== before matrix-blst 2026-11-16 00:09:57
+uptime:  00:09:57 up 33 days, 13:41,  3 users,  load average: 0.42, 1.40, 1.38
+no_turbo=0
+governor:  1 performance 3 powersave 
+epp:  4 performance 
+mhz: 2017 3318 3111 3400
+competing: 
+== after matrix-blst rc=0 2026-11-16 00:23:07
+uptime:  00:23:07 up 33 days, 13:55,  3 users,  load average: 5.00, 4.42, 3.10
+no_turbo=0
+governor:  1 performance 3 powersave 
+epp:  4 performance 
+mhz: 3400 1852 2875 3399
+competing: 
+2026-11-16 00:30:07 IDLE OK matrix-opt load1=0.32 waited=420s
+2026-11-16 00:30:07 turbo already ON (no_turbo=0), not written
+== before matrix-opt 2026-11-16 00:30:07
+uptime:  00:30:07 up 33 days, 14:02,  3 users,  load average: 0.32, 1.62, 2.25
+no_turbo=0
+governor:  1 performance 3 powersave 
+epp:  4 performance 
+mhz: 3399 3400 3400 2729
+competing: 
+== after matrix-opt rc=0 2026-11-16 00:41:42
+uptime:  00:41:42 up 33 days, 14:13,  3 users,  load average: 8.74, 6.88, 4.60
+no_turbo=0
+governor:  1 performance 3 powersave 
+epp:  4 performance 
+mhz: 3400 1548 3399 3192
+competing: 
+2026-11-16 00:45:21 IDLE OK scoring-flood0 load1=0.32 waited=180s
+2026-11-16 00:45:21 turbo already ON (no_turbo=0), not written
+== before scoring-flood0 2026-11-16 00:45:21
+uptime:  00:45:21 up 33 days, 14:17,  3 users,  load average: 0.32, 3.45, 3.69
+no_turbo=0
+governor:  1 performance 3 powersave 
+epp:  4 performance 
+mhz: 3357 3375 2244 3400
+competing: 
+== after scoring-flood0 rc=0 2026-11-16 00:45:53
+uptime:  00:45:53 up 33 days, 14:17,  3 users,  load average: 0.18, 3.06, 3.55
+no_turbo=0
+governor:  1 performance 3 powersave 
+epp:  4 performance 
+mhz: 3400 3400 3400 2886
+competing: 
+2026-11-16 00:45:53 IDLE OK scoring-flood1 load1=0.18 waited=0s
+2026-11-16 00:45:53 turbo already ON (no_turbo=0), not written
+== before scoring-flood1 2026-11-16 00:45:53
+uptime:  00:45:53 up 33 days, 14:17,  3 users,  load average: 0.18, 3.06, 3.55
+no_turbo=0
+governor:  1 performance 3 powersave 
+epp:  4 performance 
+mhz: 3400 3404 3400 2897
+competing: 
+== after scoring-flood1 rc=0 2026-11-16 00:46:19
+uptime:  00:46:19 up 33 days, 14:18,  3 users,  load average: 0.12, 2.82, 3.45
+no_turbo=0
+governor:  1 performance 3 powersave 
+epp:  4 performance 
+mhz: 3400 3400 1230 3399
+competing: 

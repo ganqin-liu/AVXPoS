@@ -1,0 +1,4 @@
+=== RUN   TestWorkerCalibration_Report
+    worker_calibration_test.go:148: calibration: 14 sizes in 1.470646047s (cpu 2.44s), table [0 0 0 0 0 0 0 2 2 0 0 2 2 2 2 2 2 0 0 0 0 0 0 0 2]
+--- PASS: TestWorkerCalibration_Report (1.47s)
+PASS

@@ -1,0 +1,2 @@
+$WORK/validation-campaign/avxpos4/build/correctness/f8d26840eb0325536fb06c00a97940dbe52e5c63f6b4381452a40cf0a8914c6b/sanitized/test_pairing
+PASS pairing adapter: 699 comparisons; canonical boundaries, random/edge Fp12 mul and aliases, in-place final exp, n=0..17/24/31/32/63/64/65/127/128/129, independent scalar BLST oracle, exact 1/2/4/8 routing counters and R48-entry trap, final-exponent route counters (10 packed isolated squares, 1 BLST Fp2 inverse), infinity/cancellation/wrong pairing, guard pages, concurrent empty calls

@@ -1,0 +1,11 @@
+00000000020e2860 T avxpos_lighthouse_accumulate_range
+00000000020e29c0 T avxpos_lighthouse_merge_contexts
+00000000020e29d0 T avxpos_lighthouse_finalverify
+00000000020e2a00 T avxpos_lighthouse_free_context
+00000000020e38b0 T avxpos_sgn0_pty_mont_384
+00000000020f21e0 T avxpos4_vms8_accumulate
+00000000020f5740 T avxpos4_vms8_finalverify
+00000000020f5760 T avxpos4_vms8_commit
+000000000222f800 t from_mont_384
+000000000222fcc0 t sgn0_pty_mont_384
+000000000222fd60 t sgn0_pty_mont_384x

@@ -1,0 +1,23 @@
+== g1_8 traces=1000000 seed=0xdecafbad12345678 21:08:28
+rc=0 max_abs_t=1.7251 result=PASS(no leakage detected)
+== g1_4 traces=1000000 seed=0xdecafbad12345678 21:09:41
+rc=0 max_abs_t=1.6469 result=PASS(no leakage detected)
+== g1_2 traces=1000000 seed=0xdecafbad12345678 21:10:23
+rc=0 max_abs_t=2.2884 result=PASS(no leakage detected)
+== g1_1 traces=1000000 seed=0xdecafbad12345678 21:10:55
+rc=0 max_abs_t=1.5126 result=PASS(no leakage detected)
+== g2_8 traces=1000000 seed=0xdecafbad12345678 21:11:20
+rc=0 max_abs_t=2.0985 result=PASS(no leakage detected)
+== g2_4 traces=1000000 seed=0xdecafbad12345678 21:14:37
+rc=0 max_abs_t=2.6146 result=PASS(no leakage detected)
+== g2_2 traces=1000000 seed=0xdecafbad12345678 21:16:30
+rc=0 max_abs_t=1.6498 result=PASS(no leakage detected)
+== g2_1 traces=1000000 seed=0xdecafbad12345678 21:17:37
+rc=0 max_abs_t=1.5773 result=PASS(no leakage detected)
+== vms8 traces=200000 seed=0xdecafbad12345678 21:18:20
+rc=0 max_abs_t=2.9675 result=PASS(no leakage detected)
+== ctrl_varlen traces=100000 seed=0xdecafbad12345678 21:23:42
+rc=0 max_abs_t=65.4094 result=FAIL(leakage detected)
+== g1_8 traces=1000000 seed=0x0123456789abcdef 21:23:45
+rc=0 max_abs_t=1.5982 result=PASS(no leakage detected)
+ALL_DONE

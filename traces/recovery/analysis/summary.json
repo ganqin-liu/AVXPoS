@@ -1,0 +1,122 @@
+{
+  "aggregate": {
+    "calls": 37,
+    "calls_ge_128": 25,
+    "inputs": 18860,
+    "last_call_max_seconds": 28.736378236,
+    "last_call_min_seconds": 15.064864823,
+    "outcomes": {
+      "valid": 37
+    },
+    "runs": 5,
+    "size_max": 780,
+    "size_p50": 771,
+    "size_p95": 780
+  },
+  "runs": [
+    {
+      "calls": 7,
+      "calls_ge_128": 6,
+      "hold_seconds": 48.000719787,
+      "inputs": 4126,
+      "last_call_seconds": 23.703351767,
+      "outcomes": {
+        "valid": 7
+      },
+      "sizes": [
+        780,
+        776,
+        778,
+        219,
+        780,
+        778,
+        15
+      ],
+      "trace": "$WORK_ZEN5/node-T9/runs/revision-recovery-opt-zd/traces/opt-default-delay4-a1.jsonl"
+    },
+    {
+      "calls": 1,
+      "calls_ge_128": 1,
+      "hold_seconds": 48.000953447,
+      "inputs": 777,
+      "last_call_seconds": 15.064864823,
+      "outcomes": {
+        "valid": 1
+      },
+      "sizes": [
+        777
+      ],
+      "trace": "$WORK_ZEN5/node-T9/runs/revision-recovery-opt-zd/traces/opt-default-delay4-a2.jsonl"
+    },
+    {
+      "calls": 6,
+      "calls_ge_128": 5,
+      "hold_seconds": 48.000677555,
+      "inputs": 3886,
+      "last_call_seconds": 24.465764383,
+      "outcomes": {
+        "valid": 6
+      },
+      "sizes": [
+        773,
+        777,
+        773,
+        779,
+        777,
+        7
+      ],
+      "trace": "$WORK_ZEN5/node-T9/runs/revision-recovery-opt-zd/traces/opt-default-delay4-a3.jsonl"
+    },
+    {
+      "calls": 10,
+      "calls_ge_128": 6,
+      "hold_seconds": 48.000889164,
+      "inputs": 4675,
+      "last_call_seconds": 27.149826721,
+      "outcomes": {
+        "valid": 10
+      },
+      "sizes": [
+        778,
+        1,
+        779,
+        1,
+        775,
+        6,
+        776,
+        5,
+        776,
+        778
+      ],
+      "trace": "$WORK_ZEN5/node-T9/runs/revision-recovery-opt-zd/traces/opt-default-delay4-a4.jsonl"
+    },
+    {
+      "calls": 13,
+      "calls_ge_128": 7,
+      "hold_seconds": 48.00103762,
+      "inputs": 5396,
+      "last_call_seconds": 28.736378236,
+      "outcomes": {
+        "valid": 13
+      },
+      "sizes": [
+        778,
+        4,
+        1,
+        765,
+        5,
+        765,
+        10,
+        763,
+        1,
+        769,
+        1,
+        771,
+        763
+      ],
+      "trace": "$WORK_ZEN5/node-T9/runs/revision-recovery-opt-zd/traces/opt-default-delay4-a5.jsonl"
+    }
+  ],
+  "schema": 1,
+  "window_seconds": 30
+}

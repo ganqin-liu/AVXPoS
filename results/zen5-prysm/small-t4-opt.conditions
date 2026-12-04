@@ -1,0 +1,3 @@
+idle ok load=0.69 waited=120s
+--- before geth_cpu=22.6 2026-11-16 10:28:42 boost=0 gov=performance load=0.69 2.03 3.91 1/1189 253550 MHz: 2586 avg
+--- after geth_cpu=22.6 2026-11-16 10:31:42 boost=0 gov=performance load=2.55 2.17 3.62 1/1189 254337 MHz: 2700 avg

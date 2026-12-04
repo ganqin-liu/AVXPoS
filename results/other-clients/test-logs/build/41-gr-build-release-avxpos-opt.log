@@ -1,0 +1,7 @@
+# date: 2026-11-16T09:07:16Z
+# env: AVXPOS_LIB=opt AVXPOS_OPT_LIB=$WORK/clients-bench-r52/port/native/libavxpos4_opt.a
++ cargo build --config http.ssl-version.max="tlsv1.2" --config http.ssl-version.min="tlsv1.2" --offline --release -p bls-blst --example multi_verify_bench --features avxpos
+   Compiling avxpos_backend v0.1.0 ($WORK/clients-bench-r52/src/grandine/bls/avxpos_backend)
+   Compiling bls-blst v0.0.0 ($WORK/clients-bench-r52/src/grandine/bls/bls-blst)
+    Finished `release` profile [optimized + debuginfo] target(s) in 22.49s
+EXIT_CODE=0

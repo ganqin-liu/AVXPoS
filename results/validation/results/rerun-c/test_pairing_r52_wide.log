@@ -1,0 +1,2 @@
+$WORK/validation-campaign/avxpos4/build/correctness/f8d26840eb0325536fb06c00a97940dbe52e5c63f6b4381452a40cf0a8914c6b/test_pairing_r52_wide
+PASS R52 wide Miller: 5583 comparisons; pair2 coefficient square/sparse vs BLST on lazy/boundary inputs with aliases, exact generic pair2 control before final exponent, every n through 16 (2x/4x) and 64 (8x), four point patterns, lane-specific BLST oracle, exact lane-product reduction, inactive-lane identity, R48 control, regrouping, normalized/canonical bounds, guard pages and failure output preservation

@@ -1,0 +1,2 @@
+5874cad937b619fc60e7a6e0787ae5eb19f71af0a662ff94142ed613dad1e5ce  $WORK/clients-bench-r52/port/bin/beacon_chain_tests-avxpos-rev
+8119a5df4d12a7d806491ada8110a4b64b6fdb292c5f275ece48dadb17ea2930  $WORK/clients-bench-r52/bin/signature_set_bench-avxpos-rev

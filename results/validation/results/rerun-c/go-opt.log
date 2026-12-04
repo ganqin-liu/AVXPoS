@@ -1,0 +1,470 @@
+$WORK/validation-campaign/avxpos4/build/prysm4/prysm-blst-trace.test '-test.run=^TestOpt' -test.count=1 -test.v
+=== RUN   TestOptDifferentialLateReject
+=== RUN   TestOptDifferentialLateReject/workers=1
+=== RUN   TestOptDifferentialLateReject/workers=1/valid/n=1
+=== RUN   TestOptDifferentialLateReject/workers=1/valid/n=2
+=== RUN   TestOptDifferentialLateReject/workers=1/valid/n=3
+=== RUN   TestOptDifferentialLateReject/workers=1/valid/n=4
+=== RUN   TestOptDifferentialLateReject/workers=1/valid/n=5
+=== RUN   TestOptDifferentialLateReject/workers=1/valid/n=6
+=== RUN   TestOptDifferentialLateReject/workers=1/valid/n=7
+=== RUN   TestOptDifferentialLateReject/workers=1/valid/n=8
+=== RUN   TestOptDifferentialLateReject/workers=1/valid/n=9
+=== RUN   TestOptDifferentialLateReject/workers=1/valid/n=15
+=== RUN   TestOptDifferentialLateReject/workers=1/valid/n=16
+=== RUN   TestOptDifferentialLateReject/workers=1/valid/n=17
+=== RUN   TestOptDifferentialLateReject/workers=1/valid/n=31
+=== RUN   TestOptDifferentialLateReject/workers=1/valid/n=32
+=== RUN   TestOptDifferentialLateReject/workers=1/valid/n=33
+=== RUN   TestOptDifferentialLateReject/workers=1/valid/n=63
+=== RUN   TestOptDifferentialLateReject/workers=1/valid/n=64
+=== RUN   TestOptDifferentialLateReject/workers=1/valid/n=65
+=== RUN   TestOptDifferentialLateReject/workers=1/valid/n=127
+=== RUN   TestOptDifferentialLateReject/workers=1/valid/n=128
+=== RUN   TestOptDifferentialLateReject/workers=1/valid/n=129
+=== RUN   TestOptDifferentialLateReject/workers=1/decode/n=9/pos=0
+=== RUN   TestOptDifferentialLateReject/workers=1/subgroup/n=9/pos=0
+=== RUN   TestOptDifferentialLateReject/workers=1/wrong_signature/n=9/pos=0
+=== RUN   TestOptDifferentialLateReject/workers=1/decode/n=9/pos=7
+=== RUN   TestOptDifferentialLateReject/workers=1/subgroup/n=9/pos=7
+=== RUN   TestOptDifferentialLateReject/workers=1/wrong_signature/n=9/pos=7
+=== RUN   TestOptDifferentialLateReject/workers=1/decode/n=9/pos=8
+=== RUN   TestOptDifferentialLateReject/workers=1/subgroup/n=9/pos=8
+=== RUN   TestOptDifferentialLateReject/workers=1/wrong_signature/n=9/pos=8
+=== RUN   TestOptDifferentialLateReject/workers=1/decode/n=65/pos=0
+=== RUN   TestOptDifferentialLateReject/workers=1/subgroup/n=65/pos=0
+=== RUN   TestOptDifferentialLateReject/workers=1/wrong_signature/n=65/pos=0
+=== RUN   TestOptDifferentialLateReject/workers=1/decode/n=65/pos=7
+=== RUN   TestOptDifferentialLateReject/workers=1/subgroup/n=65/pos=7
+=== RUN   TestOptDifferentialLateReject/workers=1/wrong_signature/n=65/pos=7
+=== RUN   TestOptDifferentialLateReject/workers=1/decode/n=65/pos=8
+=== RUN   TestOptDifferentialLateReject/workers=1/subgroup/n=65/pos=8
+=== RUN   TestOptDifferentialLateReject/workers=1/wrong_signature/n=65/pos=8
+=== RUN   TestOptDifferentialLateReject/workers=1/decode/n=65/pos=63
+=== RUN   TestOptDifferentialLateReject/workers=1/subgroup/n=65/pos=63
+=== RUN   TestOptDifferentialLateReject/workers=1/wrong_signature/n=65/pos=63
+=== RUN   TestOptDifferentialLateReject/workers=1/decode/n=65/pos=64
+=== RUN   TestOptDifferentialLateReject/workers=1/subgroup/n=65/pos=64
+=== RUN   TestOptDifferentialLateReject/workers=1/wrong_signature/n=65/pos=64
+=== RUN   TestOptDifferentialLateReject/workers=1/decode/n=129/pos=0
+=== RUN   TestOptDifferentialLateReject/workers=1/subgroup/n=129/pos=0
+=== RUN   TestOptDifferentialLateReject/workers=1/wrong_signature/n=129/pos=0
+=== RUN   TestOptDifferentialLateReject/workers=1/decode/n=129/pos=7
+=== RUN   TestOptDifferentialLateReject/workers=1/subgroup/n=129/pos=7
+=== RUN   TestOptDifferentialLateReject/workers=1/wrong_signature/n=129/pos=7
+=== RUN   TestOptDifferentialLateReject/workers=1/decode/n=129/pos=8
+=== RUN   TestOptDifferentialLateReject/workers=1/subgroup/n=129/pos=8
+=== RUN   TestOptDifferentialLateReject/workers=1/wrong_signature/n=129/pos=8
+=== RUN   TestOptDifferentialLateReject/workers=1/decode/n=129/pos=63
+=== RUN   TestOptDifferentialLateReject/workers=1/subgroup/n=129/pos=63
+=== RUN   TestOptDifferentialLateReject/workers=1/wrong_signature/n=129/pos=63
+=== RUN   TestOptDifferentialLateReject/workers=1/decode/n=129/pos=64
+=== RUN   TestOptDifferentialLateReject/workers=1/subgroup/n=129/pos=64
+=== RUN   TestOptDifferentialLateReject/workers=1/wrong_signature/n=129/pos=64
+=== RUN   TestOptDifferentialLateReject/workers=1/decode/n=129/pos=128
+=== RUN   TestOptDifferentialLateReject/workers=1/subgroup/n=129/pos=128
+=== RUN   TestOptDifferentialLateReject/workers=1/wrong_signature/n=129/pos=128
+=== RUN   TestOptDifferentialLateReject/workers=3
+=== RUN   TestOptDifferentialLateReject/workers=3/valid/n=1
+=== RUN   TestOptDifferentialLateReject/workers=3/valid/n=2
+=== RUN   TestOptDifferentialLateReject/workers=3/valid/n=3
+=== RUN   TestOptDifferentialLateReject/workers=3/valid/n=4
+=== RUN   TestOptDifferentialLateReject/workers=3/valid/n=5
+=== RUN   TestOptDifferentialLateReject/workers=3/valid/n=6
+=== RUN   TestOptDifferentialLateReject/workers=3/valid/n=7
+=== RUN   TestOptDifferentialLateReject/workers=3/valid/n=8
+=== RUN   TestOptDifferentialLateReject/workers=3/valid/n=9
+=== RUN   TestOptDifferentialLateReject/workers=3/valid/n=15
+=== RUN   TestOptDifferentialLateReject/workers=3/valid/n=16
+=== RUN   TestOptDifferentialLateReject/workers=3/valid/n=17
+=== RUN   TestOptDifferentialLateReject/workers=3/valid/n=31
+=== RUN   TestOptDifferentialLateReject/workers=3/valid/n=32
+=== RUN   TestOptDifferentialLateReject/workers=3/valid/n=33
+=== RUN   TestOptDifferentialLateReject/workers=3/valid/n=63
+=== RUN   TestOptDifferentialLateReject/workers=3/valid/n=64
+=== RUN   TestOptDifferentialLateReject/workers=3/valid/n=65
+=== RUN   TestOptDifferentialLateReject/workers=3/valid/n=127
+=== RUN   TestOptDifferentialLateReject/workers=3/valid/n=128
+=== RUN   TestOptDifferentialLateReject/workers=3/valid/n=129
+=== RUN   TestOptDifferentialLateReject/workers=3/decode/n=9/pos=0
+=== RUN   TestOptDifferentialLateReject/workers=3/subgroup/n=9/pos=0
+=== RUN   TestOptDifferentialLateReject/workers=3/wrong_signature/n=9/pos=0
+=== RUN   TestOptDifferentialLateReject/workers=3/decode/n=9/pos=7
+=== RUN   TestOptDifferentialLateReject/workers=3/subgroup/n=9/pos=7
+=== RUN   TestOptDifferentialLateReject/workers=3/wrong_signature/n=9/pos=7
+=== RUN   TestOptDifferentialLateReject/workers=3/decode/n=9/pos=8
+=== RUN   TestOptDifferentialLateReject/workers=3/subgroup/n=9/pos=8
+=== RUN   TestOptDifferentialLateReject/workers=3/wrong_signature/n=9/pos=8
+=== RUN   TestOptDifferentialLateReject/workers=3/decode/n=65/pos=0
+=== RUN   TestOptDifferentialLateReject/workers=3/subgroup/n=65/pos=0
+=== RUN   TestOptDifferentialLateReject/workers=3/wrong_signature/n=65/pos=0
+=== RUN   TestOptDifferentialLateReject/workers=3/decode/n=65/pos=7
+=== RUN   TestOptDifferentialLateReject/workers=3/subgroup/n=65/pos=7
+=== RUN   TestOptDifferentialLateReject/workers=3/wrong_signature/n=65/pos=7
+=== RUN   TestOptDifferentialLateReject/workers=3/decode/n=65/pos=8
+=== RUN   TestOptDifferentialLateReject/workers=3/subgroup/n=65/pos=8
+=== RUN   TestOptDifferentialLateReject/workers=3/wrong_signature/n=65/pos=8
+=== RUN   TestOptDifferentialLateReject/workers=3/decode/n=65/pos=63
+=== RUN   TestOptDifferentialLateReject/workers=3/subgroup/n=65/pos=63
+=== RUN   TestOptDifferentialLateReject/workers=3/wrong_signature/n=65/pos=63
+=== RUN   TestOptDifferentialLateReject/workers=3/decode/n=65/pos=64
+=== RUN   TestOptDifferentialLateReject/workers=3/subgroup/n=65/pos=64
+=== RUN   TestOptDifferentialLateReject/workers=3/wrong_signature/n=65/pos=64
+=== RUN   TestOptDifferentialLateReject/workers=3/decode/n=129/pos=0
+=== RUN   TestOptDifferentialLateReject/workers=3/subgroup/n=129/pos=0
+=== RUN   TestOptDifferentialLateReject/workers=3/wrong_signature/n=129/pos=0
+=== RUN   TestOptDifferentialLateReject/workers=3/decode/n=129/pos=7
+=== RUN   TestOptDifferentialLateReject/workers=3/subgroup/n=129/pos=7
+=== RUN   TestOptDifferentialLateReject/workers=3/wrong_signature/n=129/pos=7
+=== RUN   TestOptDifferentialLateReject/workers=3/decode/n=129/pos=8
+=== RUN   TestOptDifferentialLateReject/workers=3/subgroup/n=129/pos=8
+=== RUN   TestOptDifferentialLateReject/workers=3/wrong_signature/n=129/pos=8
+=== RUN   TestOptDifferentialLateReject/workers=3/decode/n=129/pos=63
+=== RUN   TestOptDifferentialLateReject/workers=3/subgroup/n=129/pos=63
+=== RUN   TestOptDifferentialLateReject/workers=3/wrong_signature/n=129/pos=63
+=== RUN   TestOptDifferentialLateReject/workers=3/decode/n=129/pos=64
+=== RUN   TestOptDifferentialLateReject/workers=3/subgroup/n=129/pos=64
+=== RUN   TestOptDifferentialLateReject/workers=3/wrong_signature/n=129/pos=64
+=== RUN   TestOptDifferentialLateReject/workers=3/decode/n=129/pos=128
+=== RUN   TestOptDifferentialLateReject/workers=3/subgroup/n=129/pos=128
+=== RUN   TestOptDifferentialLateReject/workers=3/wrong_signature/n=129/pos=128
+=== RUN   TestOptDifferentialLateReject/workers=5
+=== RUN   TestOptDifferentialLateReject/workers=5/valid/n=1
+=== RUN   TestOptDifferentialLateReject/workers=5/valid/n=2
+=== RUN   TestOptDifferentialLateReject/workers=5/valid/n=3
+=== RUN   TestOptDifferentialLateReject/workers=5/valid/n=4
+=== RUN   TestOptDifferentialLateReject/workers=5/valid/n=5
+=== RUN   TestOptDifferentialLateReject/workers=5/valid/n=6
+=== RUN   TestOptDifferentialLateReject/workers=5/valid/n=7
+=== RUN   TestOptDifferentialLateReject/workers=5/valid/n=8
+=== RUN   TestOptDifferentialLateReject/workers=5/valid/n=9
+=== RUN   TestOptDifferentialLateReject/workers=5/valid/n=15
+=== RUN   TestOptDifferentialLateReject/workers=5/valid/n=16
+=== RUN   TestOptDifferentialLateReject/workers=5/valid/n=17
+=== RUN   TestOptDifferentialLateReject/workers=5/valid/n=31
+=== RUN   TestOptDifferentialLateReject/workers=5/valid/n=32
+=== RUN   TestOptDifferentialLateReject/workers=5/valid/n=33
+=== RUN   TestOptDifferentialLateReject/workers=5/valid/n=63
+=== RUN   TestOptDifferentialLateReject/workers=5/valid/n=64
+=== RUN   TestOptDifferentialLateReject/workers=5/valid/n=65
+=== RUN   TestOptDifferentialLateReject/workers=5/valid/n=127
+=== RUN   TestOptDifferentialLateReject/workers=5/valid/n=128
+=== RUN   TestOptDifferentialLateReject/workers=5/valid/n=129
+=== RUN   TestOptDifferentialLateReject/workers=5/decode/n=9/pos=0
+=== RUN   TestOptDifferentialLateReject/workers=5/subgroup/n=9/pos=0
+=== RUN   TestOptDifferentialLateReject/workers=5/wrong_signature/n=9/pos=0
+=== RUN   TestOptDifferentialLateReject/workers=5/decode/n=9/pos=7
+=== RUN   TestOptDifferentialLateReject/workers=5/subgroup/n=9/pos=7
+=== RUN   TestOptDifferentialLateReject/workers=5/wrong_signature/n=9/pos=7
+=== RUN   TestOptDifferentialLateReject/workers=5/decode/n=9/pos=8
+=== RUN   TestOptDifferentialLateReject/workers=5/subgroup/n=9/pos=8
+=== RUN   TestOptDifferentialLateReject/workers=5/wrong_signature/n=9/pos=8
+=== RUN   TestOptDifferentialLateReject/workers=5/decode/n=65/pos=0
+=== RUN   TestOptDifferentialLateReject/workers=5/subgroup/n=65/pos=0
+=== RUN   TestOptDifferentialLateReject/workers=5/wrong_signature/n=65/pos=0
+=== RUN   TestOptDifferentialLateReject/workers=5/decode/n=65/pos=7
+=== RUN   TestOptDifferentialLateReject/workers=5/subgroup/n=65/pos=7
+=== RUN   TestOptDifferentialLateReject/workers=5/wrong_signature/n=65/pos=7
+=== RUN   TestOptDifferentialLateReject/workers=5/decode/n=65/pos=8
+=== RUN   TestOptDifferentialLateReject/workers=5/subgroup/n=65/pos=8
+=== RUN   TestOptDifferentialLateReject/workers=5/wrong_signature/n=65/pos=8
+=== RUN   TestOptDifferentialLateReject/workers=5/decode/n=65/pos=63
+=== RUN   TestOptDifferentialLateReject/workers=5/subgroup/n=65/pos=63
+=== RUN   TestOptDifferentialLateReject/workers=5/wrong_signature/n=65/pos=63
+=== RUN   TestOptDifferentialLateReject/workers=5/decode/n=65/pos=64
+=== RUN   TestOptDifferentialLateReject/workers=5/subgroup/n=65/pos=64
+=== RUN   TestOptDifferentialLateReject/workers=5/wrong_signature/n=65/pos=64
+=== RUN   TestOptDifferentialLateReject/workers=5/decode/n=129/pos=0
+=== RUN   TestOptDifferentialLateReject/workers=5/subgroup/n=129/pos=0
+=== RUN   TestOptDifferentialLateReject/workers=5/wrong_signature/n=129/pos=0
+=== RUN   TestOptDifferentialLateReject/workers=5/decode/n=129/pos=7
+=== RUN   TestOptDifferentialLateReject/workers=5/subgroup/n=129/pos=7
+=== RUN   TestOptDifferentialLateReject/workers=5/wrong_signature/n=129/pos=7
+=== RUN   TestOptDifferentialLateReject/workers=5/decode/n=129/pos=8
+=== RUN   TestOptDifferentialLateReject/workers=5/subgroup/n=129/pos=8
+=== RUN   TestOptDifferentialLateReject/workers=5/wrong_signature/n=129/pos=8
+=== RUN   TestOptDifferentialLateReject/workers=5/decode/n=129/pos=63
+=== RUN   TestOptDifferentialLateReject/workers=5/subgroup/n=129/pos=63
+=== RUN   TestOptDifferentialLateReject/workers=5/wrong_signature/n=129/pos=63
+=== RUN   TestOptDifferentialLateReject/workers=5/decode/n=129/pos=64
+=== RUN   TestOptDifferentialLateReject/workers=5/subgroup/n=129/pos=64
+=== RUN   TestOptDifferentialLateReject/workers=5/wrong_signature/n=129/pos=64
+=== RUN   TestOptDifferentialLateReject/workers=5/decode/n=129/pos=128
+=== RUN   TestOptDifferentialLateReject/workers=5/subgroup/n=129/pos=128
+=== RUN   TestOptDifferentialLateReject/workers=5/wrong_signature/n=129/pos=128
+--- PASS: TestOptDifferentialLateReject (9.67s)
+    --- PASS: TestOptDifferentialLateReject/workers=1 (3.44s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/valid/n=1 (0.00s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/valid/n=2 (0.00s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/valid/n=3 (0.01s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/valid/n=4 (0.01s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/valid/n=5 (0.01s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/valid/n=6 (0.01s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/valid/n=7 (0.01s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/valid/n=8 (0.01s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/valid/n=9 (0.01s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/valid/n=15 (0.02s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/valid/n=16 (0.02s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/valid/n=17 (0.02s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/valid/n=31 (0.03s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/valid/n=32 (0.03s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/valid/n=33 (0.04s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/valid/n=63 (0.07s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/valid/n=64 (0.07s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/valid/n=65 (0.07s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/valid/n=127 (0.13s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/valid/n=128 (0.13s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/valid/n=129 (0.13s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/decode/n=9/pos=0 (0.00s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/subgroup/n=9/pos=0 (0.00s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/wrong_signature/n=9/pos=0 (0.01s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/decode/n=9/pos=7 (0.01s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/subgroup/n=9/pos=7 (0.01s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/wrong_signature/n=9/pos=7 (0.01s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/decode/n=9/pos=8 (0.01s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/subgroup/n=9/pos=8 (0.01s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/wrong_signature/n=9/pos=8 (0.01s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/decode/n=65/pos=0 (0.01s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/subgroup/n=65/pos=0 (0.01s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/wrong_signature/n=65/pos=0 (0.08s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/decode/n=65/pos=7 (0.02s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/subgroup/n=65/pos=7 (0.02s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/wrong_signature/n=65/pos=7 (0.08s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/decode/n=65/pos=8 (0.02s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/subgroup/n=65/pos=8 (0.02s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/wrong_signature/n=65/pos=8 (0.08s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/decode/n=65/pos=63 (0.06s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/subgroup/n=65/pos=63 (0.07s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/wrong_signature/n=65/pos=63 (0.08s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/decode/n=65/pos=64 (0.08s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/subgroup/n=65/pos=64 (0.08s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/wrong_signature/n=65/pos=64 (0.08s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/decode/n=129/pos=0 (0.02s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/subgroup/n=129/pos=0 (0.02s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/wrong_signature/n=129/pos=0 (0.16s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/decode/n=129/pos=7 (0.03s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/subgroup/n=129/pos=7 (0.03s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/wrong_signature/n=129/pos=7 (0.16s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/decode/n=129/pos=8 (0.03s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/subgroup/n=129/pos=8 (0.03s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/wrong_signature/n=129/pos=8 (0.16s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/decode/n=129/pos=63 (0.08s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/subgroup/n=129/pos=63 (0.08s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/wrong_signature/n=129/pos=63 (0.16s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/decode/n=129/pos=64 (0.09s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/subgroup/n=129/pos=64 (0.09s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/wrong_signature/n=129/pos=64 (0.16s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/decode/n=129/pos=128 (0.15s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/subgroup/n=129/pos=128 (0.15s)
+        --- PASS: TestOptDifferentialLateReject/workers=1/wrong_signature/n=129/pos=128 (0.16s)
+    --- PASS: TestOptDifferentialLateReject/workers=3 (3.14s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/valid/n=1 (0.00s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/valid/n=2 (0.00s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/valid/n=3 (0.01s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/valid/n=4 (0.01s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/valid/n=5 (0.01s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/valid/n=6 (0.01s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/valid/n=7 (0.01s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/valid/n=8 (0.01s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/valid/n=9 (0.01s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/valid/n=15 (0.02s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/valid/n=16 (0.02s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/valid/n=17 (0.02s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/valid/n=31 (0.03s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/valid/n=32 (0.03s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/valid/n=33 (0.03s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/valid/n=63 (0.06s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/valid/n=64 (0.06s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/valid/n=65 (0.06s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/valid/n=127 (0.11s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/valid/n=128 (0.11s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/valid/n=129 (0.12s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/decode/n=9/pos=0 (0.00s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/subgroup/n=9/pos=0 (0.00s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/wrong_signature/n=9/pos=0 (0.01s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/decode/n=9/pos=7 (0.01s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/subgroup/n=9/pos=7 (0.01s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/wrong_signature/n=9/pos=7 (0.01s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/decode/n=9/pos=8 (0.01s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/subgroup/n=9/pos=8 (0.01s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/wrong_signature/n=9/pos=8 (0.01s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/decode/n=65/pos=0 (0.02s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/subgroup/n=65/pos=0 (0.02s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/wrong_signature/n=65/pos=0 (0.07s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/decode/n=65/pos=7 (0.02s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/subgroup/n=65/pos=7 (0.02s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/wrong_signature/n=65/pos=7 (0.07s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/decode/n=65/pos=8 (0.02s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/subgroup/n=65/pos=8 (0.03s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/wrong_signature/n=65/pos=8 (0.07s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/decode/n=65/pos=63 (0.06s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/subgroup/n=65/pos=63 (0.06s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/wrong_signature/n=65/pos=63 (0.07s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/decode/n=65/pos=64 (0.06s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/subgroup/n=65/pos=64 (0.06s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/wrong_signature/n=65/pos=64 (0.07s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/decode/n=129/pos=0 (0.03s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/subgroup/n=129/pos=0 (0.04s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/wrong_signature/n=129/pos=0 (0.13s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/decode/n=129/pos=7 (0.04s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/subgroup/n=129/pos=7 (0.05s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/wrong_signature/n=129/pos=7 (0.13s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/decode/n=129/pos=8 (0.04s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/subgroup/n=129/pos=8 (0.05s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/wrong_signature/n=129/pos=8 (0.13s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/decode/n=129/pos=63 (0.08s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/subgroup/n=129/pos=63 (0.08s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/wrong_signature/n=129/pos=63 (0.13s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/decode/n=129/pos=64 (0.08s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/subgroup/n=129/pos=64 (0.08s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/wrong_signature/n=129/pos=64 (0.13s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/decode/n=129/pos=128 (0.13s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/subgroup/n=129/pos=128 (0.13s)
+        --- PASS: TestOptDifferentialLateReject/workers=3/wrong_signature/n=129/pos=128 (0.13s)
+    --- PASS: TestOptDifferentialLateReject/workers=5 (2.96s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/valid/n=1 (0.00s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/valid/n=2 (0.00s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/valid/n=3 (0.01s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/valid/n=4 (0.01s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/valid/n=5 (0.01s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/valid/n=6 (0.01s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/valid/n=7 (0.01s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/valid/n=8 (0.01s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/valid/n=9 (0.01s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/valid/n=15 (0.02s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/valid/n=16 (0.02s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/valid/n=17 (0.02s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/valid/n=31 (0.03s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/valid/n=32 (0.03s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/valid/n=33 (0.03s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/valid/n=63 (0.06s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/valid/n=64 (0.06s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/valid/n=65 (0.06s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/valid/n=127 (0.11s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/valid/n=128 (0.11s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/valid/n=129 (0.11s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/decode/n=9/pos=0 (0.00s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/subgroup/n=9/pos=0 (0.00s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/wrong_signature/n=9/pos=0 (0.01s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/decode/n=9/pos=7 (0.01s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/subgroup/n=9/pos=7 (0.01s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/wrong_signature/n=9/pos=7 (0.01s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/decode/n=9/pos=8 (0.01s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/subgroup/n=9/pos=8 (0.01s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/wrong_signature/n=9/pos=8 (0.01s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/decode/n=65/pos=0 (0.02s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/subgroup/n=65/pos=0 (0.02s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/wrong_signature/n=65/pos=0 (0.06s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/decode/n=65/pos=7 (0.02s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/subgroup/n=65/pos=7 (0.02s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/wrong_signature/n=65/pos=7 (0.06s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/decode/n=65/pos=8 (0.02s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/subgroup/n=65/pos=8 (0.02s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/wrong_signature/n=65/pos=8 (0.06s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/decode/n=65/pos=63 (0.06s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/subgroup/n=65/pos=63 (0.06s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/wrong_signature/n=65/pos=63 (0.06s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/decode/n=65/pos=64 (0.06s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/subgroup/n=65/pos=64 (0.06s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/wrong_signature/n=65/pos=64 (0.06s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/decode/n=129/pos=0 (0.03s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/subgroup/n=129/pos=0 (0.03s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/wrong_signature/n=129/pos=0 (0.12s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/decode/n=129/pos=7 (0.04s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/subgroup/n=129/pos=7 (0.04s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/wrong_signature/n=129/pos=7 (0.12s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/decode/n=129/pos=8 (0.04s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/subgroup/n=129/pos=8 (0.04s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/wrong_signature/n=129/pos=8 (0.12s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/decode/n=129/pos=63 (0.08s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/subgroup/n=129/pos=63 (0.08s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/wrong_signature/n=129/pos=63 (0.12s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/decode/n=129/pos=64 (0.08s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/subgroup/n=129/pos=64 (0.08s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/wrong_signature/n=129/pos=64 (0.12s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/decode/n=129/pos=128 (0.12s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/subgroup/n=129/pos=128 (0.12s)
+        --- PASS: TestOptDifferentialLateReject/workers=5/wrong_signature/n=129/pos=128 (0.12s)
+=== RUN   TestOptEprimeABI
+--- PASS: TestOptEprimeABI (0.00s)
+=== RUN   TestOptProductionPaths
+=== RUN   TestOptProductionPaths/workers1
+=== RUN   TestOptProductionPaths/workers1/1
+=== RUN   TestOptProductionPaths/workers1/2
+=== RUN   TestOptProductionPaths/workers1/3
+=== RUN   TestOptProductionPaths/workers1/4
+=== RUN   TestOptProductionPaths/workers1/5
+=== RUN   TestOptProductionPaths/workers1/6
+=== RUN   TestOptProductionPaths/workers1/7
+=== RUN   TestOptProductionPaths/workers1/8
+=== RUN   TestOptProductionPaths/workers1/9
+=== RUN   TestOptProductionPaths/workers1/63
+=== RUN   TestOptProductionPaths/workers1/64
+=== RUN   TestOptProductionPaths/workers1/65
+=== RUN   TestOptProductionPaths/workers4
+=== RUN   TestOptProductionPaths/workers4/1
+=== RUN   TestOptProductionPaths/workers4/2
+=== RUN   TestOptProductionPaths/workers4/3
+=== RUN   TestOptProductionPaths/workers4/4
+=== RUN   TestOptProductionPaths/workers4/5
+=== RUN   TestOptProductionPaths/workers4/6
+=== RUN   TestOptProductionPaths/workers4/7
+=== RUN   TestOptProductionPaths/workers4/8
+=== RUN   TestOptProductionPaths/workers4/9
+=== RUN   TestOptProductionPaths/workers4/63
+=== RUN   TestOptProductionPaths/workers4/64
+=== RUN   TestOptProductionPaths/workers4/65
+--- PASS: TestOptProductionPaths (0.26s)
+    --- PASS: TestOptProductionPaths/workers1 (0.12s)
+        --- PASS: TestOptProductionPaths/workers1/1 (0.00s)
+        --- PASS: TestOptProductionPaths/workers1/2 (0.00s)
+        --- PASS: TestOptProductionPaths/workers1/3 (0.00s)
+        --- PASS: TestOptProductionPaths/workers1/4 (0.00s)
+        --- PASS: TestOptProductionPaths/workers1/5 (0.00s)
+        --- PASS: TestOptProductionPaths/workers1/6 (0.00s)
+        --- PASS: TestOptProductionPaths/workers1/7 (0.01s)
+        --- PASS: TestOptProductionPaths/workers1/8 (0.01s)
+        --- PASS: TestOptProductionPaths/workers1/9 (0.01s)
+        --- PASS: TestOptProductionPaths/workers1/63 (0.02s)
+        --- PASS: TestOptProductionPaths/workers1/64 (0.02s)
+        --- PASS: TestOptProductionPaths/workers1/65 (0.03s)
+    --- PASS: TestOptProductionPaths/workers4 (0.08s)
+        --- PASS: TestOptProductionPaths/workers4/1 (0.00s)
+        --- PASS: TestOptProductionPaths/workers4/2 (0.00s)
+        --- PASS: TestOptProductionPaths/workers4/3 (0.00s)
+        --- PASS: TestOptProductionPaths/workers4/4 (0.00s)
+        --- PASS: TestOptProductionPaths/workers4/5 (0.00s)
+        --- PASS: TestOptProductionPaths/workers4/6 (0.00s)
+        --- PASS: TestOptProductionPaths/workers4/7 (0.00s)
+        --- PASS: TestOptProductionPaths/workers4/8 (0.00s)
+        --- PASS: TestOptProductionPaths/workers4/9 (0.01s)
+        --- PASS: TestOptProductionPaths/workers4/63 (0.01s)
+        --- PASS: TestOptProductionPaths/workers4/64 (0.01s)
+        --- PASS: TestOptProductionPaths/workers4/65 (0.02s)
+=== RUN   TestOptContracts
+--- PASS: TestOptContracts (0.02s)
+=== RUN   TestOptContextLifetime
+--- PASS: TestOptContextLifetime (0.08s)
+=== RUN   TestOptParallelFailureReuse
+--- PASS: TestOptParallelFailureReuse (0.29s)
+=== RUN   TestOptColdConcurrency
+    backend4_integration_test.go:211: === RUN   TestOptColdChild
+        --- PASS: TestOptColdChild (0.02s)
+        PASS
+        
+--- PASS: TestOptColdConcurrency (0.04s)
+=== RUN   TestOptColdChild
+    backend4_integration_test.go:217: subprocess only
+--- SKIP: TestOptColdChild (0.00s)
+=== RUN   TestOptProjectiveFAV
+--- PASS: TestOptProjectiveFAV (0.53s)
+=== RUN   TestOptAggregateVerify
+=== RUN   TestOptAggregateVerify/workers1
+=== RUN   TestOptAggregateVerify/workers4
+--- PASS: TestOptAggregateVerify (2.60s)
+    --- PASS: TestOptAggregateVerify/workers1 (1.35s)
+    --- PASS: TestOptAggregateVerify/workers4 (1.12s)
+=== RUN   TestOptDecodeAndGroupChecks
+    backend4_optswitch_test.go:134: cases where avx differs from BLST and opt matches BLST: map[]
+--- PASS: TestOptDecodeAndGroupChecks (2.59s)
+PASS

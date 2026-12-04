@@ -1,0 +1,13 @@
+# date: 2026-11-14T01:59:48Z
+# env: AVXPOS_LIB=opt AVXPOS_OPT_LIB=$WORK/clients-bench-r52/port/native/libavxpos4_opt.a
++ bash $WORK/clients-bench-r52/client-path/scripts/run_spec_tests.sh avxpos transition_functions build
++ [avxpos/transition_functions/build] start 2026-11-14 09:59:48 rustc=rustc 1.95.0 (59807616e 2026-04-14) features=bls/avxpos
++ command: cargo test --config http.ssl-version.max="tlsv1.2" --config http.ssl-version.min="tlsv1.2" --offline -p transition_functions --features bls/avxpos --lib
+   Compiling pubkey_cache v0.0.0 ($WORK/clients-bench-r52/src/grandine/pubkey_cache)
+   Compiling helper_functions v0.0.0 ($WORK/clients-bench-r52/src/grandine/helper_functions)
+   Compiling transition_functions v0.0.0 ($WORK/clients-bench-r52/src/grandine/transition_functions)
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 28.59s
+  Executable unittests src/lib.rs (target/debug/deps/transition_functions-dad976ec5c1da993)
+EXIT_CODE=0
++ [avxpos/transition_functions/build] end 2026-11-14 10:00:16 elapsed_s=28
+SCRIPT_RC=0

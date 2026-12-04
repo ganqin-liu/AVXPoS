@@ -1,0 +1,2 @@
+$LIBRARY/build/correctness/e72b8906e66bb77286a70785be7d270109c0f752483e6f0aa4080763503091c1/test_vms8
+PASS VMS8 integration: 117 old/new fused-route comparisons; 65 scalar BLST hash signatures; n=1..17/24/32/63/64/65, actual decoder/subgroup/hash/pmul plus R52 Miller (chunks <=64, signature n=1) and finalverify routing, scalar edge patterns, independent check flags, malformed/non-subgroup/infinity/wrong-signature cases; 144 AggregateVerify range/BLST comparisons (8n/8/4/2/1 dispatch, wrong message, swapped keys, no signature)

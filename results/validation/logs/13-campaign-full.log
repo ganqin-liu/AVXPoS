@@ -1,0 +1,7 @@
+=== RUN   TestCampaignVMSMatrix
+    backend4_campaign_test.go:378: CAMPAIGN campaign-matrix: cases=9575 passed=9575 failed=0 retries=9400 retries_ok=9400 oracle=9575 blst_api=2191 early=4700 late=4700
+--- PASS: TestCampaignVMSMatrix (1856.97s)
+=== RUN   TestCampaignInactiveLanes
+    backend4_campaign_test.go:413: CAMPAIGN campaign-inactive-lanes: cases=315 passed=315 failed=0 retries=280 retries_ok=280 oracle=315 blst_api=315 early=140 late=140
+--- PASS: TestCampaignInactiveLanes (12.03s)
+PASS

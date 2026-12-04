@@ -1,0 +1,2886 @@
+{
+ "OffchainLabs/prysm": [
+  {
+   "tag": "v7.3.1",
+   "published": "2026-10-22T21:28:14Z",
+   "assets": [
+    {
+     "name": "beacon-chain-v7.3.1-darwin-amd64",
+     "downloads": 43
+    },
+    {
+     "name": "beacon-chain-v7.3.1-darwin-amd64.sha256",
+     "downloads": 19
+    },
+    {
+     "name": "beacon-chain-v7.3.1-darwin-amd64.sig",
+     "downloads": 18
+    },
+    {
+     "name": "beacon-chain-v7.3.1-darwin-arm64",
+     "downloads": 48
+    },
+    {
+     "name": "beacon-chain-v7.3.1-darwin-arm64.sha256",
+     "downloads": 20
+    },
+    {
+     "name": "beacon-chain-v7.3.1-darwin-arm64.sig",
+     "downloads": 18
+    },
+    {
+     "name": "beacon-chain-v7.3.1-linux-amd64",
+     "downloads": 507
+    },
+    {
+     "name": "beacon-chain-v7.3.1-linux-amd64.sha256",
+     "downloads": 1390
+    },
+    {
+     "name": "beacon-chain-v7.3.1-linux-amd64.sig",
+     "downloads": 30
+    },
+    {
+     "name": "beacon-chain-v7.3.1-linux-arm64",
+     "downloads": 52
+    },
+    {
+     "name": "beacon-chain-v7.3.1-linux-arm64.sha256",
+     "downloads": 17
+    },
+    {
+     "name": "beacon-chain-v7.3.1-linux-arm64.sig",
+     "downloads": 10
+    },
+    {
+     "name": "beacon-chain-v7.3.1-modern-linux-amd64",
+     "downloads": 74
+    },
+    {
+     "name": "beacon-chain-v7.3.1-modern-linux-amd64.sha256",
+     "downloads": 17
+    },
+    {
+     "name": "beacon-chain-v7.3.1-modern-linux-amd64.sig",
+     "downloads": 13
+    },
+    {
+     "name": "beacon-chain-v7.3.1-windows-amd64.exe",
+     "downloads": 42
+    },
+    {
+     "name": "beacon-chain-v7.3.1-windows-amd64.exe.sha256",
+     "downloads": 10
+    },
+    {
+     "name": "beacon-chain-v7.3.1-windows-amd64.exe.sig",
+     "downloads": 11
+    },
+    {
+     "name": "client-stats-v7.3.1-darwin-amd64",
+     "downloads": 9
+    },
+    {
+     "name": "client-stats-v7.3.1-darwin-amd64.sha256",
+     "downloads": 7
+    },
+    {
+     "name": "client-stats-v7.3.1-darwin-amd64.sig",
+     "downloads": 9
+    },
+    {
+     "name": "client-stats-v7.3.1-darwin-arm64",
+     "downloads": 11
+    },
+    {
+     "name": "client-stats-v7.3.1-darwin-arm64.sha256",
+     "downloads": 11
+    },
+    {
+     "name": "client-stats-v7.3.1-darwin-arm64.sig",
+     "downloads": 8
+    },
+    {
+     "name": "client-stats-v7.3.1-linux-amd64",
+     "downloads": 15
+    },
+    {
+     "name": "client-stats-v7.3.1-linux-amd64.sha256",
+     "downloads": 10
+    },
+    {
+     "name": "client-stats-v7.3.1-linux-amd64.sig",
+     "downloads": 7
+    },
+    {
+     "name": "client-stats-v7.3.1-linux-arm64",
+     "downloads": 11
+    },
+    {
+     "name": "client-stats-v7.3.1-linux-arm64.sha256",
+     "downloads": 14
+    },
+    {
+     "name": "client-stats-v7.3.1-linux-arm64.sig",
+     "downloads": 10
+    },
+    {
+     "name": "client-stats-v7.3.1-windows-amd64.exe",
+     "downloads": 7
+    },
+    {
+     "name": "client-stats-v7.3.1-windows-amd64.exe.sha256",
+     "downloads": 8
+    },
+    {
+     "name": "client-stats-v7.3.1-windows-amd64.exe.sig",
+     "downloads": 8
+    },
+    {
+     "name": "prysmctl-v7.3.1-darwin-amd64",
+     "downloads": 7
+    },
+    {
+     "name": "prysmctl-v7.3.1-darwin-amd64.sha256",
+     "downloads": 8
+    },
+    {
+     "name": "prysmctl-v7.3.1-darwin-amd64.sig",
+     "downloads": 5
+    },
+    {
+     "name": "prysmctl-v7.3.1-darwin-arm64",
+     "downloads": 9
+    },
+    {
+     "name": "prysmctl-v7.3.1-darwin-arm64.sha256",
+     "downloads": 7
+    },
+    {
+     "name": "prysmctl-v7.3.1-darwin-arm64.sig",
+     "downloads": 7
+    },
+    {
+     "name": "prysmctl-v7.3.1-linux-amd64",
+     "downloads": 63
+    },
+    {
+     "name": "prysmctl-v7.3.1-linux-amd64.sha256",
+     "downloads": 1325
+    },
+    {
+     "name": "prysmctl-v7.3.1-linux-amd64.sig",
+     "downloads": 13
+    },
+    {
+     "name": "prysmctl-v7.3.1-linux-arm64",
+     "downloads": 15
+    },
+    {
+     "name": "prysmctl-v7.3.1-linux-arm64.sha256",
+     "downloads": 8
+    },
+    {
+     "name": "prysmctl-v7.3.1-linux-arm64.sig",
+     "downloads": 7
+    },
+    {
+     "name": "prysmctl-v7.3.1-windows-amd64.exe",
+     "downloads": 9
+    },
+    {
+     "name": "prysmctl-v7.3.1-windows-amd64.exe.sha256",
+     "downloads": 8
+    },
+    {
+     "name": "prysmctl-v7.3.1-windows-amd64.exe.sig",
+     "downloads": 6
+    },
+    {
+     "name": "validator-v7.3.1-darwin-amd64",
+     "downloads": 33
+    },
+    {
+     "name": "validator-v7.3.1-darwin-amd64.sha256",
+     "downloads": 8
+    },
+    {
+     "name": "validator-v7.3.1-darwin-amd64.sig",
+     "downloads": 7
+    },
+    {
+     "name": "validator-v7.3.1-darwin-arm64",
+     "downloads": 34
+    },
+    {
+     "name": "validator-v7.3.1-darwin-arm64.sha256",
+     "downloads": 8
+    },
+    {
+     "name": "validator-v7.3.1-darwin-arm64.sig",
+     "downloads": 8
+    },
+    {
+     "name": "validator-v7.3.1-linux-amd64",
+     "downloads": 380
+    },
+    {
+     "name": "validator-v7.3.1-linux-amd64.sha256",
+     "downloads": 1362
+    },
+    {
+     "name": "validator-v7.3.1-linux-amd64.sig",
+     "downloads": 25
+    },
+    {
+     "name": "validator-v7.3.1-linux-arm64",
+     "downloads": 42
+    },
+    {
+     "name": "validator-v7.3.1-linux-arm64.sha256",
+     "downloads": 12
+    },
+    {
+     "name": "validator-v7.3.1-linux-arm64.sig",
+     "downloads": 10
+    },
+    {
+     "name": "validator-v7.3.1-windows-amd64.exe",
+     "downloads": 35
+    },
+    {
+     "name": "validator-v7.3.1-windows-amd64.exe.sha256",
+     "downloads": 11
+    },
+    {
+     "name": "validator-v7.3.1-windows-amd64.exe.sig",
+     "downloads": 7
+    }
+   ]
+  },
+  {
+   "tag": "v7.3.0",
+   "published": "2026-10-16T21:08:47Z",
+   "assets": [
+    {
+     "name": "beacon-chain-v7.3.0-darwin-amd64",
+     "downloads": 14
+    },
+    {
+     "name": "beacon-chain-v7.3.0-darwin-amd64.sha256",
+     "downloads": 10
+    },
+    {
+     "name": "beacon-chain-v7.3.0-darwin-amd64.sig",
+     "downloads": 8
+    },
+    {
+     "name": "beacon-chain-v7.3.0-darwin-arm64",
+     "downloads": 14
+    },
+    {
+     "name": "beacon-chain-v7.3.0-darwin-arm64.sha256",
+     "downloads": 10
+    },
+    {
+     "name": "beacon-chain-v7.3.0-darwin-arm64.sig",
+     "downloads": 7
+    },
+    {
+     "name": "beacon-chain-v7.3.0-linux-amd64",
+     "downloads": 338
+    },
+    {
+     "name": "beacon-chain-v7.3.0-linux-amd64.sha256",
+     "downloads": 574
+    },
+    {
+     "name": "beacon-chain-v7.3.0-linux-amd64.sig",
+     "downloads": 24
+    },
+    {
+     "name": "beacon-chain-v7.3.0-linux-arm64",
+     "downloads": 19
+    },
+    {
+     "name": "beacon-chain-v7.3.0-linux-arm64.sha256",
+     "downloads": 12
+    },
+    {
+     "name": "beacon-chain-v7.3.0-linux-arm64.sig",
+     "downloads": 7
+    },
+    {
+     "name": "beacon-chain-v7.3.0-modern-linux-amd64",
+     "downloads": 44
+    },
+    {
+     "name": "beacon-chain-v7.3.0-modern-linux-amd64.sha256",
+     "downloads": 11
+    },
+    {
+     "name": "beacon-chain-v7.3.0-modern-linux-amd64.sig",
+     "downloads": 12
+    },
+    {
+     "name": "beacon-chain-v7.3.0-windows-amd64.exe",
+     "downloads": 69
+    },
+    {
+     "name": "beacon-chain-v7.3.0-windows-amd64.exe.sha256",
+     "downloads": 16
+    },
+    {
+     "name": "beacon-chain-v7.3.0-windows-amd64.exe.sig",
+     "downloads": 10
+    },
+    {
+     "name": "client-stats-v7.3.0-darwin-amd64",
+     "downloads": 5
+    },
+    {
+     "name": "client-stats-v7.3.0-darwin-amd64.sha256",
+     "downloads": 5
+    },
+    {
+     "name": "client-stats-v7.3.0-darwin-amd64.sig",
+     "downloads": 8
+    },
+    {
+     "name": "client-stats-v7.3.0-darwin-arm64",
+     "downloads": 7
+    },
+    {
+     "name": "client-stats-v7.3.0-darwin-arm64.sha256",
+     "downloads": 5
+    },
+    {
+     "name": "client-stats-v7.3.0-darwin-arm64.sig",
+     "downloads": 5
+    },
+    {
+     "name": "client-stats-v7.3.0-linux-amd64",
+     "downloads": 12
+    },
+    {
+     "name": "client-stats-v7.3.0-linux-amd64.sha256",
+     "downloads": 9
+    },
+    {
+     "name": "client-stats-v7.3.0-linux-amd64.sig",
+     "downloads": 7
+    },
+    {
+     "name": "client-stats-v7.3.0-linux-arm64",
+     "downloads": 9
+    },
+    {
+     "name": "client-stats-v7.3.0-linux-arm64.sha256",
+     "downloads": 8
+    },
+    {
+     "name": "client-stats-v7.3.0-linux-arm64.sig",
+     "downloads": 6
+    },
+    {
+     "name": "client-stats-v7.3.0-windows-amd64.exe",
+     "downloads": 4
+    },
+    {
+     "name": "client-stats-v7.3.0-windows-amd64.exe.sha256",
+     "downloads": 9
+    },
+    {
+     "name": "client-stats-v7.3.0-windows-amd64.exe.sig",
+     "downloads": 7
+    },
+    {
+     "name": "prysmctl-v7.3.0-darwin-amd64",
+     "downloads": 5
+    },
+    {
+     "name": "prysmctl-v7.3.0-darwin-amd64.sha256",
+     "downloads": 6
+    },
+    {
+     "name": "prysmctl-v7.3.0-darwin-amd64.sig",
+     "downloads": 7
+    },
+    {
+     "name": "prysmctl-v7.3.0-darwin-arm64",
+     "downloads": 6
+    },
+    {
+     "name": "prysmctl-v7.3.0-darwin-arm64.sha256",
+     "downloads": 8
+    },
+    {
+     "name": "prysmctl-v7.3.0-darwin-arm64.sig",
+     "downloads": 6
+    },
+    {
+     "name": "prysmctl-v7.3.0-linux-amd64",
+     "downloads": 20
+    },
+    {
+     "name": "prysmctl-v7.3.0-linux-amd64.sha256",
+     "downloads": 502
+    },
+    {
+     "name": "prysmctl-v7.3.0-linux-amd64.sig",
+     "downloads": 9
+    },
+    {
+     "name": "prysmctl-v7.3.0-linux-arm64",
+     "downloads": 5
+    },
+    {
+     "name": "prysmctl-v7.3.0-linux-arm64.sha256",
+     "downloads": 7
+    },
+    {
+     "name": "prysmctl-v7.3.0-linux-arm64.sig",
+     "downloads": 6
+    },
+    {
+     "name": "prysmctl-v7.3.0-windows-amd64.exe",
+     "downloads": 7
+    },
+    {
+     "name": "prysmctl-v7.3.0-windows-amd64.exe.sha256",
+     "downloads": 7
+    },
+    {
+     "name": "prysmctl-v7.3.0-windows-amd64.exe.sig",
+     "downloads": 7
+    },
+    {
+     "name": "validator-v7.3.0-darwin-amd64",
+     "downloads": 10
+    },
+    {
+     "name": "validator-v7.3.0-darwin-amd64.sha256",
+     "downloads": 6
+    },
+    {
+     "name": "validator-v7.3.0-darwin-amd64.sig",
+     "downloads": 5
+    },
+    {
+     "name": "validator-v7.3.0-darwin-arm64",
+     "downloads": 10
+    },
+    {
+     "name": "validator-v7.3.0-darwin-arm64.sha256",
+     "downloads": 6
+    },
+    {
+     "name": "validator-v7.3.0-darwin-arm64.sig",
+     "downloads": 7
+    },
+    {
+     "name": "validator-v7.3.0-linux-amd64",
+     "downloads": 229
+    },
+    {
+     "name": "validator-v7.3.0-linux-amd64.sha256",
+     "downloads": 533
+    },
+    {
+     "name": "validator-v7.3.0-linux-amd64.sig",
+     "downloads": 18
+    },
+    {
+     "name": "validator-v7.3.0-linux-arm64",
+     "downloads": 17
+    },
+    {
+     "name": "validator-v7.3.0-linux-arm64.sha256",
+     "downloads": 8
+    },
+    {
+     "name": "validator-v7.3.0-linux-arm64.sig",
+     "downloads": 7
+    },
+    {
+     "name": "validator-v7.3.0-windows-amd64.exe",
+     "downloads": 15
+    },
+    {
+     "name": "validator-v7.3.0-windows-amd64.exe.sha256",
+     "downloads": 14
+    },
+    {
+     "name": "validator-v7.3.0-windows-amd64.exe.sig",
+     "downloads": 11
+    }
+   ]
+  },
+  {
+   "tag": "v7.2.1",
+   "published": "2026-10-05T21:18:08Z",
+   "assets": [
+    {
+     "name": "beacon-chain-v7.2.1-darwin-amd64",
+     "downloads": 16
+    },
+    {
+     "name": "beacon-chain-v7.2.1-darwin-amd64.sha256",
+     "downloads": 10
+    },
+    {
+     "name": "beacon-chain-v7.2.1-darwin-amd64.sig",
+     "downloads": 7
+    },
+    {
+     "name": "beacon-chain-v7.2.1-darwin-arm64",
+     "downloads": 20
+    },
+    {
+     "name": "beacon-chain-v7.2.1-darwin-arm64.sha256",
+     "downloads": 13
+    },
+    {
+     "name": "beacon-chain-v7.2.1-darwin-arm64.sig",
+     "downloads": 9
+    },
+    {
+     "name": "beacon-chain-v7.2.1-linux-amd64",
+     "downloads": 409
+    },
+    {
+     "name": "beacon-chain-v7.2.1-linux-amd64.sha256",
+     "downloads": 150
+    },
+    {
+     "name": "beacon-chain-v7.2.1-linux-amd64.sig",
+     "downloads": 31
+    },
+    {
+     "name": "beacon-chain-v7.2.1-linux-arm64",
+     "downloads": 39
+    },
+    {
+     "name": "beacon-chain-v7.2.1-linux-arm64.sha256",
+     "downloads": 20
+    },
+    {
+     "name": "beacon-chain-v7.2.1-linux-arm64.sig",
+     "downloads": 8
+    },
+    {
+     "name": "beacon-chain-v7.2.1-modern-linux-amd64",
+     "downloads": 45
+    },
+    {
+     "name": "beacon-chain-v7.2.1-modern-linux-amd64.sha256",
+     "downloads": 14
+    },
+    {
+     "name": "beacon-chain-v7.2.1-modern-linux-amd64.sig",
+     "downloads": 14
+    },
+    {
+     "name": "beacon-chain-v7.2.1-windows-amd64.exe",
+     "downloads": 28
+    },
+    {
+     "name": "beacon-chain-v7.2.1-windows-amd64.exe.sha256",
+     "downloads": 18
+    },
+    {
+     "name": "beacon-chain-v7.2.1-windows-amd64.exe.sig",
+     "downloads": 10
+    },
+    {
+     "name": "client-stats-v7.2.1-darwin-amd64",
+     "downloads": 9
+    },
+    {
+     "name": "client-stats-v7.2.1-darwin-amd64.sha256",
+     "downloads": 6
+    },
+    {
+     "name": "client-stats-v7.2.1-darwin-amd64.sig",
+     "downloads": 6
+    },
+    {
+     "name": "client-stats-v7.2.1-darwin-arm64",
+     "downloads": 5
+    },
+    {
+     "name": "client-stats-v7.2.1-darwin-arm64.sha256",
+     "downloads": 9
+    },
+    {
+     "name": "client-stats-v7.2.1-darwin-arm64.sig",
+     "downloads": 6
+    },
+    {
+     "name": "client-stats-v7.2.1-linux-amd64",
+     "downloads": 10
+    },
+    {
+     "name": "client-stats-v7.2.1-linux-amd64.sha256",
+     "downloads": 8
+    },
+    {
+     "name": "client-stats-v7.2.1-linux-amd64.sig",
+     "downloads": 8
+    },
+    {
+     "name": "client-stats-v7.2.1-linux-arm64",
+     "downloads": 10
+    },
+    {
+     "name": "client-stats-v7.2.1-linux-arm64.sha256",
+     "downloads": 7
+    },
+    {
+     "name": "client-stats-v7.2.1-linux-arm64.sig",
+     "downloads": 9
+    },
+    {
+     "name": "client-stats-v7.2.1-windows-amd64.exe",
+     "downloads": 5
+    },
+    {
+     "name": "client-stats-v7.2.1-windows-amd64.exe.sha256",
+     "downloads": 9
+    },
+    {
+     "name": "client-stats-v7.2.1-windows-amd64.exe.sig",
+     "downloads": 5
+    },
+    {
+     "name": "prysmctl-v7.2.1-darwin-amd64",
+     "downloads": 8
+    },
+    {
+     "name": "prysmctl-v7.2.1-darwin-amd64.sha256",
+     "downloads": 8
+    },
+    {
+     "name": "prysmctl-v7.2.1-darwin-amd64.sig",
+     "downloads": 7
+    },
+    {
+     "name": "prysmctl-v7.2.1-darwin-arm64",
+     "downloads": 8
+    },
+    {
+     "name": "prysmctl-v7.2.1-darwin-arm64.sha256",
+     "downloads": 8
+    },
+    {
+     "name": "prysmctl-v7.2.1-darwin-arm64.sig",
+     "downloads": 5
+    },
+    {
+     "name": "prysmctl-v7.2.1-linux-amd64",
+     "downloads": 28
+    },
+    {
+     "name": "prysmctl-v7.2.1-linux-amd64.sha256",
+     "downloads": 92
+    },
+    {
+     "name": "prysmctl-v7.2.1-linux-amd64.sig",
+     "downloads": 12
+    },
+    {
+     "name": "prysmctl-v7.2.1-linux-arm64",
+     "downloads": 8
+    },
+    {
+     "name": "prysmctl-v7.2.1-linux-arm64.sha256",
+     "downloads": 7
+    },
+    {
+     "name": "prysmctl-v7.2.1-linux-arm64.sig",
+     "downloads": 5
+    },
+    {
+     "name": "prysmctl-v7.2.1-windows-amd64.exe",
+     "downloads": 5
+    },
+    {
+     "name": "prysmctl-v7.2.1-windows-amd64.exe.sha256",
+     "downloads": 8
+    },
+    {
+     "name": "prysmctl-v7.2.1-windows-amd64.exe.sig",
+     "downloads": 6
+    },
+    {
+     "name": "validator-v7.2.1-darwin-amd64",
+     "downloads": 16
+    },
+    {
+     "name": "validator-v7.2.1-darwin-amd64.sha256",
+     "downloads": 7
+    },
+    {
+     "name": "validator-v7.2.1-darwin-amd64.sig",
+     "downloads": 5
+    },
+    {
+     "name": "validator-v7.2.1-darwin-arm64",
+     "downloads": 14
+    },
+    {
+     "name": "validator-v7.2.1-darwin-arm64.sha256",
+     "downloads": 10
+    },
+    {
+     "name": "validator-v7.2.1-darwin-arm64.sig",
+     "downloads": 7
+    },
+    {
+     "name": "validator-v7.2.1-linux-amd64",
+     "downloads": 288
+    },
+    {
+     "name": "validator-v7.2.1-linux-amd64.sha256",
+     "downloads": 120
+    },
+    {
+     "name": "validator-v7.2.1-linux-amd64.sig",
+     "downloads": 24
+    },
+    {
+     "name": "validator-v7.2.1-linux-arm64",
+     "downloads": 21
+    },
+    {
+     "name": "validator-v7.2.1-linux-arm64.sha256",
+     "downloads": 12
+    },
+    {
+     "name": "validator-v7.2.1-linux-arm64.sig",
+     "downloads": 9
+    },
+    {
+     "name": "validator-v7.2.1-windows-amd64.exe",
+     "downloads": 19
+    },
+    {
+     "name": "validator-v7.2.1-windows-amd64.exe.sha256",
+     "downloads": 14
+    },
+    {
+     "name": "validator-v7.2.1-windows-amd64.exe.sig",
+     "downloads": 8
+    }
+   ]
+  },
+  {
+   "tag": "v7.2.0",
+   "published": "2026-09-28T15:50:56Z",
+   "assets": [
+    {
+     "name": "beacon-chain-v7.2.0-darwin-amd64",
+     "downloads": 16
+    },
+    {
+     "name": "beacon-chain-v7.2.0-darwin-amd64.sha256",
+     "downloads": 10
+    },
+    {
+     "name": "beacon-chain-v7.2.0-darwin-amd64.sig",
+     "downloads": 13
+    },
+    {
+     "name": "beacon-chain-v7.2.0-darwin-arm64",
+     "downloads": 40
+    },
+    {
+     "name": "beacon-chain-v7.2.0-darwin-arm64.sha256",
+     "downloads": 16
+    },
+    {
+     "name": "beacon-chain-v7.2.0-darwin-arm64.sig",
+     "downloads": 14
+    },
+    {
+     "name": "beacon-chain-v7.2.0-linux-amd64",
+     "downloads": 392
+    },
+    {
+     "name": "beacon-chain-v7.2.0-linux-amd64.sha256",
+     "downloads": 61
+    },
+    {
+     "name": "beacon-chain-v7.2.0-linux-amd64.sig",
+     "downloads": 24
+    },
+    {
+     "name": "beacon-chain-v7.2.0-linux-arm64",
+     "downloads": 45
+    },
+    {
+     "name": "beacon-chain-v7.2.0-linux-arm64.sha256",
+     "downloads": 16
+    },
+    {
+     "name": "beacon-chain-v7.2.0-linux-arm64.sig",
+     "downloads": 8
+    },
+    {
+     "name": "beacon-chain-v7.2.0-modern-linux-amd64",
+     "downloads": 46
+    },
+    {
+     "name": "beacon-chain-v7.2.0-modern-linux-amd64.sha256",
+     "downloads": 6
+    },
+    {
+     "name": "beacon-chain-v7.2.0-modern-linux-amd64.sig",
+     "downloads": 7
+    },
+    {
+     "name": "beacon-chain-v7.2.0-windows-amd64.exe",
+     "downloads": 46
+    },
+    {
+     "name": "beacon-chain-v7.2.0-windows-amd64.exe.sha256",
+     "downloads": 19
+    },
+    {
+     "name": "beacon-chain-v7.2.0-windows-amd64.exe.sig",
+     "downloads": 12
+    },
+    {
+     "name": "client-stats-v7.2.0-darwin-amd64",
+     "downloads": 6
+    },
+    {
+     "name": "client-stats-v7.2.0-darwin-amd64.sha256",
+     "downloads": 6
+    },
+    {
+     "name": "client-stats-v7.2.0-darwin-amd64.sig",
+     "downloads": 4
+    },
+    {
+     "name": "client-stats-v7.2.0-darwin-arm64",
+     "downloads": 5
+    },
+    {
+     "name": "client-stats-v7.2.0-darwin-arm64.sha256",
+     "downloads": 6
+    },
+    {
+     "name": "client-stats-v7.2.0-darwin-arm64.sig",
+     "downloads": 6
+    },
+    {
+     "name": "client-stats-v7.2.0-linux-amd64",
+     "downloads": 12
+    },
+    {
+     "name": "client-stats-v7.2.0-linux-amd64.sha256",
+     "downloads": 8
+    },
+    {
+     "name": "client-stats-v7.2.0-linux-amd64.sig",
+     "downloads": 7
+    },
+    {
+     "name": "client-stats-v7.2.0-linux-arm64",
+     "downloads": 11
+    },
+    {
+     "name": "client-stats-v7.2.0-linux-arm64.sha256",
+     "downloads": 8
+    },
+    {
+     "name": "client-stats-v7.2.0-linux-arm64.sig",
+     "downloads": 10
+    },
+    {
+     "name": "client-stats-v7.2.0-windows-amd64.exe",
+     "downloads": 5
+    },
+    {
+     "name": "client-stats-v7.2.0-windows-amd64.exe.sha256",
+     "downloads": 6
+    },
+    {
+     "name": "client-stats-v7.2.0-windows-amd64.exe.sig",
+     "downloads": 9
+    },
+    {
+     "name": "prysmctl-v7.2.0-darwin-amd64",
+     "downloads": 6
+    },
+    {
+     "name": "prysmctl-v7.2.0-darwin-amd64.sha256",
+     "downloads": 5
+    },
+    {
+     "name": "prysmctl-v7.2.0-darwin-amd64.sig",
+     "downloads": 7
+    },
+    {
+     "name": "prysmctl-v7.2.0-darwin-arm64",
+     "downloads": 12
+    },
+    {
+     "name": "prysmctl-v7.2.0-darwin-arm64.sha256",
+     "downloads": 12
+    },
+    {
+     "name": "prysmctl-v7.2.0-darwin-arm64.sig",
+     "downloads": 11
+    },
+    {
+     "name": "prysmctl-v7.2.0-linux-amd64",
+     "downloads": 59
+    },
+    {
+     "name": "prysmctl-v7.2.0-linux-amd64.sha256",
+     "downloads": 26
+    },
+    {
+     "name": "prysmctl-v7.2.0-linux-amd64.sig",
+     "downloads": 7
+    },
+    {
+     "name": "prysmctl-v7.2.0-linux-arm64",
+     "downloads": 8
+    },
+    {
+     "name": "prysmctl-v7.2.0-linux-arm64.sha256",
+     "downloads": 9
+    },
+    {
+     "name": "prysmctl-v7.2.0-linux-arm64.sig",
+     "downloads": 6
+    },
+    {
+     "name": "prysmctl-v7.2.0-windows-amd64.exe",
+     "downloads": 7
+    },
+    {
+     "name": "prysmctl-v7.2.0-windows-amd64.exe.sha256",
+     "downloads": 7
+    },
+    {
+     "name": "prysmctl-v7.2.0-windows-amd64.exe.sig",
+     "downloads": 6
+    },
+    {
+     "name": "validator-v7.2.0-darwin-amd64",
+     "downloads": 12
+    },
+    {
+     "name": "validator-v7.2.0-darwin-amd64.sha256",
+     "downloads": 6
+    },
+    {
+     "name": "validator-v7.2.0-darwin-amd64.sig",
+     "downloads": 3
+    },
+    {
+     "name": "validator-v7.2.0-darwin-arm64",
+     "downloads": 19
+    },
+    {
+     "name": "validator-v7.2.0-darwin-arm64.sha256",
+     "downloads": 14
+    },
+    {
+     "name": "validator-v7.2.0-darwin-arm64.sig",
+     "downloads": 9
+    },
+    {
+     "name": "validator-v7.2.0-linux-amd64",
+     "downloads": 305
+    },
+    {
+     "name": "validator-v7.2.0-linux-amd64.sha256",
+     "downloads": 39
+    },
+    {
+     "name": "validator-v7.2.0-linux-amd64.sig",
+     "downloads": 13
+    },
+    {
+     "name": "validator-v7.2.0-linux-arm64",
+     "downloads": 35
+    },
+    {
+     "name": "validator-v7.2.0-linux-arm64.sha256",
+     "downloads": 11
+    },
+    {
+     "name": "validator-v7.2.0-linux-arm64.sig",
+     "downloads": 10
+    },
+    {
+     "name": "validator-v7.2.0-windows-amd64.exe",
+     "downloads": 15
+    },
+    {
+     "name": "validator-v7.2.0-windows-amd64.exe.sha256",
+     "downloads": 10
+    },
+    {
+     "name": "validator-v7.2.0-windows-amd64.exe.sig",
+     "downloads": 9
+    }
+   ]
+  },
+  {
+   "tag": "v7.1.8",
+   "published": "2026-07-29T14:51:33Z",
+   "assets": [
+    {
+     "name": "beacon-chain-v7.1.8-darwin-amd64",
+     "downloads": 111
+    },
+    {
+     "name": "beacon-chain-v7.1.8-darwin-amd64.sha256",
+     "downloads": 21
+    },
+    {
+     "name": "beacon-chain-v7.1.8-darwin-amd64.sig",
+     "downloads": 16
+    },
+    {
+     "name": "beacon-chain-v7.1.8-darwin-arm64",
+     "downloads": 114
+    },
+    {
+     "name": "beacon-chain-v7.1.8-darwin-arm64.sha256",
+     "downloads": 23
+    },
+    {
+     "name": "beacon-chain-v7.1.8-darwin-arm64.sig",
+     "downloads": 20
+    },
+    {
+     "name": "beacon-chain-v7.1.8-linux-amd64",
+     "downloads": 1341
+    },
+    {
+     "name": "beacon-chain-v7.1.8-linux-amd64.sha256",
+     "downloads": 156
+    },
+    {
+     "name": "beacon-chain-v7.1.8-linux-amd64.sig",
+     "downloads": 63
+    },
+    {
+     "name": "beacon-chain-v7.1.8-linux-arm64",
+     "downloads": 138
+    },
+    {
+     "name": "beacon-chain-v7.1.8-linux-arm64.sha256",
+     "downloads": 51
+    },
+    {
+     "name": "beacon-chain-v7.1.8-linux-arm64.sig",
+     "downloads": 17
+    },
+    {
+     "name": "beacon-chain-v7.1.8-modern-linux-amd64",
+     "downloads": 121
+    },
+    {
+     "name": "beacon-chain-v7.1.8-modern-linux-amd64.sha256",
+     "downloads": 20
+    },
+    {
+     "name": "beacon-chain-v7.1.8-modern-linux-amd64.sig",
+     "downloads": 23
+    },
+    {
+     "name": "beacon-chain-v7.1.8-windows-amd64.exe",
+     "downloads": 144
+    },
+    {
+     "name": "beacon-chain-v7.1.8-windows-amd64.exe.sha256",
+     "downloads": 33
+    },
+    {
+     "name": "beacon-chain-v7.1.8-windows-amd64.exe.sig",
+     "downloads": 19
+    },
+    {
+     "name": "client-stats-v7.1.8-darwin-amd64",
+     "downloads": 16
+    },
+    {
+     "name": "client-stats-v7.1.8-darwin-amd64.sha256",
+     "downloads": 14
+    },
+    {
+     "name": "client-stats-v7.1.8-darwin-amd64.sig",
+     "downloads": 12
+    },
+    {
+     "name": "client-stats-v7.1.8-darwin-arm64",
+     "downloads": 18
+    },
+    {
+     "name": "client-stats-v7.1.8-darwin-arm64.sha256",
+     "downloads": 14
+    },
+    {
+     "name": "client-stats-v7.1.8-darwin-arm64.sig",
+     "downloads": 14
+    },
+    {
+     "name": "client-stats-v7.1.8-linux-amd64",
+     "downloads": 29
+    },
+    {
+     "name": "client-stats-v7.1.8-linux-amd64.sha256",
+     "downloads": 18
+    },
+    {
+     "name": "client-stats-v7.1.8-linux-amd64.sig",
+     "downloads": 13
+    },
+    {
+     "name": "client-stats-v7.1.8-linux-arm64",
+     "downloads": 21
+    },
+    {
+     "name": "client-stats-v7.1.8-linux-arm64.sha256",
+     "downloads": 13
+    },
+    {
+     "name": "client-stats-v7.1.8-linux-arm64.sig",
+     "downloads": 10
+    },
+    {
+     "name": "client-stats-v7.1.8-windows-amd64.exe",
+     "downloads": 16
+    },
+    {
+     "name": "client-stats-v7.1.8-windows-amd64.exe.sha256",
+     "downloads": 12
+    },
+    {
+     "name": "client-stats-v7.1.8-windows-amd64.exe.sig",
+     "downloads": 11
+    },
+    {
+     "name": "prysmctl-v7.1.8-darwin-amd64",
+     "downloads": 18
+    },
+    {
+     "name": "prysmctl-v7.1.8-darwin-amd64.sha256",
+     "downloads": 14
+    },
+    {
+     "name": "prysmctl-v7.1.8-darwin-amd64.sig",
+     "downloads": 11
+    },
+    {
+     "name": "prysmctl-v7.1.8-darwin-arm64",
+     "downloads": 25
+    },
+    {
+     "name": "prysmctl-v7.1.8-darwin-arm64.sha256",
+     "downloads": 19
+    },
+    {
+     "name": "prysmctl-v7.1.8-darwin-arm64.sig",
+     "downloads": 11
+    },
+    {
+     "name": "prysmctl-v7.1.8-linux-amd64",
+     "downloads": 75
+    },
+    {
+     "name": "prysmctl-v7.1.8-linux-amd64.sha256",
+     "downloads": 36
+    },
+    {
+     "name": "prysmctl-v7.1.8-linux-amd64.sig",
+     "downloads": 34
+    },
+    {
+     "name": "prysmctl-v7.1.8-linux-arm64",
+     "downloads": 18
+    },
+    {
+     "name": "prysmctl-v7.1.8-linux-arm64.sha256",
+     "downloads": 12
+    },
+    {
+     "name": "prysmctl-v7.1.8-linux-arm64.sig",
+     "downloads": 12
+    },
+    {
+     "name": "prysmctl-v7.1.8-windows-amd64.exe",
+     "downloads": 25
+    },
+    {
+     "name": "prysmctl-v7.1.8-windows-amd64.exe.sha256",
+     "downloads": 17
+    },
+    {
+     "name": "prysmctl-v7.1.8-windows-amd64.exe.sig",
+     "downloads": 11
+    },
+    {
+     "name": "validator-v7.1.8-darwin-amd64",
+     "downloads": 99
+    },
+    {
+     "name": "validator-v7.1.8-darwin-amd64.sha256",
+     "downloads": 14
+    },
+    {
+     "name": "validator-v7.1.8-darwin-amd64.sig",
+     "downloads": 10
+    },
+    {
+     "name": "validator-v7.1.8-darwin-arm64",
+     "downloads": 103
+    },
+    {
+     "name": "validator-v7.1.8-darwin-arm64.sha256",
+     "downloads": 17
+    },
+    {
+     "name": "validator-v7.1.8-darwin-arm64.sig",
+     "downloads": 10
+    },
+    {
+     "name": "validator-v7.1.8-linux-amd64",
+     "downloads": 1086
+    },
+    {
+     "name": "validator-v7.1.8-linux-amd64.sha256",
+     "downloads": 90
+    },
+    {
+     "name": "validator-v7.1.8-linux-amd64.sig",
+     "downloads": 58
+    },
+    {
+     "name": "validator-v7.1.8-linux-arm64",
+     "downloads": 112
+    },
+    {
+     "name": "validator-v7.1.8-linux-arm64.sha256",
+     "downloads": 15
+    },
+    {
+     "name": "validator-v7.1.8-linux-arm64.sig",
+     "downloads": 11
+    },
+    {
+     "name": "validator-v7.1.8-windows-amd64.exe",
+     "downloads": 109
+    },
+    {
+     "name": "validator-v7.1.8-windows-amd64.exe.sha256",
+     "downloads": 21
+    },
+    {
+     "name": "validator-v7.1.8-windows-amd64.exe.sig",
+     "downloads": 18
+    }
+   ]
+  },
+  {
+   "tag": "v7.1.7",
+   "published": "2026-07-13T16:06:37Z",
+   "assets": [
+    {
+     "name": "beacon-chain-v7.1.7-darwin-amd64",
+     "downloads": 17
+    },
+    {
+     "name": "beacon-chain-v7.1.7-darwin-amd64.sha256",
+     "downloads": 10
+    },
+    {
+     "name": "beacon-chain-v7.1.7-darwin-amd64.sig",
+     "downloads": 7
+    },
+    {
+     "name": "beacon-chain-v7.1.7-darwin-arm64",
+     "downloads": 15
+    },
+    {
+     "name": "beacon-chain-v7.1.7-darwin-arm64.sha256",
+     "downloads": 11
+    },
+    {
+     "name": "beacon-chain-v7.1.7-darwin-arm64.sig",
+     "downloads": 5
+    },
+    {
+     "name": "beacon-chain-v7.1.7-linux-amd64",
+     "downloads": 571
+    },
+    {
+     "name": "beacon-chain-v7.1.7-linux-amd64.sha256",
+     "downloads": 56
+    },
+    {
+     "name": "beacon-chain-v7.1.7-linux-amd64.sig",
+     "downloads": 21
+    },
+    {
+     "name": "beacon-chain-v7.1.7-linux-arm64",
+     "downloads": 23
+    },
+    {
+     "name": "beacon-chain-v7.1.7-linux-arm64.sha256",
+     "downloads": 19
+    },
+    {
+     "name": "beacon-chain-v7.1.7-linux-arm64.sig",
+     "downloads": 5
+    },
+    {
+     "name": "beacon-chain-v7.1.7-modern-linux-amd64",
+     "downloads": 64
+    },
+    {
+     "name": "beacon-chain-v7.1.7-modern-linux-amd64.sha256",
+     "downloads": 12
+    },
+    {
+     "name": "beacon-chain-v7.1.7-modern-linux-amd64.sig",
+     "downloads": 12
+    },
+    {
+     "name": "beacon-chain-v7.1.7-windows-amd64.exe",
+     "downloads": 32
+    },
+    {
+     "name": "beacon-chain-v7.1.7-windows-amd64.exe.sha256",
+     "downloads": 20
+    },
+    {
+     "name": "beacon-chain-v7.1.7-windows-amd64.exe.sig",
+     "downloads": 15
+    },
+    {
+     "name": "client-stats-v7.1.7-darwin-amd64",
+     "downloads": 10
+    },
+    {
+     "name": "client-stats-v7.1.7-darwin-amd64.sha256",
+     "downloads": 6
+    },
+    {
+     "name": "client-stats-v7.1.7-darwin-amd64.sig",
+     "downloads": 8
+    },
+    {
+     "name": "client-stats-v7.1.7-darwin-arm64",
+     "downloads": 9
+    },
+    {
+     "name": "client-stats-v7.1.7-darwin-arm64.sha256",
+     "downloads": 8
+    },
+    {
+     "name": "client-stats-v7.1.7-darwin-arm64.sig",
+     "downloads": 6
+    },
+    {
+     "name": "client-stats-v7.1.7-linux-amd64",
+     "downloads": 19
+    },
+    {
+     "name": "client-stats-v7.1.7-linux-amd64.sha256",
+     "downloads": 8
+    },
+    {
+     "name": "client-stats-v7.1.7-linux-amd64.sig",
+     "downloads": 8
+    },
+    {
+     "name": "client-stats-v7.1.7-linux-arm64",
+     "downloads": 10
+    },
+    {
+     "name": "client-stats-v7.1.7-linux-arm64.sha256",
+     "downloads": 7
+    },
+    {
+     "name": "client-stats-v7.1.7-linux-arm64.sig",
+     "downloads": 8
+    },
+    {
+     "name": "client-stats-v7.1.7-windows-amd64.exe",
+     "downloads": 8
+    },
+    {
+     "name": "client-stats-v7.1.7-windows-amd64.exe.sha256",
+     "downloads": 9
+    },
+    {
+     "name": "client-stats-v7.1.7-windows-amd64.exe.sig",
+     "downloads": 7
+    },
+    {
+     "name": "prysmctl-v7.1.7-darwin-amd64",
+     "downloads": 10
+    },
+    {
+     "name": "prysmctl-v7.1.7-darwin-amd64.sha256",
+     "downloads": 7
+    },
+    {
+     "name": "prysmctl-v7.1.7-darwin-amd64.sig",
+     "downloads": 5
+    },
+    {
+     "name": "prysmctl-v7.1.7-darwin-arm64",
+     "downloads": 10
+    },
+    {
+     "name": "prysmctl-v7.1.7-darwin-arm64.sha256",
+     "downloads": 9
+    },
+    {
+     "name": "prysmctl-v7.1.7-darwin-arm64.sig",
+     "downloads": 6
+    },
+    {
+     "name": "prysmctl-v7.1.7-linux-amd64",
+     "downloads": 35
+    },
+    {
+     "name": "prysmctl-v7.1.7-linux-amd64.sha256",
+     "downloads": 10
+    },
+    {
+     "name": "prysmctl-v7.1.7-linux-amd64.sig",
+     "downloads": 12
+    },
+    {
+     "name": "prysmctl-v7.1.7-linux-arm64",
+     "downloads": 9
+    },
+    {
+     "name": "prysmctl-v7.1.7-linux-arm64.sha256",
+     "downloads": 7
+    },
+    {
+     "name": "prysmctl-v7.1.7-linux-arm64.sig",
+     "downloads": 6
+    },
+    {
+     "name": "prysmctl-v7.1.7-windows-amd64.exe",
+     "downloads": 12
+    },
+    {
+     "name": "prysmctl-v7.1.7-windows-amd64.exe.sha256",
+     "downloads": 8
+    },
+    {
+     "name": "prysmctl-v7.1.7-windows-amd64.exe.sig",
+     "downloads": 6
+    },
+    {
+     "name": "validator-v7.1.7-darwin-amd64",
+     "downloads": 12
+    },
+    {
+     "name": "validator-v7.1.7-darwin-amd64.sha256",
+     "downloads": 6
+    },
+    {
+     "name": "validator-v7.1.7-darwin-amd64.sig",
+     "downloads": 6
+    },
+    {
+     "name": "validator-v7.1.7-darwin-arm64",
+     "downloads": 11
+    },
+    {
+     "name": "validator-v7.1.7-darwin-arm64.sha256",
+     "downloads": 7
+    },
+    {
+     "name": "validator-v7.1.7-darwin-arm64.sig",
+     "downloads": 6
+    },
+    {
+     "name": "validator-v7.1.7-linux-amd64",
+     "downloads": 487
+    },
+    {
+     "name": "validator-v7.1.7-linux-amd64.sha256",
+     "downloads": 27
+    },
+    {
+     "name": "validator-v7.1.7-linux-amd64.sig",
+     "downloads": 19
+    },
+    {
+     "name": "validator-v7.1.7-linux-arm64",
+     "downloads": 14
+    },
+    {
+     "name": "validator-v7.1.7-linux-arm64.sha256",
+     "downloads": 8
+    },
+    {
+     "name": "validator-v7.1.7-linux-arm64.sig",
+     "downloads": 6
+    },
+    {
+     "name": "validator-v7.1.7-windows-amd64.exe",
+     "downloads": 20
+    },
+    {
+     "name": "validator-v7.1.7-windows-amd64.exe.sha256",
+     "downloads": 18
+    },
+    {
+     "name": "validator-v7.1.7-windows-amd64.exe.sig",
+     "downloads": 17
+    }
+   ]
+  },
+  {
+   "tag": "v7.1.6",
+   "published": "2026-07-01T20:51:48Z",
+   "assets": [
+    {
+     "name": "beacon-chain-v7.1.6-darwin-amd64",
+     "downloads": 13
+    },
+    {
+     "name": "beacon-chain-v7.1.6-darwin-amd64.sha256",
+     "downloads": 13
+    },
+    {
+     "name": "beacon-chain-v7.1.6-darwin-amd64.sig",
+     "downloads": 11
+    },
+    {
+     "name": "beacon-chain-v7.1.6-darwin-arm64",
+     "downloads": 22
+    },
+    {
+     "name": "beacon-chain-v7.1.6-darwin-arm64.sha256",
+     "downloads": 17
+    },
+    {
+     "name": "beacon-chain-v7.1.6-darwin-arm64.sig",
+     "downloads": 11
+    },
+    {
+     "name": "beacon-chain-v7.1.6-linux-amd64",
+     "downloads": 361
+    },
+    {
+     "name": "beacon-chain-v7.1.6-linux-amd64.sha256",
+     "downloads": 59
+    },
+    {
+     "name": "beacon-chain-v7.1.6-linux-amd64.sig",
+     "downloads": 19
+    },
+    {
+     "name": "beacon-chain-v7.1.6-linux-arm64",
+     "downloads": 20
+    },
+    {
+     "name": "beacon-chain-v7.1.6-linux-arm64.sha256",
+     "downloads": 22
+    },
+    {
+     "name": "beacon-chain-v7.1.6-linux-arm64.sig",
+     "downloads": 10
+    },
+    {
+     "name": "beacon-chain-v7.1.6-modern-linux-amd64",
+     "downloads": 75
+    },
+    {
+     "name": "beacon-chain-v7.1.6-modern-linux-amd64.sha256",
+     "downloads": 15
+    },
+    {
+     "name": "beacon-chain-v7.1.6-modern-linux-amd64.sig",
+     "downloads": 13
+    },
+    {
+     "name": "beacon-chain-v7.1.6-windows-amd64.exe",
+     "downloads": 29
+    },
+    {
+     "name": "beacon-chain-v7.1.6-windows-amd64.exe.sha256",
+     "downloads": 17
+    },
+    {
+     "name": "beacon-chain-v7.1.6-windows-amd64.exe.sig",
+     "downloads": 14
+    },
+    {
+     "name": "client-stats-v7.1.6-darwin-amd64",
+     "downloads": 11
+    },
+    {
+     "name": "client-stats-v7.1.6-darwin-amd64.sha256",
+     "downloads": 10
+    },
+    {
+     "name": "client-stats-v7.1.6-darwin-amd64.sig",
+     "downloads": 11
+    },
+    {
+     "name": "client-stats-v7.1.6-darwin-arm64",
+     "downloads": 17
+    },
+    {
+     "name": "client-stats-v7.1.6-darwin-arm64.sha256",
+     "downloads": 13
+    },
+    {
+     "name": "client-stats-v7.1.6-darwin-arm64.sig",
+     "downloads": 10
+    },
+    {
+     "name": "client-stats-v7.1.6-linux-amd64",
+     "downloads": 22
+    },
+    {
+     "name": "client-stats-v7.1.6-linux-amd64.sha256",
+     "downloads": 11
+    },
+    {
+     "name": "client-stats-v7.1.6-linux-amd64.sig",
+     "downloads": 11
+    },
+    {
+     "name": "client-stats-v7.1.6-linux-arm64",
+     "downloads": 11
+    },
+    {
+     "name": "client-stats-v7.1.6-linux-arm64.sha256",
+     "downloads": 8
+    },
+    {
+     "name": "client-stats-v7.1.6-linux-arm64.sig",
+     "downloads": 9
+    },
+    {
+     "name": "client-stats-v7.1.6-windows-amd64.exe",
+     "downloads": 7
+    },
+    {
+     "name": "client-stats-v7.1.6-windows-amd64.exe.sha256",
+     "downloads": 9
+    },
+    {
+     "name": "client-stats-v7.1.6-windows-amd64.exe.sig",
+     "downloads": 7
+    },
+    {
+     "name": "prysmctl-v7.1.6-darwin-amd64",
+     "downloads": 11
+    },
+    {
+     "name": "prysmctl-v7.1.6-darwin-amd64.sha256",
+     "downloads": 10
+    },
+    {
+     "name": "prysmctl-v7.1.6-darwin-amd64.sig",
+     "downloads": 9
+    },
+    {
+     "name": "prysmctl-v7.1.6-darwin-arm64",
+     "downloads": 13
+    },
+    {
+     "name": "prysmctl-v7.1.6-darwin-arm64.sha256",
+     "downloads": 13
+    },
+    {
+     "name": "prysmctl-v7.1.6-darwin-arm64.sig",
+     "downloads": 9
+    },
+    {
+     "name": "prysmctl-v7.1.6-linux-amd64",
+     "downloads": 28
+    },
+    {
+     "name": "prysmctl-v7.1.6-linux-amd64.sha256",
+     "downloads": 11
+    },
+    {
+     "name": "prysmctl-v7.1.6-linux-amd64.sig",
+     "downloads": 9
+    },
+    {
+     "name": "prysmctl-v7.1.6-linux-arm64",
+     "downloads": 10
+    },
+    {
+     "name": "prysmctl-v7.1.6-linux-arm64.sha256",
+     "downloads": 9
+    },
+    {
+     "name": "prysmctl-v7.1.6-linux-arm64.sig",
+     "downloads": 7
+    },
+    {
+     "name": "prysmctl-v7.1.6-windows-amd64.exe",
+     "downloads": 9
+    },
+    {
+     "name": "prysmctl-v7.1.6-windows-amd64.exe.sha256",
+     "downloads": 9
+    },
+    {
+     "name": "prysmctl-v7.1.6-windows-amd64.exe.sig",
+     "downloads": 7
+    },
+    {
+     "name": "validator-v7.1.6-darwin-amd64",
+     "downloads": 13
+    },
+    {
+     "name": "validator-v7.1.6-darwin-amd64.sha256",
+     "downloads": 11
+    },
+    {
+     "name": "validator-v7.1.6-darwin-amd64.sig",
+     "downloads": 8
+    },
+    {
+     "name": "validator-v7.1.6-darwin-arm64",
+     "downloads": 15
+    },
+    {
+     "name": "validator-v7.1.6-darwin-arm64.sha256",
+     "downloads": 13
+    },
+    {
+     "name": "validator-v7.1.6-darwin-arm64.sig",
+     "downloads": 8
+    },
+    {
+     "name": "validator-v7.1.6-linux-amd64",
+     "downloads": 233
+    },
+    {
+     "name": "validator-v7.1.6-linux-amd64.sha256",
+     "downloads": 31
+    },
+    {
+     "name": "validator-v7.1.6-linux-amd64.sig",
+     "downloads": 16
+    },
+    {
+     "name": "validator-v7.1.6-linux-arm64",
+     "downloads": 15
+    },
+    {
+     "name": "validator-v7.1.6-linux-arm64.sha256",
+     "downloads": 11
+    },
+    {
+     "name": "validator-v7.1.6-linux-arm64.sig",
+     "downloads": 8
+    },
+    {
+     "name": "validator-v7.1.6-windows-amd64.exe",
+     "downloads": 17
+    },
+    {
+     "name": "validator-v7.1.6-windows-amd64.exe.sha256",
+     "downloads": 15
+    },
+    {
+     "name": "validator-v7.1.6-windows-amd64.exe.sig",
+     "downloads": 14
+    }
+   ]
+  },
+  {
+   "tag": "v7.1.5",
+   "published": "2026-06-17T02:41:30Z",
+   "assets": [
+    {
+     "name": "beacon-chain-v7.1.5-darwin-amd64",
+     "downloads": 19
+    },
+    {
+     "name": "beacon-chain-v7.1.5-darwin-amd64.sha256",
+     "downloads": 12
+    },
+    {
+     "name": "beacon-chain-v7.1.5-darwin-amd64.sig",
+     "downloads": 9
+    },
+    {
+     "name": "beacon-chain-v7.1.5-darwin-arm64",
+     "downloads": 24
+    },
+    {
+     "name": "beacon-chain-v7.1.5-darwin-arm64.sha256",
+     "downloads": 21
+    },
+    {
+     "name": "beacon-chain-v7.1.5-darwin-arm64.sig",
+     "downloads": 8
+    },
+    {
+     "name": "beacon-chain-v7.1.5-linux-amd64",
+     "downloads": 516
+    },
+    {
+     "name": "beacon-chain-v7.1.5-linux-amd64.sha256",
+     "downloads": 46
+    },
+    {
+     "name": "beacon-chain-v7.1.5-linux-amd64.sig",
+     "downloads": 13
+    },
+    {
+     "name": "beacon-chain-v7.1.5-linux-arm64",
+     "downloads": 26
+    },
+    {
+     "name": "beacon-chain-v7.1.5-linux-arm64.sha256",
+     "downloads": 17
+    },
+    {
+     "name": "beacon-chain-v7.1.5-linux-arm64.sig",
+     "downloads": 8
+    },
+    {
+     "name": "beacon-chain-v7.1.5-modern-linux-amd64",
+     "downloads": 93
+    },
+    {
+     "name": "beacon-chain-v7.1.5-modern-linux-amd64.sha256",
+     "downloads": 15
+    },
+    {
+     "name": "beacon-chain-v7.1.5-modern-linux-amd64.sig",
+     "downloads": 10
+    },
+    {
+     "name": "beacon-chain-v7.1.5-windows-amd64.exe",
+     "downloads": 37
+    },
+    {
+     "name": "beacon-chain-v7.1.5-windows-amd64.exe.sha256",
+     "downloads": 17
+    },
+    {
+     "name": "beacon-chain-v7.1.5-windows-amd64.exe.sig",
+     "downloads": 16
+    },
+    {
+     "name": "client-stats-v7.1.5-darwin-amd64",
+     "downloads": 8
+    },
+    {
+     "name": "client-stats-v7.1.5-darwin-amd64.sha256",
+     "downloads": 9
+    },
+    {
+     "name": "client-stats-v7.1.5-darwin-amd64.sig",
+     "downloads": 7
+    },
+    {
+     "name": "client-stats-v7.1.5-darwin-arm64",
+     "downloads": 18
+    },
+    {
+     "name": "client-stats-v7.1.5-darwin-arm64.sha256",
+     "downloads": 21
+    },
+    {
+     "name": "client-stats-v7.1.5-darwin-arm64.sig",
+     "downloads": 9
+    },
+    {
+     "name": "client-stats-v7.1.5-linux-amd64",
+     "downloads": 18
+    },
+    {
+     "name": "client-stats-v7.1.5-linux-amd64.sha256",
+     "downloads": 8
+    },
+    {
+     "name": "client-stats-v7.1.5-linux-amd64.sig",
+     "downloads": 8
+    },
+    {
+     "name": "client-stats-v7.1.5-linux-arm64",
+     "downloads": 7
+    },
+    {
+     "name": "client-stats-v7.1.5-linux-arm64.sha256",
+     "downloads": 9
+    },
+    {
+     "name": "client-stats-v7.1.5-linux-arm64.sig",
+     "downloads": 6
+    },
+    {
+     "name": "client-stats-v7.1.5-windows-amd64.exe",
+     "downloads": 4
+    },
+    {
+     "name": "client-stats-v7.1.5-windows-amd64.exe.sha256",
+     "downloads": 7
+    },
+    {
+     "name": "client-stats-v7.1.5-windows-amd64.exe.sig",
+     "downloads": 8
+    },
+    {
+     "name": "prysmctl-v7.1.5-darwin-amd64",
+     "downloads": 9
+    },
+    {
+     "name": "prysmctl-v7.1.5-darwin-amd64.sha256",
+     "downloads": 7
+    },
+    {
+     "name": "prysmctl-v7.1.5-darwin-amd64.sig",
+     "downloads": 8
+    },
+    {
+     "name": "prysmctl-v7.1.5-darwin-arm64",
+     "downloads": 18
+    },
+    {
+     "name": "prysmctl-v7.1.5-darwin-arm64.sha256",
+     "downloads": 20
+    },
+    {
+     "name": "prysmctl-v7.1.5-darwin-arm64.sig",
+     "downloads": 7
+    },
+    {
+     "name": "prysmctl-v7.1.5-linux-amd64",
+     "downloads": 36
+    },
+    {
+     "name": "prysmctl-v7.1.5-linux-amd64.sha256",
+     "downloads": 10
+    },
+    {
+     "name": "prysmctl-v7.1.5-linux-amd64.sig",
+     "downloads": 10
+    },
+    {
+     "name": "prysmctl-v7.1.5-linux-arm64",
+     "downloads": 8
+    },
+    {
+     "name": "prysmctl-v7.1.5-linux-arm64.sha256",
+     "downloads": 8
+    },
+    {
+     "name": "prysmctl-v7.1.5-linux-arm64.sig",
+     "downloads": 8
+    },
+    {
+     "name": "prysmctl-v7.1.5-windows-amd64.exe",
+     "downloads": 13
+    },
+    {
+     "name": "prysmctl-v7.1.5-windows-amd64.exe.sha256",
+     "downloads": 8
+    },
+    {
+     "name": "prysmctl-v7.1.5-windows-amd64.exe.sig",
+     "downloads": 7
+    },
+    {
+     "name": "validator-v7.1.5-darwin-amd64",
+     "downloads": 9
+    },
+    {
+     "name": "validator-v7.1.5-darwin-amd64.sha256",
+     "downloads": 8
+    },
+    {
+     "name": "validator-v7.1.5-darwin-amd64.sig",
+     "downloads": 6
+    },
+    {
+     "name": "validator-v7.1.5-darwin-arm64",
+     "downloads": 18
+    },
+    {
+     "name": "validator-v7.1.5-darwin-arm64.sha256",
+     "downloads": 16
+    },
+    {
+     "name": "validator-v7.1.5-darwin-arm64.sig",
+     "downloads": 6
+    },
+    {
+     "name": "validator-v7.1.5-linux-amd64",
+     "downloads": 305
+    },
+    {
+     "name": "validator-v7.1.5-linux-amd64.sha256",
+     "downloads": 19
+    },
+    {
+     "name": "validator-v7.1.5-linux-amd64.sig",
+     "downloads": 11
+    },
+    {
+     "name": "validator-v7.1.5-linux-arm64",
+     "downloads": 11
+    },
+    {
+     "name": "validator-v7.1.5-linux-arm64.sha256",
+     "downloads": 8
+    },
+    {
+     "name": "validator-v7.1.5-linux-arm64.sig",
+     "downloads": 6
+    },
+    {
+     "name": "validator-v7.1.5-windows-amd64.exe",
+     "downloads": 25
+    },
+    {
+     "name": "validator-v7.1.5-windows-amd64.exe.sha256",
+     "downloads": 18
+    },
+    {
+     "name": "validator-v7.1.5-windows-amd64.exe.sig",
+     "downloads": 21
+    }
+   ]
+  },
+  {
+   "tag": "v7.1.4",
+   "published": "2026-05-22T19:14:48Z",
+   "assets": [
+    {
+     "name": "beacon-chain-v7.1.4-darwin-amd64",
+     "downloads": 32
+    },
+    {
+     "name": "beacon-chain-v7.1.4-darwin-amd64.sha256",
+     "downloads": 17
+    },
+    {
+     "name": "beacon-chain-v7.1.4-darwin-amd64.sig",
+     "downloads": 13
+    },
+    {
+     "name": "beacon-chain-v7.1.4-darwin-arm64",
+     "downloads": 28
+    },
+    {
+     "name": "beacon-chain-v7.1.4-darwin-arm64.sha256",
+     "downloads": 16
+    },
+    {
+     "name": "beacon-chain-v7.1.4-darwin-arm64.sig",
+     "downloads": 7
+    },
+    {
+     "name": "beacon-chain-v7.1.4-linux-amd64",
+     "downloads": 576
+    },
+    {
+     "name": "beacon-chain-v7.1.4-linux-amd64.sha256",
+     "downloads": 66
+    },
+    {
+     "name": "beacon-chain-v7.1.4-linux-amd64.sig",
+     "downloads": 13
+    },
+    {
+     "name": "beacon-chain-v7.1.4-linux-arm64",
+     "downloads": 58
+    },
+    {
+     "name": "beacon-chain-v7.1.4-linux-arm64.sha256",
+     "downloads": 37
+    },
+    {
+     "name": "beacon-chain-v7.1.4-linux-arm64.sig",
+     "downloads": 6
+    },
+    {
+     "name": "beacon-chain-v7.1.4-modern-linux-amd64",
+     "downloads": 91
+    },
+    {
+     "name": "beacon-chain-v7.1.4-modern-linux-amd64.sha256",
+     "downloads": 13
+    },
+    {
+     "name": "beacon-chain-v7.1.4-modern-linux-amd64.sig",
+     "downloads": 14
+    },
+    {
+     "name": "beacon-chain-v7.1.4-windows-amd64.exe",
+     "downloads": 51
+    },
+    {
+     "name": "beacon-chain-v7.1.4-windows-amd64.exe.sha256",
+     "downloads": 19
+    },
+    {
+     "name": "beacon-chain-v7.1.4-windows-amd64.exe.sig",
+     "downloads": 18
+    },
+    {
+     "name": "client-stats-v7.1.4-darwin-amd64",
+     "downloads": 11
+    },
+    {
+     "name": "client-stats-v7.1.4-darwin-amd64.sha256",
+     "downloads": 8
+    },
+    {
+     "name": "client-stats-v7.1.4-darwin-amd64.sig",
+     "downloads": 7
+    },
+    {
+     "name": "client-stats-v7.1.4-darwin-arm64",
+     "downloads": 12
+    },
+    {
+     "name": "client-stats-v7.1.4-darwin-arm64.sha256",
+     "downloads": 12
+    },
+    {
+     "name": "client-stats-v7.1.4-darwin-arm64.sig",
+     "downloads": 5
+    },
+    {
+     "name": "client-stats-v7.1.4-linux-amd64",
+     "downloads": 19
+    },
+    {
+     "name": "client-stats-v7.1.4-linux-amd64.sha256",
+     "downloads": 9
+    },
+    {
+     "name": "client-stats-v7.1.4-linux-amd64.sig",
+     "downloads": 8
+    },
+    {
+     "name": "client-stats-v7.1.4-linux-arm64",
+     "downloads": 12
+    },
+    {
+     "name": "client-stats-v7.1.4-linux-arm64.sha256",
+     "downloads": 9
+    },
+    {
+     "name": "client-stats-v7.1.4-linux-arm64.sig",
+     "downloads": 7
+    },
+    {
+     "name": "client-stats-v7.1.4-windows-amd64.exe",
+     "downloads": 3
+    },
+    {
+     "name": "client-stats-v7.1.4-windows-amd64.exe.sha256",
+     "downloads": 9
+    },
+    {
+     "name": "client-stats-v7.1.4-windows-amd64.exe.sig",
+     "downloads": 6
+    },
+    {
+     "name": "prysmctl-v7.1.4-darwin-amd64",
+     "downloads": 9
+    },
+    {
+     "name": "prysmctl-v7.1.4-darwin-amd64.sha256",
+     "downloads": 6
+    },
+    {
+     "name": "prysmctl-v7.1.4-darwin-amd64.sig",
+     "downloads": 7
+    },
+    {
+     "name": "prysmctl-v7.1.4-darwin-arm64",
+     "downloads": 13
+    },
+    {
+     "name": "prysmctl-v7.1.4-darwin-arm64.sha256",
+     "downloads": 11
+    },
+    {
+     "name": "prysmctl-v7.1.4-darwin-arm64.sig",
+     "downloads": 6
+    },
+    {
+     "name": "prysmctl-v7.1.4-linux-amd64",
+     "downloads": 41
+    },
+    {
+     "name": "prysmctl-v7.1.4-linux-amd64.sha256",
+     "downloads": 16
+    },
+    {
+     "name": "prysmctl-v7.1.4-linux-amd64.sig",
+     "downloads": 14
+    },
+    {
+     "name": "prysmctl-v7.1.4-linux-arm64",
+     "downloads": 16
+    },
+    {
+     "name": "prysmctl-v7.1.4-linux-arm64.sha256",
+     "downloads": 9
+    },
+    {
+     "name": "prysmctl-v7.1.4-linux-arm64.sig",
+     "downloads": 9
+    },
+    {
+     "name": "prysmctl-v7.1.4-windows-amd64.exe",
+     "downloads": 8
+    },
+    {
+     "name": "prysmctl-v7.1.4-windows-amd64.exe.sha256",
+     "downloads": 10
+    },
+    {
+     "name": "prysmctl-v7.1.4-windows-amd64.exe.sig",
+     "downloads": 9
+    },
+    {
+     "name": "validator-v7.1.4-darwin-amd64",
+     "downloads": 10
+    },
+    {
+     "name": "validator-v7.1.4-darwin-amd64.sha256",
+     "downloads": 11
+    },
+    {
+     "name": "validator-v7.1.4-darwin-amd64.sig",
+     "downloads": 9
+    },
+    {
+     "name": "validator-v7.1.4-darwin-arm64",
+     "downloads": 15
+    },
+    {
+     "name": "validator-v7.1.4-darwin-arm64.sha256",
+     "downloads": 14
+    },
+    {
+     "name": "validator-v7.1.4-darwin-arm64.sig",
+     "downloads": 11
+    },
+    {
+     "name": "validator-v7.1.4-linux-amd64",
+     "downloads": 314
+    },
+    {
+     "name": "validator-v7.1.4-linux-amd64.sha256",
+     "downloads": 23
+    },
+    {
+     "name": "validator-v7.1.4-linux-amd64.sig",
+     "downloads": 17
+    },
+    {
+     "name": "validator-v7.1.4-linux-arm64",
+     "downloads": 33
+    },
+    {
+     "name": "validator-v7.1.4-linux-arm64.sha256",
+     "downloads": 11
+    },
+    {
+     "name": "validator-v7.1.4-linux-arm64.sig",
+     "downloads": 9
+    },
+    {
+     "name": "validator-v7.1.4-windows-amd64.exe",
+     "downloads": 30
+    },
+    {
+     "name": "validator-v7.1.4-windows-amd64.exe.sha256",
+     "downloads": 18
+    },
+    {
+     "name": "validator-v7.1.4-windows-amd64.exe.sig",
+     "downloads": 21
+    }
+   ]
+  },
+  {
+   "tag": "v7.1.3",
+   "published": "2026-03-18T17:54:54Z",
+   "assets": [
+    {
+     "name": "beacon-chain-v7.1.3-darwin-amd64",
+     "downloads": 32
+    },
+    {
+     "name": "beacon-chain-v7.1.3-darwin-amd64.sha256",
+     "downloads": 18
+    },
+    {
+     "name": "beacon-chain-v7.1.3-darwin-amd64.sig",
+     "downloads": 17
+    },
+    {
+     "name": "beacon-chain-v7.1.3-darwin-arm64",
+     "downloads": 26
+    },
+    {
+     "name": "beacon-chain-v7.1.3-darwin-arm64.sha256",
+     "downloads": 19
+    },
+    {
+     "name": "beacon-chain-v7.1.3-darwin-arm64.sig",
+     "downloads": 19
+    },
+    {
+     "name": "beacon-chain-v7.1.3-linux-amd64",
+     "downloads": 849
+    },
+    {
+     "name": "beacon-chain-v7.1.3-linux-amd64.sha256",
+     "downloads": 77
+    },
+    {
+     "name": "beacon-chain-v7.1.3-linux-amd64.sig",
+     "downloads": 27
+    },
+    {
+     "name": "beacon-chain-v7.1.3-linux-arm64",
+     "downloads": 108
+    },
+    {
+     "name": "beacon-chain-v7.1.3-linux-arm64.sha256",
+     "downloads": 17
+    },
+    {
+     "name": "beacon-chain-v7.1.3-linux-arm64.sig",
+     "downloads": 10
+    },
+    {
+     "name": "beacon-chain-v7.1.3-modern-linux-amd64",
+     "downloads": 130
+    },
+    {
+     "name": "beacon-chain-v7.1.3-modern-linux-amd64.sha256",
+     "downloads": 16
+    },
+    {
+     "name": "beacon-chain-v7.1.3-modern-linux-amd64.sig",
+     "downloads": 20
+    },
+    {
+     "name": "beacon-chain-v7.1.3-windows-amd64.exe",
+     "downloads": 167
+    },
+    {
+     "name": "beacon-chain-v7.1.3-windows-amd64.exe.sha256",
+     "downloads": 28
+    },
+    {
+     "name": "beacon-chain-v7.1.3-windows-amd64.exe.sig",
+     "downloads": 20
+    },
+    {
+     "name": "client-stats-v7.1.3-darwin-amd64",
+     "downloads": 13
+    },
+    {
+     "name": "client-stats-v7.1.3-darwin-amd64.sha256",
+     "downloads": 13
+    },
+    {
+     "name": "client-stats-v7.1.3-darwin-amd64.sig",
+     "downloads": 13
+    },
+    {
+     "name": "client-stats-v7.1.3-darwin-arm64",
+     "downloads": 15
+    },
+    {
+     "name": "client-stats-v7.1.3-darwin-arm64.sha256",
+     "downloads": 12
+    },
+    {
+     "name": "client-stats-v7.1.3-darwin-arm64.sig",
+     "downloads": 13
+    },
+    {
+     "name": "client-stats-v7.1.3-linux-amd64",
+     "downloads": 33
+    },
+    {
+     "name": "client-stats-v7.1.3-linux-amd64.sha256",
+     "downloads": 16
+    },
+    {
+     "name": "client-stats-v7.1.3-linux-amd64.sig",
+     "downloads": 13
+    },
+    {
+     "name": "client-stats-v7.1.3-linux-arm64",
+     "downloads": 14
+    },
+    {
+     "name": "client-stats-v7.1.3-linux-arm64.sha256",
+     "downloads": 12
+    },
+    {
+     "name": "client-stats-v7.1.3-linux-arm64.sig",
+     "downloads": 10
+    },
+    {
+     "name": "client-stats-v7.1.3-windows-amd64.exe",
+     "downloads": 20
+    },
+    {
+     "name": "client-stats-v7.1.3-windows-amd64.exe.sha256",
+     "downloads": 17
+    },
+    {
+     "name": "client-stats-v7.1.3-windows-amd64.exe.sig",
+     "downloads": 14
+    },
+    {
+     "name": "prysmctl-v7.1.3-darwin-amd64",
+     "downloads": 14
+    },
+    {
+     "name": "prysmctl-v7.1.3-darwin-amd64.sha256",
+     "downloads": 13
+    },
+    {
+     "name": "prysmctl-v7.1.3-darwin-amd64.sig",
+     "downloads": 11
+    },
+    {
+     "name": "prysmctl-v7.1.3-darwin-arm64",
+     "downloads": 14
+    },
+    {
+     "name": "prysmctl-v7.1.3-darwin-arm64.sha256",
+     "downloads": 11
+    },
+    {
+     "name": "prysmctl-v7.1.3-darwin-arm64.sig",
+     "downloads": 10
+    },
+    {
+     "name": "prysmctl-v7.1.3-linux-amd64",
+     "downloads": 61
+    },
+    {
+     "name": "prysmctl-v7.1.3-linux-amd64.sha256",
+     "downloads": 16
+    },
+    {
+     "name": "prysmctl-v7.1.3-linux-amd64.sig",
+     "downloads": 20
+    },
+    {
+     "name": "prysmctl-v7.1.3-linux-arm64",
+     "downloads": 14
+    },
+    {
+     "name": "prysmctl-v7.1.3-linux-arm64.sha256",
+     "downloads": 11
+    },
+    {
+     "name": "prysmctl-v7.1.3-linux-arm64.sig",
+     "downloads": 11
+    },
+    {
+     "name": "prysmctl-v7.1.3-windows-amd64.exe",
+     "downloads": 30
+    },
+    {
+     "name": "prysmctl-v7.1.3-windows-amd64.exe.sha256",
+     "downloads": 14
+    },
+    {
+     "name": "prysmctl-v7.1.3-windows-amd64.exe.sig",
+     "downloads": 14
+    },
+    {
+     "name": "validator-v7.1.3-darwin-amd64",
+     "downloads": 13
+    },
+    {
+     "name": "validator-v7.1.3-darwin-amd64.sha256",
+     "downloads": 11
+    },
+    {
+     "name": "validator-v7.1.3-darwin-amd64.sig",
+     "downloads": 11
+    },
+    {
+     "name": "validator-v7.1.3-darwin-arm64",
+     "downloads": 14
+    },
+    {
+     "name": "validator-v7.1.3-darwin-arm64.sha256",
+     "downloads": 10
+    },
+    {
+     "name": "validator-v7.1.3-darwin-arm64.sig",
+     "downloads": 12
+    },
+    {
+     "name": "validator-v7.1.3-linux-amd64",
+     "downloads": 349
+    },
+    {
+     "name": "validator-v7.1.3-linux-amd64.sha256",
+     "downloads": 26
+    },
+    {
+     "name": "validator-v7.1.3-linux-amd64.sig",
+     "downloads": 21
+    },
+    {
+     "name": "validator-v7.1.3-linux-arm64",
+     "downloads": 58
+    },
+    {
+     "name": "validator-v7.1.3-linux-arm64.sha256",
+     "downloads": 12
+    },
+    {
+     "name": "validator-v7.1.3-linux-arm64.sig",
+     "downloads": 11
+    },
+    {
+     "name": "validator-v7.1.3-windows-amd64.exe",
+     "downloads": 33
+    },
+    {
+     "name": "validator-v7.1.3-windows-amd64.exe.sha256",
+     "downloads": 19
+    },
+    {
+     "name": "validator-v7.1.3-windows-amd64.exe.sig",
+     "downloads": 22
+    }
+   ]
+  }
+ ],
+ "sigp/lighthouse": [
+  {
+   "tag": "v8.3.3",
+   "published": "2026-11-09T07:12:58Z",
+   "assets": [
+    {
+     "name": "lighthouse-v8.3.3-aarch64-apple-darwin.tar.gz",
+     "downloads": 25
+    },
+    {
+     "name": "lighthouse-v8.3.3-aarch64-apple-darwin.tar.gz.asc",
+     "downloads": 13
+    },
+    {
+     "name": "lighthouse-v8.3.3-aarch64-unknown-linux-gnu.tar.gz",
+     "downloads": 51
+    },
+    {
+     "name": "lighthouse-v8.3.3-aarch64-unknown-linux-gnu.tar.gz.asc",
+     "downloads": 28
+    },
+    {
+     "name": "lighthouse-v8.3.3-x86_64-unknown-linux-gnu.tar.gz",
+     "downloads": 721
+    },
+    {
+     "name": "lighthouse-v8.3.3-x86_64-unknown-linux-gnu.tar.gz.asc",
+     "downloads": 155
+    }
+   ]
+  },
+  {
+   "tag": "v8.4.0-rc.0",
+   "published": "2026-10-22T12:35:49Z",
+   "assets": [
+    {
+     "name": "lighthouse-v8.4.0-rc.0-aarch64-apple-darwin.tar.gz",
+     "downloads": 4
+    },
+    {
+     "name": "lighthouse-v8.4.0-rc.0-aarch64-apple-darwin.tar.gz.asc",
+     "downloads": 8
+    },
+    {
+     "name": "lighthouse-v8.4.0-rc.0-aarch64-unknown-linux-gnu.tar.gz",
+     "downloads": 7
+    },
+    {
+     "name": "lighthouse-v8.4.0-rc.0-aarch64-unknown-linux-gnu.tar.gz.asc",
+     "downloads": 6
+    },
+    {
+     "name": "lighthouse-v8.4.0-rc.0-x86_64-unknown-linux-gnu.tar.gz",
+     "downloads": 111
+    },
+    {
+     "name": "lighthouse-v8.4.0-rc.0-x86_64-unknown-linux-gnu.tar.gz.asc",
+     "downloads": 10
+    }
+   ]
+  },
+  {
+   "tag": "v8.3.2",
+   "published": "2026-10-23T00:41:38Z",
+   "assets": [
+    {
+     "name": "lighthouse-v8.3.2-aarch64-apple-darwin.tar.gz",
+     "downloads": 86
+    },
+    {
+     "name": "lighthouse-v8.3.2-aarch64-apple-darwin.tar.gz.asc",
+     "downloads": 35
+    },
+    {
+     "name": "lighthouse-v8.3.2-aarch64-unknown-linux-gnu.tar.gz",
+     "downloads": 137
+    },
+    {
+     "name": "lighthouse-v8.3.2-aarch64-unknown-linux-gnu.tar.gz.asc",
+     "downloads": 60
+    },
+    {
+     "name": "lighthouse-v8.3.2-x86_64-unknown-linux-gnu.tar.gz",
+     "downloads": 1876
+    },
+    {
+     "name": "lighthouse-v8.3.2-x86_64-unknown-linux-gnu.tar.gz.asc",
+     "downloads": 394
+    }
+   ]
+  },
+  {
+   "tag": "v8.3.1",
+   "published": "2026-10-22T02:53:46Z",
+   "assets": [
+    {
+     "name": "lighthouse-v8.3.1-aarch64-apple-darwin.tar.gz",
+     "downloads": 29
+    },
+    {
+     "name": "lighthouse-v8.3.1-aarch64-apple-darwin.tar.gz.asc",
+     "downloads": 18
+    },
+    {
+     "name": "lighthouse-v8.3.1-aarch64-unknown-linux-gnu.tar.gz",
+     "downloads": 59
+    },
+    {
+     "name": "lighthouse-v8.3.1-aarch64-unknown-linux-gnu.tar.gz.asc",
+     "downloads": 31
+    },
+    {
+     "name": "lighthouse-v8.3.1-x86_64-unknown-linux-gnu.tar.gz",
+     "downloads": 738
+    },
+    {
+     "name": "lighthouse-v8.3.1-x86_64-unknown-linux-gnu.tar.gz.asc",
+     "downloads": 157
+    }
+   ]
+  },
+  {
+   "tag": "v8.3.0",
+   "published": "2026-10-19T10:12:23Z",
+   "assets": [
+    {
+     "name": "lighthouse-v8.3.0-aarch64-apple-darwin.tar.gz",
+     "downloads": 30
+    },
+    {
+     "name": "lighthouse-v8.3.0-aarch64-apple-darwin.tar.gz.asc",
+     "downloads": 15
+    },
+    {
+     "name": "lighthouse-v8.3.0-aarch64-unknown-linux-gnu.tar.gz",
+     "downloads": 53
+    },
+    {
+     "name": "lighthouse-v8.3.0-aarch64-unknown-linux-gnu.tar.gz.asc",
+     "downloads": 31
+    },
+    {
+     "name": "lighthouse-v8.3.0-x86_64-unknown-linux-gnu.tar.gz",
+     "downloads": 746
+    },
+    {
+     "name": "lighthouse-v8.3.0-x86_64-unknown-linux-gnu.tar.gz.asc",
+     "downloads": 149
+    }
+   ]
+  },
+  {
+   "tag": "v8.3.0-rc.0",
+   "published": "2026-10-01T04:47:48Z",
+   "assets": [
+    {
+     "name": "lighthouse-v8.3.0-rc.0-aarch64-apple-darwin.tar.gz",
+     "downloads": 17
+    },
+    {
+     "name": "lighthouse-v8.3.0-rc.0-aarch64-apple-darwin.tar.gz.asc",
+     "downloads": 16
+    },
+    {
+     "name": "lighthouse-v8.3.0-rc.0-aarch64-unknown-linux-gnu.tar.gz",
+     "downloads": 40
+    },
+    {
+     "name": "lighthouse-v8.3.0-rc.0-aarch64-unknown-linux-gnu.tar.gz.asc",
+     "downloads": 23
+    },
+    {
+     "name": "lighthouse-v8.3.0-rc.0-x86_64-unknown-linux-gnu.tar.gz",
+     "downloads": 700
+    },
+    {
+     "name": "lighthouse-v8.3.0-rc.0-x86_64-unknown-linux-gnu.tar.gz.asc",
+     "downloads": 57
+    }
+   ]
+  },
+  {
+   "tag": "v8.2.3",
+   "published": "2026-10-01T02:15:41Z",
+   "assets": [
+    {
+     "name": "lighthouse-v8.2.3-aarch64-apple-darwin.tar.gz",
+     "downloads": 85
+    },
+    {
+     "name": "lighthouse-v8.2.3-aarch64-apple-darwin.tar.gz.asc",
+     "downloads": 57
+    },
+    {
+     "name": "lighthouse-v8.2.3-aarch64-unknown-linux-gnu.tar.gz",
+     "downloads": 132
+    },
+    {
+     "name": "lighthouse-v8.2.3-aarch64-unknown-linux-gnu.tar.gz.asc",
+     "downloads": 71
+    },
+    {
+     "name": "lighthouse-v8.2.3-x86_64-unknown-linux-gnu.tar.gz",
+     "downloads": 2029
+    },
+    {
+     "name": "lighthouse-v8.2.3-x86_64-unknown-linux-gnu.tar.gz.asc",
+     "downloads": 372
+    }
+   ]
+  },
+  {
+   "tag": "v8.2.2",
+   "published": "2026-08-18T00:53:15Z",
+   "assets": [
+    {
+     "name": "lighthouse-v8.2.2-aarch64-apple-darwin.tar.gz",
+     "downloads": 176
+    },
+    {
+     "name": "lighthouse-v8.2.2-aarch64-apple-darwin.tar.gz.asc",
+     "downloads": 52
+    },
+    {
+     "name": "lighthouse-v8.2.2-aarch64-unknown-linux-gnu.tar.gz",
+     "downloads": 330
+    },
+    {
+     "name": "lighthouse-v8.2.2-aarch64-unknown-linux-gnu.tar.gz.asc",
+     "downloads": 115
+    },
+    {
+     "name": "lighthouse-v8.2.2-x86_64-unknown-linux-gnu.tar.gz",
+     "downloads": 4693
+    },
+    {
+     "name": "lighthouse-v8.2.2-x86_64-unknown-linux-gnu.tar.gz.asc",
+     "downloads": 515
+    }
+   ]
+  },
+  {
+   "tag": "v8.2.1",
+   "published": "2026-07-21T04:50:09Z",
+   "assets": [
+    {
+     "name": "lighthouse-v8.2.1-aarch64-apple-darwin.tar.gz",
+     "downloads": 81
+    },
+    {
+     "name": "lighthouse-v8.2.1-aarch64-apple-darwin.tar.gz.asc",
+     "downloads": 53
+    },
+    {
+     "name": "lighthouse-v8.2.1-aarch64-unknown-linux-gnu.tar.gz",
+     "downloads": 153
+    },
+    {
+     "name": "lighthouse-v8.2.1-aarch64-unknown-linux-gnu.tar.gz.asc",
+     "downloads": 77
+    },
+    {
+     "name": "lighthouse-v8.2.1-x86_64-unknown-linux-gnu.tar.gz",
+     "downloads": 2917
+    },
+    {
+     "name": "lighthouse-v8.2.1-x86_64-unknown-linux-gnu.tar.gz.asc",
+     "downloads": 315
+    }
+   ]
+  },
+  {
+   "tag": "v8.2.0",
+   "published": "2026-06-22T11:41:59Z",
+   "assets": [
+    {
+     "name": "lighthouse-v8.2.0-aarch64-apple-darwin.tar.gz",
+     "downloads": 193
+    },
+    {
+     "name": "lighthouse-v8.2.0-aarch64-apple-darwin.tar.gz.asc",
+     "downloads": 156
+    },
+    {
+     "name": "lighthouse-v8.2.0-aarch64-unknown-linux-gnu.tar.gz",
+     "downloads": 287
+    },
+    {
+     "name": "lighthouse-v8.2.0-aarch64-unknown-linux-gnu.tar.gz.asc",
+     "downloads": 183
+    },
+    {
+     "name": "lighthouse-v8.2.0-x86_64-unknown-linux-gnu.tar.gz",
+     "downloads": 4372
+    },
+    {
+     "name": "lighthouse-v8.2.0-x86_64-unknown-linux-gnu.tar.gz.asc",
+     "downloads": 383
+    }
+   ]
+  }
+ ]
+}

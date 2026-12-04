@@ -1,0 +1,1404 @@
+diff --git a/Cargo.lock b/Cargo.lock
+index 53eb894..81865e0 100644
+--- a/Cargo.lock
++++ b/Cargo.lock
+@@ -1571,6 +1571,14 @@ version = "1.5.0"
+ source = "registry+https://github.com/rust-lang/crates.io-index"
+ checksum = "c08606f8c3cbf4ce6ec8e28fb0014a2c086708fe954eaa885384a6165172e7e8"
+ 
++[[package]]
++name = "avxpos_backend"
++version = "0.1.0"
++dependencies = [
++ "blst",
++ "cc",
++]
++
+ [[package]]
+ name = "aws-config"
+ version = "1.8.16"
+@@ -2672,6 +2680,7 @@ dependencies = [
+ name = "bls-blst"
+ version = "0.0.0"
+ dependencies = [
++ "avxpos_backend",
+  "bls-core",
+  "blst",
+  "derivative",
+diff --git a/Cargo.toml b/Cargo.toml
+index 30ee052..fd4fbd9 100644
+--- a/Cargo.toml
++++ b/Cargo.toml
+@@ -10,6 +10,7 @@ members = [
+     'bindings/csharp',
+     'block_producer',
+     'bls',
++    'bls/avxpos_backend',
+     'bls/bls-blst',
+     'bls/bls-core',
+     'bls/bls-zkcrypto',
+@@ -482,6 +483,7 @@ binary_utils = { path = 'binary_utils' }
+ block_producer = { path = 'block_producer' }
+ # Replace the line below with `bls = { path = 'bls', features = ['blst'] }` for `ad_hoc_bench` and other utilities
+ bls = { path = 'bls' }
++avxpos_backend = { path = 'bls/avxpos_backend' }
+ bls-blst = { path = 'bls/bls-blst' }
+ bls-core = { path = 'bls/bls-core' }
+ bls-zkcrypto = { path = 'bls/bls-zkcrypto' }
+diff --git a/bls/Cargo.toml b/bls/Cargo.toml
+index 9c20e6d..356a3df 100644
+--- a/bls/Cargo.toml
++++ b/bls/Cargo.toml
+@@ -8,6 +8,9 @@ workspace = true
+ 
+ [features]
+ blst = ["dep:bls-blst"]
++# AVXPoS (AVX-512 IFMA) native batch verification behind `Signature::multi_verify`.
++# Falls back to blst at runtime when the CPU lacks AVX-512.
++avxpos = ["blst", "bls-blst/avxpos"]
+ zkcrypto = ["dep:bls-zkcrypto"]
+ 
+ [dependencies]
+diff --git a/bls/avxpos_backend/Cargo.toml b/bls/avxpos_backend/Cargo.toml
+new file mode 100644
+index 0000000..3c4f407
+--- /dev/null
++++ b/bls/avxpos_backend/Cargo.toml
+@@ -0,0 +1,16 @@
++[package]
++name = "avxpos_backend"
++version = "0.1.0"
++edition = "2021"
++links = "avxpos_grandine"
++publish = false
++description = "AVXPoS (AVX-512 IFMA) native backend for Grandine's randomized BLS multi_verify"
++
++# This crate intentionally does not inherit the workspace lints: it is the one
++# place in the workspace that holds `unsafe` FFI calls into the AVXPoS C kernel.
++
++[build-dependencies]
++cc = "1"
++
++[dev-dependencies]
++blst = { workspace = true }
+diff --git a/bls/avxpos_backend/build.rs b/bls/avxpos_backend/build.rs
+new file mode 100644
+index 0000000..0ba659e
+--- /dev/null
++++ b/bls/avxpos_backend/build.rs
+@@ -0,0 +1,136 @@
++use std::env;
++use std::path::{Path, PathBuf};
++
++// Same source list as the Lighthouse feasibility integration
++// (integrations/lighthouse/avxpos_backend/build.rs in the AVXPoS artifact).
++const AVX_SOURCES: &[&str] = &[
++    "prysm-develop/crypto/bls/blst/avxbridge/bridge.c",
++    "prysm-develop/crypto/bls/blst/avxbridge/src_aggregate_avx.c",
++    "prysm-develop/crypto/bls/blst/avxbridge/src_blst_hash_to_field.c",
++    "prysm-develop/crypto/bls/blst/avxbridge/src_blst_map_to_isogenous_e2.c",
++    "prysm-develop/crypto/bls/blst/avxbridge/src_compat_ops.c",
++    "prysm-develop/crypto/bls/blst/avxbridge/src_e1_2x_avx.c",
++    "prysm-develop/crypto/bls/blst/avxbridge/src_e1_4x_avx.c",
++    "prysm-develop/crypto/bls/blst/avxbridge/src_e1batch_avx.c",
++    "prysm-develop/crypto/bls/blst/avxbridge/src_e1ops_avx.c",
++    "prysm-develop/crypto/bls/blst/avxbridge/src_e2_2x_avx.c",
++    "prysm-develop/crypto/bls/blst/avxbridge/src_e2_4x_avx.c",
++    "prysm-develop/crypto/bls/blst/avxbridge/src_e2batch_avx.c",
++    "prysm-develop/crypto/bls/blst/avxbridge/src_e2ops_avx.c",
++    "prysm-develop/crypto/bls/blst/avxbridge/src_fp12_2x_avx.c",
++    "prysm-develop/crypto/bls/blst/avxbridge/src_fp12_4x2_avx.c",
++    "prysm-develop/crypto/bls/blst/avxbridge/src_fp12_8x1_avx.c",
++    "prysm-develop/crypto/bls/blst/avxbridge/src_fp12_avx.c",
++    "prysm-develop/crypto/bls/blst/avxbridge/src_fp12_tower.c",
++    "prysm-develop/crypto/bls/blst/avxbridge/src_fp_2x2_avx.c",
++    "prysm-develop/crypto/bls/blst/avxbridge/src_fp_4x2_avx.c",
++    "prysm-develop/crypto/bls/blst/avxbridge/src_fp_8x1_avx.c",
++    "prysm-develop/crypto/bls/blst/avxbridge/src_fp_avx_utils.c",
++];
++
++fn avxpos_root(manifest_dir: &Path) -> PathBuf {
++    if let Some(root) = env::var_os("AVXPOS_ROOT") {
++        return PathBuf::from(root);
++    }
++    // Fallback for a checkout where the AVXPoS artifact is placed next to the
++    // Grandine workspace as `../AVXPoS` (workspace root is two levels up).
++    manifest_dir
++        .ancestors()
++        .nth(3)
++        .map(|dir| dir.join("AVXPoS"))
++        .unwrap_or_default()
++}
++
++fn main() {
++    let manifest_dir = PathBuf::from(env::var_os("CARGO_MANIFEST_DIR").unwrap());
++    let root = avxpos_root(&manifest_dir);
++
++    if !root.join("src/aggregate_avx.c").is_file() {
++        panic!(
++            "AVXPoS source tree not found at {} (set AVXPOS_ROOT to the AVXPoS artifact root)",
++            root.display()
++        );
++    }
++
++    let bridge = manifest_dir.join("src/grandine_bridge.c");
++
++    let mut build = cc::Build::new();
++    build
++        .include(root.join("bindings"))
++        .include(root.join("src"))
++        .include(root.join("src_blst"))
++        .include(root.join("prysm-develop/crypto/bls/blst/avxbridge"))
++        .file(&bridge)
++        .flag_if_supported("-O3")
++        .flag_if_supported("-fomit-frame-pointer")
++        .flag_if_supported("-m64")
++        .flag_if_supported("-mbmi2")
++        .flag_if_supported("-fwrapv")
++        .flag_if_supported("-march=native")
++        .flag_if_supported("-mtune=native")
++        .flag_if_supported("-w")
++        .warnings(false)
++        // Grandine builds blst with the `portable` feature. Portable blst compiles both the
++        // `mulq` and `mulx` x86_64 assembly and exports the plain names `from_mont_384`,
++        // `sgn0_pty_mont_384` and `sgn0_pty_mont_384x` as runtime dispatchers. AVXPoS carries C
++        // definitions of the same three names in src/e1batch_avx.c (they are needed when blst
++        // is built for ADX only, where blst exports just the `fromx_`/`sgn0x_` variants, which
++        // is the Lighthouse situation). Renaming the AVXPoS-local copies avoids duplicate
++        // symbols at link time; every AVXPoS compilation unit sees the same rename, so the
++        // code that calls them is unchanged.
++        .define("from_mont_384", "avxpos_from_mont_384")
++        .define("sgn0_pty_mont_384", "avxpos_sgn0_pty_mont_384")
++        .define("sgn0_pty_mont_384x", "avxpos_sgn0_pty_mont_384x");
++
++    // ---- AVXPoS 4.0 opt variant (earlier port, 2026-11-08) -------------------------
++    // Selected with AVXPOS_LIB=opt (default: "artifact", the base backend
++    // kernels compiled above; the artifact build is unchanged when the variable is
++    // unset). In opt mode the bridge calls avxpos4_vms8_accumulate/_commit/_finalverify
++    // (see #ifdef AVXPOS_OPT in the bridge) and links the verified opt Prysm archive
++    // minus its 18 artifact members (port-opt/native/libavxpos4_opt.a). Public-key
++    // decompression and all helper code stay the artifact's (same as Prysm opt).
++    println!("cargo:rerun-if-env-changed=AVXPOS_LIB");
++    println!("cargo:rerun-if-env-changed=AVXPOS_OPT_LIB");
++    println!("cargo:rerun-if-env-changed=AVXPOS4_INCLUDE");
++    let lib_variant = env::var("AVXPOS_LIB").unwrap_or_else(|_| "artifact".to_string());
++    let opt = match lib_variant.as_str() {
++        "artifact" | "" => None,
++        "opt" => {
++            let lib = env::var_os("AVXPOS_OPT_LIB").map(PathBuf::from).unwrap_or_else(|| {
++                PathBuf::from("$WORK/port-opt/native/libavxpos4_opt.a")
++            });
++            let inc = env::var_os("AVXPOS4_INCLUDE").map(PathBuf::from).unwrap_or_else(|| {
++                PathBuf::from("$WORK/port-opt/native/include")
++            });
++            assert!(
++                lib.file_name() == Some("libavxpos4_opt.a".as_ref()) && lib.is_file(),
++                "AVXPOS_LIB=opt needs AVXPOS_OPT_LIB=<...>/libavxpos4_opt.a (got {})",
++                lib.display()
++            );
++            assert!(
++                inc.join("avxpos4_vms8.h").is_file(),
++                "AVXPOS_LIB=opt needs AVXPOS4_INCLUDE containing avxpos4_vms8.h (got {})",
++                inc.display()
++            );
++            build.include(&inc).define("AVXPOS_OPT", "1");
++            println!("cargo:rerun-if-changed={}", lib.display());
++            println!("cargo:rerun-if-changed={}", inc.join("avxpos4_vms8.h").display());
++            Some(lib)
++        }
++        other => panic!("AVXPOS_LIB must be 'artifact' or 'opt', got {other:?}"),
++    };
++
++    for source in AVX_SOURCES {
++        build.file(root.join(source));
++        println!("cargo:rerun-if-changed={}", root.join(source).display());
++    }
++    println!("cargo:rerun-if-changed={}", bridge.display());
++    println!("cargo:rerun-if-env-changed=AVXPOS_ROOT");
++
++    build.compile("avxpos_grandine");
++
++    if let Some(lib) = &opt {
++        println!("cargo:rustc-link-search=native={}", lib.parent().unwrap().display());
++        println!("cargo:rustc-link-lib=static=avxpos4_opt");
++    }
++}
+diff --git a/bls/avxpos_backend/src/grandine_bridge.c b/bls/avxpos_backend/src/grandine_bridge.c
+new file mode 100644
+index 0000000..7bb3d08
+--- /dev/null
++++ b/bls/avxpos_backend/src/grandine_bridge.c
+@@ -0,0 +1,131 @@
++#include "bridge.h"
++#ifdef AVXPOS_OPT
++/* AVXPoS 4.0 opt VMS route (avxpos4_vms8_accumulate / _commit / _finalverify),
++ * mirroring integration/prysm/.../bridge4.c of the opt tree. */
++#include "avxpos4_vms8.h"
++#endif
++
++#include <stdint.h>
++#include <stdlib.h>
++
++/*
++ * Rust-facing, contiguous-input adapter for Grandine's `Signature::multi_verify`.
++ *
++ * Differences from the Lighthouse adapter (integrations/lighthouse/avxpos_backend):
++ *
++ *  - Grandine does NOT subgroup-check signatures before `multi_verify`:
++ *    `Signature: TryFrom<SignatureBytes>` only calls `blst::min_pk::Signature::uncompress`
++ *    (on-curve check only) and the blst call site passes `sigs_groupcheck = true`.
++ *    The native path therefore runs the kernel with `sig_grpchk = 1`.
++ *
++ *  - Public keys are validated (not infinity, in G1) by Grandine when they are
++ *    deserialized from compressed bytes (`PublicKey: TryFrom<PublicKeyBytes>`
++ *    calls `blst::min_pk::PublicKey::validate`), and the blst call site passes
++ *    `pks_validate = false`. The native path mirrors that with `pk_grpchk = 0`.
++ *
++ * Status codes written to `*status` (see `avxpos_grandine_status`):
++ *   0  success, a committed context is returned
++ *   1  cryptographic rejection: a signature failed the G2 subgroup check
++ *      (BLST_POINT_NOT_IN_GROUP). The batch must be reported as invalid.
++ *   2  any other failure (allocation, decoding disagreement, unexpected
++ *      kernel error). The caller should fall back to blst.
++ */
++void *avxpos_grandine_accumulate_range(const uint8_t *sigs96,
++                                       const uint8_t *pks48,
++                                       const uint8_t *msgs32,
++                                       const uint8_t *scalars64,
++                                       size_t n,
++                                       const uint8_t *dst,
++                                       size_t dst_len,
++                                       int *status)
++{
++    blst_p1_affine *pks_aff = NULL;
++    void *ctx = NULL;
++    size_t i;
++    BLST_ERROR er;
++
++    if (status == NULL)
++        return NULL;
++    *status = 2;
++
++    if (sigs96 == NULL || pks48 == NULL || msgs32 == NULL ||
++        scalars64 == NULL || n == 0 || (dst == NULL && dst_len != 0))
++        return NULL;
++    if (n > SIZE_MAX / sizeof(*pks_aff))
++        return NULL;
++
++    pks_aff = (blst_p1_affine *)malloc(n * sizeof(*pks_aff));
++    if (pks_aff == NULL)
++        return NULL;
++
++    for (i = 0; i < n;)
++    {
++        size_t take = n - i;
++        if (take > 8)
++            take = 8;
++        if (!avx_p1s_uncompress_batch8(pks48 + i * 48, take, pks_aff + i))
++            goto out;
++        i += take;
++    }
++
++    ctx = avx_pairing_new_ctx(dst, dst_len);
++    if (ctx == NULL)
++        goto out;
++
++    /* pk_grpchk = 0 (keys validated at deserialization by Grandine),
++     * sig_grpchk = 1 (Grandine delegates the signature subgroup check). */
++#ifdef AVXPOS_OPT
++    /* opt route, same flags and the same BLST_ERROR codes (identical by contract). */
++    er = avxpos4_vms8_accumulate((blst_pairing *)ctx, pks_aff, 0, sigs96, 1,
++                                 msgs32, scalars64, n);
++    if (er != BLST_SUCCESS)
++    {
++        if (er == BLST_POINT_NOT_IN_GROUP)
++            *status = 1;
++        goto out;
++    }
++    avxpos4_vms8_commit((blst_pairing *)ctx); /* = bridge4.c opt_commit */
++#else
++    er = pairing_chk_n_mul_n_aggr_compressed_sig_pk_in_g1_mloop_n_msg32_scalar64_vec(
++        (blst_pairing *)ctx, pks_aff, 0, sigs96, 1, msgs32, scalars64, n);
++    if (er != BLST_SUCCESS)
++    {
++        if (er == BLST_POINT_NOT_IN_GROUP)
++            *status = 1;
++        goto out;
++    }
++    if (!avx_pairing_commit_ctx(ctx))
++        goto out;
++#endif
++
++    free(pks_aff);
++    *status = 0;
++    return ctx;
++
++out:
++    avx_pairing_free_ctx(ctx);
++    free(pks_aff);
++    return NULL;
++}
++
++int avxpos_grandine_merge_contexts(void *dst, void *src)
++{
++    return avx_pairing_merge_committed_ctx(dst, src);
++}
++
++int avxpos_grandine_finalverify(void *ctx)
++{
++#ifdef AVXPOS_OPT
++    if (ctx == NULL)
++        return 0;
++    avxpos4_vms8_commit((blst_pairing *)ctx); /* = bridge4.c opt_finalverify */
++    return avxpos4_vms8_finalverify((const blst_pairing *)ctx) != 0;
++#else
++    return avx_pairing_finalverify_ctx(ctx);
++#endif
++}
++
++void avxpos_grandine_free_context(void *ctx)
++{
++    avx_pairing_free_ctx(ctx);
++}
+diff --git a/bls/avxpos_backend/src/lib.rs b/bls/avxpos_backend/src/lib.rs
+new file mode 100644
+index 0000000..10c2c08
+--- /dev/null
++++ b/bls/avxpos_backend/src/lib.rs
+@@ -0,0 +1,582 @@
++//! Safe, feature-gated Rust boundary for AVXPoS inside Grandine.
++//!
++//! Grandine's `bls_blst::signature::Signature::multi_verify` supplies, per
++//! signature set, one compressed signature (96 bytes), one compressed public
++//! key (48 bytes; already aggregated when the set has several signers), one
++//! message and one non-zero 64-bit random scalar. This crate forwards those
++//! batches to the AVXPoS AVX-512 IFMA kernel.
++//!
++//! Semantics of the return value of [`verify_multiple`]:
++//!
++//! * `Some(true)` / `Some(false)`: the cryptographic verdict of the native
++//!   path. `Some(false)` is also returned when the native G2 subgroup check
++//!   rejects a signature, because Grandine delegates that check to the
++//!   backend (`sigs_groupcheck = true` at the blst call site).
++//! * `None`: the native path did not produce a verdict and the caller must
++//!   use its existing `blst` implementation. This happens when the CPU lacks
++//!   AVX-512 (F/DQ/BW/VL/IFMA), when the inputs do not have the exact shape
++//!   the kernel accepts (empty batch, mismatched lengths, a message that is
++//!   not exactly 32 bytes, an all-zero scalar), or when the native code fails
++//!   for a non-cryptographic reason (allocation failure, decoding
++//!   disagreement). Returning `None` rather than `Some(false)` for malformed
++//!   inputs guarantees that enabling the feature can never change Grandine's
++//!   accept/reject behaviour: every verdict either comes from the kernel on a
++//!   well-formed batch or from the unchanged `blst` code path.
++
++const SIGNATURE_BYTES: usize = 96;
++const PUBLIC_KEY_BYTES: usize = 48;
++const MESSAGE_BYTES: usize = 32;
++const SCALAR_BYTES: usize = 8;
++
++/// Status written by `avxpos_grandine_accumulate_range` (see grandine_bridge.c).
++const STATUS_OK: i32 = 0;
++const STATUS_REJECTED: i32 = 1;
++
++use std::ffi::c_void;
++
++extern "C" {
++    fn avxpos_grandine_accumulate_range(
++        sigs96: *const u8,
++        pks48: *const u8,
++        msgs32: *const u8,
++        scalars64: *const u8,
++        n: usize,
++        dst: *const u8,
++        dst_len: usize,
++        status: *mut i32,
++    ) -> *mut c_void;
++    fn avxpos_grandine_merge_contexts(dst: *mut c_void, src: *mut c_void) -> i32;
++    fn avxpos_grandine_finalverify(ctx: *mut c_void) -> i32;
++    fn avxpos_grandine_free_context(ctx: *mut c_void);
++}
++
++struct PairingContext(*mut c_void);
++
++// A context is owned by one worker until its thread returns. Merging happens
++// only after all workers have joined.
++unsafe impl Send for PairingContext {}
++
++impl Drop for PairingContext {
++    fn drop(&mut self) {
++        // SAFETY: this wrapper uniquely owns the native allocation.
++        unsafe { avxpos_grandine_free_context(self.0) }
++    }
++}
++
++/// Outcome of accumulating one contiguous range in a worker.
++enum RangeOutcome {
++    Committed(PairingContext),
++    /// The kernel rejected a signature cryptographically (not in G2).
++    Rejected,
++    /// Non-cryptographic failure; the caller must fall back to blst.
++    Unavailable,
++}
++
++/// Returns whether this process can safely enter the AVXPoS native backend.
++///
++/// The check is deliberately at runtime: a Grandine binary built on an
++/// AVX-512 host can still fall back to `blst` when deployed elsewhere.
++#[inline]
++pub fn available() -> bool {
++    #[cfg(target_arch = "x86_64")]
++    {
++        std::is_x86_feature_detected!("avx512f")
++            && std::is_x86_feature_detected!("avx512dq")
++            && std::is_x86_feature_detected!("avx512bw")
++            && std::is_x86_feature_detected!("avx512vl")
++            && std::is_x86_feature_detected!("avx512ifma")
++    }
++    #[cfg(not(target_arch = "x86_64"))]
++    {
++        false
++    }
++}
++
++/// Attempts randomized multiple aggregate verification.
++///
++/// `messages` may have any length per element; the native path only accepts
++/// 32-byte messages (Grandine always passes 32-byte signing roots, `H256`),
++/// and returns `None` otherwise so that the caller falls back to `blst`.
++/// `scalars` are the little-endian 64-bit non-zero randoms that the caller
++/// also uses on its `blst` path.
++pub fn verify_multiple(
++    signatures: &[[u8; SIGNATURE_BYTES]],
++    public_keys: &[[u8; PUBLIC_KEY_BYTES]],
++    messages: &[&[u8]],
++    scalars: &[[u8; SCALAR_BYTES]],
++    dst: &[u8],
++) -> Option<bool> {
++    if !available() {
++        return None;
++    }
++
++    let n = signatures.len();
++    if n == 0 || public_keys.len() != n || messages.len() != n || scalars.len() != n {
++        return None;
++    }
++    if scalars.iter().any(|scalar| scalar.iter().all(|byte| *byte == 0)) {
++        // A zero random would let the corresponding set contribute nothing to
++        // the pairing equation. The kernel takes 64-bit scalars as given, so
++        // refuse to produce a verdict and let blst decide.
++        return None;
++    }
++    let messages32 = messages
++        .iter()
++        .map(|message| <[u8; MESSAGE_BYTES]>::try_from(*message).ok())
++        .collect::<Option<Vec<_>>>()?;
++
++    let hardware_threads = std::thread::available_parallelism()
++        .map(usize::from)
++        .unwrap_or(1);
++    let max_workers = std::env::var("GRANDINE_AVXPOS_WORKERS")
++        .ok()
++        .and_then(|value| value.parse::<usize>().ok())
++        .filter(|workers| *workers != 0)
++        // Keep 1/2/4-wide native kernels intact for tiny batches. Starting
++        // another worker for every item loses more to context/thread overhead
++        // than it gains from parallelism on the measured Intel and AMD hosts.
++        .unwrap_or_else(|| hardware_threads.min(n.div_ceil(4)))
++        .min(n);
++    let ranges = split_ranges(n, max_workers);
++
++    let accumulate = |start: usize, end: usize| {
++        let count = end - start;
++        let mut status: i32 = -1;
++        // SAFETY: the fixed-size slices have equal lengths, `start..end` is
++        // within every slice, and scoped threads cannot outlive the borrows.
++        let ptr = unsafe {
++            avxpos_grandine_accumulate_range(
++                signatures[start..].as_ptr().cast(),
++                public_keys[start..].as_ptr().cast(),
++                messages32[start..].as_ptr().cast(),
++                scalars[start..].as_ptr().cast(),
++                count,
++                dst.as_ptr(),
++                dst.len(),
++                &mut status,
++            )
++        };
++        match (ptr.is_null(), status) {
++            (false, STATUS_OK) => RangeOutcome::Committed(PairingContext(ptr)),
++            (true, STATUS_REJECTED) => RangeOutcome::Rejected,
++            (false, _) => {
++                // Defensive: never leak a context the bridge did not vouch for.
++                drop(PairingContext(ptr));
++                RangeOutcome::Unavailable
++            }
++            (true, _) => RangeOutcome::Unavailable,
++        }
++    };
++
++    let outcomes = if ranges.len() == 1 {
++        vec![accumulate(ranges[0].0, ranges[0].1)]
++    } else {
++        std::thread::scope(|scope| {
++            ranges
++                .iter()
++                .map(|&(start, end)| scope.spawn(move || accumulate(start, end)))
++                .collect::<Vec<_>>()
++                .into_iter()
++                .map(|handle| handle.join().unwrap_or(RangeOutcome::Unavailable))
++                .collect::<Vec<_>>()
++        })
++    };
++
++    let mut contexts = Vec::with_capacity(outcomes.len());
++    let mut rejected = false;
++    let mut unavailable = false;
++    for outcome in outcomes {
++        match outcome {
++            RangeOutcome::Committed(context) => contexts.push(context),
++            RangeOutcome::Rejected => rejected = true,
++            RangeOutcome::Unavailable => unavailable = true,
++        }
++    }
++    if rejected {
++        // A signature outside G2 makes the whole batch invalid, exactly as
++        // blst's `verify_multiple_aggregate_signatures(.., sigs_groupcheck = true, ..)`.
++        return Some(false);
++    }
++    if unavailable {
++        return None;
++    }
++
++    let mut contexts = contexts.into_iter();
++    let merged = contexts.next()?;
++    for context in contexts {
++        // SAFETY: both contexts are committed, distinct, and exclusively
++        // owned. The source remains live through the merge call.
++        if unsafe { avxpos_grandine_merge_contexts(merged.0, context.0) } == 0 {
++            return None;
++        }
++    }
++
++    // SAFETY: `merged` is a committed context containing every input range.
++    Some(unsafe { avxpos_grandine_finalverify(merged.0) } != 0)
++}
++
++fn rounded_range_size(target: usize) -> usize {
++    match target {
++        0 | 1 => 1,
++        2 => 2,
++        3..=4 => 4,
++        5..=8 => 8,
++        9..=12 => 12,
++        13..=16 => 16,
++        17..=24 => 24,
++        _ => target.div_ceil(8) * 8,
++    }
++}
++
++fn split_ranges(n: usize, max_workers: usize) -> Vec<(usize, usize)> {
++    let target = n.div_ceil(max_workers.clamp(1, n));
++    let range_size = rounded_range_size(target);
++    (0..n)
++        .step_by(range_size)
++        .map(|start| (start, (start + range_size).min(n)))
++        .collect()
++}
++
++#[cfg(test)]
++mod tests {
++    use super::*;
++    use blst::{
++        blst_p2_affine, blst_p2_affine_compress, blst_p2_affine_in_g2, blst_p2_affine_on_curve,
++        blst_p2_uncompress, blst_scalar,
++        min_pk::{PublicKey, SecretKey, Signature},
++        BLST_ERROR,
++    };
++
++    /// Grandine's `bls_core::consts::DOMAIN_SEPARATION_TAG`.
++    const DST: &[u8] = b"BLS_SIG_BLS12381G2_XMD:SHA-256_SSWU_RO_POP_";
++
++    struct Batch {
++        signatures: Vec<[u8; 96]>,
++        public_keys: Vec<[u8; 48]>,
++        messages: Vec<[u8; 32]>,
++        scalars: Vec<[u8; 8]>,
++        raw_signatures: Vec<Signature>,
++        raw_public_keys: Vec<PublicKey>,
++    }
++
++    impl Batch {
++        fn message_refs(&self) -> Vec<&[u8]> {
++            self.messages.iter().map(|m| m.as_slice()).collect()
++        }
++
++        fn native(&self) -> Option<bool> {
++            verify_multiple(
++                &self.signatures,
++                &self.public_keys,
++                &self.message_refs(),
++                &self.scalars,
++                DST,
++            )
++        }
++
++        /// The exact blst call Grandine makes in `Signature::multi_verify`.
++        fn blst_reference(&self) -> bool {
++            let randoms = self
++                .scalars
++                .iter()
++                .map(|scalar| {
++                    let mut s = blst_scalar::default();
++                    s.b[..8].copy_from_slice(scalar);
++                    s
++                })
++                .collect::<Vec<_>>();
++            let messages = self.message_refs();
++            let sigs = self.raw_signatures.iter().collect::<Vec<_>>();
++            let pks = self.raw_public_keys.iter().collect::<Vec<_>>();
++            Signature::verify_multiple_aggregate_signatures(
++                &messages, DST, &pks, false, &sigs, true, &randoms, 64,
++            ) == BLST_ERROR::BLST_SUCCESS
++        }
++    }
++
++    fn xorshift(state: &mut u64) -> u64 {
++        *state ^= *state << 13;
++        *state ^= *state >> 7;
++        *state ^= *state << 17;
++        *state
++    }
++
++    fn secret_key(index: u64) -> SecretKey {
++        let mut ikm = [7u8; 32];
++        ikm[..8].copy_from_slice(&index.to_le_bytes());
++        SecretKey::key_gen(&ikm, &[]).expect("key_gen succeeds for 32-byte IKM")
++    }
++
++    fn make_batch(n: usize, seed: u64) -> Batch {
++        let mut state = seed | 1;
++        let mut batch = Batch {
++            signatures: Vec::new(),
++            public_keys: Vec::new(),
++            messages: Vec::new(),
++            scalars: Vec::new(),
++            raw_signatures: Vec::new(),
++            raw_public_keys: Vec::new(),
++        };
++        for i in 0..n {
++            let sk = secret_key(seed.wrapping_mul(1000) + i as u64);
++            let pk = sk.sk_to_pk();
++            let mut message = [0u8; 32];
++            message[..8].copy_from_slice(&xorshift(&mut state).to_le_bytes());
++            let sig = sk.sign(&message, DST, &[]);
++            let scalar = loop {
++                let value = xorshift(&mut state);
++                if value != 0 {
++                    break value.to_le_bytes();
++                }
++            };
++            batch.signatures.push(sig.compress());
++            batch.public_keys.push(pk.compress());
++            batch.messages.push(message);
++            batch.scalars.push(scalar);
++            batch.raw_signatures.push(sig);
++            batch.raw_public_keys.push(pk);
++        }
++        batch
++    }
++
++    /// Builds a point that is on the BLS12-381 twist E2 but NOT in the prime
++    /// order subgroup G2, by decompressing random x coordinates until one has
++    /// a square root (on curve) and fails blst's `blst_p2_affine_in_g2`.
++    fn non_g2_signature(seed: u64) -> Signature {
++        let mut state = seed | 1;
++        loop {
++            let mut bytes = [0u8; 96];
++            for byte in bytes.iter_mut() {
++                *byte = xorshift(&mut state) as u8;
++            }
++            // Compressed flag set, infinity flag clear, sign bit clear; keep
++            // both x coordinates below 2^381 so that they can be < p.
++            bytes[0] = (bytes[0] & 0x1f) | 0x80;
++            bytes[48] &= 0x1f;
++            let mut affine = blst_p2_affine::default();
++            // SAFETY: `bytes` is a 96-byte buffer and `affine` is a valid output.
++            let err = unsafe { blst_p2_uncompress(&mut affine, bytes.as_ptr()) };
++            if err != BLST_ERROR::BLST_SUCCESS {
++                continue;
++            }
++            // SAFETY: `affine` was produced by blst_p2_uncompress.
++            let (on_curve, in_g2) = unsafe {
++                (blst_p2_affine_on_curve(&affine), blst_p2_affine_in_g2(&affine))
++            };
++            assert!(on_curve, "uncompressed points are on the curve");
++            if in_g2 {
++                continue;
++            }
++            let mut canonical = [0u8; 96];
++            // SAFETY: valid affine point and 96-byte output buffer.
++            unsafe { blst_p2_affine_compress(canonical.as_mut_ptr(), &affine) };
++            // Grandine's `Signature: TryFrom<SignatureBytes>` uses exactly this
++            // call, which does not perform a subgroup check.
++            return Signature::uncompress(&canonical)
++                .expect("blst uncompress accepts on-curve points outside G2");
++        }
++    }
++
++    #[test]
++    fn reports_cpu_support() {
++        // Not an assertion: documents which path the remaining tests exercised.
++        eprintln!("avxpos_backend::available() = {}", available());
++    }
++
++    #[test]
++    fn correct_batches_verify_for_every_kernel_width() {
++        if !available() {
++            eprintln!("skipped: AVX-512 IFMA not available");
++            return;
++        }
++        for n in [1usize, 2, 3, 4, 5, 7, 8, 9, 12, 16, 17, 24, 33, 40] {
++            let batch = make_batch(n, n as u64);
++            assert_eq!(batch.native(), Some(true), "n = {n}");
++            assert!(batch.blst_reference(), "blst reference n = {n}");
++        }
++    }
++
++    #[test]
++    fn aggregated_public_keys_verify() {
++        if !available() {
++            return;
++        }
++        // One set with 5 signers: aggregate signature and aggregate public key.
++        use blst::min_pk::{AggregatePublicKey, AggregateSignature};
++        let message = [0x42u8; 32];
++        let keys = (0..5).map(secret_key).collect::<Vec<_>>();
++        let sigs = keys
++            .iter()
++            .map(|sk| sk.sign(&message, DST, &[]))
++            .collect::<Vec<_>>();
++        let pks = keys.iter().map(SecretKey::sk_to_pk).collect::<Vec<_>>();
++        let agg_sig = AggregateSignature::aggregate(&sigs.iter().collect::<Vec<_>>(), false)
++            .unwrap()
++            .to_signature();
++        let agg_pk = AggregatePublicKey::aggregate(&pks.iter().collect::<Vec<_>>(), false)
++            .unwrap()
++            .to_public_key();
++        let result = verify_multiple(
++            &[agg_sig.compress()],
++            &[agg_pk.compress()],
++            &[&message],
++            &[[1, 0, 0, 0, 0, 0, 0, 0]],
++            DST,
++        );
++        assert_eq!(result, Some(true));
++    }
++
++    // (a) a batch where one signature is wrong must return false.
++    #[test]
++    fn negative_a_one_wrong_signature_rejects_batch() {
++        if !available() {
++            return;
++        }
++        for n in [1usize, 2, 4, 8, 13, 24] {
++            for bad in [0, n / 2, n - 1] {
++                let mut batch = make_batch(n, 100 + n as u64);
++                // Signature from a different key on the same message.
++                let other = secret_key(999_999).sign(&batch.messages[bad], DST, &[]);
++                batch.signatures[bad] = other.compress();
++                batch.raw_signatures[bad] = other;
++                assert_eq!(batch.native(), Some(false), "n = {n}, bad = {bad}");
++                assert!(!batch.blst_reference());
++            }
++        }
++    }
++
++    // (a') a signature on a different message must also be rejected.
++    #[test]
++    fn negative_a_wrong_message_rejects_batch() {
++        if !available() {
++            return;
++        }
++        let mut batch = make_batch(8, 7);
++        batch.messages[3][0] ^= 0x01;
++        assert_eq!(batch.native(), Some(false));
++        assert!(!batch.blst_reference());
++    }
++
++    // (b) a valid curve point outside the G2 subgroup must be rejected by the
++    // native path itself (Grandine delegates the subgroup check).
++    #[test]
++    fn negative_b_non_subgroup_signature_is_rejected_natively() {
++        let rogue = non_g2_signature(0xdead_beef);
++        // blst's own verdict on a batch containing it (sigs_groupcheck = true).
++        let mut batch = make_batch(8, 11);
++        batch.signatures[5] = rogue.compress();
++        batch.raw_signatures[5] = rogue;
++        assert!(!batch.blst_reference());
++        if !available() {
++            return;
++        }
++        // The native kernel must reject it; `Some(false)` means the verdict
++        // came from the native subgroup check, not from a blst fallback.
++        assert_eq!(batch.native(), Some(false));
++        // Also for the 1-, 2- and 4-wide kernels.
++        for n in [1usize, 2, 4] {
++            let rogue = non_g2_signature(n as u64 + 5);
++            let mut batch = make_batch(n, 200 + n as u64);
++            batch.signatures[n - 1] = rogue.compress();
++            batch.raw_signatures[n - 1] = rogue;
++            assert_eq!(batch.native(), Some(false), "n = {n}");
++            assert!(!batch.blst_reference());
++        }
++    }
++
++    // (c) wrong message length falls back (returns None) rather than accepting.
++    #[test]
++    fn negative_c_wrong_message_length_falls_back() {
++        let batch = make_batch(2, 3);
++        let short: &[u8] = &batch.messages[1][..31];
++        let messages: Vec<&[u8]> = vec![&batch.messages[0], short];
++        assert_eq!(
++            verify_multiple(&batch.signatures, &batch.public_keys, &messages, &batch.scalars, DST),
++            None
++        );
++        let long = [0u8; 33];
++        let messages: Vec<&[u8]> = vec![&batch.messages[0], &long];
++        assert_eq!(
++            verify_multiple(&batch.signatures, &batch.public_keys, &messages, &batch.scalars, DST),
++            None
++        );
++    }
++
++    // (d) mismatched array lengths fall back rather than producing a verdict.
++    #[test]
++    fn negative_d_mismatched_lengths_fall_back() {
++        let batch = make_batch(2, 4);
++        let messages = batch.message_refs();
++        assert_eq!(
++            verify_multiple(&batch.signatures[..1], &batch.public_keys, &messages, &batch.scalars, DST),
++            None
++        );
++        assert_eq!(
++            verify_multiple(&batch.signatures, &batch.public_keys[..1], &messages, &batch.scalars, DST),
++            None
++        );
++        assert_eq!(
++            verify_multiple(&batch.signatures, &batch.public_keys, &messages[..1], &batch.scalars, DST),
++            None
++        );
++        assert_eq!(
++            verify_multiple(&batch.signatures, &batch.public_keys, &messages, &batch.scalars[..1], DST),
++            None
++        );
++        assert_eq!(verify_multiple(&[], &[], &[], &[], DST), None);
++    }
++
++    // (e) a zero scalar falls back rather than producing a verdict.
++    #[test]
++    fn negative_e_zero_scalar_falls_back() {
++        let mut batch = make_batch(3, 5);
++        batch.scalars[1] = [0; 8];
++        assert_eq!(batch.native(), None);
++    }
++
++    // (f) the infinity signature (Grandine's `Signature::default()`) must never
++    // be accepted for a non-infinity public key.
++    #[test]
++    fn negative_f_infinity_signature_is_not_accepted() {
++        let mut batch = make_batch(4, 6);
++        let mut infinity = [0u8; 96];
++        infinity[0] = 0xc0;
++        let inf_sig = Signature::uncompress(&infinity).expect("infinity encoding decodes");
++        batch.signatures[2] = infinity;
++        batch.raw_signatures[2] = inf_sig;
++        assert!(!batch.blst_reference());
++        let native = batch.native();
++        eprintln!("infinity signature: native verdict = {native:?}");
++        assert_ne!(native, Some(true));
++    }
++
++    // (g) the infinity public key (Grandine's `PublicKey::default()`) must
++    // never be accepted.
++    #[test]
++    fn negative_g_infinity_public_key_is_not_accepted() {
++        let mut batch = make_batch(4, 8);
++        let mut infinity = [0u8; 48];
++        infinity[0] = 0xc0;
++        batch.public_keys[1] = infinity;
++        batch.raw_public_keys[1] = PublicKey::uncompress(&infinity).expect("infinity decodes");
++        assert!(!batch.blst_reference());
++        let native = batch.native();
++        eprintln!("infinity public key: native verdict = {native:?}");
++        assert_ne!(native, Some(true));
++    }
++
++    #[test]
++    fn range_plan_uses_width_adaptive_chunks() {
++        assert_eq!(split_ranges(3, 2), vec![(0, 2), (2, 3)]);
++        assert_eq!(split_ranges(17, 4), vec![(0, 8), (8, 16), (16, 17)]);
++        assert_eq!(
++            split_ranges(128, 4),
++            vec![(0, 32), (32, 64), (64, 96), (96, 128)]
++        );
++    }
++
++    #[test]
++    fn test_binary_links_the_blst_compatibility_symbols() {
++        assert!(SecretKey::key_gen(&[42; 32], &[]).is_ok());
++    }
++}
+diff --git a/bls/bls-blst/Cargo.toml b/bls/bls-blst/Cargo.toml
+index d5f4310..5ae3c09 100644
+--- a/bls/bls-blst/Cargo.toml
++++ b/bls/bls-blst/Cargo.toml
+@@ -2,7 +2,18 @@
+ name = "bls-blst"
+ edition = { workspace = true }
+ 
++# `construct_fixed_hash!` expands `cfg(feature = "dev")`; declaring the value keeps the
++# feature table below from triggering `unexpected_cfgs` warnings.
++[lints.rust]
++unexpected_cfgs = { level = "warn", check-cfg = ['cfg(feature, values("dev"))'] }
++
++[features]
++# Route `Signature::multi_verify` through the AVXPoS native kernel when the CPU
++# supports AVX-512 (F/DQ/BW/VL/IFMA); otherwise the unchanged blst path runs.
++avxpos = ["dep:avxpos_backend"]
++
+ [dependencies]
++avxpos_backend = { workspace = true, optional = true }
+ bls-core = { workspace = true }
+ blst = { workspace = true }
+ derivative = { workspace = true }
+diff --git a/bls/bls-blst/examples/multi_verify_bench.rs b/bls/bls-blst/examples/multi_verify_bench.rs
+new file mode 100644
+index 0000000..c640b2b
+--- /dev/null
++++ b/bls/bls-blst/examples/multi_verify_bench.rs
+@@ -0,0 +1,134 @@
++//! Release microbenchmark for Grandine's `Signature::multi_verify` boundary.
++//!
++//! Modelled on the Lighthouse `signature_set_bench` example from the AVXPoS
++//! artifact. The timed region is exactly what Grandine's `MultiVerifier::finish`
++//! calls: `bls_blst::signature::Signature::multi_verify` (which draws its own
++//! random scalars) and, when `GRANDINE_BLS_BENCH_SIGNERS > 1`, the per-set
++//! public-key aggregation that Lighthouse's `verify_signature_sets` also
++//! performs inside its timed region.
++//!
++//! Environment:
++//!   GRANDINE_BLS_BENCH_SIZES   comma-separated batch sizes (default 1,2,4,...,512)
++//!   GRANDINE_BLS_BENCH_MS      target wall time per batch size in ms (default 1500)
++//!   GRANDINE_BLS_BENCH_SIGNERS signers aggregated per set (default 1)
++//!
++//! Output: CSV with header
++//!   backend,batch_size,signers_per_set,iterations,total_ms,ns_per_batch,ns_per_signature
++
++use std::hint::black_box;
++use std::time::{Duration, Instant};
++
++use bls_blst::{public_key::PublicKey, secret_key::SecretKey, signature::Signature};
++use bls_core::{PublicKey as _, SecretKey as _, Signature as _};
++
++struct OwnedSet {
++    message: [u8; 32],
++    signature: Signature,
++    signing_keys: Vec<PublicKey>,
++}
++
++fn secret_from_u64(i: u64) -> SecretKey {
++    let mut secret_bytes = [0; 32];
++    secret_bytes[24..].copy_from_slice(&(i + 1).to_be_bytes());
++    bls_blst::secret_key_bytes::SecretKeyBytes::from(secret_bytes)
++        .try_into()
++        .expect("valid secret key")
++}
++
++fn make_sets(count: usize, signers_per_set: usize) -> Vec<OwnedSet> {
++    (0..count)
++        .map(|set_index| {
++            let mut message = [0; 32];
++            message[24..].copy_from_slice(&(set_index as u64 + 1).to_be_bytes());
++            let mut signature = None;
++            let signing_keys = (0..signers_per_set)
++                .map(|signer_index| {
++                    let secret = secret_from_u64(signer_index as u64);
++                    let partial = secret.sign(message);
++                    match &mut signature {
++                        None => signature = Some(partial),
++                        Some(aggregate) => aggregate.aggregate_in_place(partial),
++                    }
++                    secret.to_public_key()
++                })
++                .collect();
++            OwnedSet {
++                message,
++                signature: signature.expect("at least one signer"),
++                signing_keys,
++            }
++        })
++        .collect()
++}
++
++/// One timed call: aggregate each set's public keys (as `MultiVerifier::verify_aggregate`
++/// does for aggregate signatures) and run Grandine's public `multi_verify`.
++fn verify_once(sets: &[OwnedSet]) {
++    let public_keys = sets
++        .iter()
++        .map(|set| {
++            let mut iter = set.signing_keys.iter();
++            let mut aggregate = *iter.next().expect("at least one signer");
++            for key in iter {
++                aggregate.aggregate_in_place(key);
++            }
++            aggregate
++        })
++        .collect::<Vec<_>>();
++
++    assert!(black_box(Signature::multi_verify(
++        black_box(sets.iter().map(|set| set.message.as_slice())),
++        black_box(sets.iter().map(|set| &set.signature)),
++        black_box(public_keys.iter()),
++    )));
++}
++
++fn main() {
++    let signers_per_set: usize = std::env::var("GRANDINE_BLS_BENCH_SIGNERS")
++        .ok()
++        .and_then(|value| value.parse().ok())
++        .filter(|signers| *signers > 0)
++        .unwrap_or(1);
++    let target_ms: u64 = std::env::var("GRANDINE_BLS_BENCH_MS")
++        .ok()
++        .and_then(|value| value.parse().ok())
++        .unwrap_or(1500);
++    let sizes = std::env::var("GRANDINE_BLS_BENCH_SIZES")
++        .unwrap_or_else(|_| "1,2,4,8,16,32,64,128,256,512".into())
++        .split(',')
++        .map(|value| value.trim().parse::<usize>().expect("positive integer batch size"))
++        .collect::<Vec<_>>();
++
++    #[cfg(feature = "avxpos")]
++    let backend = "avxpos";
++    #[cfg(not(feature = "avxpos"))]
++    let backend = "blst";
++
++    println!("backend,batch_size,signers_per_set,iterations,total_ms,ns_per_batch,ns_per_signature");
++    for count in sizes {
++        let sets = make_sets(count, signers_per_set);
++
++        for _ in 0..2 {
++            verify_once(&sets);
++        }
++
++        let calibration_start = Instant::now();
++        verify_once(&sets);
++        let calibration = calibration_start.elapsed().max(Duration::from_nanos(1));
++        let iterations = (Duration::from_millis(target_ms).as_nanos() / calibration.as_nanos())
++            .clamp(3, 10_000) as usize;
++
++        let start = Instant::now();
++        for _ in 0..iterations {
++            verify_once(&sets);
++        }
++        let elapsed = start.elapsed();
++        let ns_per_batch = elapsed.as_nanos() as f64 / iterations as f64;
++        let ns_per_signature = ns_per_batch / count as f64;
++
++        println!(
++            "{backend},{count},{signers_per_set},{iterations},{:.3},{ns_per_batch:.1},{ns_per_signature:.1}",
++            elapsed.as_secs_f64() * 1_000.0,
++        );
++    }
++}
+diff --git a/bls/bls-blst/src/signature.rs b/bls/bls-blst/src/signature.rs
+index c287ab8..2616644 100644
+--- a/bls/bls-blst/src/signature.rs
++++ b/bls/bls-blst/src/signature.rs
+@@ -5,6 +5,8 @@ use blst::{
+     BLST_ERROR, blst_scalar,
+     min_pk::{AggregateSignature as RawAggregateSignature, Signature as RawSignature},
+ };
++#[cfg(feature = "avxpos")]
++use blst::min_pk::PublicKey as RawPublicKey;
+ use derive_more::From;
+ use itertools::Itertools as _;
+ use rand::Rng as _;
+@@ -111,6 +113,11 @@ impl SignatureTrait for Signature {
+         .take(signatures.len())
+         .collect_vec();
+ 
++        #[cfg(feature = "avxpos")]
++        if let Some(valid) = avxpos_multi_verify(&messages, &signatures, &public_keys, &randoms) {
++            return valid;
++        }
++
+         let result = RawSignature::verify_multiple_aggregate_signatures(
+             messages.as_slice(),
+             DOMAIN_SEPARATION_TAG,
+@@ -133,6 +140,51 @@ impl Signature {
+     }
+ }
+ 
++/// Routes a `multi_verify` batch through the AVXPoS native kernel.
++///
++/// The kernel consumes compressed signatures and public keys, 32-byte messages and the same
++/// little-endian 64-bit randoms the blst path uses. It performs the signature subgroup check
++/// itself (Grandine passes `sigs_groupcheck = true` to blst) and relies on public keys having
++/// been validated at deserialization (`PublicKey: TryFrom<PublicKeyBytes>`), matching
++/// `pks_validate = false` below.
++///
++/// `None` means the backend did not produce a verdict (no AVX-512 on this CPU, a message that is
++/// not exactly 32 bytes, a zero random, an internal failure); the caller then runs the unchanged
++/// blst path with the same randoms. The native path never answers `false` for malformed input,
++/// so enabling the feature cannot change which batches Grandine accepts.
++#[cfg(feature = "avxpos")]
++fn avxpos_multi_verify(
++    messages: &[&[u8]],
++    signatures: &[&RawSignature],
++    public_keys: &[&RawPublicKey],
++    randoms: &[blst_scalar],
++) -> Option<bool> {
++    let signatures = signatures
++        .iter()
++        .map(|signature| signature.compress())
++        .collect_vec();
++    let public_keys = public_keys
++        .iter()
++        .map(|public_key| public_key.compress())
++        .collect_vec();
++    let scalars = randoms
++        .iter()
++        .map(|random| {
++            let mut scalar = [0; MULTI_VERIFY_RANDOM_BYTES];
++            scalar.copy_from_slice(&random.b[..MULTI_VERIFY_RANDOM_BYTES]);
++            scalar
++        })
++        .collect_vec();
++
++    avxpos_backend::verify_multiple(
++        &signatures,
++        &public_keys,
++        messages,
++        &scalars,
++        DOMAIN_SEPARATION_TAG,
++    )
++}
++
+ #[cfg(test)]
+ mod tests {
+     use bls_core::SecretKey as _;
+@@ -180,3 +232,213 @@ mod tests {
+             .expect("bytes encode a valid secret key")
+     }
+ }
++
++#[cfg(all(test, feature = "avxpos"))]
++mod avxpos_tests {
++    use blst::{
++        blst_p2_affine, blst_p2_affine_compress, blst_p2_affine_in_g2, blst_p2_affine_on_curve,
++        blst_p2_uncompress,
++    };
++    use bls_core::{PublicKey as _, SecretKey as _};
++    use itertools::Itertools as _;
++
++    use crate::{secret_key::SecretKey, secret_key_bytes::SecretKeyBytes};
++
++    use super::*;
++
++    fn secret_key(index: u8) -> SecretKey {
++        // `0x3f3f…3f` is below the BLS12-381 scalar modulus, so varying the last byte keeps
++        // every key valid.
++        let mut bytes = [b'?'; 32];
++        bytes[31] = index;
++        SecretKeyBytes::from(bytes)
++            .try_into()
++            .expect("bytes encode a valid secret key")
++    }
++
++    fn message(index: u8) -> [u8; 32] {
++        let mut message = [0; 32];
++        message[31] = index;
++        message
++    }
++
++    struct Batch {
++        messages: Vec<[u8; 32]>,
++        signatures: Vec<Signature>,
++        public_keys: Vec<PublicKey>,
++    }
++
++    impl Batch {
++        fn new(n: u8) -> Self {
++            let keys = (0..n).map(secret_key).collect_vec();
++            Self {
++                messages: (0..n).map(message).collect_vec(),
++                signatures: keys
++                    .iter()
++                    .zip(0..n)
++                    .map(|(key, index)| key.sign(message(index)))
++                    .collect_vec(),
++                public_keys: keys.iter().map(SecretKey::to_public_key).collect_vec(),
++            }
++        }
++
++        fn multi_verify(&self) -> bool {
++            Signature::multi_verify(
++                self.messages.iter().map(<[u8; 32]>::as_slice),
++                self.signatures.iter(),
++                self.public_keys.iter(),
++            )
++        }
++    }
++
++    /// A point on E2 that is not in G2. `RawSignature::uncompress` (used by
++    /// `Signature: TryFrom<SignatureBytes>`) accepts it because it only checks
++    /// that the point is on the curve.
++    fn non_g2_signature() -> Signature {
++        let mut state: u64 = 0x9e37_79b9_7f4a_7c15;
++        loop {
++            let mut bytes = [0; 96];
++            for byte in &mut bytes {
++                state ^= state << 13;
++                state ^= state >> 7;
++                state ^= state << 17;
++                *byte = state as u8;
++            }
++            bytes[0] = (bytes[0] & 0x1f) | 0x80;
++            bytes[48] &= 0x1f;
++            let mut affine = blst_p2_affine::default();
++            // SAFETY: 96-byte input buffer and a valid output location.
++            if unsafe { blst_p2_uncompress(&mut affine, bytes.as_ptr()) } != BLST_ERROR::BLST_SUCCESS
++            {
++                continue;
++            }
++            // SAFETY: `affine` was initialized by `blst_p2_uncompress`.
++            let (on_curve, in_g2) =
++                unsafe { (blst_p2_affine_on_curve(&affine), blst_p2_affine_in_g2(&affine)) };
++            assert!(on_curve);
++            if in_g2 {
++                continue;
++            }
++            let mut canonical = [0; 96];
++            // SAFETY: valid affine point and a 96-byte output buffer.
++            unsafe { blst_p2_affine_compress(canonical.as_mut_ptr(), &affine) };
++            return SignatureBytes::from(canonical)
++                .try_into()
++                .expect("on-curve point outside G2 is accepted by uncompress");
++        }
++    }
++
++    #[test]
++    fn reports_native_availability() {
++        eprintln!("avxpos_backend::available() = {}", avxpos_backend::available());
++    }
++
++    #[test]
++    fn multi_verify_succeeds_on_correct_batches() {
++        for n in [1, 2, 3, 4, 5, 8, 9, 16, 17] {
++            assert!(Batch::new(n).multi_verify(), "n = {n}");
++        }
++    }
++
++    #[test]
++    fn multi_verify_succeeds_with_aggregated_public_keys() {
++        let keys = (0..6).map(secret_key).collect_vec();
++        let message = message(200);
++        let mut signature = keys[0].sign(message);
++        let mut public_key = keys[0].to_public_key();
++        for key in &keys[1..] {
++            signature.aggregate_in_place(key.sign(message));
++            public_key.aggregate_in_place(&key.to_public_key());
++        }
++        assert!(Signature::multi_verify(
++            [message.as_slice()],
++            [&signature],
++            [&public_key],
++        ));
++    }
++
++    #[test]
++    fn multi_verify_fails_with_one_wrong_signature() {
++        for n in [1, 2, 4, 8, 13] {
++            let mut batch = Batch::new(n);
++            let last = usize::from(n) - 1;
++            batch.signatures[last] = secret_key(250).sign(batch.messages[last]);
++            assert!(!batch.multi_verify(), "n = {n}");
++        }
++    }
++
++    #[test]
++    fn multi_verify_fails_with_one_wrong_message() {
++        let mut batch = Batch::new(8);
++        batch.messages[2][0] ^= 1;
++        assert!(!batch.multi_verify());
++    }
++
++    #[test]
++    fn multi_verify_rejects_signature_outside_g2_subgroup() {
++        let rogue = non_g2_signature();
++        for n in [1, 2, 4, 8] {
++            let mut batch = Batch::new(n);
++            batch.signatures[usize::from(n) - 1] = rogue;
++            assert!(!batch.multi_verify(), "n = {n}");
++        }
++        // The rogue point alone is rejected by the native backend itself.
++        if avxpos_backend::available() {
++            let batch = Batch::new(1);
++            let messages = [batch.messages[0].as_slice()];
++            assert_eq!(
++                avxpos_multi_verify(
++                    &messages,
++                    &[rogue.as_raw()],
++                    &[batch.public_keys[0].as_raw()],
++                    &[blst_scalar { b: [1; 32] }],
++                ),
++                Some(false)
++            );
++        }
++    }
++
++    #[test]
++    fn multi_verify_rejects_infinity_signature() {
++        let mut batch = Batch::new(4);
++        batch.signatures[1] = Signature::default();
++        assert!(!batch.multi_verify());
++    }
++
++    #[test]
++    fn multi_verify_rejects_infinity_public_key() {
++        let mut batch = Batch::new(4);
++        batch.public_keys[1] = PublicKey::default();
++        assert!(!batch.multi_verify());
++    }
++
++    #[test]
++    fn multi_verify_with_non_32_byte_messages_falls_back_to_blst() {
++        // The native path refuses non-32-byte messages; the result must still be correct.
++        let key = secret_key(1);
++        let public_key = key.to_public_key();
++        let good = key.sign("foo");
++        let bad = key.sign("bar");
++        assert!(Signature::multi_verify(
++            [b"foo".as_slice()],
++            [&good],
++            [&public_key],
++        ));
++        assert!(!Signature::multi_verify(
++            [b"foo".as_slice()],
++            [&bad],
++            [&public_key],
++        ));
++        if avxpos_backend::available() {
++            assert_eq!(
++                avxpos_multi_verify(
++                    &[b"foo".as_slice()],
++                    &[good.as_raw()],
++                    &[public_key.as_raw()],
++                    &[blst_scalar { b: [1; 32] }],
++                ),
++                None
++            );
++        }
++    }
++}

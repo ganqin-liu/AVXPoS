@@ -1,0 +1,299 @@
+{
+  "apis": {
+    "fast_aggregate_verify": {
+      "calls": 2044,
+      "duration_ns": {
+        "count": 2044,
+        "max": 4859925,
+        "min": 617271,
+        "p50": 816789,
+        "p90": 996788,
+        "p95": 1023858,
+        "p99": 1173194
+      },
+      "items": 1037315,
+      "outcomes": {
+        "valid": 2044
+      },
+      "public_keys": {
+        "count": 2044,
+        "max": 512,
+        "min": 14,
+        "p50": 511,
+        "p90": 511,
+        "p95": 511,
+        "p99": 512
+      },
+      "sizes": {
+        "count": 2044,
+        "max": 512,
+        "min": 14,
+        "p50": 511,
+        "p90": 511,
+        "p95": 511,
+        "p99": 512
+      },
+      "total_duration_ns": 1767976724
+    },
+    "single_verify": {
+      "calls": 3640,
+      "duration_ns": {
+        "count": 3640,
+        "max": 1492401,
+        "min": 570564,
+        "p50": 596773,
+        "p90": 635870,
+        "p95": 723569,
+        "p99": 745666
+      },
+      "items": 3640,
+      "outcomes": {
+        "valid": 3640
+      },
+      "public_keys": {
+        "count": 3640,
+        "max": 1,
+        "min": 1,
+        "p50": 1,
+        "p90": 1,
+        "p95": 1,
+        "p99": 1
+      },
+      "sizes": {
+        "count": 3640,
+        "max": 1,
+        "min": 1,
+        "p50": 1,
+        "p90": 1,
+        "p95": 1,
+        "p99": 1
+      },
+      "total_duration_ns": 2218776312
+    },
+    "verify_multiple_signatures": {
+      "calls": 1525920,
+      "duration_ns": {
+        "count": 1525920,
+        "max": 487089905,
+        "min": 890952,
+        "p50": 921524,
+        "p90": 986977,
+        "p95": 1059709,
+        "p99": 1345894
+      },
+      "items": 2487226,
+      "outcomes": {
+        "valid": 1525920
+      },
+      "public_keys": {
+        "count": 1525920,
+        "max": 21422,
+        "min": 1,
+        "p50": 1,
+        "p90": 2,
+        "p95": 2,
+        "p99": 6
+      },
+      "sizes": {
+        "count": 1525920,
+        "max": 21422,
+        "min": 1,
+        "p50": 1,
+        "p90": 2,
+        "p95": 2,
+        "p99": 6
+      },
+      "thresholds": {
+        "1000": {
+          "call_fraction": 8.650519031141868e-05,
+          "calls": 132,
+          "item_fraction": 0.09964032219026336,
+          "items": 247828
+        },
+        "128": {
+          "call_fraction": 0.00044890951032819544,
+          "calls": 685,
+          "item_fraction": 0.1912463925674627,
+          "items": 475673
+        },
+        "50": {
+          "call_fraction": 0.0005832546922512321,
+          "calls": 890,
+          "item_fraction": 0.19810182106491328,
+          "items": 492724
+        },
+        "512": {
+          "call_fraction": 0.0001992240746566006,
+          "calls": 304,
+          "item_fraction": 0.14793910967479432,
+          "items": 367958
+        }
+      },
+      "total_duration_ns": 1458967657871
+    }
+  },
+  "backends": {
+    "blst": 4581452
+  },
+  "backfill": {
+    "batch_sizes": {
+      "count": 0,
+      "max": 0,
+      "min": 0,
+      "p50": 0,
+      "p90": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "batches": 0,
+    "blocks": 0,
+    "duration_ns": {
+      "count": 0,
+      "max": 0,
+      "min": 0,
+      "p50": 0,
+      "p90": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "duration_ns_per_block": {
+      "count": 0,
+      "max": 0,
+      "min": 0,
+      "p50": 0,
+      "p90": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "outcomes": {},
+    "sources": {},
+    "total_duration_ns": 0
+  },
+  "dropped_events": 0,
+  "events": 4581452,
+  "fallback": {
+    "checks": 0,
+    "duration_ns": {
+      "count": 0,
+      "max": 0,
+      "min": 0,
+      "p50": 0,
+      "p90": 0,
+      "p95": 0,
+      "p99": 0
+    },
+    "events": 0,
+    "invalid_items": 0,
+    "items": 0,
+    "outcomes": {}
+  },
+  "first_time_unix_ns": 1787586067033492759,
+  "gossip": {
+    "after_aggregation": {
+      "count": 1522620,
+      "max": 68,
+      "min": 1,
+      "p50": 1,
+      "p90": 2,
+      "p95": 2,
+      "p99": 5
+    },
+    "after_dedup": {
+      "count": 1522620,
+      "max": 1000,
+      "min": 1,
+      "p50": 19,
+      "p90": 81,
+      "p95": 108,
+      "p99": 190
+    },
+    "batches": 1522620,
+    "before_dedup": {
+      "count": 1522620,
+      "max": 1000,
+      "min": 1,
+      "p50": 19,
+      "p90": 81,
+      "p95": 108,
+      "p99": 190
+    },
+    "description_counts": {
+      "aggregator": 136989,
+      "attestation": 49345356,
+      "selection_proof": 136989,
+      "sync_aggregator": 9952,
+      "sync_committee": 899590,
+      "sync_contribution": 9952,
+      "sync_selection_proof": 9952
+    },
+    "duration_ns": {
+      "count": 1522620,
+      "max": 101768997,
+      "min": 896219,
+      "p50": 1191921,
+      "p90": 1620503,
+      "p95": 1822744,
+      "p99": 2471443
+    },
+    "flush_reasons": {
+      "limit": 15,
+      "timer": 1522605
+    },
+    "outcomes": {
+      "valid": 1522620
+    },
+    "queue_wait_p50_ns": {
+      "count": 1522620,
+      "max": 94582433,
+      "min": 1443,
+      "p50": 2642514,
+      "p90": 4446065,
+      "p95": 4844499,
+      "p99": 5391273
+    },
+    "queue_wait_p95_ns": {
+      "count": 1522620,
+      "max": 94774300,
+      "min": 1443,
+      "p50": 4299457,
+      "p90": 5086961,
+      "p95": 5283798,
+      "p99": 5678694
+    },
+    "requests": {
+      "count": 1522620,
+      "max": 1000,
+      "min": 1,
+      "p50": 18,
+      "p90": 81,
+      "p95": 108,
+      "p99": 190
+    }
+  },
+  "kinds": {
+    "bls_api": 1531604,
+    "gossip_batch": 1522620,
+    "pending_attestation_batch": 1362,
+    "signature_batch": 1525866
+  },
+  "last_time_unix_ns": 1787607785780111569,
+  "malformed_lines": 0,
+  "outcomes": {
+    "valid": 4581452
+  },
+  "schema": 1,
+  "slots": {
+    "duration_ns": {
+      "count": 1807,
+      "max": 1468699179,
+      "min": 22174544,
+      "p50": 794854691,
+      "p90": 931819419,
+      "p95": 994334548,
+      "p99": 1181415150
+    },
+    "slot_interval_ns": 12000000000,
+    "slots": 1807,
+    "total_duration_ns": 1462954410907
+  }
+}

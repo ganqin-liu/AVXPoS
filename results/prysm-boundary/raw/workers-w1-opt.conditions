@@ -1,0 +1,24 @@
+idle ok: load=0.40 heavy=0 waited=120s
+--- conditions[before] 2026-11-13 22:43:40 ---
+no_turbo=0 governor=powersave epp=performance
+loadavg: 0.40 1.30 1.43 1/569 2367317
+MHz: 3400.000 3395.231 3398.604 3216.540 
+temp: 20000 44050 38050 36050 37050 32050 40050 47050 41000 47000 
+cmd: GOMAXPROCS=4 PRYSM_BLS_BACKEND=opt PRYSM_AVX_AFFINE_AGG_WORKERS=1 $WORK/exp1-rev/build/prysm-blst-production.test -test.run ^$ -test.bench RealVerifyPath_BackendCompare$/backend=opt/FAV/n=512$ -test.benchtime 1s -test.count 5 -test.benchmem -test.v
+--- conditions[after] 2026-11-13 22:43:48 ---
+no_turbo=0 governor=powersave epp=performance
+loadavg: 0.49 1.29 1.43 1/570 2367346
+MHz: 3396.255 3218.041 3400.000 3400.000 
+temp: 20000 59050 38050 36050 36050 32050 40050 60050 37000 60000 
+idle ok: load=0.33 heavy=0 waited=150s
+--- conditions[before] 2026-11-15 18:14:53 ---
+no_turbo=0 governor=powersave epp=performance
+loadavg: 0.33 1.21 1.42 1/561 3018167
+MHz: 3400.000 3169.750 3395.627 3400.000 
+temp: 20000 42050 38050 36050 37050 32050 40050 44050 42000 43000 
+cmd: GOMAXPROCS=4 PRYSM_BLS_BACKEND=opt PRYSM_AVX_AFFINE_AGG_WORKERS=1 $WORK/exp1-rev/build/prysm-blst-production.test -test.run ^$ -test.bench RealVerifyPath_BackendCompare$/backend=opt/FAV/n=512$ -test.benchtime 1s -test.count 5 -test.benchmem -test.v
+--- conditions[after] 2026-11-15 18:15:01 ---
+no_turbo=0 governor=powersave epp=performance
+loadavg: 0.38 1.20 1.42 1/562 3018196
+MHz: 3399.765 3396.523 3400.000 3254.157 
+temp: 20000 59050 38050 36050 36050 32050 40050 59050 39000 58000 

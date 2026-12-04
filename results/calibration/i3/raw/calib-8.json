@@ -1,0 +1,1741 @@
+{
+ "backend": "opt",
+ "gomaxprocs": 4,
+ "rounds": 7,
+ "min_sample_ns": 10000000,
+ "warmup": 1,
+ "margin": 0.03,
+ "min_wins": 6,
+ "setup_ns": 70757285,
+ "wall_ns": 8008355011,
+ "entries": [
+  {
+   "n": 2,
+   "default_workers": 2,
+   "workers": 0,
+   "default_ns": 956697.2727272727,
+   "chosen_ns": 956697.2727272727,
+   "candidates": [
+    {
+     "workers": 2,
+     "ranges": [
+      1,
+      1
+     ],
+     "merged": true,
+     "default": true,
+     "median_ns": 956697.2727272727,
+     "calls_per_sample": 11,
+     "samples_ns": [
+      956767.3636363636,
+      953610.1818181818,
+      954358.1818181818,
+      956394.9090909091,
+      962102.3636363636,
+      957223.6363636364,
+      956697.2727272727
+     ]
+    },
+    {
+     "workers": 1,
+     "ranges": [
+      2
+     ],
+     "merged": false,
+     "default": false,
+     "median_ns": 944001,
+     "calls_per_sample": 11,
+     "samples_ns": [
+      944001,
+      943648.4545454546,
+      943350.4545454546,
+      945277.7272727273,
+      943204.0909090909,
+      954640.1818181818,
+      945065.2727272727
+     ],
+     "median_ratio": 0.988375950444206,
+     "wins": 7
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "default_workers": 3,
+   "workers": 0,
+   "default_ns": 1142893.7777777778,
+   "chosen_ns": 1142893.7777777778,
+   "candidates": [
+    {
+     "workers": 3,
+     "ranges": [
+      1,
+      1,
+      1
+     ],
+     "merged": true,
+     "default": true,
+     "median_ns": 1142893.7777777778,
+     "calls_per_sample": 9,
+     "samples_ns": [
+      1140396.2222222222,
+      1144130.111111111,
+      1142893.7777777778,
+      1144000.5555555555,
+      1142066.5555555555,
+      1142920.5555555555,
+      1139714.3333333333
+     ]
+    },
+    {
+     "workers": 1,
+     "ranges": [
+      3
+     ],
+     "merged": false,
+     "default": false,
+     "median_ns": 1222458.7777777778,
+     "calls_per_sample": 9,
+     "samples_ns": [
+      1226183.5555555555,
+      1239258.111111111,
+      1223600.4444444445,
+      1221809,
+      1221972.6666666667,
+      1221645,
+      1222458.7777777778
+     ],
+     "median_ratio": 1.070616069695988
+    },
+    {
+     "workers": 2,
+     "ranges": [
+      2,
+      1
+     ],
+     "merged": true,
+     "default": false,
+     "median_ns": 1117847.6,
+     "calls_per_sample": 10,
+     "samples_ns": [
+      1117738.2,
+      1118291,
+      1116291.6,
+      1122556.1,
+      1117847.6,
+      1114483.6,
+      1121895
+     ],
+     "median_ratio": 0.9787937441668851,
+     "wins": 7
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "default_workers": 4,
+   "workers": 0,
+   "default_ns": 1190499.4444444445,
+   "chosen_ns": 1190499.4444444445,
+   "candidates": [
+    {
+     "workers": 4,
+     "ranges": [
+      1,
+      1,
+      1,
+      1
+     ],
+     "merged": true,
+     "default": true,
+     "median_ns": 1190499.4444444445,
+     "calls_per_sample": 9,
+     "samples_ns": [
+      1177119.5555555555,
+      1190499.4444444445,
+      1191733.7777777778,
+      1193480,
+      1188182.2222222222,
+      1178151.6666666667,
+      1197952.7777777778
+     ]
+    },
+    {
+     "workers": 1,
+     "ranges": [
+      4
+     ],
+     "merged": false,
+     "default": false,
+     "median_ns": 1299164.875,
+     "calls_per_sample": 8,
+     "samples_ns": [
+      1296446.5,
+      1297276.5,
+      1299164.875,
+      1299948,
+      1296845,
+      1299505.5,
+      1302188.75
+     ],
+     "median_ratio": 1.0901468928929317
+    },
+    {
+     "workers": 2,
+     "ranges": [
+      2,
+      2
+     ],
+     "merged": true,
+     "default": false,
+     "median_ns": 1153934.8,
+     "calls_per_sample": 10,
+     "samples_ns": [
+      1149925,
+      1153934.8,
+      1144990.8,
+      1165250.9,
+      1142258.3,
+      1187554.7,
+      1190553.7
+     ],
+     "median_ratio": 0.9763472366524784,
+     "wins": 6
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "default_workers": 4,
+   "workers": 0,
+   "default_ns": 1330394.25,
+   "chosen_ns": 1330394.25,
+   "candidates": [
+    {
+     "workers": 4,
+     "ranges": [
+      2,
+      2,
+      1
+     ],
+     "merged": true,
+     "default": true,
+     "median_ns": 1330394.25,
+     "calls_per_sample": 8,
+     "samples_ns": [
+      1325520.25,
+      1325642.125,
+      1335776.625,
+      1330275.375,
+      1335019.875,
+      1333199.125,
+      1330394.25
+     ]
+    },
+    {
+     "workers": 1,
+     "ranges": [
+      5
+     ],
+     "merged": false,
+     "default": false,
+     "median_ns": 1682057.3333333333,
+     "calls_per_sample": 6,
+     "samples_ns": [
+      1683818.1666666667,
+      1701578.1666666667,
+      1688304.3333333333,
+      1682057.3333333333,
+      1679151.3333333333,
+      1681831.8333333333,
+      1681884
+     ],
+     "median_ratio": 1.2641996911817681
+    },
+    {
+     "workers": 2,
+     "ranges": [
+      4,
+      1
+     ],
+     "merged": true,
+     "default": false,
+     "median_ns": 1497211.125,
+     "calls_per_sample": 8,
+     "samples_ns": [
+      1497753.25,
+      1456434.125,
+      1468847.625,
+      1497211.125,
+      1461568.75,
+      1500447.625,
+      1499243.75
+     ],
+     "median_ratio": 1.1254490022261303
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "default_workers": 4,
+   "workers": 0,
+   "default_ns": 1501575.4285714286,
+   "chosen_ns": 1501575.4285714286,
+   "candidates": [
+    {
+     "workers": 4,
+     "ranges": [
+      2,
+      2,
+      2
+     ],
+     "merged": true,
+     "default": true,
+     "median_ns": 1501575.4285714286,
+     "calls_per_sample": 7,
+     "samples_ns": [
+      1505079.2857142857,
+      1509190,
+      1502327.142857143,
+      1492402.5714285714,
+      1483661.857142857,
+      1501575.4285714286,
+      1494409.857142857
+     ]
+    },
+    {
+     "workers": 1,
+     "ranges": [
+      6
+     ],
+     "merged": false,
+     "default": false,
+     "median_ns": 1773755.3333333333,
+     "calls_per_sample": 6,
+     "samples_ns": [
+      1778096.8333333333,
+      1775859.6666666667,
+      1772387.8333333333,
+      1770473,
+      1774235,
+      1767530.5,
+      1773755.3333333333
+     ],
+     "median_ratio": 1.1813974520880326
+    },
+    {
+     "workers": 2,
+     "ranges": [
+      4,
+      2
+     ],
+     "merged": true,
+     "default": false,
+     "median_ns": 1556519.125,
+     "calls_per_sample": 8,
+     "samples_ns": [
+      1506326.75,
+      1573045.125,
+      1556922.875,
+      1556519.125,
+      1585058,
+      1505874.25,
+      1510255.875
+     ],
+     "median_ratio": 1.0363407746458113
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "default_workers": 4,
+   "workers": 0,
+   "default_ns": 1489236.2857142857,
+   "chosen_ns": 1489236.2857142857,
+   "candidates": [
+    {
+     "workers": 4,
+     "ranges": [
+      2,
+      2,
+      2,
+      1
+     ],
+     "merged": true,
+     "default": true,
+     "median_ns": 1489236.2857142857,
+     "calls_per_sample": 7,
+     "samples_ns": [
+      1489236.2857142857,
+      1483920.2857142857,
+      1496543.142857143,
+      1515870.7142857143,
+      1489995.7142857143,
+      1477330.5714285714,
+      1484848.857142857
+     ]
+    },
+    {
+     "workers": 1,
+     "ranges": [
+      7
+     ],
+     "merged": false,
+     "default": false,
+     "median_ns": 1977350.2,
+     "calls_per_sample": 5,
+     "samples_ns": [
+      1980871.2,
+      1974833.2,
+      1986483.6,
+      1978259.6,
+      1975032.4,
+      1973711.8,
+      1977350.2
+     ],
+     "median_ratio": 1.330125527427577
+    },
+    {
+     "workers": 2,
+     "ranges": [
+      4,
+      3
+     ],
+     "merged": true,
+     "default": false,
+     "median_ns": 1624871,
+     "calls_per_sample": 8,
+     "samples_ns": [
+      1625931,
+      1579226.375,
+      1631317.375,
+      1550353.875,
+      1624871,
+      1624663.5,
+      1632067.75
+     ],
+     "median_ratio": 1.0905205863487621
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "default_workers": 4,
+   "workers": 0,
+   "default_ns": 1495671.4285714286,
+   "chosen_ns": 1495671.4285714286,
+   "candidates": [
+    {
+     "workers": 4,
+     "ranges": [
+      2,
+      2,
+      2,
+      2
+     ],
+     "merged": true,
+     "default": true,
+     "median_ns": 1495671.4285714286,
+     "calls_per_sample": 7,
+     "samples_ns": [
+      1497291.2857142857,
+      1500917.142857143,
+      1494386.5714285714,
+      1495671.4285714286,
+      1488959.142857143,
+      1495475.2857142857,
+      1496718.7142857143
+     ]
+    },
+    {
+     "workers": 1,
+     "ranges": [
+      8
+     ],
+     "merged": false,
+     "default": false,
+     "median_ns": 1980734.8,
+     "calls_per_sample": 5,
+     "samples_ns": [
+      1980734.8,
+      1978201.6,
+      1982207.4,
+      1987169.2,
+      1978183,
+      1985045.2,
+      1979301.4
+     ],
+     "median_ratio": 1.32643550062491
+    },
+    {
+     "workers": 2,
+     "ranges": [
+      4,
+      4
+     ],
+     "merged": true,
+     "default": false,
+     "median_ns": 1667690.2,
+     "calls_per_sample": 5,
+     "samples_ns": [
+      1520275.8,
+      1530952,
+      1672440,
+      1818159.4,
+      1655604.2,
+      1667690.2,
+      1674019.4
+     ],
+     "median_ratio": 1.1151573121473948
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "default_workers": 4,
+   "workers": 0,
+   "default_ns": 1928896,
+   "chosen_ns": 1928896,
+   "candidates": [
+    {
+     "workers": 4,
+     "ranges": [
+      4,
+      4,
+      1
+     ],
+     "merged": true,
+     "default": true,
+     "median_ns": 1928896,
+     "calls_per_sample": 6,
+     "samples_ns": [
+      1950009.3333333333,
+      1927694.1666666667,
+      1935149,
+      1928745.1666666667,
+      1928896,
+      1924143.1666666667,
+      1955457.1666666667
+     ]
+    },
+    {
+     "workers": 1,
+     "ranges": [
+      9
+     ],
+     "merged": false,
+     "default": false,
+     "median_ns": 2375737.6,
+     "calls_per_sample": 5,
+     "samples_ns": [
+      2373908.4,
+      2379109.8,
+      2376344.2,
+      2376428.4,
+      2375737.6,
+      2374261.2,
+      2373887.2
+     ],
+     "median_ratio": 1.231656657486977
+    },
+    {
+     "workers": 2,
+     "ranges": [
+      8,
+      1
+     ],
+     "merged": true,
+     "default": false,
+     "median_ns": 2203198.4,
+     "calls_per_sample": 5,
+     "samples_ns": [
+      2202534.8,
+      2133648.8,
+      2203198.4,
+      2236453.8,
+      2208690.2,
+      2128300.6,
+      2211269.6
+     ],
+     "median_ratio": 1.1308197580054382
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "default_workers": 4,
+   "workers": 0,
+   "default_ns": 1874411.5,
+   "chosen_ns": 1874411.5,
+   "candidates": [
+    {
+     "workers": 4,
+     "ranges": [
+      4,
+      4,
+      2
+     ],
+     "merged": true,
+     "default": true,
+     "median_ns": 1874411.5,
+     "calls_per_sample": 6,
+     "samples_ns": [
+      1872677.5,
+      1879679.8333333333,
+      1872091.1666666667,
+      1879996.5,
+      1881829.1666666667,
+      1874411.5,
+      1872503.5
+     ]
+    },
+    {
+     "workers": 1,
+     "ranges": [
+      10
+     ],
+     "merged": false,
+     "default": false,
+     "median_ns": 2499158,
+     "calls_per_sample": 4,
+     "samples_ns": [
+      2498515.75,
+      2500112.75,
+      2562856,
+      2490727.25,
+      2504029,
+      2499158,
+      2487320
+     ],
+     "median_ratio": 1.3306356625534996
+    },
+    {
+     "workers": 2,
+     "ranges": [
+      8,
+      2
+     ],
+     "merged": true,
+     "default": false,
+     "median_ns": 2262599,
+     "calls_per_sample": 5,
+     "samples_ns": [
+      2255921.4,
+      2267102.2,
+      2292290.8,
+      2261994.2,
+      2262599,
+      2172816.6,
+      2271871.4
+     ],
+     "median_ratio": 1.2046502400974006
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "default_workers": 4,
+   "workers": 0,
+   "default_ns": 2133572.4,
+   "chosen_ns": 2133572.4,
+   "candidates": [
+    {
+     "workers": 4,
+     "ranges": [
+      4,
+      4,
+      3
+     ],
+     "merged": true,
+     "default": true,
+     "median_ns": 2133572.4,
+     "calls_per_sample": 5,
+     "samples_ns": [
+      2116571.2,
+      2133572.4,
+      2133786.6,
+      2153961.8,
+      2120350,
+      2153707.8,
+      2125864.8
+     ]
+    },
+    {
+     "workers": 1,
+     "ranges": [
+      11
+     ],
+     "merged": false,
+     "default": false,
+     "median_ns": 2771044.75,
+     "calls_per_sample": 4,
+     "samples_ns": [
+      2773869.25,
+      2798417.5,
+      2766951,
+      2768556.75,
+      2771044.75,
+      2775464.75,
+      2770013.25
+     ],
+     "median_ratio": 1.3030053698617148
+    },
+    {
+     "workers": 2,
+     "ranges": [
+      8,
+      3
+     ],
+     "merged": true,
+     "default": false,
+     "median_ns": 2234858.4,
+     "calls_per_sample": 5,
+     "samples_ns": [
+      2229978,
+      2324014.2,
+      2393130.6,
+      2234858.4,
+      2366795,
+      2219740.4,
+      2226268.4
+     ],
+     "median_ratio": 1.0535804323520985
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "default_workers": 4,
+   "workers": 0,
+   "default_ns": 2217466.4,
+   "chosen_ns": 2217466.4,
+   "candidates": [
+    {
+     "workers": 4,
+     "ranges": [
+      4,
+      4,
+      4
+     ],
+     "merged": true,
+     "default": true,
+     "median_ns": 2217466.4,
+     "calls_per_sample": 5,
+     "samples_ns": [
+      2225423.2,
+      2202361,
+      2224179.4,
+      2217466.4,
+      2197279.6,
+      2210020.8,
+      2220754.4
+     ]
+    },
+    {
+     "workers": 1,
+     "ranges": [
+      12
+     ],
+     "merged": false,
+     "default": false,
+     "median_ns": 2769703.75,
+     "calls_per_sample": 4,
+     "samples_ns": [
+      2769618.5,
+      2774385.5,
+      2801197,
+      2801654.25,
+      2769703.75,
+      2768032,
+      2767818.75
+     ],
+     "median_ratio": 1.2594294327157243
+    },
+    {
+     "workers": 2,
+     "ranges": [
+      8,
+      4
+     ],
+     "merged": true,
+     "default": false,
+     "median_ns": 2404537.6,
+     "calls_per_sample": 5,
+     "samples_ns": [
+      2405465.2,
+      2405928.4,
+      2385044.8,
+      2396306.8,
+      2395091.4,
+      2428889.4,
+      2404537.6
+     ],
+     "median_ratio": 1.0827571027214897
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "default_workers": 4,
+   "workers": 0,
+   "default_ns": 2171513.6,
+   "chosen_ns": 2171513.6,
+   "candidates": [
+    {
+     "workers": 4,
+     "ranges": [
+      4,
+      4,
+      4,
+      1
+     ],
+     "merged": true,
+     "default": true,
+     "median_ns": 2171513.6,
+     "calls_per_sample": 5,
+     "samples_ns": [
+      2159653.4,
+      2165884.6,
+      2175182.4,
+      2166870,
+      2171513.6,
+      2173130.2,
+      2171929.4
+     ]
+    },
+    {
+     "workers": 1,
+     "ranges": [
+      13
+     ],
+     "merged": false,
+     "default": false,
+     "median_ns": 3163739,
+     "calls_per_sample": 4,
+     "samples_ns": [
+      3179648.25,
+      3168960.5,
+      3163739,
+      3154294,
+      3150577.75,
+      3182130,
+      3157291
+     ],
+     "median_ratio": 1.455691388961959
+    },
+    {
+     "workers": 2,
+     "ranges": [
+      8,
+      5
+     ],
+     "merged": true,
+     "default": false,
+     "median_ns": 2539362.6,
+     "calls_per_sample": 5,
+     "samples_ns": [
+      2536757.8,
+      2539362.6,
+      2540130.4,
+      2547401.6,
+      2309150.2,
+      2540062.2,
+      2305878.2
+     ],
+     "median_ratio": 1.1688495240644117
+    }
+   ]
+  },
+  {
+   "n": 14,
+   "default_workers": 4,
+   "workers": 0,
+   "default_ns": 2170288.4,
+   "chosen_ns": 2170288.4,
+   "candidates": [
+    {
+     "workers": 4,
+     "ranges": [
+      4,
+      4,
+      4,
+      2
+     ],
+     "merged": true,
+     "default": true,
+     "median_ns": 2170288.4,
+     "calls_per_sample": 5,
+     "samples_ns": [
+      2184562.6,
+      2170125.8,
+      2173753,
+      2170288.4,
+      2172933,
+      2168765,
+      2168816.6
+     ]
+    },
+    {
+     "workers": 1,
+     "ranges": [
+      14
+     ],
+     "merged": false,
+     "default": false,
+     "median_ns": 3320760,
+     "calls_per_sample": 3,
+     "samples_ns": [
+      3315089,
+      3324822.3333333335,
+      3320760,
+      3307403,
+      3329704,
+      3316152,
+      3322391.3333333335
+     ],
+     "median_ratio": 1.5290508653542454
+    },
+    {
+     "workers": 2,
+     "ranges": [
+      8,
+      6
+     ],
+     "merged": true,
+     "default": false,
+     "median_ns": 2545016.4,
+     "calls_per_sample": 5,
+     "samples_ns": [
+      2313458,
+      2560306,
+      2541755.4,
+      2554978.8,
+      2550566.4,
+      2339657.4,
+      2545016.4
+     ],
+     "median_ratio": 1.1734585579988643
+    }
+   ]
+  },
+  {
+   "n": 15,
+   "default_workers": 4,
+   "workers": 0,
+   "default_ns": 2160085,
+   "chosen_ns": 2160085,
+   "candidates": [
+    {
+     "workers": 4,
+     "ranges": [
+      4,
+      4,
+      4,
+      3
+     ],
+     "merged": true,
+     "default": true,
+     "median_ns": 2160085,
+     "calls_per_sample": 5,
+     "samples_ns": [
+      2161147.8,
+      2153724,
+      2152725.6,
+      2166585.8,
+      2156437.2,
+      2165963.2,
+      2160085
+     ]
+    },
+    {
+     "workers": 1,
+     "ranges": [
+      15
+     ],
+     "merged": false,
+     "default": false,
+     "median_ns": 3421854.3333333335,
+     "calls_per_sample": 3,
+     "samples_ns": [
+      3422710,
+      3428154,
+      3420301.3333333335,
+      3419959.3333333335,
+      3418352.6666666665,
+      3421854.3333333335,
+      3426136.3333333335
+     ],
+     "median_ratio": 1.585185354188226
+    },
+    {
+     "workers": 2,
+     "ranges": [
+      8,
+      7
+     ],
+     "merged": true,
+     "default": false,
+     "median_ns": 2590569,
+     "calls_per_sample": 5,
+     "samples_ns": [
+      2587743.8,
+      2591389.8,
+      2589222.8,
+      2590569,
+      2586615.2,
+      2591025.2,
+      2593110.4
+     ],
+     "median_ratio": 1.1994855217671072
+    }
+   ]
+  },
+  {
+   "n": 16,
+   "default_workers": 4,
+   "workers": 0,
+   "default_ns": 2205018.6,
+   "chosen_ns": 2205018.6,
+   "candidates": [
+    {
+     "workers": 4,
+     "ranges": [
+      4,
+      4,
+      4,
+      4
+     ],
+     "merged": true,
+     "default": true,
+     "median_ns": 2205018.6,
+     "calls_per_sample": 5,
+     "samples_ns": [
+      2199099.8,
+      2256707.8,
+      2174577.4,
+      2191001.2,
+      2205018.6,
+      2205071,
+      2215929.6
+     ]
+    },
+    {
+     "workers": 1,
+     "ranges": [
+      16
+     ],
+     "merged": false,
+     "default": false,
+     "median_ns": 3421117.3333333335,
+     "calls_per_sample": 3,
+     "samples_ns": [
+      3433607,
+      3430877,
+      3420944.6666666665,
+      3421117.3333333335,
+      3432859.6666666665,
+      3420202.3333333335,
+      3418557.3333333335
+     ],
+     "median_ratio": 1.5568393240159817
+    },
+    {
+     "workers": 2,
+     "ranges": [
+      8,
+      8
+     ],
+     "merged": true,
+     "default": false,
+     "median_ns": 2509375.6666666665,
+     "calls_per_sample": 3,
+     "samples_ns": [
+      2505686,
+      2956587.3333333335,
+      2509375.6666666665,
+      2519697,
+      2507431.3333333335,
+      2506468.3333333335,
+      2520269
+     ],
+     "median_ratio": 1.1394144094779146
+    }
+   ]
+  },
+  {
+   "n": 24,
+   "default_workers": 4,
+   "workers": 0,
+   "default_ns": 3380220,
+   "chosen_ns": 3380220,
+   "candidates": [
+    {
+     "workers": 4,
+     "ranges": [
+      8,
+      8,
+      8
+     ],
+     "merged": true,
+     "default": true,
+     "median_ns": 3380220,
+     "calls_per_sample": 3,
+     "samples_ns": [
+      3384919.3333333335,
+      3377382.3333333335,
+      3381782.3333333335,
+      3380220,
+      3390544.3333333335,
+      3377834,
+      3379933.6666666665
+     ]
+    },
+    {
+     "workers": 1,
+     "ranges": [
+      24
+     ],
+     "merged": false,
+     "default": false,
+     "median_ns": 4819708.666666667,
+     "calls_per_sample": 3,
+     "samples_ns": [
+      4819708.666666667,
+      4835911,
+      4821944.666666667,
+      4831400,
+      4815067.666666667,
+      4815551,
+      4814995.666666667
+     ],
+     "median_ratio": 1.4256328167695629
+    },
+    {
+     "workers": 2,
+     "ranges": [
+      12,
+      12
+     ],
+     "merged": true,
+     "default": false,
+     "median_ns": 3364356,
+     "calls_per_sample": 4,
+     "samples_ns": [
+      3368711.75,
+      3364356,
+      3367297.25,
+      3363507,
+      3347899,
+      3374740.25,
+      3348489.5
+     ],
+     "median_ratio": 0.9952118258258837,
+     "wins": 7
+    }
+   ]
+  },
+  {
+   "n": 32,
+   "default_workers": 4,
+   "workers": 0,
+   "default_ns": 3448933.3333333335,
+   "chosen_ns": 3448933.3333333335,
+   "candidates": [
+    {
+     "workers": 4,
+     "ranges": [
+      8,
+      8,
+      8,
+      8
+     ],
+     "merged": true,
+     "default": true,
+     "median_ns": 3448933.3333333335,
+     "calls_per_sample": 3,
+     "samples_ns": [
+      3425417,
+      3448933.3333333335,
+      3432252.3333333335,
+      3471003.3333333335,
+      3438677.3333333335,
+      3467567.3333333335,
+      3451863.3333333335
+     ]
+    },
+    {
+     "workers": 1,
+     "ranges": [
+      32
+     ],
+     "merged": false,
+     "default": false,
+     "median_ns": 6206104.5,
+     "calls_per_sample": 2,
+     "samples_ns": [
+      6206104.5,
+      6196526.5,
+      6204316,
+      6204981,
+      6211687,
+      6207432.5,
+      6228813.5
+     ],
+     "median_ratio": 1.804478595618405
+    },
+    {
+     "workers": 2,
+     "ranges": [
+      16,
+      16
+     ],
+     "merged": true,
+     "default": false,
+     "median_ns": 3526994.5,
+     "calls_per_sample": 2,
+     "samples_ns": [
+      3526994.5,
+      4819599.5,
+      4798628.5,
+      3519143,
+      3507058.5,
+      3511422,
+      4816241.5
+     ],
+     "median_ratio": 1.0296540537984133
+    },
+    {
+     "workers": 3,
+     "ranges": [
+      12,
+      12,
+      8
+     ],
+     "merged": true,
+     "default": false,
+     "median_ns": 4285648.333333333,
+     "calls_per_sample": 3,
+     "samples_ns": [
+      4275938,
+      4287678.666666667,
+      4280027.333333333,
+      4285648.333333333,
+      4287968.666666667,
+      4287339.333333333,
+      4285265.666666667
+     ],
+     "median_ratio": 1.243189778482236
+    }
+   ]
+  },
+  {
+   "n": 48,
+   "default_workers": 4,
+   "workers": 0,
+   "default_ns": 4964984,
+   "chosen_ns": 4964984,
+   "candidates": [
+    {
+     "workers": 4,
+     "ranges": [
+      12,
+      12,
+      12,
+      12
+     ],
+     "merged": true,
+     "default": true,
+     "median_ns": 4964984,
+     "calls_per_sample": 3,
+     "samples_ns": [
+      4986640,
+      4968071,
+      4973704.666666667,
+      4964984,
+      4936017.333333333,
+      4921486.333333333,
+      4920149
+     ]
+    },
+    {
+     "workers": 1,
+     "ranges": [
+      48
+     ],
+     "merged": false,
+     "default": false,
+     "median_ns": 8960853.5,
+     "calls_per_sample": 2,
+     "samples_ns": [
+      8960853.5,
+      8958476,
+      8958252.5,
+      8994029,
+      8957886,
+      8984588,
+      8974507.5
+     ],
+     "median_ratio": 1.8114920410619653
+    },
+    {
+     "workers": 2,
+     "ranges": [
+      24,
+      24
+     ],
+     "merged": true,
+     "default": false,
+     "median_ns": 6791299,
+     "calls_per_sample": 2,
+     "samples_ns": [
+      6791299,
+      6806515.5,
+      6807898.5,
+      4945689,
+      4931026.5,
+      6817024,
+      4953885
+     ],
+     "median_ratio": 1.3618987935764362,
+     "wins": 2
+    },
+    {
+     "workers": 3,
+     "ranges": [
+      16,
+      16,
+      16
+     ],
+     "merged": true,
+     "default": false,
+     "median_ns": 6066730,
+     "calls_per_sample": 2,
+     "samples_ns": [
+      6004756,
+      6066730,
+      6413986,
+      6151677,
+      6066130.5,
+      6058956.5,
+      6068185.5
+     ],
+     "median_ratio": 1.2311233008943978
+    }
+   ]
+  },
+  {
+   "n": 64,
+   "default_workers": 4,
+   "workers": 0,
+   "default_ns": 6158496.5,
+   "chosen_ns": 6158496.5,
+   "candidates": [
+    {
+     "workers": 4,
+     "ranges": [
+      16,
+      16,
+      16,
+      16
+     ],
+     "merged": true,
+     "default": true,
+     "median_ns": 6158496.5,
+     "calls_per_sample": 2,
+     "samples_ns": [
+      6136496.5,
+      6192407,
+      6158496.5,
+      6153198,
+      6146397,
+      6187971.5,
+      6160448
+     ]
+    },
+    {
+     "workers": 1,
+     "ranges": [
+      64
+     ],
+     "merged": false,
+     "default": false,
+     "median_ns": 11732159,
+     "calls_per_sample": 1,
+     "samples_ns": [
+      11732159,
+      11729219,
+      11746737,
+      11722672,
+      11777589,
+      11737907,
+      11730111
+     ],
+     "median_ratio": 1.9051348583289536
+    },
+    {
+     "workers": 2,
+     "ranges": [
+      32,
+      32
+     ],
+     "merged": true,
+     "default": false,
+     "median_ns": 8779848.5,
+     "calls_per_sample": 2,
+     "samples_ns": [
+      8803605.5,
+      6368562,
+      8794915,
+      8779848.5,
+      6333360,
+      8839128,
+      6328937.5
+     ],
+     "median_ratio": 1.4268756669296194
+    },
+    {
+     "workers": 3,
+     "ranges": [
+      24,
+      24,
+      16
+     ],
+     "merged": true,
+     "default": false,
+     "median_ns": 7511257,
+     "calls_per_sample": 2,
+     "samples_ns": [
+      7496358,
+      7520264.5,
+      8155747.5,
+      7490982,
+      7491510.5,
+      7523079.5,
+      7511257
+     ],
+     "median_ratio": 1.2188458539205977
+    }
+   ]
+  },
+  {
+   "n": 96,
+   "default_workers": 4,
+   "workers": 0,
+   "default_ns": 8808978,
+   "chosen_ns": 8808978,
+   "candidates": [
+    {
+     "workers": 4,
+     "ranges": [
+      24,
+      24,
+      24,
+      24
+     ],
+     "merged": true,
+     "default": true,
+     "median_ns": 8808978,
+     "calls_per_sample": 2,
+     "samples_ns": [
+      8779534,
+      8746998.5,
+      8851347,
+      8811647.5,
+      8838193.5,
+      8759759.5,
+      8808978
+     ]
+    },
+    {
+     "workers": 1,
+     "ranges": [
+      96
+     ],
+     "merged": false,
+     "default": false,
+     "median_ns": 17561223,
+     "calls_per_sample": 1,
+     "samples_ns": [
+      17540025,
+      17558830,
+      17584931,
+      17580313,
+      17554806,
+      17587475,
+      17561223
+     ],
+     "median_ratio": 1.9951221380564759
+    },
+    {
+     "workers": 2,
+     "ranges": [
+      48,
+      48
+     ],
+     "merged": true,
+     "default": false,
+     "median_ns": 15116390,
+     "calls_per_sample": 1,
+     "samples_ns": [
+      16519396,
+      15116390,
+      9104571,
+      16519529,
+      9200149,
+      9116640,
+      16428552
+     ],
+     "median_ratio": 1.7281802437716207
+    },
+    {
+     "workers": 3,
+     "ranges": [
+      32,
+      32,
+      32
+     ],
+     "merged": true,
+     "default": false,
+     "median_ns": 11267262,
+     "calls_per_sample": 1,
+     "samples_ns": [
+      11279271,
+      11225159,
+      11236562,
+      11361466,
+      11286897,
+      11267262,
+      11215703
+     ],
+     "median_ratio": 1.2833155281780373
+    }
+   ]
+  },
+  {
+   "n": 128,
+   "default_workers": 4,
+   "workers": 0,
+   "default_ns": 11414207,
+   "chosen_ns": 11414207,
+   "candidates": [
+    {
+     "workers": 4,
+     "ranges": [
+      32,
+      32,
+      32,
+      32
+     ],
+     "merged": true,
+     "default": true,
+     "median_ns": 11414207,
+     "calls_per_sample": 1,
+     "samples_ns": [
+      11420681,
+      11430523,
+      11414207,
+      11397292,
+      11388836,
+      11440756,
+      11413151
+     ]
+    },
+    {
+     "workers": 1,
+     "ranges": [
+      128
+     ],
+     "merged": false,
+     "default": false,
+     "median_ns": 23103083,
+     "calls_per_sample": 1,
+     "samples_ns": [
+      23066588,
+      23095488,
+      23116169,
+      23137984,
+      23061011,
+      23103083,
+      23216302
+     ],
+     "median_ratio": 2.024878661875542
+    },
+    {
+     "workers": 2,
+     "ranges": [
+      64,
+      64
+     ],
+     "merged": true,
+     "default": false,
+     "median_ns": 17661020,
+     "calls_per_sample": 1,
+     "samples_ns": [
+      21582096,
+      21627820,
+      11898006,
+      21619778,
+      17661020,
+      11948956,
+      12071670
+     ],
+     "median_ratio": 1.5507309087601227
+    },
+    {
+     "workers": 3,
+     "ranges": [
+      48,
+      48,
+      32
+     ],
+     "merged": true,
+     "default": false,
+     "median_ns": 14032419,
+     "calls_per_sample": 1,
+     "samples_ns": [
+      14035771,
+      16569420,
+      14131158,
+      14006966,
+      14010037,
+      14013582,
+      14032419
+     ],
+     "median_ratio": 1.229495605551876
+    }
+   ]
+  }
+ ],
+ "table": [
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0,
+  0
+ ],
+ "cpu_seconds": 14.986829
+}

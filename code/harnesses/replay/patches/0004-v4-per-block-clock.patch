@@ -1,0 +1,126 @@
+diff -ru --exclude __pycache__ src-v3/blockchain/replay_harness_test.go src/blockchain/replay_harness_test.go
+--- src-v3/blockchain/replay_harness_test.go
++++ src/blockchain/replay_harness_test.go
+@@ -40,8 +40,24 @@
+ // Between blocks a live node is idle for most of the 12 s slot while the
+ // post-block background work finishes (next-slot state cache, epoch-boundary
+ // committee/proposer caches). The harness reproduces that by waiting, outside
+-// the timed window, until the next-slot cache holds the new head and by
+-// running the epoch-boundary cache update synchronously (idle_wait_ns).
++// the timed window, until the next-slot cache holds the new head (computing it
++// synchronously if the import path did not, e.g. after the batch warm-up) and
++// by running the epoch-boundary cache update synchronously (idle_wait_ns).
++//
++// Clock (v4): before every block the wall clock is shifted so that "now" is
++// replayIntoSlot (2 s) into the block's own slot, i.e. the block is a timely
++// block of the current slot exactly as a live node sees it. Nothing in the
++// state transition reads the wall clock, but the post-block path does:
++// getFCUArgsEarlyBlock sets proposingSlot = CurrentSlot()+1 and
++// getPayloadAttribute processes a copy of the 2.35 M-validator post-state
++// forward to that slot whenever it lies more than one epoch ahead of the state
++// (the "no tracked proposer" early-out is only taken within the state's epoch
++// or the next one). With the v1-v3 clock (now = one slot after the LAST block)
++// that cost 2-5 s per block (fcu_get_args) for every block more than one epoch
++// before the end of the window and vanished for the last 32 blocks; a live
++// node never pays it. The same shift keeps the epochs-since-finality
++// heuristics (hot-state-to-DB saving, committee cache sizing) in the live
++// regime and makes fork choice treat the block as timely (proposer boost).
+ //
+ // Run:  PRYSM_BLS_BACKEND=blst|opt [PRYSM_BLS_TRACE_FILE=...] \
+ //       prysm-blockchain-replay.test -test.run '^TestReplayHarness$' -test.v -test.count=1
+@@ -394,16 +410,15 @@
+ 	s, err := NewService(ctx, opts...)
+ 	require.NoError(t, err)
+ 	require.NoError(t, s.StartFromSavedState(st))
+-	// Shift the wall clock so that the replayed (historical) blocks are "recent":
+-	// the current slot is one past the last replayed block. This keeps the
+-	// clock-based checks (future-slot check, epochs-since-finality heuristics for
+-	// hot-state-to-DB saving and cache expansion) in the same regime as a live
+-	// node importing blocks at the head. Nothing in the state transition reads
+-	// the wall clock.
+-	lastSlot := blocks[len(blocks)-1].block.Block().Slot()
+-	genesis := time.Now().Add(-time.Duration(uint64(lastSlot)+1) * time.Duration(params.BeaconConfig().SecondsPerSlot) * time.Second)
+-	s.genesisTime = genesis
+-	fcs.SetGenesisTime(genesis)
++	// Shift the wall clock so that "now" is replayIntoSlot into the slot of the
++	// first block imported through the gossip path (the warm-up blocks are then
++	// in the recent past, as for a node finishing initial sync); it is shifted
++	// again before every measured block (see the file comment, "Clock (v4)").
++	firstMeasured := warmup
++	if firstMeasured >= len(blocks) {
++		firstMeasured = len(blocks) - 1
++	}
++	setReplayClock(s, fcs, blocks[firstMeasured].block.Block().Slot(), replayIntoSlot)
+ 
+ 	collector := &stageCollector{}
+ 	replayStageObserver = collector.observe
+@@ -441,7 +456,7 @@
+ 		wcancel()
+ 		require.NoError(t, err, "warm-up batch import")
+ 		last := blocks[warmup-1]
+-		settleAfterBlock(ctx, s, last.block, last.root)
++		settleAfterBlock(ctx, s, last.block, last.root, 0)
+ 		warmupNS = time.Since(wStart).Nanoseconds()
+ 		t.Logf("rep %d: warm-up of %d blocks via ReceiveBlockBatch in %s, head slot %d", rep, warmup, time.Duration(warmupNS), s.headSlot())
+ 	}
+@@ -453,6 +468,8 @@
+ 	tamperAttErr := ""
+ 	replayStart := time.Now()
+ 	for i, rb := range measured {
++		// v4: the block (and its tampered copies) arrive replayIntoSlot into their own slot.
++		setReplayClock(s, fcs, rb.block.Block().Slot(), replayIntoSlot)
+ 		if i == tamperIdx && i+warmup > 0 {
+ 			prev := blocks[warmup+i-1].block
+ 			// (a) well-formed but wrong proposer signature (the previous block's
+@@ -498,7 +515,7 @@
+ 		}
+ 		rec := replayOne(ctx, t, s, fcs, collector, rb.block, rb.root, rep, i, "", man, backend)
+ 		if rec.Accepted {
+-			rec.IdleWaitNS = settleAfterBlock(ctx, s, rb.block, rb.root)
++			rec.IdleWaitNS = settleAfterBlock(ctx, s, rb.block, rb.root, 30*time.Second)
+ 			if idleMS > 0 {
+ 				time.Sleep(time.Duration(idleMS) * time.Millisecond)
+ 			}
+@@ -655,17 +672,39 @@
+ 	return nil
+ }
+ 
++// replayIntoSlot is how far into its own slot a replayed block "arrives"
++// (a timely block; the attestation deadline is 4 s).
++const replayIntoSlot = 2 * time.Second
++
++// setReplayClock shifts the service's and fork choice's genesis time so that
++// the wall clock is `into` after the start of `slot`.
++func setReplayClock(s *Service, fcs *doublylinkedtree.ForkChoice, slot primitives.Slot, into time.Duration) {
++	genesis := time.Now().Add(-(time.Duration(uint64(slot))*time.Duration(params.BeaconConfig().SecondsPerSlot)*time.Second + into))
++	s.genesisTime = genesis
++	fcs.SetGenesisTime(genesis)
++}
++
+ // settleAfterBlock waits for the asynchronous post-block cache work that a live
+ // node completes during the idle part of the slot: the next-slot state cache
+ // (updateCachesPostBlockProcessing goroutine) and, at epoch ends, the
+-// epoch-boundary caches (idempotent; run synchronously here).
+-func settleAfterBlock(ctx context.Context, s *Service, blk interfaces.ReadOnlySignedBeaconBlock, root [32]byte) int64 {
++// epoch-boundary caches (idempotent; run synchronously here). If the next-slot
++// cache does not hold the block within `wait` (the batch import path never
++// fills it; a live node fills it in lateBlockTasks), it is computed
++// synchronously from the cached post-state.
++func settleAfterBlock(ctx context.Context, s *Service, blk interfaces.ReadOnlySignedBeaconBlock, root [32]byte, wait time.Duration) int64 {
+ 	start := time.Now()
+ 	slot := blk.Block().Slot()
+-	deadline := start.Add(30 * time.Second)
++	deadline := start.Add(wait)
+ 	for transition.NextSlotState(root[:], slot+1) == nil && time.Now().Before(deadline) {
+ 		time.Sleep(2 * time.Millisecond)
+ 	}
++	if transition.NextSlotState(root[:], slot+1) == nil {
++		if st := s.cfg.StateGen.StateByRootIfCachedNoCopy(root); st != nil && !st.IsNil() {
++			if err := transition.UpdateNextSlotCache(ctx, root[:], st); err != nil {
++				logrus.WithError(err).Warn("replay: next-slot cache update failed")
++			}
++		}
++	}
+ 	if slots.IsEpochEnd(slot) {
+ 		if st := s.cfg.StateGen.StateByRootIfCachedNoCopy(root); st != nil && !st.IsNil() {
+ 			if err := s.handleEpochBoundary(ctx, slot, st, root[:]); err != nil {

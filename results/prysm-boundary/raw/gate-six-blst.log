@@ -1,0 +1,13 @@
+=== RUN   TestAggregateVerify
+--- PASS: TestAggregateVerify (0.08s)
+=== RUN   TestAggregateVerify_CompressedSignatures
+--- PASS: TestAggregateVerify_CompressedSignatures (0.08s)
+=== RUN   TestFastAggregateVerify
+--- PASS: TestFastAggregateVerify (0.06s)
+=== RUN   TestMultipleSignatureVerification
+--- PASS: TestMultipleSignatureVerification (0.09s)
+=== RUN   TestEth2FastAggregateVerify
+--- PASS: TestEth2FastAggregateVerify (0.06s)
+=== RUN   TestPublicKey_Aggregate
+--- PASS: TestPublicKey_Aggregate (0.00s)
+PASS

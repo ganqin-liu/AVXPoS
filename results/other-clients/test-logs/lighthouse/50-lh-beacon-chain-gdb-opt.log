@@ -1,0 +1,65 @@
+# date: 2026-11-16T09:05:55Z
+# binary: $WORK/clients-bench-r52/port/bin/beacon_chain_tests-avxpos-rev sha256 5874cad937b619fc60e7a6e0787ae5eb19f71af0a662ff94142ed613dad1e5ce
+===== BEGIN block_verification::invalid_signature_attestation
+test block_verification::invalid_signature_attestation ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 216 filtered out; finished in 11.22s
+[Inferior 1 (process 3596448) exited normally]
+1       breakpoint     keep y   0x000055555764b201 <avxpos4_vms8_accumulate+17>
+	breakpoint already hit 606 times
+2       breakpoint     keep y   0x000055555764ec20 <avxpos4_vms8_finalverify>
+	breakpoint already hit 588 times
+3       breakpoint     keep y   0x000055555764ec40 <avxpos4_vms8_commit>
+	breakpoint already hit 1194 times
+4       breakpoint     keep y   <PENDING>          pairing_chk_n_mul_n_aggr_compressed_sig_pk_in_g1_mloop_n_msg32_scalar64_vec
+5       breakpoint     keep y   <PENDING>          pairing_finalverify_vec
+6       breakpoint     keep y   <PENDING>          avx_pairing_finalverify_ctx
+7       breakpoint     keep y   <PENDING>          avx_pairing_commit_ctx
+8       breakpoint     keep y   0x000055555763d470 <avxpos_lighthouse_accumulate_range>
+	breakpoint already hit 606 times
+9       breakpoint     keep y   0x000055555763d550 <avxpos_lighthouse_finalverify>
+	breakpoint already hit 588 times
+10      breakpoint     keep y   <PENDING>          avxpos_grandine_accumulate_range
+11      breakpoint     keep y   <PENDING>          avxpos_grandine_finalverify
+===== END block_verification::invalid_signature_attestation
+===== BEGIN attestation_verification::aggregated_gossip_verification
+test attestation_verification::aggregated_gossip_verification ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 216 filtered out; finished in 7.06s
+[Inferior 1 (process 3596511) exited normally]
+1       breakpoint     keep y   0x000055555764b201 <avxpos4_vms8_accumulate+17>
+	breakpoint already hit 390 times
+2       breakpoint     keep y   0x000055555764ec20 <avxpos4_vms8_finalverify>
+	breakpoint already hit 295 times
+3       breakpoint     keep y   0x000055555764ec40 <avxpos4_vms8_commit>
+	breakpoint already hit 685 times
+4       breakpoint     keep y   <PENDING>          pairing_chk_n_mul_n_aggr_compressed_sig_pk_in_g1_mloop_n_msg32_scalar64_vec
+5       breakpoint     keep y   <PENDING>          pairing_finalverify_vec
+6       breakpoint     keep y   <PENDING>          avx_pairing_finalverify_ctx
+7       breakpoint     keep y   <PENDING>          avx_pairing_commit_ctx
+8       breakpoint     keep y   0x000055555763d470 <avxpos_lighthouse_accumulate_range>
+	breakpoint already hit 390 times
+9       breakpoint     keep y   0x000055555763d550 <avxpos_lighthouse_finalverify>
+	breakpoint already hit 295 times
+10      breakpoint     keep y   <PENDING>          avxpos_grandine_accumulate_range
+11      breakpoint     keep y   <PENDING>          avxpos_grandine_finalverify
+===== END attestation_verification::aggregated_gossip_verification
+===== BEGIN sync_committee_verification::aggregated_gossip_verification
+test sync_committee_verification::aggregated_gossip_verification ... ok
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 216 filtered out; finished in 26.99s
+[Inferior 1 (process 3596729) exited normally]
+1       breakpoint     keep y   0x000055555764b201 <avxpos4_vms8_accumulate+17>
+	breakpoint already hit 14 times
+2       breakpoint     keep y   0x000055555764ec20 <avxpos4_vms8_finalverify>
+	breakpoint already hit 12 times
+3       breakpoint     keep y   0x000055555764ec40 <avxpos4_vms8_commit>
+	breakpoint already hit 26 times
+4       breakpoint     keep y   <PENDING>          pairing_chk_n_mul_n_aggr_compressed_sig_pk_in_g1_mloop_n_msg32_scalar64_vec
+5       breakpoint     keep y   <PENDING>          pairing_finalverify_vec
+6       breakpoint     keep y   <PENDING>          avx_pairing_finalverify_ctx
+7       breakpoint     keep y   <PENDING>          avx_pairing_commit_ctx
+8       breakpoint     keep y   0x000055555763d470 <avxpos_lighthouse_accumulate_range>
+	breakpoint already hit 14 times
+9       breakpoint     keep y   0x000055555763d550 <avxpos_lighthouse_finalverify>
+	breakpoint already hit 12 times
+10      breakpoint     keep y   <PENDING>          avxpos_grandine_accumulate_range
+11      breakpoint     keep y   <PENDING>          avxpos_grandine_finalverify
+===== END sync_committee_verification::aggregated_gossip_verification

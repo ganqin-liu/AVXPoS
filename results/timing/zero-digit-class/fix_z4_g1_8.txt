@@ -1,0 +1,18 @@
+kernel=g1_8
+target=avxpos4_p1_affine_pmul8 -> avxpos4_r52_g1_pmul8 (window 4)
+lanes=8 coefficient_bits=64 traces=1000000 warmup=1000 seed=0xdecafbad12345678 threshold=10.0
+class0_fixed: n=500000 mean=85954.9 median=85409 var=22676614.9
+class1_random: n=500000 mean=85963.8 median=85409 var=21312562.9
+t_raw=-0.9484 abs_t_raw=0.9484
+t_crop_max=1.3081 abs_t_crop_max=1.3081 at_crop=77 quantile=0.9955 threshold_cycles=104630 samples_kept=996567
+t_second_order=0.2938 abs_t_second_order=0.2938
+max_abs_t=1.3081 result=PASS(no leakage detected)
+classmode=0 fixedset=0 probe_iters=20000
+gen0=fixz gen1=fixnz mean_zero_digits_per_coeff class0=13.875 class1=0.000
+kernel n=250000 t_raw=-0.2369 t_crop_max=1.2078 (crop 31, q=0.8912) t_2nd=-0.3031 max_abs_t=1.2078
+kernel n=500000 t_raw=-0.8407 t_crop_max=1.9653 (crop 6, q=0.3844) t_2nd=-1.1899 max_abs_t=1.9653
+kernel n=1000000 t_raw=-0.9484 t_crop_max=1.3081 (crop 77, q=0.9955) t_2nd=0.2938 max_abs_t=1.3081
+probe  n=250000 t_raw=0.4619 t_crop_max=-3.3796 (crop 11, q=0.5647) t_2nd=0.8065 max_abs_t=3.3796
+probe  n=500000 t_raw=-0.0174 t_crop_max=2.2356 (crop 0, q=0.0670) t_2nd=0.2477 max_abs_t=2.2356
+probe  n=1000000 t_raw=0.3184 t_crop_max=2.1811 (crop 53, q=0.9763) t_2nd=0.1336 max_abs_t=2.1811
+measure_seconds=98 sink=1833081

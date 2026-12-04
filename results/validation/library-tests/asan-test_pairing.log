@@ -1,0 +1,2 @@
+$LIBRARY/build/correctness/e72b8906e66bb77286a70785be7d270109c0f752483e6f0aa4080763503091c1/sanitized/test_pairing
+PASS pairing adapter: 699 comparisons; canonical boundaries, random/edge Fp12 mul and aliases, in-place final exp, n=0..17/24/31/32/63/64/65/127/128/129, independent scalar BLST oracle, exact 1/2/4/8 routing counters and R48-entry trap, final-exponent route counters (10 packed isolated squares, 1 BLST Fp2 inverse), infinity/cancellation/wrong pairing, guard pages, concurrent empty calls

@@ -1,0 +1,488 @@
+# date: 2026-11-14T02:01:51Z
+# env: AVXPOS_LIB=opt AVXPOS_OPT_LIB=$WORK/clients-bench-r52/port/native/libavxpos4_opt.a
++ bash $WORK/clients-bench-r52/client-path/scripts/run_client_path_tests.sh avxpos run
++ [avxpos/run] start 2026-11-14 10:01:51 rustc=rustc 1.95.0 (59807616e 2026-04-14) features=bls/avxpos
+   Compiling avxpos_backend v0.1.0 ($WORK/clients-bench-r52/src/grandine/bls/avxpos_backend)
+   Compiling bls-blst v0.0.0 ($WORK/clients-bench-r52/src/grandine/bls/bls-blst)
+   Compiling bls v0.0.0 ($WORK/clients-bench-r52/src/grandine/bls)
+   Compiling types v0.0.0 ($WORK/clients-bench-r52/src/grandine/types)
+   Compiling prometheus_metrics v0.1.0 ($WORK/clients-bench-r52/src/grandine/prometheus_metrics)
+   Compiling shuffling v0.0.0 ($WORK/clients-bench-r52/src/grandine/shuffling)
+   Compiling execution_engine v0.0.0 ($WORK/clients-bench-r52/src/grandine/execution_engine)
+   Compiling deposit_tree v0.0.0 ($WORK/clients-bench-r52/src/grandine/deposit_tree)
+   Compiling pubkey_cache v0.0.0 ($WORK/clients-bench-r52/src/grandine/pubkey_cache)
+   Compiling helper_functions v0.0.0 ($WORK/clients-bench-r52/src/grandine/helper_functions)
+   Compiling transition_functions v0.0.0 ($WORK/clients-bench-r52/src/grandine/transition_functions)
+   Compiling genesis v0.0.0 ($WORK/clients-bench-r52/src/grandine/genesis)
+   Compiling interop v0.0.0 ($WORK/clients-bench-r52/src/grandine/interop)
+   Compiling factory v0.0.0 ($WORK/clients-bench-r52/src/grandine/factory)
+warning: extern crate `deposit_tree` is unused in crate `avxpos_client_path`
+  |
+  = help: remove the dependency or add `use deposit_tree as _;` to the crate root
+  = note: requested on the command line with `-W unused-crate-dependencies`
+
+warning: extern crate `itertools` is unused in crate `avxpos_client_path`
+  |
+  = help: remove the dependency or add `use itertools as _;` to the crate root
+
+warning: extern crate `typenum` is unused in crate `avxpos_client_path`
+  |
+  = help: remove the dependency or add `use typenum as _;` to the crate root
+
+warning: `factory` (test "avxpos_client_path") generated 3 warnings
+    Finished `test` profile [unoptimized + debuginfo] target(s) in 12.89s
+     Running tests/avxpos_client_path.rs (target/debug/deps/avxpos_client_path-594e426e7f1b6fff)
+
+running 15 tests
+test altair_attestation_batch ... CLIENT_PATH [altair] gossip attestation batch n=1: valid
+CLIENT_PATH [altair] gossip attestation batch n=1: B2 wrong-message signature
+CLIENT_PATH [altair] gossip attestation batch n=1: B3 non-G2 signature
+CLIENT_PATH [altair] gossip attestation batch n=5: valid
+CLIENT_PATH [altair] gossip attestation batch n=5: B1 swapped signatures
+CLIENT_PATH [altair] gossip attestation batch n=5: B2 wrong-message signature
+CLIENT_PATH [altair] gossip attestation batch n=5: B3 non-G2 signature
+CLIENT_PATH [altair] gossip attestation batch n=24: valid
+CLIENT_PATH [altair] gossip attestation batch n=24: B1 swapped signatures
+CLIENT_PATH [altair] gossip attestation batch n=24: B2 wrong-message signature
+CLIENT_PATH [altair] gossip attestation batch n=24: B3 non-G2 signature
+CLIENT_PATH [altair] gossip attestation batch n=64: valid
+CLIENT_PATH [altair] gossip attestation batch n=64: B1 swapped signatures
+CLIENT_PATH [altair] gossip attestation batch n=64: B2 wrong-message signature
+CLIENT_PATH [altair] gossip attestation batch n=64: B3 non-G2 signature
+CLIENT_PATH [altair] attestation-batch cases passed
+ok
+test altair_state_transition ... CLIENT_PATH [altair] factory: genesis + blocks up to epoch 2
+CLIENT_PATH [altair] replay: 16 blocks through untrusted_state_transition
+CLIENT_PATH [altair] replay block slot=1 attestations=2
+CLIENT_PATH [altair] replay block slot=2 attestations=2
+CLIENT_PATH [altair] replay block slot=3 attestations=2
+CLIENT_PATH [altair] replay block slot=4 attestations=2
+CLIENT_PATH [altair] replay block slot=5 attestations=2
+CLIENT_PATH [altair] replay block slot=6 attestations=2
+CLIENT_PATH [altair] replay block slot=7 attestations=2
+CLIENT_PATH [altair] replay block slot=8 attestations=2
+CLIENT_PATH [altair] replay block slot=9 attestations=2
+CLIENT_PATH [altair] replay block slot=10 attestations=2
+CLIENT_PATH [altair] replay block slot=11 attestations=2
+CLIENT_PATH [altair] replay block slot=12 attestations=2
+CLIENT_PATH [altair] replay block slot=13 attestations=2
+CLIENT_PATH [altair] replay block slot=14 attestations=2
+CLIENT_PATH [altair] replay block slot=15 attestations=2
+CLIENT_PATH [altair] replay block slot=16 attestations=2
+CLIENT_PATH [altair] replay ok: 16 blocks accepted
+CLIENT_PATH [altair] positive control slot=10: re-built unchanged block accepted
+CLIENT_PATH [altair] negative case N1-block-signature-from-other-block (slot 10): untrusted_state_transition
+CLIENT_PATH [altair] negative case N1-block-signature-from-other-block rejected: collection of multiple signatures is invalid
+CLIENT_PATH [altair] negative case N2-randao-wrong-epoch (slot 10): untrusted_state_transition
+CLIENT_PATH [altair] negative case N2-randao-wrong-epoch rejected: collection of multiple signatures is invalid
+CLIENT_PATH [altair] negative case N3-attestation-signature-wrong-message (slot 10): untrusted_state_transition
+CLIENT_PATH [altair] negative case N3-attestation-signature-wrong-message rejected: collection of multiple signatures is invalid
+CLIENT_PATH [altair] negative case N4-attestation-signature-not-in-G2 (slot 10): untrusted_state_transition
+CLIENT_PATH [altair] negative case N4-attestation-signature-not-in-G2 rejected: collection of multiple signatures is invalid
+CLIENT_PATH [altair] negative case N5-attestation-signature-infinity (slot 10): untrusted_state_transition
+CLIENT_PATH [altair] negative case N5-attestation-signature-infinity rejected: collection of multiple signatures is invalid
+CLIENT_PATH [altair] negative case N6-sync-aggregate-wrong-message (slot 10): untrusted_state_transition
+CLIENT_PATH [altair] negative case N6-sync-aggregate-wrong-message rejected: collection of multiple signatures is invalid
+CLIENT_PATH [altair] positive control slot=16: re-built unchanged block accepted
+CLIENT_PATH [altair] negative case N1-block-signature-from-other-block (slot 16): untrusted_state_transition
+CLIENT_PATH [altair] negative case N1-block-signature-from-other-block rejected: collection of multiple signatures is invalid
+CLIENT_PATH [altair] negative case N2-randao-wrong-epoch (slot 16): untrusted_state_transition
+CLIENT_PATH [altair] negative case N2-randao-wrong-epoch rejected: collection of multiple signatures is invalid
+CLIENT_PATH [altair] negative case N3-attestation-signature-wrong-message (slot 16): untrusted_state_transition
+CLIENT_PATH [altair] negative case N3-attestation-signature-wrong-message rejected: collection of multiple signatures is invalid
+CLIENT_PATH [altair] negative case N4-attestation-signature-not-in-G2 (slot 16): untrusted_state_transition
+CLIENT_PATH [altair] negative case N4-attestation-signature-not-in-G2 rejected: collection of multiple signatures is invalid
+CLIENT_PATH [altair] negative case N5-attestation-signature-infinity (slot 16): untrusted_state_transition
+CLIENT_PATH [altair] negative case N5-attestation-signature-infinity rejected: collection of multiple signatures is invalid
+CLIENT_PATH [altair] negative case N6-sync-aggregate-wrong-message (slot 16): untrusted_state_transition
+CLIENT_PATH [altair] negative case N6-sync-aggregate-wrong-message rejected: collection of multiple signatures is invalid
+CLIENT_PATH [altair] state-transition cases passed
+ok
+test bellatrix_attestation_batch ... CLIENT_PATH [bellatrix] gossip attestation batch n=1: valid
+CLIENT_PATH [bellatrix] gossip attestation batch n=1: B2 wrong-message signature
+CLIENT_PATH [bellatrix] gossip attestation batch n=1: B3 non-G2 signature
+CLIENT_PATH [bellatrix] gossip attestation batch n=5: valid
+CLIENT_PATH [bellatrix] gossip attestation batch n=5: B1 swapped signatures
+CLIENT_PATH [bellatrix] gossip attestation batch n=5: B2 wrong-message signature
+CLIENT_PATH [bellatrix] gossip attestation batch n=5: B3 non-G2 signature
+CLIENT_PATH [bellatrix] gossip attestation batch n=24: valid
+CLIENT_PATH [bellatrix] gossip attestation batch n=24: B1 swapped signatures
+CLIENT_PATH [bellatrix] gossip attestation batch n=24: B2 wrong-message signature
+CLIENT_PATH [bellatrix] gossip attestation batch n=24: B3 non-G2 signature
+CLIENT_PATH [bellatrix] gossip attestation batch n=64: valid
+CLIENT_PATH [bellatrix] gossip attestation batch n=64: B1 swapped signatures
+CLIENT_PATH [bellatrix] gossip attestation batch n=64: B2 wrong-message signature
+CLIENT_PATH [bellatrix] gossip attestation batch n=64: B3 non-G2 signature
+CLIENT_PATH [bellatrix] attestation-batch cases passed
+ok
+test bellatrix_state_transition ... CLIENT_PATH [bellatrix] factory: genesis + blocks up to epoch 2
+CLIENT_PATH [bellatrix] replay: 16 blocks through untrusted_state_transition
+CLIENT_PATH [bellatrix] replay block slot=1 attestations=2
+CLIENT_PATH [bellatrix] replay block slot=2 attestations=2
+CLIENT_PATH [bellatrix] replay block slot=3 attestations=2
+CLIENT_PATH [bellatrix] replay block slot=4 attestations=2
+CLIENT_PATH [bellatrix] replay block slot=5 attestations=2
+CLIENT_PATH [bellatrix] replay block slot=6 attestations=2
+CLIENT_PATH [bellatrix] replay block slot=7 attestations=2
+CLIENT_PATH [bellatrix] replay block slot=8 attestations=2
+CLIENT_PATH [bellatrix] replay block slot=9 attestations=2
+CLIENT_PATH [bellatrix] replay block slot=10 attestations=2
+CLIENT_PATH [bellatrix] replay block slot=11 attestations=2
+CLIENT_PATH [bellatrix] replay block slot=12 attestations=2
+CLIENT_PATH [bellatrix] replay block slot=13 attestations=2
+CLIENT_PATH [bellatrix] replay block slot=14 attestations=2
+CLIENT_PATH [bellatrix] replay block slot=15 attestations=2
+CLIENT_PATH [bellatrix] replay block slot=16 attestations=2
+CLIENT_PATH [bellatrix] replay ok: 16 blocks accepted
+CLIENT_PATH [bellatrix] positive control slot=10: re-built unchanged block accepted
+CLIENT_PATH [bellatrix] negative case N1-block-signature-from-other-block (slot 10): untrusted_state_transition
+CLIENT_PATH [bellatrix] negative case N1-block-signature-from-other-block rejected: collection of multiple signatures is invalid
+CLIENT_PATH [bellatrix] negative case N2-randao-wrong-epoch (slot 10): untrusted_state_transition
+CLIENT_PATH [bellatrix] negative case N2-randao-wrong-epoch rejected: collection of multiple signatures is invalid
+CLIENT_PATH [bellatrix] negative case N3-attestation-signature-wrong-message (slot 10): untrusted_state_transition
+CLIENT_PATH [bellatrix] negative case N3-attestation-signature-wrong-message rejected: collection of multiple signatures is invalid
+CLIENT_PATH [bellatrix] negative case N4-attestation-signature-not-in-G2 (slot 10): untrusted_state_transition
+CLIENT_PATH [bellatrix] negative case N4-attestation-signature-not-in-G2 rejected: collection of multiple signatures is invalid
+CLIENT_PATH [bellatrix] negative case N5-attestation-signature-infinity (slot 10): untrusted_state_transition
+CLIENT_PATH [bellatrix] negative case N5-attestation-signature-infinity rejected: collection of multiple signatures is invalid
+CLIENT_PATH [bellatrix] negative case N6-sync-aggregate-wrong-message (slot 10): untrusted_state_transition
+CLIENT_PATH [bellatrix] negative case N6-sync-aggregate-wrong-message rejected: collection of multiple signatures is invalid
+CLIENT_PATH [bellatrix] positive control slot=16: re-built unchanged block accepted
+CLIENT_PATH [bellatrix] negative case N1-block-signature-from-other-block (slot 16): untrusted_state_transition
+CLIENT_PATH [bellatrix] negative case N1-block-signature-from-other-block rejected: collection of multiple signatures is invalid
+CLIENT_PATH [bellatrix] negative case N2-randao-wrong-epoch (slot 16): untrusted_state_transition
+CLIENT_PATH [bellatrix] negative case N2-randao-wrong-epoch rejected: collection of multiple signatures is invalid
+CLIENT_PATH [bellatrix] negative case N3-attestation-signature-wrong-message (slot 16): untrusted_state_transition
+CLIENT_PATH [bellatrix] negative case N3-attestation-signature-wrong-message rejected: collection of multiple signatures is invalid
+CLIENT_PATH [bellatrix] negative case N4-attestation-signature-not-in-G2 (slot 16): untrusted_state_transition
+CLIENT_PATH [bellatrix] negative case N4-attestation-signature-not-in-G2 rejected: collection of multiple signatures is invalid
+CLIENT_PATH [bellatrix] negative case N5-attestation-signature-infinity (slot 16): untrusted_state_transition
+CLIENT_PATH [bellatrix] negative case N5-attestation-signature-infinity rejected: collection of multiple signatures is invalid
+CLIENT_PATH [bellatrix] negative case N6-sync-aggregate-wrong-message (slot 16): untrusted_state_transition
+CLIENT_PATH [bellatrix] negative case N6-sync-aggregate-wrong-message rejected: collection of multiple signatures is invalid
+CLIENT_PATH [bellatrix] state-transition cases passed
+ok
+test capella_attestation_batch ... CLIENT_PATH [capella] gossip attestation batch n=1: valid
+CLIENT_PATH [capella] gossip attestation batch n=1: B2 wrong-message signature
+CLIENT_PATH [capella] gossip attestation batch n=1: B3 non-G2 signature
+CLIENT_PATH [capella] gossip attestation batch n=5: valid
+CLIENT_PATH [capella] gossip attestation batch n=5: B1 swapped signatures
+CLIENT_PATH [capella] gossip attestation batch n=5: B2 wrong-message signature
+CLIENT_PATH [capella] gossip attestation batch n=5: B3 non-G2 signature
+CLIENT_PATH [capella] gossip attestation batch n=24: valid
+CLIENT_PATH [capella] gossip attestation batch n=24: B1 swapped signatures
+CLIENT_PATH [capella] gossip attestation batch n=24: B2 wrong-message signature
+CLIENT_PATH [capella] gossip attestation batch n=24: B3 non-G2 signature
+CLIENT_PATH [capella] gossip attestation batch n=64: valid
+CLIENT_PATH [capella] gossip attestation batch n=64: B1 swapped signatures
+CLIENT_PATH [capella] gossip attestation batch n=64: B2 wrong-message signature
+CLIENT_PATH [capella] gossip attestation batch n=64: B3 non-G2 signature
+CLIENT_PATH [capella] attestation-batch cases passed
+ok
+test capella_state_transition ... CLIENT_PATH [capella] factory: genesis + blocks up to epoch 2
+CLIENT_PATH [capella] replay: 16 blocks through untrusted_state_transition
+CLIENT_PATH [capella] replay block slot=1 attestations=2
+CLIENT_PATH [capella] replay block slot=2 attestations=2
+CLIENT_PATH [capella] replay block slot=3 attestations=2
+CLIENT_PATH [capella] replay block slot=4 attestations=2
+CLIENT_PATH [capella] replay block slot=5 attestations=2
+CLIENT_PATH [capella] replay block slot=6 attestations=2
+CLIENT_PATH [capella] replay block slot=7 attestations=2
+CLIENT_PATH [capella] replay block slot=8 attestations=2
+CLIENT_PATH [capella] replay block slot=9 attestations=2
+CLIENT_PATH [capella] replay block slot=10 attestations=2
+CLIENT_PATH [capella] replay block slot=11 attestations=2
+CLIENT_PATH [capella] replay block slot=12 attestations=2
+CLIENT_PATH [capella] replay block slot=13 attestations=2
+CLIENT_PATH [capella] replay block slot=14 attestations=2
+CLIENT_PATH [capella] replay block slot=15 attestations=2
+CLIENT_PATH [capella] replay block slot=16 attestations=2
+CLIENT_PATH [capella] replay ok: 16 blocks accepted
+CLIENT_PATH [capella] positive control slot=10: re-built unchanged block accepted
+CLIENT_PATH [capella] negative case N1-block-signature-from-other-block (slot 10): untrusted_state_transition
+CLIENT_PATH [capella] negative case N1-block-signature-from-other-block rejected: collection of multiple signatures is invalid
+CLIENT_PATH [capella] negative case N2-randao-wrong-epoch (slot 10): untrusted_state_transition
+CLIENT_PATH [capella] negative case N2-randao-wrong-epoch rejected: collection of multiple signatures is invalid
+CLIENT_PATH [capella] negative case N3-attestation-signature-wrong-message (slot 10): untrusted_state_transition
+CLIENT_PATH [capella] negative case N3-attestation-signature-wrong-message rejected: collection of multiple signatures is invalid
+CLIENT_PATH [capella] negative case N4-attestation-signature-not-in-G2 (slot 10): untrusted_state_transition
+CLIENT_PATH [capella] negative case N4-attestation-signature-not-in-G2 rejected: collection of multiple signatures is invalid
+CLIENT_PATH [capella] negative case N5-attestation-signature-infinity (slot 10): untrusted_state_transition
+CLIENT_PATH [capella] negative case N5-attestation-signature-infinity rejected: collection of multiple signatures is invalid
+CLIENT_PATH [capella] negative case N6-sync-aggregate-wrong-message (slot 10): untrusted_state_transition
+CLIENT_PATH [capella] negative case N6-sync-aggregate-wrong-message rejected: collection of multiple signatures is invalid
+CLIENT_PATH [capella] positive control slot=16: re-built unchanged block accepted
+CLIENT_PATH [capella] negative case N1-block-signature-from-other-block (slot 16): untrusted_state_transition
+CLIENT_PATH [capella] negative case N1-block-signature-from-other-block rejected: collection of multiple signatures is invalid
+CLIENT_PATH [capella] negative case N2-randao-wrong-epoch (slot 16): untrusted_state_transition
+CLIENT_PATH [capella] negative case N2-randao-wrong-epoch rejected: collection of multiple signatures is invalid
+CLIENT_PATH [capella] negative case N3-attestation-signature-wrong-message (slot 16): untrusted_state_transition
+CLIENT_PATH [capella] negative case N3-attestation-signature-wrong-message rejected: collection of multiple signatures is invalid
+CLIENT_PATH [capella] negative case N4-attestation-signature-not-in-G2 (slot 16): untrusted_state_transition
+CLIENT_PATH [capella] negative case N4-attestation-signature-not-in-G2 rejected: collection of multiple signatures is invalid
+CLIENT_PATH [capella] negative case N5-attestation-signature-infinity (slot 16): untrusted_state_transition
+CLIENT_PATH [capella] negative case N5-attestation-signature-infinity rejected: collection of multiple signatures is invalid
+CLIENT_PATH [capella] negative case N6-sync-aggregate-wrong-message (slot 16): untrusted_state_transition
+CLIENT_PATH [capella] negative case N6-sync-aggregate-wrong-message rejected: collection of multiple signatures is invalid
+CLIENT_PATH [capella] state-transition cases passed
+ok
+test deneb_attestation_batch ... CLIENT_PATH [deneb] gossip attestation batch n=1: valid
+CLIENT_PATH [deneb] gossip attestation batch n=1: B2 wrong-message signature
+CLIENT_PATH [deneb] gossip attestation batch n=1: B3 non-G2 signature
+CLIENT_PATH [deneb] gossip attestation batch n=5: valid
+CLIENT_PATH [deneb] gossip attestation batch n=5: B1 swapped signatures
+CLIENT_PATH [deneb] gossip attestation batch n=5: B2 wrong-message signature
+CLIENT_PATH [deneb] gossip attestation batch n=5: B3 non-G2 signature
+CLIENT_PATH [deneb] gossip attestation batch n=24: valid
+CLIENT_PATH [deneb] gossip attestation batch n=24: B1 swapped signatures
+CLIENT_PATH [deneb] gossip attestation batch n=24: B2 wrong-message signature
+CLIENT_PATH [deneb] gossip attestation batch n=24: B3 non-G2 signature
+CLIENT_PATH [deneb] gossip attestation batch n=64: valid
+CLIENT_PATH [deneb] gossip attestation batch n=64: B1 swapped signatures
+CLIENT_PATH [deneb] gossip attestation batch n=64: B2 wrong-message signature
+CLIENT_PATH [deneb] gossip attestation batch n=64: B3 non-G2 signature
+CLIENT_PATH [deneb] attestation-batch cases passed
+ok
+test deneb_state_transition ... CLIENT_PATH [deneb] factory: genesis + blocks up to epoch 2
+CLIENT_PATH [deneb] replay: 16 blocks through untrusted_state_transition
+CLIENT_PATH [deneb] replay block slot=1 attestations=2
+CLIENT_PATH [deneb] replay block slot=2 attestations=2
+CLIENT_PATH [deneb] replay block slot=3 attestations=2
+CLIENT_PATH [deneb] replay block slot=4 attestations=2
+CLIENT_PATH [deneb] replay block slot=5 attestations=2
+CLIENT_PATH [deneb] replay block slot=6 attestations=2
+CLIENT_PATH [deneb] replay block slot=7 attestations=2
+CLIENT_PATH [deneb] replay block slot=8 attestations=2
+CLIENT_PATH [deneb] replay block slot=9 attestations=2
+CLIENT_PATH [deneb] replay block slot=10 attestations=2
+CLIENT_PATH [deneb] replay block slot=11 attestations=2
+CLIENT_PATH [deneb] replay block slot=12 attestations=2
+CLIENT_PATH [deneb] replay block slot=13 attestations=2
+CLIENT_PATH [deneb] replay block slot=14 attestations=2
+CLIENT_PATH [deneb] replay block slot=15 attestations=2
+CLIENT_PATH [deneb] replay block slot=16 attestations=2
+CLIENT_PATH [deneb] replay ok: 16 blocks accepted
+CLIENT_PATH [deneb] positive control slot=10: re-built unchanged block accepted
+CLIENT_PATH [deneb] negative case N1-block-signature-from-other-block (slot 10): untrusted_state_transition
+CLIENT_PATH [deneb] negative case N1-block-signature-from-other-block rejected: collection of multiple signatures is invalid
+CLIENT_PATH [deneb] negative case N2-randao-wrong-epoch (slot 10): untrusted_state_transition
+CLIENT_PATH [deneb] negative case N2-randao-wrong-epoch rejected: collection of multiple signatures is invalid
+CLIENT_PATH [deneb] negative case N3-attestation-signature-wrong-message (slot 10): untrusted_state_transition
+CLIENT_PATH [deneb] negative case N3-attestation-signature-wrong-message rejected: collection of multiple signatures is invalid
+CLIENT_PATH [deneb] negative case N4-attestation-signature-not-in-G2 (slot 10): untrusted_state_transition
+CLIENT_PATH [deneb] negative case N4-attestation-signature-not-in-G2 rejected: collection of multiple signatures is invalid
+CLIENT_PATH [deneb] negative case N5-attestation-signature-infinity (slot 10): untrusted_state_transition
+CLIENT_PATH [deneb] negative case N5-attestation-signature-infinity rejected: collection of multiple signatures is invalid
+CLIENT_PATH [deneb] negative case N6-sync-aggregate-wrong-message (slot 10): untrusted_state_transition
+CLIENT_PATH [deneb] negative case N6-sync-aggregate-wrong-message rejected: collection of multiple signatures is invalid
+CLIENT_PATH [deneb] positive control slot=16: re-built unchanged block accepted
+CLIENT_PATH [deneb] negative case N1-block-signature-from-other-block (slot 16): untrusted_state_transition
+CLIENT_PATH [deneb] negative case N1-block-signature-from-other-block rejected: collection of multiple signatures is invalid
+CLIENT_PATH [deneb] negative case N2-randao-wrong-epoch (slot 16): untrusted_state_transition
+CLIENT_PATH [deneb] negative case N2-randao-wrong-epoch rejected: collection of multiple signatures is invalid
+CLIENT_PATH [deneb] negative case N3-attestation-signature-wrong-message (slot 16): untrusted_state_transition
+CLIENT_PATH [deneb] negative case N3-attestation-signature-wrong-message rejected: collection of multiple signatures is invalid
+CLIENT_PATH [deneb] negative case N4-attestation-signature-not-in-G2 (slot 16): untrusted_state_transition
+CLIENT_PATH [deneb] negative case N4-attestation-signature-not-in-G2 rejected: collection of multiple signatures is invalid
+CLIENT_PATH [deneb] negative case N5-attestation-signature-infinity (slot 16): untrusted_state_transition
+CLIENT_PATH [deneb] negative case N5-attestation-signature-infinity rejected: collection of multiple signatures is invalid
+CLIENT_PATH [deneb] negative case N6-sync-aggregate-wrong-message (slot 16): untrusted_state_transition
+CLIENT_PATH [deneb] negative case N6-sync-aggregate-wrong-message rejected: collection of multiple signatures is invalid
+CLIENT_PATH [deneb] state-transition cases passed
+ok
+test electra_attestation_batch ... CLIENT_PATH [electra] gossip attestation batch n=1: valid
+CLIENT_PATH [electra] gossip attestation batch n=1: B2 wrong-message signature
+CLIENT_PATH [electra] gossip attestation batch n=1: B3 non-G2 signature
+CLIENT_PATH [electra] gossip attestation batch n=5: valid
+CLIENT_PATH [electra] gossip attestation batch n=5: B1 swapped signatures
+CLIENT_PATH [electra] gossip attestation batch n=5: B2 wrong-message signature
+CLIENT_PATH [electra] gossip attestation batch n=5: B3 non-G2 signature
+CLIENT_PATH [electra] gossip attestation batch n=24: valid
+CLIENT_PATH [electra] gossip attestation batch n=24: B1 swapped signatures
+CLIENT_PATH [electra] gossip attestation batch n=24: B2 wrong-message signature
+CLIENT_PATH [electra] gossip attestation batch n=24: B3 non-G2 signature
+CLIENT_PATH [electra] gossip attestation batch n=64: valid
+CLIENT_PATH [electra] gossip attestation batch n=64: B1 swapped signatures
+CLIENT_PATH [electra] gossip attestation batch n=64: B2 wrong-message signature
+CLIENT_PATH [electra] gossip attestation batch n=64: B3 non-G2 signature
+CLIENT_PATH [electra] attestation-batch cases passed
+ok
+test electra_state_transition ... CLIENT_PATH [electra] factory: genesis + blocks up to epoch 2
+CLIENT_PATH [electra] replay: 16 blocks through untrusted_state_transition
+CLIENT_PATH [electra] replay block slot=1 attestations=1
+CLIENT_PATH [electra] replay block slot=2 attestations=1
+CLIENT_PATH [electra] replay block slot=3 attestations=1
+CLIENT_PATH [electra] replay block slot=4 attestations=1
+CLIENT_PATH [electra] replay block slot=5 attestations=1
+CLIENT_PATH [electra] replay block slot=6 attestations=1
+CLIENT_PATH [electra] replay block slot=7 attestations=1
+CLIENT_PATH [electra] replay block slot=8 attestations=1
+CLIENT_PATH [electra] replay block slot=9 attestations=1
+CLIENT_PATH [electra] replay block slot=10 attestations=1
+CLIENT_PATH [electra] replay block slot=11 attestations=1
+CLIENT_PATH [electra] replay block slot=12 attestations=1
+CLIENT_PATH [electra] replay block slot=13 attestations=1
+CLIENT_PATH [electra] replay block slot=14 attestations=1
+CLIENT_PATH [electra] replay block slot=15 attestations=1
+CLIENT_PATH [electra] replay block slot=16 attestations=1
+CLIENT_PATH [electra] replay ok: 16 blocks accepted
+CLIENT_PATH [electra] positive control slot=10: re-built unchanged block accepted
+CLIENT_PATH [electra] negative case N1-block-signature-from-other-block (slot 10): untrusted_state_transition
+CLIENT_PATH [electra] negative case N1-block-signature-from-other-block rejected: collection of multiple signatures is invalid
+CLIENT_PATH [electra] negative case N2-randao-wrong-epoch (slot 10): untrusted_state_transition
+CLIENT_PATH [electra] negative case N2-randao-wrong-epoch rejected: collection of multiple signatures is invalid
+CLIENT_PATH [electra] negative case N3-attestation-signature-wrong-message (slot 10): untrusted_state_transition
+CLIENT_PATH [electra] negative case N3-attestation-signature-wrong-message rejected: collection of multiple signatures is invalid
+CLIENT_PATH [electra] negative case N4-attestation-signature-not-in-G2 (slot 10): untrusted_state_transition
+CLIENT_PATH [electra] negative case N4-attestation-signature-not-in-G2 rejected: collection of multiple signatures is invalid
+CLIENT_PATH [electra] negative case N5-attestation-signature-infinity (slot 10): untrusted_state_transition
+CLIENT_PATH [electra] negative case N5-attestation-signature-infinity rejected: collection of multiple signatures is invalid
+CLIENT_PATH [electra] negative case N6-sync-aggregate-wrong-message (slot 10): untrusted_state_transition
+CLIENT_PATH [electra] negative case N6-sync-aggregate-wrong-message rejected: collection of multiple signatures is invalid
+CLIENT_PATH [electra] positive control slot=16: re-built unchanged block accepted
+CLIENT_PATH [electra] negative case N1-block-signature-from-other-block (slot 16): untrusted_state_transition
+CLIENT_PATH [electra] negative case N1-block-signature-from-other-block rejected: collection of multiple signatures is invalid
+CLIENT_PATH [electra] negative case N2-randao-wrong-epoch (slot 16): untrusted_state_transition
+CLIENT_PATH [electra] negative case N2-randao-wrong-epoch rejected: collection of multiple signatures is invalid
+CLIENT_PATH [electra] negative case N3-attestation-signature-wrong-message (slot 16): untrusted_state_transition
+CLIENT_PATH [electra] negative case N3-attestation-signature-wrong-message rejected: collection of multiple signatures is invalid
+CLIENT_PATH [electra] negative case N4-attestation-signature-not-in-G2 (slot 16): untrusted_state_transition
+CLIENT_PATH [electra] negative case N4-attestation-signature-not-in-G2 rejected: collection of multiple signatures is invalid
+CLIENT_PATH [electra] negative case N5-attestation-signature-infinity (slot 16): untrusted_state_transition
+CLIENT_PATH [electra] negative case N5-attestation-signature-infinity rejected: collection of multiple signatures is invalid
+CLIENT_PATH [electra] negative case N6-sync-aggregate-wrong-message (slot 16): untrusted_state_transition
+CLIENT_PATH [electra] negative case N6-sync-aggregate-wrong-message rejected: collection of multiple signatures is invalid
+CLIENT_PATH [electra] state-transition cases passed
+ok
+test fulu_attestation_batch ... CLIENT_PATH [fulu] gossip attestation batch n=1: valid
+CLIENT_PATH [fulu] gossip attestation batch n=1: B2 wrong-message signature
+CLIENT_PATH [fulu] gossip attestation batch n=1: B3 non-G2 signature
+CLIENT_PATH [fulu] gossip attestation batch n=5: valid
+CLIENT_PATH [fulu] gossip attestation batch n=5: B1 swapped signatures
+CLIENT_PATH [fulu] gossip attestation batch n=5: B2 wrong-message signature
+CLIENT_PATH [fulu] gossip attestation batch n=5: B3 non-G2 signature
+CLIENT_PATH [fulu] gossip attestation batch n=24: valid
+CLIENT_PATH [fulu] gossip attestation batch n=24: B1 swapped signatures
+CLIENT_PATH [fulu] gossip attestation batch n=24: B2 wrong-message signature
+CLIENT_PATH [fulu] gossip attestation batch n=24: B3 non-G2 signature
+CLIENT_PATH [fulu] gossip attestation batch n=64: valid
+CLIENT_PATH [fulu] gossip attestation batch n=64: B1 swapped signatures
+CLIENT_PATH [fulu] gossip attestation batch n=64: B2 wrong-message signature
+CLIENT_PATH [fulu] gossip attestation batch n=64: B3 non-G2 signature
+CLIENT_PATH [fulu] attestation-batch cases passed
+ok
+test fulu_state_transition ... CLIENT_PATH [fulu] factory: genesis + blocks up to epoch 2
+CLIENT_PATH [fulu] replay: 16 blocks through untrusted_state_transition
+CLIENT_PATH [fulu] replay block slot=1 attestations=1
+CLIENT_PATH [fulu] replay block slot=2 attestations=1
+CLIENT_PATH [fulu] replay block slot=3 attestations=1
+CLIENT_PATH [fulu] replay block slot=4 attestations=1
+CLIENT_PATH [fulu] replay block slot=5 attestations=1
+CLIENT_PATH [fulu] replay block slot=6 attestations=1
+CLIENT_PATH [fulu] replay block slot=7 attestations=1
+CLIENT_PATH [fulu] replay block slot=8 attestations=1
+CLIENT_PATH [fulu] replay block slot=9 attestations=1
+CLIENT_PATH [fulu] replay block slot=10 attestations=1
+CLIENT_PATH [fulu] replay block slot=11 attestations=1
+CLIENT_PATH [fulu] replay block slot=12 attestations=1
+CLIENT_PATH [fulu] replay block slot=13 attestations=1
+CLIENT_PATH [fulu] replay block slot=14 attestations=1
+CLIENT_PATH [fulu] replay block slot=15 attestations=1
+CLIENT_PATH [fulu] replay block slot=16 attestations=1
+CLIENT_PATH [fulu] replay ok: 16 blocks accepted
+CLIENT_PATH [fulu] positive control slot=10: re-built unchanged block accepted
+CLIENT_PATH [fulu] negative case N1-block-signature-from-other-block (slot 10): untrusted_state_transition
+CLIENT_PATH [fulu] negative case N1-block-signature-from-other-block rejected: collection of multiple signatures is invalid
+CLIENT_PATH [fulu] negative case N2-randao-wrong-epoch (slot 10): untrusted_state_transition
+CLIENT_PATH [fulu] negative case N2-randao-wrong-epoch rejected: collection of multiple signatures is invalid
+CLIENT_PATH [fulu] negative case N3-attestation-signature-wrong-message (slot 10): untrusted_state_transition
+CLIENT_PATH [fulu] negative case N3-attestation-signature-wrong-message rejected: collection of multiple signatures is invalid
+CLIENT_PATH [fulu] negative case N4-attestation-signature-not-in-G2 (slot 10): untrusted_state_transition
+CLIENT_PATH [fulu] negative case N4-attestation-signature-not-in-G2 rejected: collection of multiple signatures is invalid
+CLIENT_PATH [fulu] negative case N5-attestation-signature-infinity (slot 10): untrusted_state_transition
+CLIENT_PATH [fulu] negative case N5-attestation-signature-infinity rejected: collection of multiple signatures is invalid
+CLIENT_PATH [fulu] negative case N6-sync-aggregate-wrong-message (slot 10): untrusted_state_transition
+CLIENT_PATH [fulu] negative case N6-sync-aggregate-wrong-message rejected: collection of multiple signatures is invalid
+CLIENT_PATH [fulu] positive control slot=16: re-built unchanged block accepted
+CLIENT_PATH [fulu] negative case N1-block-signature-from-other-block (slot 16): untrusted_state_transition
+CLIENT_PATH [fulu] negative case N1-block-signature-from-other-block rejected: collection of multiple signatures is invalid
+CLIENT_PATH [fulu] negative case N2-randao-wrong-epoch (slot 16): untrusted_state_transition
+CLIENT_PATH [fulu] negative case N2-randao-wrong-epoch rejected: collection of multiple signatures is invalid
+CLIENT_PATH [fulu] negative case N3-attestation-signature-wrong-message (slot 16): untrusted_state_transition
+CLIENT_PATH [fulu] negative case N3-attestation-signature-wrong-message rejected: collection of multiple signatures is invalid
+CLIENT_PATH [fulu] negative case N4-attestation-signature-not-in-G2 (slot 16): untrusted_state_transition
+CLIENT_PATH [fulu] negative case N4-attestation-signature-not-in-G2 rejected: collection of multiple signatures is invalid
+CLIENT_PATH [fulu] negative case N5-attestation-signature-infinity (slot 16): untrusted_state_transition
+CLIENT_PATH [fulu] negative case N5-attestation-signature-infinity rejected: collection of multiple signatures is invalid
+CLIENT_PATH [fulu] negative case N6-sync-aggregate-wrong-message (slot 16): untrusted_state_transition
+CLIENT_PATH [fulu] negative case N6-sync-aggregate-wrong-message rejected: collection of multiple signatures is invalid
+CLIENT_PATH [fulu] state-transition cases passed
+ok
+test non_subgroup_signature_decodes ... CLIENT_PATH non-G2 test point: 0x964f6f09193997e80bd3a86ddf249ef5c679af10a8d73a74ecfdfc6fc1781a96397f17514f7915ed5a2ada3baf5278940b7fb750ce0b89fa11f57e5c5872a41357df80e5067a54e8abd6b17cfe810a12ec732d534f67d54ee4c5ecf7a2e76a92
+ok
+test phase0_attestation_batch ... CLIENT_PATH [phase0] gossip attestation batch n=1: valid
+CLIENT_PATH [phase0] gossip attestation batch n=1: B2 wrong-message signature
+CLIENT_PATH [phase0] gossip attestation batch n=1: B3 non-G2 signature
+CLIENT_PATH [phase0] gossip attestation batch n=5: valid
+CLIENT_PATH [phase0] gossip attestation batch n=5: B1 swapped signatures
+CLIENT_PATH [phase0] gossip attestation batch n=5: B2 wrong-message signature
+CLIENT_PATH [phase0] gossip attestation batch n=5: B3 non-G2 signature
+CLIENT_PATH [phase0] gossip attestation batch n=24: valid
+CLIENT_PATH [phase0] gossip attestation batch n=24: B1 swapped signatures
+CLIENT_PATH [phase0] gossip attestation batch n=24: B2 wrong-message signature
+CLIENT_PATH [phase0] gossip attestation batch n=24: B3 non-G2 signature
+CLIENT_PATH [phase0] gossip attestation batch n=64: valid
+CLIENT_PATH [phase0] gossip attestation batch n=64: B1 swapped signatures
+CLIENT_PATH [phase0] gossip attestation batch n=64: B2 wrong-message signature
+CLIENT_PATH [phase0] gossip attestation batch n=64: B3 non-G2 signature
+CLIENT_PATH [phase0] attestation-batch cases passed
+ok
+test phase0_state_transition ... CLIENT_PATH [phase0] factory: genesis + blocks up to epoch 2
+CLIENT_PATH [phase0] replay: 16 blocks through untrusted_state_transition
+CLIENT_PATH [phase0] replay block slot=1 attestations=2
+CLIENT_PATH [phase0] replay block slot=2 attestations=2
+CLIENT_PATH [phase0] replay block slot=3 attestations=2
+CLIENT_PATH [phase0] replay block slot=4 attestations=2
+CLIENT_PATH [phase0] replay block slot=5 attestations=2
+CLIENT_PATH [phase0] replay block slot=6 attestations=2
+CLIENT_PATH [phase0] replay block slot=7 attestations=2
+CLIENT_PATH [phase0] replay block slot=8 attestations=2
+CLIENT_PATH [phase0] replay block slot=9 attestations=2
+CLIENT_PATH [phase0] replay block slot=10 attestations=2
+CLIENT_PATH [phase0] replay block slot=11 attestations=2
+CLIENT_PATH [phase0] replay block slot=12 attestations=2
+CLIENT_PATH [phase0] replay block slot=13 attestations=2
+CLIENT_PATH [phase0] replay block slot=14 attestations=2
+CLIENT_PATH [phase0] replay block slot=15 attestations=2
+CLIENT_PATH [phase0] replay block slot=16 attestations=2
+CLIENT_PATH [phase0] replay ok: 16 blocks accepted
+CLIENT_PATH [phase0] positive control slot=10: re-built unchanged block accepted
+CLIENT_PATH [phase0] negative case N1-block-signature-from-other-block (slot 10): untrusted_state_transition
+CLIENT_PATH [phase0] negative case N1-block-signature-from-other-block rejected: collection of multiple signatures is invalid
+CLIENT_PATH [phase0] negative case N2-randao-wrong-epoch (slot 10): untrusted_state_transition
+CLIENT_PATH [phase0] negative case N2-randao-wrong-epoch rejected: collection of multiple signatures is invalid
+CLIENT_PATH [phase0] negative case N3-attestation-signature-wrong-message (slot 10): untrusted_state_transition
+CLIENT_PATH [phase0] negative case N3-attestation-signature-wrong-message rejected: collection of multiple signatures is invalid
+CLIENT_PATH [phase0] negative case N4-attestation-signature-not-in-G2 (slot 10): untrusted_state_transition
+CLIENT_PATH [phase0] negative case N4-attestation-signature-not-in-G2 rejected: collection of multiple signatures is invalid
+CLIENT_PATH [phase0] negative case N5-attestation-signature-infinity (slot 10): untrusted_state_transition
+CLIENT_PATH [phase0] negative case N5-attestation-signature-infinity rejected: collection of multiple signatures is invalid
+CLIENT_PATH [phase0] positive control slot=16: re-built unchanged block accepted
+CLIENT_PATH [phase0] negative case N1-block-signature-from-other-block (slot 16): untrusted_state_transition
+CLIENT_PATH [phase0] negative case N1-block-signature-from-other-block rejected: collection of multiple signatures is invalid
+CLIENT_PATH [phase0] negative case N2-randao-wrong-epoch (slot 16): untrusted_state_transition
+CLIENT_PATH [phase0] negative case N2-randao-wrong-epoch rejected: collection of multiple signatures is invalid
+CLIENT_PATH [phase0] negative case N3-attestation-signature-wrong-message (slot 16): untrusted_state_transition
+CLIENT_PATH [phase0] negative case N3-attestation-signature-wrong-message rejected: collection of multiple signatures is invalid
+CLIENT_PATH [phase0] negative case N4-attestation-signature-not-in-G2 (slot 16): untrusted_state_transition
+CLIENT_PATH [phase0] negative case N4-attestation-signature-not-in-G2 rejected: collection of multiple signatures is invalid
+CLIENT_PATH [phase0] negative case N5-attestation-signature-infinity (slot 16): untrusted_state_transition
+CLIENT_PATH [phase0] negative case N5-attestation-signature-infinity rejected: collection of multiple signatures is invalid
+CLIENT_PATH [phase0] state-transition cases passed
+ok
+
+test result: ok. 15 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.61s
+
+EXIT_CODE=0
++ [avxpos/run] end 2026-11-14 10:02:11 elapsed_s=20
+SCRIPT_RC=0
