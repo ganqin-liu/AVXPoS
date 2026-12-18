@@ -46,7 +46,7 @@ The library archive this builds, `build/go/libavxpos4_vms8.a`, built with GCC 13
 | Variable | Effect |
 |---|---|
 | `PRYSM_BLS_BACKEND=opt` | use AVXPoS (after the CPU-feature and OS vector-state checks); unset or `blst`: Prysm's production backend |
-| `PRYSM_AVX_BATCH_WORKERS=N` / `calibrate` | worker count of `VerifyMultipleSignatures`; `calibrate` runs the opt-in start-up calibration of Sec. 7 (`PRYSM_CAL_*` tune it) |
+| `PRYSM_AVX_BATCH_WORKERS=N` / `calibrate` | worker count of `VerifyMultipleSignatures`; `calibrate` runs the opt-in start-up calibration of Sec. 3.2 and 6.3 (`PRYSM_CAL_*` tune it) |
 | `PRYSM_AVX_AFFINE_AGG_WORKERS=N` | workers of public-key aggregation (FastAggregateVerify) |
 | `PRYSM_BLS_TRACE_FILE=path` | enable the BLS tracer (one JSON line per call; fields in `traces/README.md`) |
 
@@ -78,7 +78,7 @@ are the working directories of the experiments on the two hosts, and `$TRACE_ROO
 
 Prysm: `develop` after release v7.1.2 (the tree in `code/library/integration/prysm`); Lighthouse v8.2.1 (b263df5);
 Grandine 2.0.6 (70a5c7e); `blst` v0.3.16 in all clients; mainnet runs against a local Geth execution client.
-The validation campaign of Sec. 6 ran on the library before its last five commits (`c7c0737`); those commits add only
+The validation campaign of Sec. 5 ran on the library before its last five commits (`c7c0737`); those commits add only
 the opt-in worker calibration and leave the default path unchanged, and the library's own tests and sanitizer runs
 pass on the released commit (`f8034b4`).
 

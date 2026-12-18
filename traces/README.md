@@ -6,8 +6,11 @@ quantity the paper reports, in per-slot, per-batch, or per-episode form, plus th
 (`manifests/raw_sha256.txt`).
 
 ```
-python3 check_paper_values.py      # recomputes 98 values from this directory and compares them with the paper
+python3 check_paper_values.py      # recomputes 98 values from this directory and compares them with the reported ones
 ```
+
+The script labels each value with an internal table name. Some of the 98 values belong to additional data
+that the paper does not print (the six-hour run and per-episode recovery details).
 
 ## What a raw event contains (the withheld data)
 
@@ -27,11 +30,11 @@ its nanosecond timeline of one node's verification activity, which this release 
 
 | Directory | Paper | Contents |
 |---|---|---|
-| `live-node/{blst,avxpos}-{default,all-subnets}/` | Sec. 2 (share of the slot), Sec. 7 (`tab:live-node`, queue wait) | one-hour windows on the reference host: analyzer output (`summary.json`, `slot_timeseries.csv` with one row per slot, `batch_size_cdf.csv`) and `gossip_batches.csv`, one row per gossip batch (size, flush reason, median and maximum queue wait of its messages), sorted so that no timeline survives. `blst` windows: 2026-11-08; AVXPoS windows: 2026-11-16 |
-| `mainnet-batch-trace/blst-all-subnets/` | Sec. 2 (batch shape), App. `tab:mainnet-batch-trace` | one-hour all-subnets trace, `blst`, Zen 5 host, 2026-07-30: analyzer output |
-| `six-hour-all-subnets/blst/` | App. mainnet trace, last paragraph | six-hour all-subnets run, `blst`, Zen 5 host: analyzer output (pending-attestation batches, VMS size thresholds) |
-| `recovery/` | App. `tab:pending-recovery-trace` | five controlled four-slot block delays, AVXPoS, Zen 5 host: `episodes.tsv`, per-run VMS sizes and last-call times (`analysis/summary.json`) |
-| `backfill/{blst,avxpos}/` | Sec. 7 (`tab:backfill-results`, completion time) | 100 checkpoint-backfill batches per backend at the 128-block cap, Zen 5 host: `batches.csv` (one row per verified batch; time relative to the first batch), `timeline.tsv` (head ready, first and last batch), analyzer output |
+| `live-node/{blst,avxpos}-{default,all-subnets}/` | Sec. 1 (share of the slot), Sec. 6.5 (Table 7) | one-hour windows on the reference host: analyzer output (`summary.json`, `slot_timeseries.csv` with one row per slot, `batch_size_cdf.csv`) and `gossip_batches.csv`, one row per gossip batch (size, flush reason, median and maximum queue wait of its messages), sorted so that no timeline survives. `blst` windows: 2026-11-08; AVXPoS windows: 2026-11-16 |
+| `mainnet-batch-trace/blst-all-subnets/` | Sec. 2.2 (batch sizes) | one-hour all-subnets trace, `blst`, Zen 5 host, 2026-07-30: analyzer output |
+| `six-hour-all-subnets/blst/` | additional data, not in the paper | six-hour all-subnets run, `blst`, Zen 5 host: analyzer output (pending-attestation batches, VMS size thresholds) |
+| `recovery/` | Sec. 2.2 (recovery episodes) | five controlled four-slot block delays, AVXPoS, Zen 5 host: `episodes.tsv`, per-run VMS sizes and last-call times (`analysis/summary.json`) |
+| `backfill/{blst,avxpos}/` | Sec. 6.5 (checkpoint backfill) | 100 checkpoint-backfill batches per backend at the 128-block cap, Zen 5 host: `batches.csv` (one row per verified batch; time relative to the first batch), `timeline.tsv` (head ready, first and last batch), analyzer output |
 | `manifests/raw_sha256.txt` | | SHA-256 of every withheld raw file |
 
 The analyzers that produced the `summary.json` files are `code/tracer-tools/analyze_bls_trace.py` and
