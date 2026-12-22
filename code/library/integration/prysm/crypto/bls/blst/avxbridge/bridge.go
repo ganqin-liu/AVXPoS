@@ -366,14 +366,15 @@ func chooseBatchWorkers(n int) int {
 //
 // The default policy below gives every range a single item whenever n is at most
 // the thread budget, since it takes min(GOMAXPROCS, n) workers. The native path
-// then runs width one and the vector unit idles while the Go side still pays for
-// the extra workers. Capping the worker count instead recovered 6.9-13.3% at the
-// sizes we measured (n = 2, 3, 4 on a four-thread host and n = 8, 32 on a
-// 32-thread host).
+// then runs width one. In the start-up sweep of this library (results/calibration/
+// in the artifact), the default was within 1.9% of the fastest partition for
+// n = 2, 3, 4 on a four-thread host. On a 32-thread host it was up to 17.2%
+// slower (14.7% at n = 32), as ranges of two items often outperformed ranges of
+// one, and it was the fastest partition at n = 8.
 //
-// This is a demonstration at those measured sizes rather than a tuned policy: a
-// production rule needs a per-platform sweep of batch size against worker count,
-// so it is opt-in via PRYSM_AVX_BATCH_WORKERS=auto and the default is unchanged.
+// batchAwareMAVWorkers is a fixed rule rather than a tuned policy: a production
+// rule needs a per-platform sweep of batch size against worker count, so it is
+// opt-in via PRYSM_AVX_BATCH_WORKERS=auto and the default is unchanged.
 func batchAwareMAVWorkers(n int) int {
 	workers := runtime.GOMAXPROCS(0)
 	if workers > n {
