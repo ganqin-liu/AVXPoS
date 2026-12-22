@@ -3,7 +3,7 @@ ab7e402d49840b64a655fab98de99ec5ba900e53c8cc0d203b556d7939468c93  live-node/blst
 1e4a910fcd727be0fc685c6f7f763916777c322ff77deac7cac9f74233cdb38f  live-node/avxpos-default.jsonl
 d44904cc5aa4adbc1bde34cff7bde9e826d3c8aaa857080ee460d17c95aae649  live-node/avxpos-all-subnets.jsonl
 63a1421972b4299d1f383e7bb0bb35a2fe7ddf444375944d70d7d3e3747b9873  mainnet-batch-trace/blst-all-subnets.jsonl
-total  six-hour-all-subnets/blst-all-subnets.jsonl
+a757cc13ad5ef705aa892b6d678e72063c5ef3dae4cb46baa5b2b197d8ff2e2d  six-hour-all-subnets/blst-all-subnets.jsonl
 a2f38c0fe861b5a0698f32b0e726ad64c5ddf896d7bc08662e3d3f6edd5b3e89  recovery/catchup.jsonl
 e64a566b76adcb29b9545058b9826a5e008ebdf883f0de3cdcda56b9c4c1a453  recovery/opt-default-delay4-a1.jsonl
 c2a18f69dfdedccf4e1200a4b97fa4a8bdac426673958fdde5c0faa7665d4747  recovery/opt-default-delay4-a2.jsonl
