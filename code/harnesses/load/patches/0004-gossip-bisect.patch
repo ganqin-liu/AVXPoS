@@ -1,0 +1,89 @@
+--- a/beacon-chain/sync/batch_verifier.go
++++ b/beacon-chain/sync/batch_verifier.go
+@@ -218,11 +218,86 @@
+ 			DescriptionCounts: descriptionCounts,
+ 		})
+ 	}
++	if verificationErr != nil && bisectMin > 0 && len(verifierBatch) >= bisectMin {
++		bisectFailedBatch(verifierBatch, traceEnabled)
++		return
++	}
+ 	for i := range verifierBatch {
+ 		verifierBatch[i].resChan <- verificationErr
+ 	}
+ }
+ 
++// Experiment (2026-12-22), not part of the released backend: optional
++// Teku-style bisection of a failed gossip batch. With PRYSM_BLS_BISECT_MIN=k
++// (k >= 2), a failed batch of at least k requests is split into halves and
++// each half is verified as one batch. Requests in a valid half are accepted
++// without individual checks. A failed half is split again while it holds at
++// least k requests; smaller failed halves fall back to Prysm's individual
++// verification in the callers' goroutines. Unset or 0 keeps Prysm's behaviour.
++const bisectMinEnv = "PRYSM_BLS_BISECT_MIN"
++
++var bisectMin = func() int {
++	k, err := strconv.Atoi(strings.TrimSpace(os.Getenv(bisectMinEnv)))
++	if err != nil || k <= 0 {
++		return 0
++	}
++	if k < 2 {
++		k = 2
++	}
++	return k
++}()
++
++func bisectFailedBatch(batch []*signatureVerifier, traceEnabled bool) {
++	half := len(batch) / 2
++	for _, part := range [][]*signatureVerifier{batch[:half], batch[half:]} {
++		started := time.Now()
++		err := verifySubBatch(part)
++		if traceEnabled {
++			blstrace.Emit(blstrace.Event{
++				Kind:       "gossip_bisect",
++				API:        "verify_multiple_signatures",
++				Source:     "gossip",
++				Outcome:    blstrace.Outcome(err == nil, nil),
++				Requests:   len(part),
++				DurationNS: time.Since(started).Nanoseconds(),
++			})
++		}
++		switch {
++		case err == nil:
++			for _, v := range part {
++				v.resChan <- nil
++			}
++		case len(part) >= bisectMin:
++			bisectFailedBatch(part, traceEnabled)
++		default:
++			for _, v := range part {
++				v.resChan <- err
++			}
++		}
++	}
++}
++
++// verifySubBatch verifies the requests of part as one batch, with the same
++// deduplication and aggregation as verifyBatchWithReason.
++func verifySubBatch(part []*signatureVerifier) error {
++	set := bls.NewSet()
++	for _, v := range part {
++		set = set.Join(v.set)
++	}
++	set, _, err := performBatchAggregationWithStats(set)
++	if err != nil {
++		return err
++	}
++	verified, err := set.Verify()
++	if err != nil {
++		return err
++	}
++	if !verified {
++		return errors.New("batch signature verification failed")
++	}
++	return nil
++}
++
+ func performBatchAggregation(aggSet *bls.SignatureBatch) (*bls.SignatureBatch, error) {
+ 	set, _, err := performBatchAggregationWithStats(aggSet)
+ 	return set, err

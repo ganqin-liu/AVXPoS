@@ -1,0 +1,8 @@
+cell	ratio	position	rate	duration_s	rc	result
+r0_random_rate2400	0	random	2400	20	0	--- PASS: TestPollutionHarness (32.36s)
+r0.001_random_rate2400	0.001	random	2400	20	0	--- PASS: TestPollutionHarness (32.36s)
+r0.001_clustered_rate2400	0.001	clustered	2400	20	0	--- PASS: TestPollutionHarness (32.28s)
+r0.01_random_rate2400	0.01	random	2400	20	0	--- PASS: TestPollutionHarness (32.31s)
+r0.01_clustered_rate2400	0.01	clustered	2400	20	0	--- PASS: TestPollutionHarness (32.43s)
+r0.1_random_rate2400	0.1	random	2400	20	0	--- PASS: TestPollutionHarness (39.38s)
+r0.1_clustered_rate2400	0.1	clustered	2400	20	0	--- PASS: TestPollutionHarness (32.43s)

@@ -1,0 +1,14 @@
+== idle pollution 2026-12-22 20:15:10
+ 20:15:10 up 70 days,  9:47,  3 users,  load average: 0.25, 1.31, 1.84
+no_turbo=0
+governor:  1 performance 3 powersave 
+epp:  4 performance 
+mhz: 3400 1149 3400 3133 
+competing: 
+== after pollution 2026-12-22 21:50:53
+ 21:50:53 up 70 days, 11:22,  3 users,  load average: 2.22, 2.71, 3.43
+no_turbo=0
+governor:  1 performance 3 powersave 
+epp:  4 performance 
+mhz: 3400 3107 3398 2827 
+competing: 

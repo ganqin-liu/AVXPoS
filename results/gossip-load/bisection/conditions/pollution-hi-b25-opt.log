@@ -1,0 +1,8 @@
+21:31:17 opt r0_random_rate12000 rc=0 --- PASS: TestPollutionHarness (33.27s)
+21:31:50 opt r0.001_random_rate12000 rc=0 --- PASS: TestPollutionHarness (32.71s)
+21:32:22 opt r0.001_clustered_rate12000 rc=0 --- PASS: TestPollutionHarness (32.54s)
+21:33:28 opt r0.01_random_rate12000 rc=0 --- PASS: TestPollutionHarness (65.67s)
+21:34:01 opt r0.01_clustered_rate12000 rc=0 --- PASS: TestPollutionHarness (32.43s)
+21:35:33 opt r0.1_random_rate12000 rc=1 --- FAIL: TestPollutionHarness (92.70s)
+21:36:57 opt r0.1_clustered_rate12000 rc=0 --- PASS: TestPollutionHarness (83.86s)
+MATRIX DONE opt

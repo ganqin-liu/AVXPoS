@@ -1,0 +1,8 @@
+20:23:55 blst r0_random_rate2400 rc=0 --- PASS: TestPollutionHarness (32.17s)
+20:24:27 blst r0.001_random_rate2400 rc=0 --- PASS: TestPollutionHarness (32.18s)
+20:24:59 blst r0.001_clustered_rate2400 rc=0 --- PASS: TestPollutionHarness (32.18s)
+20:25:33 blst r0.01_random_rate2400 rc=0 --- PASS: TestPollutionHarness (34.10s)
+20:26:06 blst r0.01_clustered_rate2400 rc=0 --- PASS: TestPollutionHarness (32.16s)
+20:27:11 blst r0.1_random_rate2400 rc=0 --- PASS: TestPollutionHarness (64.90s)
+20:27:51 blst r0.1_clustered_rate2400 rc=0 --- PASS: TestPollutionHarness (40.01s)
+MATRIX DONE blst

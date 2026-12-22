@@ -1,0 +1,4 @@
+=== RUN   TestPollutionHarness
+    pollution_harness_test.go:474: POLLUTION backend=blst ratio=0.001 pos=clustered rate=12000 items=240128 valid_acc=239888 valid_rej=0 inv_acc=0 inv_rej=240
+--- PASS: TestPollutionHarness (32.45s)
+PASS

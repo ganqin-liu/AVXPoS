@@ -1,0 +1,43 @@
+2026-12-22 19:44:33 replay archive 83e1e0fe4cdd228eaef6dd89ab8c8c8d133fcea73c550cd5c9d9cf00c91fe6fd
+2026-12-22 19:45:50 load archive 83e1e0fe4cdd228eaef6dd89ab8c8c8d133fcea73c550cd5c9d9cf00c91fe6fd
+d836f89012a624b71bc883662adf603eeaaa267430422b43034daabc257c4075  $WORK/load/build/p2p-scoring.test
+ccce57ecc9d25b77add05ba1f30d54f14e2930c728ece9f8fcfe22fcd1a50961  $WORK/load/build/sync-harness.test
+2026-12-22 20:15:10 IDLE OK pollution waited=141s
+2026-12-22 20:15:10 pollution r1 base-blst start
+2026-12-22 20:19:36 pollution r1 base-blst MATRIX DONE blst
+2026-12-22 20:19:36 pollution r1 base-opt start
+2026-12-22 20:19:36 WARNING foreign processes during pollution r1 base-opt: 156589 make;156606 /usr/lib/gcc/x86_64-linux-gnu/11/cc1;
+2026-12-22 20:23:23 pollution r1 base-opt MATRIX DONE opt
+2026-12-22 20:23:23 pollution r1 b25-blst start
+2026-12-22 20:27:51 pollution r1 b25-blst MATRIX DONE blst
+2026-12-22 20:27:51 pollution r1 b25-opt start
+2026-12-22 20:31:45 pollution r1 b25-opt MATRIX DONE opt
+2026-12-22 20:31:45 pollution r1 b2-blst start
+2026-12-22 20:37:00 pollution r1 b2-blst MATRIX DONE blst
+2026-12-22 20:37:00 pollution r1 b2-opt start
+2026-12-22 20:41:12 pollution r1 b2-opt MATRIX DONE opt
+2026-12-22 20:41:12 pollution r2 b2-opt start
+2026-12-22 20:45:25 pollution r2 b2-opt MATRIX DONE opt
+2026-12-22 20:45:25 pollution r2 b2-blst start
+2026-12-22 20:50:40 pollution r2 b2-blst MATRIX DONE blst
+2026-12-22 20:50:40 pollution r2 b25-opt start
+2026-12-22 20:54:33 pollution r2 b25-opt MATRIX DONE opt
+2026-12-22 20:54:33 pollution r2 b25-blst start
+2026-12-22 20:59:04 pollution r2 b25-blst MATRIX DONE blst
+2026-12-22 20:59:04 pollution r2 base-opt start
+2026-12-22 21:02:50 pollution r2 base-opt MATRIX DONE opt
+2026-12-22 21:02:50 pollution r2 base-blst start
+2026-12-22 21:07:11 pollution r2 base-blst MATRIX DONE blst
+2026-12-22 21:07:11 pollution hi base-blst start
+2026-12-22 21:16:03 pollution hi base-blst MATRIX DONE blst
+2026-12-22 21:16:03 pollution hi base-opt start
+2026-12-22 21:23:27 pollution hi base-opt MATRIX DONE opt
+2026-12-22 21:23:27 pollution hi b25-blst start
+2026-12-22 21:30:44 pollution hi b25-blst MATRIX DONE blst
+2026-12-22 21:30:44 pollution hi b25-opt start
+2026-12-22 21:36:57 pollution hi b25-opt MATRIX DONE opt
+2026-12-22 21:36:57 pollution hi b2-blst start
+2026-12-22 21:44:23 pollution hi b2-blst MATRIX DONE blst
+2026-12-22 21:44:23 pollution hi b2-opt start
+2026-12-22 21:50:53 pollution hi b2-opt MATRIX DONE opt
+2026-12-22 21:52:38 ALL DONE

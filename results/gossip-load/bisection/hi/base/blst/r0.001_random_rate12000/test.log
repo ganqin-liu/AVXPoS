@@ -1,0 +1,5 @@
+=== RUN   TestPollutionHarness
+    pollution_harness_test.go:377: timeout: 37429 of 240245 items still in flight after 60 s
+    pollution_harness_test.go:474: POLLUTION backend=blst ratio=0.001 pos=random rate=12000 items=240245 valid_acc=202660 valid_rej=0 inv_acc=0 inv_rej=182
+--- FAIL: TestPollutionHarness (93.39s)
+FAIL
