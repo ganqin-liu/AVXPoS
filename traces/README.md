@@ -2,16 +2,16 @@
 
 The paper's trace-based values come from 14 raw JSONL trace files (2.54 GB) written by the opt-in BLS tracer
 (`code/library/integration/prysm/crypto/bls/trace/trace.go`). The raw files are withheld; this directory keeps the
-quantities the paper reports, in per-slot, per-batch, or per-episode form (all except the BLS shares with overlapping
-calls counted once, Sec. 6.5, which need per-call times), plus the SHA-256 of each withheld file
+quantities the paper reports, in per-slot, per-batch, or per-episode form, plus the SHA-256 of each withheld file
 (`manifests/raw_sha256.txt`).
 
 ```
-python3 check_paper_values.py      # recomputes 98 values from this directory and compares them with the reported ones
+python3 check_paper_values.py      # recomputes 114 values from this directory and compares them with the reported ones
 ```
 
-The script labels each value with an internal table name. Some of the 98 values belong to additional data
-that the paper does not print (the six-hour run and per-episode recovery details).
+The script labels each value with the section or table of the paper that prints it. Some of the 114 values are
+labelled `not printed`: they belong to additional released data (for example the six-hour run and per-episode
+recovery details).
 
 ## What a raw event contains (the withheld data)
 
@@ -26,6 +26,16 @@ One JSON object per BLS call or batch: `schema`, `time_unix_ns` (end of the call
 as `attestation` or `sync_committee`), and `dropped_events`. There is no field for signatures, public keys, messages,
 roots, peer identities, validator indices, or addresses. The only identifying-in-principle content of a raw file is
 its nanosecond timeline of one node's verification activity, which this release replaces with the data below.
+
+## Per-slot BLS time (`live-node/*/slot_timeseries.csv`)
+
+Columns: `slot`, `slot_start_unix`, `calls`, `items`, `duration_ns`, `union_ns`. A BLS call (`bls_api` event) is
+assigned to the slot in which it ends. `duration_ns` is the sum of the durations of the calls of a slot, so
+concurrent calls count separately. `union_ns` is the length of the union of the [start, end] intervals of the same
+calls, so overlapping time counts once; the intervals are not clipped to the slot, and a call that started in the
+previous slot contributes its whole duration to the slot in which it ends. The shares in Sec. 6.5 are nearest-rank
+quantiles over the slots, divided by 12 s. `union_ns` was computed from the withheld raw files; the other columns
+are the output of the analyzer.
 
 ## Layout
 
