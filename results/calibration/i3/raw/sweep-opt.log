@@ -1,0 +1,414 @@
+goos: linux
+goarch: amd64
+pkg: github.com/OffchainLabs/prysm/v7/crypto/bls/blst
+cpu: Intel(R) Core(TM) i3-1005G1 CPU @ 1.20GHz
+BenchmarkVMSWorkerSweep
+BenchmarkVMSWorkerSweep/n=1/default/w=1/plan=single1
+BenchmarkVMSWorkerSweep/n=1/default/w=1/plan=single1-4         	    4597	    777641 ns/op	         1.000 inputs/op	     104 B/op	       6 allocs/op
+BenchmarkVMSWorkerSweep/n=1/default/w=1/plan=single1-4         	    4606	    778750 ns/op	         1.000 inputs/op	     104 B/op	       6 allocs/op
+BenchmarkVMSWorkerSweep/n=1/default/w=1/plan=single1-4         	    4635	    776785 ns/op	         1.000 inputs/op	     104 B/op	       6 allocs/op
+BenchmarkVMSWorkerSweep/n=1/default/w=1/plan=single1-4         	    4603	    778717 ns/op	         1.000 inputs/op	     104 B/op	       6 allocs/op
+BenchmarkVMSWorkerSweep/n=1/default/w=1/plan=single1-4         	    4624	    786877 ns/op	         1.000 inputs/op	     104 B/op	       6 allocs/op
+BenchmarkVMSWorkerSweep/n=2/default/w=2/plan=1+1
+BenchmarkVMSWorkerSweep/n=2/default/w=2/plan=1+1-4             	    3772	    954379 ns/op	         2.000 inputs/op	     713 B/op	      19 allocs/op
+BenchmarkVMSWorkerSweep/n=2/default/w=2/plan=1+1-4             	    3799	    961530 ns/op	         2.000 inputs/op	     715 B/op	      19 allocs/op
+BenchmarkVMSWorkerSweep/n=2/default/w=2/plan=1+1-4             	    3762	    972981 ns/op	         2.000 inputs/op	     720 B/op	      19 allocs/op
+BenchmarkVMSWorkerSweep/n=2/default/w=2/plan=1+1-4             	    3763	    954122 ns/op	         2.000 inputs/op	     712 B/op	      19 allocs/op
+BenchmarkVMSWorkerSweep/n=2/default/w=2/plan=1+1-4             	    3781	    954298 ns/op	         2.000 inputs/op	     712 B/op	      19 allocs/op
+BenchmarkVMSWorkerSweep/n=2/cap/w=1/plan=single2
+BenchmarkVMSWorkerSweep/n=2/cap/w=1/plan=single2-4             	    3772	    963256 ns/op	         2.000 inputs/op	     112 B/op	       7 allocs/op
+BenchmarkVMSWorkerSweep/n=2/cap/w=1/plan=single2-4             	    3764	    954490 ns/op	         2.000 inputs/op	     112 B/op	       7 allocs/op
+BenchmarkVMSWorkerSweep/n=2/cap/w=1/plan=single2-4             	    3760	    951285 ns/op	         2.000 inputs/op	     112 B/op	       7 allocs/op
+BenchmarkVMSWorkerSweep/n=2/cap/w=1/plan=single2-4             	    3768	    953920 ns/op	         2.000 inputs/op	     112 B/op	       7 allocs/op
+BenchmarkVMSWorkerSweep/n=2/cap/w=1/plan=single2-4             	    3792	    952940 ns/op	         2.000 inputs/op	     112 B/op	       7 allocs/op
+BenchmarkVMSWorkerSweep/n=3/default/w=3/plan=1+1+1
+BenchmarkVMSWorkerSweep/n=3/default/w=3/plan=1+1+1-4           	    3134	   1147043 ns/op	         3.000 inputs/op	     999 B/op	      26 allocs/op
+BenchmarkVMSWorkerSweep/n=3/default/w=3/plan=1+1+1-4           	    3130	   1149086 ns/op	         3.000 inputs/op	     993 B/op	      26 allocs/op
+BenchmarkVMSWorkerSweep/n=3/default/w=3/plan=1+1+1-4           	    3134	   1149340 ns/op	         3.000 inputs/op	     995 B/op	      26 allocs/op
+BenchmarkVMSWorkerSweep/n=3/default/w=3/plan=1+1+1-4           	    3126	   1148522 ns/op	         3.000 inputs/op	     993 B/op	      26 allocs/op
+BenchmarkVMSWorkerSweep/n=3/default/w=3/plan=1+1+1-4           	    3133	   1148869 ns/op	         3.000 inputs/op	     993 B/op	      26 allocs/op
+BenchmarkVMSWorkerSweep/n=3/cap/w=1/plan=single3
+BenchmarkVMSWorkerSweep/n=3/cap/w=1/plan=single3-4             	    2919	   1227168 ns/op	         3.000 inputs/op	     120 B/op	       8 allocs/op
+BenchmarkVMSWorkerSweep/n=3/cap/w=1/plan=single3-4             	    2911	   1239173 ns/op	         3.000 inputs/op	     120 B/op	       8 allocs/op
+BenchmarkVMSWorkerSweep/n=3/cap/w=1/plan=single3-4             	    2928	   1231749 ns/op	         3.000 inputs/op	     120 B/op	       8 allocs/op
+BenchmarkVMSWorkerSweep/n=3/cap/w=1/plan=single3-4             	    2934	   1231527 ns/op	         3.000 inputs/op	     120 B/op	       8 allocs/op
+BenchmarkVMSWorkerSweep/n=3/cap/w=1/plan=single3-4             	    2929	   1235724 ns/op	         3.000 inputs/op	     120 B/op	       8 allocs/op
+BenchmarkVMSWorkerSweep/n=3/cap/w=2/plan=2+1
+BenchmarkVMSWorkerSweep/n=3/cap/w=2/plan=2+1-4                 	    3151	   1131936 ns/op	         3.000 inputs/op	     720 B/op	      20 allocs/op
+BenchmarkVMSWorkerSweep/n=3/cap/w=2/plan=2+1-4                 	    3184	   1131198 ns/op	         3.000 inputs/op	     720 B/op	      20 allocs/op
+BenchmarkVMSWorkerSweep/n=3/cap/w=2/plan=2+1-4                 	    3189	   1130638 ns/op	         3.000 inputs/op	     720 B/op	      20 allocs/op
+BenchmarkVMSWorkerSweep/n=3/cap/w=2/plan=2+1-4                 	    3178	   1131708 ns/op	         3.000 inputs/op	     720 B/op	      20 allocs/op
+BenchmarkVMSWorkerSweep/n=3/cap/w=2/plan=2+1-4                 	    3175	   1130579 ns/op	         3.000 inputs/op	     720 B/op	      20 allocs/op
+BenchmarkVMSWorkerSweep/n=4/default/w=4/plan=1+1+1+1
+BenchmarkVMSWorkerSweep/n=4/default/w=4/plan=1+1+1+1-4         	    3016	   1191686 ns/op	         4.000 inputs/op	    1259 B/op	      31 allocs/op
+BenchmarkVMSWorkerSweep/n=4/default/w=4/plan=1+1+1+1-4         	    3015	   1194655 ns/op	         4.000 inputs/op	    1259 B/op	      31 allocs/op
+BenchmarkVMSWorkerSweep/n=4/default/w=4/plan=1+1+1+1-4         	    3015	   1193592 ns/op	         4.000 inputs/op	    1259 B/op	      31 allocs/op
+BenchmarkVMSWorkerSweep/n=4/default/w=4/plan=1+1+1+1-4         	    3013	   1193140 ns/op	         4.000 inputs/op	    1259 B/op	      31 allocs/op
+BenchmarkVMSWorkerSweep/n=4/default/w=4/plan=1+1+1+1-4         	    3007	   1191770 ns/op	         4.000 inputs/op	    1258 B/op	      31 allocs/op
+BenchmarkVMSWorkerSweep/n=4/cap/w=1/plan=single4
+BenchmarkVMSWorkerSweep/n=4/cap/w=1/plan=single4-4             	    2752	   1312564 ns/op	         4.000 inputs/op	     128 B/op	       9 allocs/op
+BenchmarkVMSWorkerSweep/n=4/cap/w=1/plan=single4-4             	    2751	   1310985 ns/op	         4.000 inputs/op	     128 B/op	       9 allocs/op
+BenchmarkVMSWorkerSweep/n=4/cap/w=1/plan=single4-4             	    2754	   1311202 ns/op	         4.000 inputs/op	     128 B/op	       9 allocs/op
+BenchmarkVMSWorkerSweep/n=4/cap/w=1/plan=single4-4             	    2734	   1314114 ns/op	         4.000 inputs/op	     128 B/op	       9 allocs/op
+BenchmarkVMSWorkerSweep/n=4/cap/w=1/plan=single4-4             	    2739	   1309159 ns/op	         4.000 inputs/op	     128 B/op	       9 allocs/op
+BenchmarkVMSWorkerSweep/n=4/cap/w=2/plan=2+2
+BenchmarkVMSWorkerSweep/n=4/cap/w=2/plan=2+2-4                 	    3062	   1169716 ns/op	         4.000 inputs/op	     728 B/op	      21 allocs/op
+BenchmarkVMSWorkerSweep/n=4/cap/w=2/plan=2+2-4                 	    3067	   1169452 ns/op	         4.000 inputs/op	     728 B/op	      21 allocs/op
+BenchmarkVMSWorkerSweep/n=4/cap/w=2/plan=2+2-4                 	    3079	   1171159 ns/op	         4.000 inputs/op	     728 B/op	      21 allocs/op
+BenchmarkVMSWorkerSweep/n=4/cap/w=2/plan=2+2-4                 	    3066	   1172513 ns/op	         4.000 inputs/op	     728 B/op	      21 allocs/op
+BenchmarkVMSWorkerSweep/n=4/cap/w=2/plan=2+2-4                 	    2749	   1189280 ns/op	         4.000 inputs/op	     728 B/op	      21 allocs/op
+BenchmarkVMSWorkerSweep/n=5/default/w=4/plan=2+2+1
+BenchmarkVMSWorkerSweep/n=5/default/w=4/plan=2+2+1-4           	    2680	   1342062 ns/op	         5.000 inputs/op	    1008 B/op	      28 allocs/op
+BenchmarkVMSWorkerSweep/n=5/default/w=4/plan=2+2+1-4           	    2685	   1341535 ns/op	         5.000 inputs/op	    1008 B/op	      28 allocs/op
+BenchmarkVMSWorkerSweep/n=5/default/w=4/plan=2+2+1-4           	    2682	   1340723 ns/op	         5.000 inputs/op	    1008 B/op	      28 allocs/op
+BenchmarkVMSWorkerSweep/n=5/default/w=4/plan=2+2+1-4           	    2676	   1340474 ns/op	         5.000 inputs/op	    1008 B/op	      28 allocs/op
+BenchmarkVMSWorkerSweep/n=5/default/w=4/plan=2+2+1-4           	    2680	   1340654 ns/op	         5.000 inputs/op	    1008 B/op	      28 allocs/op
+BenchmarkVMSWorkerSweep/n=5/cap/w=1/plan=single5
+BenchmarkVMSWorkerSweep/n=5/cap/w=1/plan=single5-4             	    2128	   1698156 ns/op	         5.000 inputs/op	     136 B/op	      10 allocs/op
+BenchmarkVMSWorkerSweep/n=5/cap/w=1/plan=single5-4             	    2113	   1699592 ns/op	         5.000 inputs/op	     137 B/op	      10 allocs/op
+BenchmarkVMSWorkerSweep/n=5/cap/w=1/plan=single5-4             	    2127	   1698461 ns/op	         5.000 inputs/op	     137 B/op	      10 allocs/op
+BenchmarkVMSWorkerSweep/n=5/cap/w=1/plan=single5-4             	    2125	   1691133 ns/op	         5.000 inputs/op	     137 B/op	      10 allocs/op
+BenchmarkVMSWorkerSweep/n=5/cap/w=1/plan=single5-4             	    2113	   1696873 ns/op	         5.000 inputs/op	     137 B/op	      10 allocs/op
+BenchmarkVMSWorkerSweep/n=5/cap/w=2/plan=4+1
+BenchmarkVMSWorkerSweep/n=5/cap/w=2/plan=4+1-4                 	    2402	   1496589 ns/op	         5.000 inputs/op	     737 B/op	      22 allocs/op
+BenchmarkVMSWorkerSweep/n=5/cap/w=2/plan=4+1-4                 	    2401	   1495216 ns/op	         5.000 inputs/op	     737 B/op	      22 allocs/op
+BenchmarkVMSWorkerSweep/n=5/cap/w=2/plan=4+1-4                 	    2401	   1496075 ns/op	         5.000 inputs/op	     737 B/op	      22 allocs/op
+BenchmarkVMSWorkerSweep/n=5/cap/w=2/plan=4+1-4                 	    2408	   1494271 ns/op	         5.000 inputs/op	     736 B/op	      22 allocs/op
+BenchmarkVMSWorkerSweep/n=5/cap/w=2/plan=4+1-4                 	    2409	   1493943 ns/op	         5.000 inputs/op	     737 B/op	      22 allocs/op
+BenchmarkVMSWorkerSweep/n=6/default/w=4/plan=2+2+2
+BenchmarkVMSWorkerSweep/n=6/default/w=4/plan=2+2+2-4           	    2395	   1504376 ns/op	         6.000 inputs/op	    1017 B/op	      29 allocs/op
+BenchmarkVMSWorkerSweep/n=6/default/w=4/plan=2+2+2-4           	    2403	   1503640 ns/op	         6.000 inputs/op	    1017 B/op	      29 allocs/op
+BenchmarkVMSWorkerSweep/n=6/default/w=4/plan=2+2+2-4           	    2395	   1502395 ns/op	         6.000 inputs/op	    1016 B/op	      29 allocs/op
+BenchmarkVMSWorkerSweep/n=6/default/w=4/plan=2+2+2-4           	    2397	   1502382 ns/op	         6.000 inputs/op	    1016 B/op	      29 allocs/op
+BenchmarkVMSWorkerSweep/n=6/default/w=4/plan=2+2+2-4           	    2398	   1503561 ns/op	         6.000 inputs/op	    1017 B/op	      29 allocs/op
+BenchmarkVMSWorkerSweep/n=6/cap/w=1/plan=single6
+BenchmarkVMSWorkerSweep/n=6/cap/w=1/plan=single6-4             	    2020	   1781525 ns/op	         6.000 inputs/op	     144 B/op	      11 allocs/op
+BenchmarkVMSWorkerSweep/n=6/cap/w=1/plan=single6-4             	    2018	   1784323 ns/op	         6.000 inputs/op	     144 B/op	      11 allocs/op
+BenchmarkVMSWorkerSweep/n=6/cap/w=1/plan=single6-4             	    2018	   1784047 ns/op	         6.000 inputs/op	     144 B/op	      11 allocs/op
+BenchmarkVMSWorkerSweep/n=6/cap/w=1/plan=single6-4             	    2019	   1786167 ns/op	         6.000 inputs/op	     144 B/op	      11 allocs/op
+BenchmarkVMSWorkerSweep/n=6/cap/w=1/plan=single6-4             	    2014	   1789722 ns/op	         6.000 inputs/op	     145 B/op	      11 allocs/op
+BenchmarkVMSWorkerSweep/n=6/cap/w=2/plan=4+2
+BenchmarkVMSWorkerSweep/n=6/cap/w=2/plan=4+2-4                 	    2319	   1550910 ns/op	         6.000 inputs/op	     745 B/op	      23 allocs/op
+BenchmarkVMSWorkerSweep/n=6/cap/w=2/plan=4+2-4                 	    2325	   1552325 ns/op	         6.000 inputs/op	     745 B/op	      23 allocs/op
+BenchmarkVMSWorkerSweep/n=6/cap/w=2/plan=4+2-4                 	    2314	   1551086 ns/op	         6.000 inputs/op	     744 B/op	      23 allocs/op
+BenchmarkVMSWorkerSweep/n=6/cap/w=2/plan=4+2-4                 	    2320	   1550014 ns/op	         6.000 inputs/op	     745 B/op	      23 allocs/op
+BenchmarkVMSWorkerSweep/n=6/cap/w=2/plan=4+2-4                 	    2312	   1552000 ns/op	         6.000 inputs/op	     745 B/op	      23 allocs/op
+BenchmarkVMSWorkerSweep/n=7/default/w=4/plan=2+2+2+1
+BenchmarkVMSWorkerSweep/n=7/default/w=4/plan=2+2+2+1-4         	    2397	   1500278 ns/op	         7.000 inputs/op	    1282 B/op	      34 allocs/op
+BenchmarkVMSWorkerSweep/n=7/default/w=4/plan=2+2+2+1-4         	    2403	   1500388 ns/op	         7.000 inputs/op	    1282 B/op	      34 allocs/op
+BenchmarkVMSWorkerSweep/n=7/default/w=4/plan=2+2+2+1-4         	    2403	   1503879 ns/op	         7.000 inputs/op	    1283 B/op	      34 allocs/op
+BenchmarkVMSWorkerSweep/n=7/default/w=4/plan=2+2+2+1-4         	    2390	   1543415 ns/op	         7.000 inputs/op	    1283 B/op	      34 allocs/op
+BenchmarkVMSWorkerSweep/n=7/default/w=4/plan=2+2+2+1-4         	    2407	   1499088 ns/op	         7.000 inputs/op	    1282 B/op	      34 allocs/op
+BenchmarkVMSWorkerSweep/n=7/cap/w=1/plan=single7
+BenchmarkVMSWorkerSweep/n=7/cap/w=1/plan=single7-4             	    1804	   1990871 ns/op	         7.000 inputs/op	     153 B/op	      12 allocs/op
+BenchmarkVMSWorkerSweep/n=7/cap/w=1/plan=single7-4             	    1809	   1992819 ns/op	         7.000 inputs/op	     153 B/op	      12 allocs/op
+BenchmarkVMSWorkerSweep/n=7/cap/w=1/plan=single7-4             	    1813	   1992537 ns/op	         7.000 inputs/op	     152 B/op	      12 allocs/op
+BenchmarkVMSWorkerSweep/n=7/cap/w=1/plan=single7-4             	    1810	   1990099 ns/op	         7.000 inputs/op	     153 B/op	      12 allocs/op
+BenchmarkVMSWorkerSweep/n=7/cap/w=1/plan=single7-4             	    1812	   1994746 ns/op	         7.000 inputs/op	     152 B/op	      12 allocs/op
+BenchmarkVMSWorkerSweep/n=7/cap/w=2/plan=4+3
+BenchmarkVMSWorkerSweep/n=7/cap/w=2/plan=4+3-4                 	    2235	   1611178 ns/op	         7.000 inputs/op	     753 B/op	      24 allocs/op
+BenchmarkVMSWorkerSweep/n=7/cap/w=2/plan=4+3-4                 	    2235	   1609352 ns/op	         7.000 inputs/op	     753 B/op	      24 allocs/op
+BenchmarkVMSWorkerSweep/n=7/cap/w=2/plan=4+3-4                 	    2239	   1608742 ns/op	         7.000 inputs/op	     752 B/op	      24 allocs/op
+BenchmarkVMSWorkerSweep/n=7/cap/w=2/plan=4+3-4                 	    2233	   1609228 ns/op	         7.000 inputs/op	     753 B/op	      24 allocs/op
+BenchmarkVMSWorkerSweep/n=7/cap/w=2/plan=4+3-4                 	    2228	   1609424 ns/op	         7.000 inputs/op	     752 B/op	      24 allocs/op
+BenchmarkVMSWorkerSweep/n=8/default/w=4/plan=2+2+2+2
+BenchmarkVMSWorkerSweep/n=8/default/w=4/plan=2+2+2+2-4         	    2391	   1505273 ns/op	         8.000 inputs/op	    1299 B/op	      36 allocs/op
+BenchmarkVMSWorkerSweep/n=8/default/w=4/plan=2+2+2+2-4         	    2389	   1505190 ns/op	         8.000 inputs/op	    1299 B/op	      36 allocs/op
+BenchmarkVMSWorkerSweep/n=8/default/w=4/plan=2+2+2+2-4         	    2394	   1504515 ns/op	         8.000 inputs/op	    1299 B/op	      36 allocs/op
+BenchmarkVMSWorkerSweep/n=8/default/w=4/plan=2+2+2+2-4         	    2406	   1504060 ns/op	         8.000 inputs/op	    1299 B/op	      36 allocs/op
+BenchmarkVMSWorkerSweep/n=8/default/w=4/plan=2+2+2+2-4         	    2394	   1504017 ns/op	         8.000 inputs/op	    1299 B/op	      36 allocs/op
+BenchmarkVMSWorkerSweep/n=8/cap/w=1/plan=single8
+BenchmarkVMSWorkerSweep/n=8/cap/w=1/plan=single8-4             	    1804	   1987883 ns/op	         8.000 inputs/op	     168 B/op	      14 allocs/op
+BenchmarkVMSWorkerSweep/n=8/cap/w=1/plan=single8-4             	    1796	   1999269 ns/op	         8.000 inputs/op	     169 B/op	      14 allocs/op
+BenchmarkVMSWorkerSweep/n=8/cap/w=1/plan=single8-4             	    1803	   1997564 ns/op	         8.000 inputs/op	     169 B/op	      14 allocs/op
+BenchmarkVMSWorkerSweep/n=8/cap/w=1/plan=single8-4             	    1806	   1988279 ns/op	         8.000 inputs/op	     169 B/op	      14 allocs/op
+BenchmarkVMSWorkerSweep/n=8/cap/w=1/plan=single8-4             	    1797	   1996727 ns/op	         8.000 inputs/op	     168 B/op	      14 allocs/op
+BenchmarkVMSWorkerSweep/n=8/cap/w=2/plan=4+4
+BenchmarkVMSWorkerSweep/n=8/cap/w=2/plan=4+4-4                 	    2194	   1632670 ns/op	         8.000 inputs/op	     769 B/op	      26 allocs/op
+BenchmarkVMSWorkerSweep/n=8/cap/w=2/plan=4+4-4                 	    2208	   1634621 ns/op	         8.000 inputs/op	     769 B/op	      26 allocs/op
+BenchmarkVMSWorkerSweep/n=8/cap/w=2/plan=4+4-4                 	    2224	   1634610 ns/op	         8.000 inputs/op	     768 B/op	      26 allocs/op
+BenchmarkVMSWorkerSweep/n=8/cap/w=2/plan=4+4-4                 	    2196	   1636874 ns/op	         8.000 inputs/op	     769 B/op	      26 allocs/op
+BenchmarkVMSWorkerSweep/n=8/cap/w=2/plan=4+4-4                 	    2200	   1636309 ns/op	         8.000 inputs/op	     769 B/op	      26 allocs/op
+BenchmarkVMSWorkerSweep/n=9/default/w=4/plan=4+4+1
+BenchmarkVMSWorkerSweep/n=9/default/w=4/plan=4+4+1-4           	    1860	   1936757 ns/op	         9.000 inputs/op	    1049 B/op	      33 allocs/op
+BenchmarkVMSWorkerSweep/n=9/default/w=4/plan=4+4+1-4           	    1860	   1936385 ns/op	         9.000 inputs/op	    1049 B/op	      33 allocs/op
+BenchmarkVMSWorkerSweep/n=9/default/w=4/plan=4+4+1-4           	    1860	   1936647 ns/op	         9.000 inputs/op	    1049 B/op	      33 allocs/op
+BenchmarkVMSWorkerSweep/n=9/default/w=4/plan=4+4+1-4           	    1855	   1939278 ns/op	         9.000 inputs/op	    1049 B/op	      33 allocs/op
+BenchmarkVMSWorkerSweep/n=9/default/w=4/plan=4+4+1-4           	    1863	   1936162 ns/op	         9.000 inputs/op	    1049 B/op	      33 allocs/op
+BenchmarkVMSWorkerSweep/n=9/cap/w=1/plan=single9
+BenchmarkVMSWorkerSweep/n=9/cap/w=1/plan=single9-4             	    1506	   2394618 ns/op	         9.000 inputs/op	     178 B/op	      15 allocs/op
+BenchmarkVMSWorkerSweep/n=9/cap/w=1/plan=single9-4             	    1501	   2412997 ns/op	         9.000 inputs/op	     178 B/op	      15 allocs/op
+BenchmarkVMSWorkerSweep/n=9/cap/w=1/plan=single9-4             	    1509	   2398287 ns/op	         9.000 inputs/op	     178 B/op	      15 allocs/op
+BenchmarkVMSWorkerSweep/n=9/cap/w=1/plan=single9-4             	    1508	   2391494 ns/op	         9.000 inputs/op	     178 B/op	      15 allocs/op
+BenchmarkVMSWorkerSweep/n=9/cap/w=1/plan=single9-4             	    1494	   2393712 ns/op	         9.000 inputs/op	     178 B/op	      15 allocs/op
+BenchmarkVMSWorkerSweep/n=9/cap/w=2/plan=8+1
+BenchmarkVMSWorkerSweep/n=9/cap/w=2/plan=8+1-4                 	    1635	   2197106 ns/op	         9.000 inputs/op	     778 B/op	      27 allocs/op
+BenchmarkVMSWorkerSweep/n=9/cap/w=2/plan=8+1-4                 	    1638	   2197622 ns/op	         9.000 inputs/op	     778 B/op	      27 allocs/op
+BenchmarkVMSWorkerSweep/n=9/cap/w=2/plan=8+1-4                 	    1636	   2196556 ns/op	         9.000 inputs/op	     776 B/op	      27 allocs/op
+BenchmarkVMSWorkerSweep/n=9/cap/w=2/plan=8+1-4                 	    1639	   2197240 ns/op	         9.000 inputs/op	     778 B/op	      27 allocs/op
+BenchmarkVMSWorkerSweep/n=9/cap/w=2/plan=8+1-4                 	    1615	   2198359 ns/op	         9.000 inputs/op	     776 B/op	      27 allocs/op
+BenchmarkVMSWorkerSweep/n=10/default/w=4/plan=4+4+2
+BenchmarkVMSWorkerSweep/n=10/default/w=4/plan=4+4+2-4          	    1902	   1890555 ns/op	        10.00 inputs/op	    1057 B/op	      34 allocs/op
+BenchmarkVMSWorkerSweep/n=10/default/w=4/plan=4+4+2-4          	    1906	   1890132 ns/op	        10.00 inputs/op	    1056 B/op	      34 allocs/op
+BenchmarkVMSWorkerSweep/n=10/default/w=4/plan=4+4+2-4          	    1903	   1890281 ns/op	        10.00 inputs/op	    1056 B/op	      34 allocs/op
+BenchmarkVMSWorkerSweep/n=10/default/w=4/plan=4+4+2-4          	    1903	   1889665 ns/op	        10.00 inputs/op	    1056 B/op	      34 allocs/op
+BenchmarkVMSWorkerSweep/n=10/default/w=4/plan=4+4+2-4          	    1905	   1889597 ns/op	        10.00 inputs/op	    1057 B/op	      34 allocs/op
+BenchmarkVMSWorkerSweep/n=10/cap/w=1/plan=single10
+BenchmarkVMSWorkerSweep/n=10/cap/w=1/plan=single10-4           	    1425	   2519486 ns/op	        10.00 inputs/op	     186 B/op	      16 allocs/op
+BenchmarkVMSWorkerSweep/n=10/cap/w=1/plan=single10-4           	    1434	   2506319 ns/op	        10.00 inputs/op	     186 B/op	      16 allocs/op
+BenchmarkVMSWorkerSweep/n=10/cap/w=1/plan=single10-4           	    1430	   2506094 ns/op	        10.00 inputs/op	     186 B/op	      16 allocs/op
+BenchmarkVMSWorkerSweep/n=10/cap/w=1/plan=single10-4           	    1434	   2508923 ns/op	        10.00 inputs/op	     186 B/op	      16 allocs/op
+BenchmarkVMSWorkerSweep/n=10/cap/w=1/plan=single10-4           	    1428	   2510292 ns/op	        10.00 inputs/op	     186 B/op	      16 allocs/op
+BenchmarkVMSWorkerSweep/n=10/cap/w=2/plan=8+2
+BenchmarkVMSWorkerSweep/n=10/cap/w=2/plan=8+2-4                	    1597	   2249196 ns/op	        10.00 inputs/op	     786 B/op	      28 allocs/op
+BenchmarkVMSWorkerSweep/n=10/cap/w=2/plan=8+2-4                	    1599	   2248361 ns/op	        10.00 inputs/op	     786 B/op	      28 allocs/op
+BenchmarkVMSWorkerSweep/n=10/cap/w=2/plan=8+2-4                	    1599	   2248488 ns/op	        10.00 inputs/op	     785 B/op	      28 allocs/op
+BenchmarkVMSWorkerSweep/n=10/cap/w=2/plan=8+2-4                	    1598	   2250810 ns/op	        10.00 inputs/op	     786 B/op	      28 allocs/op
+BenchmarkVMSWorkerSweep/n=10/cap/w=2/plan=8+2-4                	    1603	   2248438 ns/op	        10.00 inputs/op	     784 B/op	      28 allocs/op
+BenchmarkVMSWorkerSweep/n=11/default/w=4/plan=4+4+3
+BenchmarkVMSWorkerSweep/n=11/default/w=4/plan=4+4+3-4          	    1669	   2156333 ns/op	        11.00 inputs/op	    1066 B/op	      35 allocs/op
+BenchmarkVMSWorkerSweep/n=11/default/w=4/plan=4+4+3-4          	    1670	   2156453 ns/op	        11.00 inputs/op	    1066 B/op	      35 allocs/op
+BenchmarkVMSWorkerSweep/n=11/default/w=4/plan=4+4+3-4          	    1668	   2156629 ns/op	        11.00 inputs/op	    1064 B/op	      35 allocs/op
+BenchmarkVMSWorkerSweep/n=11/default/w=4/plan=4+4+3-4          	    1671	   2155435 ns/op	        11.00 inputs/op	    1066 B/op	      35 allocs/op
+BenchmarkVMSWorkerSweep/n=11/default/w=4/plan=4+4+3-4          	    1672	   2153372 ns/op	        11.00 inputs/op	    1064 B/op	      35 allocs/op
+BenchmarkVMSWorkerSweep/n=11/cap/w=1/plan=single11
+BenchmarkVMSWorkerSweep/n=11/cap/w=1/plan=single11-4           	    1290	   2794802 ns/op	        11.00 inputs/op	     195 B/op	      17 allocs/op
+BenchmarkVMSWorkerSweep/n=11/cap/w=1/plan=single11-4           	    1292	   2790797 ns/op	        11.00 inputs/op	     195 B/op	      17 allocs/op
+BenchmarkVMSWorkerSweep/n=11/cap/w=1/plan=single11-4           	    1291	   2788801 ns/op	        11.00 inputs/op	     195 B/op	      17 allocs/op
+BenchmarkVMSWorkerSweep/n=11/cap/w=1/plan=single11-4           	    1292	   2792685 ns/op	        11.00 inputs/op	     195 B/op	      17 allocs/op
+BenchmarkVMSWorkerSweep/n=11/cap/w=1/plan=single11-4           	    1285	   2795903 ns/op	        11.00 inputs/op	     193 B/op	      17 allocs/op
+BenchmarkVMSWorkerSweep/n=11/cap/w=2/plan=8+3
+BenchmarkVMSWorkerSweep/n=11/cap/w=2/plan=8+3-4                	    1536	   2353506 ns/op	        11.00 inputs/op	     794 B/op	      29 allocs/op
+BenchmarkVMSWorkerSweep/n=11/cap/w=2/plan=8+3-4                	    1530	   2347601 ns/op	        11.00 inputs/op	     794 B/op	      29 allocs/op
+BenchmarkVMSWorkerSweep/n=11/cap/w=2/plan=8+3-4                	    1539	   2337639 ns/op	        11.00 inputs/op	     794 B/op	      29 allocs/op
+BenchmarkVMSWorkerSweep/n=11/cap/w=2/plan=8+3-4                	    1543	   2337757 ns/op	        11.00 inputs/op	     794 B/op	      29 allocs/op
+BenchmarkVMSWorkerSweep/n=11/cap/w=2/plan=8+3-4                	    1536	   2337372 ns/op	        11.00 inputs/op	     794 B/op	      29 allocs/op
+BenchmarkVMSWorkerSweep/n=12/default/w=4/plan=4+4+4
+BenchmarkVMSWorkerSweep/n=12/default/w=4/plan=4+4+4-4          	    1618	   2223374 ns/op	        12.00 inputs/op	    1074 B/op	      36 allocs/op
+BenchmarkVMSWorkerSweep/n=12/default/w=4/plan=4+4+4-4          	    1620	   2223766 ns/op	        12.00 inputs/op	    1074 B/op	      36 allocs/op
+BenchmarkVMSWorkerSweep/n=12/default/w=4/plan=4+4+4-4          	    1624	   2225733 ns/op	        12.00 inputs/op	    1072 B/op	      36 allocs/op
+BenchmarkVMSWorkerSweep/n=12/default/w=4/plan=4+4+4-4          	    1620	   2223155 ns/op	        12.00 inputs/op	    1074 B/op	      36 allocs/op
+BenchmarkVMSWorkerSweep/n=12/default/w=4/plan=4+4+4-4          	    1616	   2223164 ns/op	        12.00 inputs/op	    1074 B/op	      36 allocs/op
+BenchmarkVMSWorkerSweep/n=12/cap/w=1/plan=single12
+BenchmarkVMSWorkerSweep/n=12/cap/w=1/plan=single12-4           	    1281	   2786260 ns/op	        12.00 inputs/op	     203 B/op	      18 allocs/op
+BenchmarkVMSWorkerSweep/n=12/cap/w=1/plan=single12-4           	    1288	   2792327 ns/op	        12.00 inputs/op	     203 B/op	      18 allocs/op
+BenchmarkVMSWorkerSweep/n=12/cap/w=1/plan=single12-4           	    1287	   2789762 ns/op	        12.00 inputs/op	     201 B/op	      18 allocs/op
+BenchmarkVMSWorkerSweep/n=12/cap/w=1/plan=single12-4           	    1292	   2784913 ns/op	        12.00 inputs/op	     203 B/op	      18 allocs/op
+BenchmarkVMSWorkerSweep/n=12/cap/w=1/plan=single12-4           	    1291	   2781529 ns/op	        12.00 inputs/op	     203 B/op	      18 allocs/op
+BenchmarkVMSWorkerSweep/n=12/cap/w=2/plan=8+4
+BenchmarkVMSWorkerSweep/n=12/cap/w=2/plan=8+4-4                	    1519	   2359071 ns/op	        12.00 inputs/op	     801 B/op	      30 allocs/op
+BenchmarkVMSWorkerSweep/n=12/cap/w=2/plan=8+4-4                	    1522	   2361415 ns/op	        12.00 inputs/op	     801 B/op	      30 allocs/op
+BenchmarkVMSWorkerSweep/n=12/cap/w=2/plan=8+4-4                	    1516	   2359498 ns/op	        12.00 inputs/op	     802 B/op	      30 allocs/op
+BenchmarkVMSWorkerSweep/n=12/cap/w=2/plan=8+4-4                	    1530	   2356321 ns/op	        12.00 inputs/op	     802 B/op	      30 allocs/op
+BenchmarkVMSWorkerSweep/n=12/cap/w=2/plan=8+4-4                	    1533	   2356383 ns/op	        12.00 inputs/op	     801 B/op	      30 allocs/op
+BenchmarkVMSWorkerSweep/n=13/default/w=4/plan=4+4+4+1
+BenchmarkVMSWorkerSweep/n=13/default/w=4/plan=4+4+4+1-4        	    1650	   2183968 ns/op	        13.00 inputs/op	    1339 B/op	      41 allocs/op
+BenchmarkVMSWorkerSweep/n=13/default/w=4/plan=4+4+4+1-4        	    1648	   2185681 ns/op	        13.00 inputs/op	    1339 B/op	      41 allocs/op
+BenchmarkVMSWorkerSweep/n=13/default/w=4/plan=4+4+4+1-4        	    1647	   2186881 ns/op	        13.00 inputs/op	    1339 B/op	      41 allocs/op
+BenchmarkVMSWorkerSweep/n=13/default/w=4/plan=4+4+4+1-4        	    1645	   2186673 ns/op	        13.00 inputs/op	    1339 B/op	      41 allocs/op
+BenchmarkVMSWorkerSweep/n=13/default/w=4/plan=4+4+4+1-4        	    1621	   2189295 ns/op	        13.00 inputs/op	    1339 B/op	      41 allocs/op
+BenchmarkVMSWorkerSweep/n=13/cap/w=1/plan=single13
+BenchmarkVMSWorkerSweep/n=13/cap/w=1/plan=single13-4           	    1136	   3171044 ns/op	        13.00 inputs/op	     209 B/op	      19 allocs/op
+BenchmarkVMSWorkerSweep/n=13/cap/w=1/plan=single13-4           	    1136	   3164867 ns/op	        13.00 inputs/op	     211 B/op	      19 allocs/op
+BenchmarkVMSWorkerSweep/n=13/cap/w=1/plan=single13-4           	    1130	   3175338 ns/op	        13.00 inputs/op	     209 B/op	      19 allocs/op
+BenchmarkVMSWorkerSweep/n=13/cap/w=1/plan=single13-4           	    1136	   3163254 ns/op	        13.00 inputs/op	     211 B/op	      19 allocs/op
+BenchmarkVMSWorkerSweep/n=13/cap/w=1/plan=single13-4           	    1135	   3168473 ns/op	        13.00 inputs/op	     211 B/op	      19 allocs/op
+BenchmarkVMSWorkerSweep/n=13/cap/w=2/plan=8+5
+BenchmarkVMSWorkerSweep/n=13/cap/w=2/plan=8+5-4                	    1452	   2477667 ns/op	        13.00 inputs/op	     809 B/op	      31 allocs/op
+BenchmarkVMSWorkerSweep/n=13/cap/w=2/plan=8+5-4                	    1460	   2472834 ns/op	        13.00 inputs/op	     809 B/op	      31 allocs/op
+BenchmarkVMSWorkerSweep/n=13/cap/w=2/plan=8+5-4                	    1461	   2468232 ns/op	        13.00 inputs/op	     809 B/op	      31 allocs/op
+BenchmarkVMSWorkerSweep/n=13/cap/w=2/plan=8+5-4                	    1454	   2475892 ns/op	        13.00 inputs/op	     810 B/op	      31 allocs/op
+BenchmarkVMSWorkerSweep/n=13/cap/w=2/plan=8+5-4                	    1455	   2490401 ns/op	        13.00 inputs/op	     810 B/op	      31 allocs/op
+BenchmarkVMSWorkerSweep/n=14/default/w=4/plan=4+4+4+2
+BenchmarkVMSWorkerSweep/n=14/default/w=4/plan=4+4+4+2-4        	    1636	   2216169 ns/op	        14.00 inputs/op	    1348 B/op	      42 allocs/op
+BenchmarkVMSWorkerSweep/n=14/default/w=4/plan=4+4+4+2-4        	    1648	   2188622 ns/op	        14.00 inputs/op	    1346 B/op	      42 allocs/op
+BenchmarkVMSWorkerSweep/n=14/default/w=4/plan=4+4+4+2-4        	    1645	   2186384 ns/op	        14.00 inputs/op	    1346 B/op	      42 allocs/op
+BenchmarkVMSWorkerSweep/n=14/default/w=4/plan=4+4+4+2-4        	    1650	   2185241 ns/op	        14.00 inputs/op	    1348 B/op	      42 allocs/op
+BenchmarkVMSWorkerSweep/n=14/default/w=4/plan=4+4+4+2-4        	    1647	   2185712 ns/op	        14.00 inputs/op	    1348 B/op	      42 allocs/op
+BenchmarkVMSWorkerSweep/n=14/cap/w=1/plan=single14
+BenchmarkVMSWorkerSweep/n=14/cap/w=1/plan=single14-4           	    1077	   3339043 ns/op	        14.00 inputs/op	     220 B/op	      20 allocs/op
+BenchmarkVMSWorkerSweep/n=14/cap/w=1/plan=single14-4           	    1081	   3329259 ns/op	        14.00 inputs/op	     220 B/op	      20 allocs/op
+BenchmarkVMSWorkerSweep/n=14/cap/w=1/plan=single14-4           	    1080	   3326739 ns/op	        14.00 inputs/op	     220 B/op	      20 allocs/op
+BenchmarkVMSWorkerSweep/n=14/cap/w=1/plan=single14-4           	    1075	   3334441 ns/op	        14.00 inputs/op	     220 B/op	      20 allocs/op
+BenchmarkVMSWorkerSweep/n=14/cap/w=1/plan=single14-4           	    1080	   3324306 ns/op	        14.00 inputs/op	     220 B/op	      20 allocs/op
+BenchmarkVMSWorkerSweep/n=14/cap/w=2/plan=8+6
+BenchmarkVMSWorkerSweep/n=14/cap/w=2/plan=8+6-4                	    1453	   2479624 ns/op	        14.00 inputs/op	     819 B/op	      32 allocs/op
+BenchmarkVMSWorkerSweep/n=14/cap/w=2/plan=8+6-4                	    1453	   2479033 ns/op	        14.00 inputs/op	     817 B/op	      32 allocs/op
+BenchmarkVMSWorkerSweep/n=14/cap/w=2/plan=8+6-4                	    1452	   2479790 ns/op	        14.00 inputs/op	     819 B/op	      32 allocs/op
+BenchmarkVMSWorkerSweep/n=14/cap/w=2/plan=8+6-4                	    1452	   2474549 ns/op	        14.00 inputs/op	     819 B/op	      32 allocs/op
+BenchmarkVMSWorkerSweep/n=14/cap/w=2/plan=8+6-4                	    1450	   2477390 ns/op	        14.00 inputs/op	     817 B/op	      32 allocs/op
+BenchmarkVMSWorkerSweep/n=15/default/w=4/plan=4+4+4+3
+BenchmarkVMSWorkerSweep/n=15/default/w=4/plan=4+4+4+3-4        	    1652	   2180246 ns/op	        15.00 inputs/op	    1365 B/op	      44 allocs/op
+BenchmarkVMSWorkerSweep/n=15/default/w=4/plan=4+4+4+3-4        	    1652	   2179314 ns/op	        15.00 inputs/op	    1365 B/op	      44 allocs/op
+BenchmarkVMSWorkerSweep/n=15/default/w=4/plan=4+4+4+3-4        	    1652	   2176831 ns/op	        15.00 inputs/op	    1363 B/op	      44 allocs/op
+BenchmarkVMSWorkerSweep/n=15/default/w=4/plan=4+4+4+3-4        	    1627	   2177712 ns/op	        15.00 inputs/op	    1367 B/op	      44 allocs/op
+BenchmarkVMSWorkerSweep/n=15/default/w=4/plan=4+4+4+3-4        	    1652	   2175587 ns/op	        15.00 inputs/op	    1365 B/op	      44 allocs/op
+BenchmarkVMSWorkerSweep/n=15/cap/w=1/plan=single15
+BenchmarkVMSWorkerSweep/n=15/cap/w=1/plan=single15-4           	    1040	   3445784 ns/op	        15.00 inputs/op	     233 B/op	      22 allocs/op
+BenchmarkVMSWorkerSweep/n=15/cap/w=1/plan=single15-4           	    1041	   3451585 ns/op	        15.00 inputs/op	     236 B/op	      22 allocs/op
+BenchmarkVMSWorkerSweep/n=15/cap/w=1/plan=single15-4           	    1045	   3448807 ns/op	        15.00 inputs/op	     233 B/op	      22 allocs/op
+BenchmarkVMSWorkerSweep/n=15/cap/w=1/plan=single15-4           	    1041	   3451764 ns/op	        15.00 inputs/op	     236 B/op	      22 allocs/op
+BenchmarkVMSWorkerSweep/n=15/cap/w=1/plan=single15-4           	    1046	   3440570 ns/op	        15.00 inputs/op	     236 B/op	      22 allocs/op
+BenchmarkVMSWorkerSweep/n=15/cap/w=2/plan=8+7
+BenchmarkVMSWorkerSweep/n=15/cap/w=2/plan=8+7-4                	    1429	   2520706 ns/op	        15.00 inputs/op	     833 B/op	      34 allocs/op
+BenchmarkVMSWorkerSweep/n=15/cap/w=2/plan=8+7-4                	    1440	   2510480 ns/op	        15.00 inputs/op	     835 B/op	      34 allocs/op
+BenchmarkVMSWorkerSweep/n=15/cap/w=2/plan=8+7-4                	    1423	   2522640 ns/op	        15.00 inputs/op	     835 B/op	      34 allocs/op
+BenchmarkVMSWorkerSweep/n=15/cap/w=2/plan=8+7-4                	    1426	   2520746 ns/op	        15.00 inputs/op	     833 B/op	      34 allocs/op
+BenchmarkVMSWorkerSweep/n=15/cap/w=2/plan=8+7-4                	    1428	   2509617 ns/op	        15.00 inputs/op	     835 B/op	      34 allocs/op
+BenchmarkVMSWorkerSweep/n=16/default/w=4/plan=4+4+4+4
+BenchmarkVMSWorkerSweep/n=16/default/w=4/plan=4+4+4+4-4        	    1626	   2219617 ns/op	        16.00 inputs/op	    1373 B/op	      45 allocs/op
+BenchmarkVMSWorkerSweep/n=16/default/w=4/plan=4+4+4+4-4        	    1611	   2225085 ns/op	        16.00 inputs/op	    1373 B/op	      45 allocs/op
+BenchmarkVMSWorkerSweep/n=16/default/w=4/plan=4+4+4+4-4        	    1621	   2216911 ns/op	        16.00 inputs/op	    1371 B/op	      45 allocs/op
+BenchmarkVMSWorkerSweep/n=16/default/w=4/plan=4+4+4+4-4        	    1627	   2257167 ns/op	        16.00 inputs/op	    1373 B/op	      45 allocs/op
+BenchmarkVMSWorkerSweep/n=16/default/w=4/plan=4+4+4+4-4        	    1438	   2261489 ns/op	        16.00 inputs/op	    1371 B/op	      45 allocs/op
+BenchmarkVMSWorkerSweep/n=16/cap/w=1/plan=single16
+BenchmarkVMSWorkerSweep/n=16/cap/w=1/plan=single16-4           	    1045	   3453555 ns/op	        16.00 inputs/op	     244 B/op	      23 allocs/op
+BenchmarkVMSWorkerSweep/n=16/cap/w=1/plan=single16-4           	    1044	   3455416 ns/op	        16.00 inputs/op	     241 B/op	      23 allocs/op
+BenchmarkVMSWorkerSweep/n=16/cap/w=1/plan=single16-4           	    1044	   3454558 ns/op	        16.00 inputs/op	     244 B/op	      23 allocs/op
+BenchmarkVMSWorkerSweep/n=16/cap/w=1/plan=single16-4           	    1045	   3441685 ns/op	        16.00 inputs/op	     244 B/op	      23 allocs/op
+BenchmarkVMSWorkerSweep/n=16/cap/w=1/plan=single16-4           	    1046	   3448964 ns/op	        16.00 inputs/op	     244 B/op	      23 allocs/op
+BenchmarkVMSWorkerSweep/n=16/cap/w=2/plan=8+8
+BenchmarkVMSWorkerSweep/n=16/cap/w=2/plan=8+8-4                	    1414	   2539180 ns/op	        16.00 inputs/op	     843 B/op	      35 allocs/op
+BenchmarkVMSWorkerSweep/n=16/cap/w=2/plan=8+8-4                	    1410	   2544304 ns/op	        16.00 inputs/op	     843 B/op	      35 allocs/op
+BenchmarkVMSWorkerSweep/n=16/cap/w=2/plan=8+8-4                	    1417	   2537016 ns/op	        16.00 inputs/op	     843 B/op	      35 allocs/op
+BenchmarkVMSWorkerSweep/n=16/cap/w=2/plan=8+8-4                	    1417	   2532825 ns/op	        16.00 inputs/op	     841 B/op	      35 allocs/op
+BenchmarkVMSWorkerSweep/n=16/cap/w=2/plan=8+8-4                	    1423	   2511728 ns/op	        16.00 inputs/op	     843 B/op	      35 allocs/op
+BenchmarkVMSWorkerSweep/n=24/default/w=4/plan=8+8+8
+BenchmarkVMSWorkerSweep/n=24/default/w=4/plan=8+8+8-4          	    1057	   3404763 ns/op	        24.00 inputs/op	    1190 B/op	      50 allocs/op
+BenchmarkVMSWorkerSweep/n=24/default/w=4/plan=8+8+8-4          	    1056	   3406050 ns/op	        24.00 inputs/op	    1185 B/op	      50 allocs/op
+BenchmarkVMSWorkerSweep/n=24/default/w=4/plan=8+8+8-4          	    1056	   3409524 ns/op	        24.00 inputs/op	    1185 B/op	      50 allocs/op
+BenchmarkVMSWorkerSweep/n=24/default/w=4/plan=8+8+8-4          	    1054	   3406500 ns/op	        24.00 inputs/op	    1190 B/op	      50 allocs/op
+BenchmarkVMSWorkerSweep/n=24/default/w=4/plan=8+8+8-4          	    1057	   3406600 ns/op	        24.00 inputs/op	    1185 B/op	      50 allocs/op
+BenchmarkVMSWorkerSweep/n=24/cap/w=1/plan=single24
+BenchmarkVMSWorkerSweep/n=24/cap/w=1/plan=single24-4           	     740	   4843609 ns/op	        24.00 inputs/op	     320 B/op	      32 allocs/op
+BenchmarkVMSWorkerSweep/n=24/cap/w=1/plan=single24-4           	     740	   4853776 ns/op	        24.00 inputs/op	     314 B/op	      32 allocs/op
+BenchmarkVMSWorkerSweep/n=24/cap/w=1/plan=single24-4           	     741	   4844166 ns/op	        24.00 inputs/op	     320 B/op	      32 allocs/op
+BenchmarkVMSWorkerSweep/n=24/cap/w=1/plan=single24-4           	     742	   4836807 ns/op	        24.00 inputs/op	     320 B/op	      32 allocs/op
+BenchmarkVMSWorkerSweep/n=24/cap/w=1/plan=single24-4           	     739	   4853863 ns/op	        24.00 inputs/op	     320 B/op	      32 allocs/op
+BenchmarkVMSWorkerSweep/n=24/cap/w=2/plan=12+12
+BenchmarkVMSWorkerSweep/n=24/cap/w=2/plan=12+12-4              	    1008	   3563491 ns/op	        24.00 inputs/op	     913 B/op	      44 allocs/op
+BenchmarkVMSWorkerSweep/n=24/cap/w=2/plan=12+12-4              	     997	   3562439 ns/op	        24.00 inputs/op	     918 B/op	      44 allocs/op
+BenchmarkVMSWorkerSweep/n=24/cap/w=2/plan=12+12-4              	    1008	   3573670 ns/op	        24.00 inputs/op	     913 B/op	      44 allocs/op
+BenchmarkVMSWorkerSweep/n=24/cap/w=2/plan=12+12-4              	    1006	   3569231 ns/op	        24.00 inputs/op	     918 B/op	      44 allocs/op
+BenchmarkVMSWorkerSweep/n=24/cap/w=2/plan=12+12-4              	    1021	   3560620 ns/op	        24.00 inputs/op	     918 B/op	      44 allocs/op
+BenchmarkVMSWorkerSweep/n=32/default/w=4/plan=8+8+8+8
+BenchmarkVMSWorkerSweep/n=32/default/w=4/plan=8+8+8+8-4        	    1035	   3482339 ns/op	        32.00 inputs/op	    1521 B/op	      63 allocs/op
+BenchmarkVMSWorkerSweep/n=32/default/w=4/plan=8+8+8+8-4        	    1034	   3479285 ns/op	        32.00 inputs/op	    1515 B/op	      63 allocs/op
+BenchmarkVMSWorkerSweep/n=32/default/w=4/plan=8+8+8+8-4        	    1038	   3479762 ns/op	        32.00 inputs/op	    1522 B/op	      63 allocs/op
+BenchmarkVMSWorkerSweep/n=32/default/w=4/plan=8+8+8+8-4        	    1026	   3483248 ns/op	        32.00 inputs/op	    1515 B/op	      63 allocs/op
+BenchmarkVMSWorkerSweep/n=32/default/w=4/plan=8+8+8+8-4        	    1026	   3486857 ns/op	        32.00 inputs/op	    1521 B/op	      63 allocs/op
+BenchmarkVMSWorkerSweep/n=32/cap/w=1/plan=single32
+BenchmarkVMSWorkerSweep/n=32/cap/w=1/plan=single32-4           	     576	   6250258 ns/op	        32.00 inputs/op	     386 B/op	      41 allocs/op
+BenchmarkVMSWorkerSweep/n=32/cap/w=1/plan=single32-4           	     576	   6236153 ns/op	        32.00 inputs/op	     397 B/op	      41 allocs/op
+BenchmarkVMSWorkerSweep/n=32/cap/w=1/plan=single32-4           	     578	   6275494 ns/op	        32.00 inputs/op	     397 B/op	      41 allocs/op
+BenchmarkVMSWorkerSweep/n=32/cap/w=1/plan=single32-4           	     558	   6267920 ns/op	        32.00 inputs/op	     398 B/op	      41 allocs/op
+BenchmarkVMSWorkerSweep/n=32/cap/w=1/plan=single32-4           	     574	   6261611 ns/op	        32.00 inputs/op	     397 B/op	      41 allocs/op
+BenchmarkVMSWorkerSweep/n=32/cap/w=2/plan=16+16
+BenchmarkVMSWorkerSweep/n=32/cap/w=2/plan=16+16-4              	     811	   4436286 ns/op	        32.00 inputs/op	     985 B/op	      53 allocs/op
+BenchmarkVMSWorkerSweep/n=32/cap/w=2/plan=16+16-4              	     807	   4431593 ns/op	        32.00 inputs/op	     993 B/op	      53 allocs/op
+BenchmarkVMSWorkerSweep/n=32/cap/w=2/plan=16+16-4              	     817	   4424634 ns/op	        32.00 inputs/op	     993 B/op	      53 allocs/op
+BenchmarkVMSWorkerSweep/n=32/cap/w=2/plan=16+16-4              	     812	   4429720 ns/op	        32.00 inputs/op	     993 B/op	      53 allocs/op
+BenchmarkVMSWorkerSweep/n=32/cap/w=2/plan=16+16-4              	     824	   4479618 ns/op	        32.00 inputs/op	     990 B/op	      53 allocs/op
+BenchmarkVMSWorkerSweep/n=32/cap/w=3/plan=12+12+8
+BenchmarkVMSWorkerSweep/n=32/cap/w=3/plan=12+12+8-4            	     832	   4315337 ns/op	        32.00 inputs/op	    1257 B/op	      59 allocs/op
+BenchmarkVMSWorkerSweep/n=32/cap/w=3/plan=12+12+8-4            	     834	   4312487 ns/op	        32.00 inputs/op	    1265 B/op	      59 allocs/op
+BenchmarkVMSWorkerSweep/n=32/cap/w=3/plan=12+12+8-4            	     835	   4313158 ns/op	        32.00 inputs/op	    1265 B/op	      59 allocs/op
+BenchmarkVMSWorkerSweep/n=32/cap/w=3/plan=12+12+8-4            	     832	   4383507 ns/op	        32.00 inputs/op	    1257 B/op	      59 allocs/op
+BenchmarkVMSWorkerSweep/n=32/cap/w=3/plan=12+12+8-4            	     832	   4310148 ns/op	        32.00 inputs/op	    1257 B/op	      59 allocs/op
+BenchmarkVMSWorkerSweep/n=48/default/w=4/plan=12+12+12+12
+BenchmarkVMSWorkerSweep/n=48/default/w=4/plan=12+12+12+12-4    	     718	   4998634 ns/op	        48.00 inputs/op	    1675 B/op	      81 allocs/op
+BenchmarkVMSWorkerSweep/n=48/default/w=4/plan=12+12+12+12-4    	     712	   5010551 ns/op	        48.00 inputs/op	    1675 B/op	      81 allocs/op
+BenchmarkVMSWorkerSweep/n=48/default/w=4/plan=12+12+12+12-4    	     716	   5002097 ns/op	        48.00 inputs/op	    1674 B/op	      81 allocs/op
+BenchmarkVMSWorkerSweep/n=48/default/w=4/plan=12+12+12+12-4    	     720	   4998353 ns/op	        48.00 inputs/op	    1674 B/op	      81 allocs/op
+BenchmarkVMSWorkerSweep/n=48/default/w=4/plan=12+12+12+12-4    	     718	   4993132 ns/op	        48.00 inputs/op	    1660 B/op	      81 allocs/op
+BenchmarkVMSWorkerSweep/n=48/cap/w=1/plan=single48
+BenchmarkVMSWorkerSweep/n=48/cap/w=1/plan=single48-4           	     397	   9020939 ns/op	        48.00 inputs/op	     532 B/op	      59 allocs/op
+BenchmarkVMSWorkerSweep/n=48/cap/w=1/plan=single48-4           	     398	   9016780 ns/op	        48.00 inputs/op	     557 B/op	      59 allocs/op
+BenchmarkVMSWorkerSweep/n=48/cap/w=1/plan=single48-4           	     398	   9014555 ns/op	        48.00 inputs/op	     557 B/op	      59 allocs/op
+BenchmarkVMSWorkerSweep/n=48/cap/w=1/plan=single48-4           	     399	   9007793 ns/op	        48.00 inputs/op	     557 B/op	      59 allocs/op
+BenchmarkVMSWorkerSweep/n=48/cap/w=1/plan=single48-4           	     398	   9011929 ns/op	        48.00 inputs/op	     557 B/op	      59 allocs/op
+BenchmarkVMSWorkerSweep/n=48/cap/w=2/plan=24+24
+BenchmarkVMSWorkerSweep/n=48/cap/w=2/plan=24+24-4              	     567	   6355075 ns/op	        48.00 inputs/op	    1158 B/op	      71 allocs/op
+BenchmarkVMSWorkerSweep/n=48/cap/w=2/plan=24+24-4              	     580	   6278989 ns/op	        48.00 inputs/op	    1130 B/op	      71 allocs/op
+BenchmarkVMSWorkerSweep/n=48/cap/w=2/plan=24+24-4              	     579	   6238504 ns/op	        48.00 inputs/op	    1130 B/op	      71 allocs/op
+BenchmarkVMSWorkerSweep/n=48/cap/w=2/plan=24+24-4              	     583	   6160649 ns/op	        48.00 inputs/op	    1148 B/op	      71 allocs/op
+BenchmarkVMSWorkerSweep/n=48/cap/w=2/plan=24+24-4              	     579	   6271987 ns/op	        48.00 inputs/op	    1130 B/op	      71 allocs/op
+BenchmarkVMSWorkerSweep/n=48/cap/w=3/plan=16+16+16
+BenchmarkVMSWorkerSweep/n=48/cap/w=3/plan=16+16+16-4           	     584	   6141016 ns/op	        48.00 inputs/op	    1420 B/op	      77 allocs/op
+BenchmarkVMSWorkerSweep/n=48/cap/w=3/plan=16+16+16-4           	     588	   6112476 ns/op	        48.00 inputs/op	    1419 B/op	      77 allocs/op
+BenchmarkVMSWorkerSweep/n=48/cap/w=3/plan=16+16+16-4           	     588	   6114265 ns/op	        48.00 inputs/op	    1420 B/op	      77 allocs/op
+BenchmarkVMSWorkerSweep/n=48/cap/w=3/plan=16+16+16-4           	     588	   6145381 ns/op	        48.00 inputs/op	    1419 B/op	      77 allocs/op
+BenchmarkVMSWorkerSweep/n=48/cap/w=3/plan=16+16+16-4           	     572	   6182345 ns/op	        48.00 inputs/op	    1402 B/op	      77 allocs/op
+BenchmarkVMSWorkerSweep/n=64/default/w=4/plan=16+16+16+16
+BenchmarkVMSWorkerSweep/n=64/default/w=4/plan=16+16+16+16-4    	     576	   6267023 ns/op	        64.00 inputs/op	    1835 B/op	     100 allocs/op
+BenchmarkVMSWorkerSweep/n=64/default/w=4/plan=16+16+16+16-4    	     565	   6449428 ns/op	        64.00 inputs/op	    1823 B/op	     100 allocs/op
+BenchmarkVMSWorkerSweep/n=64/default/w=4/plan=16+16+16+16-4    	     522	   6404500 ns/op	        64.00 inputs/op	    1838 B/op	     100 allocs/op
+BenchmarkVMSWorkerSweep/n=64/default/w=4/plan=16+16+16+16-4    	     571	   6296139 ns/op	        64.00 inputs/op	    1836 B/op	     100 allocs/op
+BenchmarkVMSWorkerSweep/n=64/default/w=4/plan=16+16+16+16-4    	     568	   6307559 ns/op	        64.00 inputs/op	    1813 B/op	     100 allocs/op
+BenchmarkVMSWorkerSweep/n=64/cap/w=1/plan=single64
+BenchmarkVMSWorkerSweep/n=64/cap/w=1/plan=single64-4           	     303	  11800589 ns/op	        64.00 inputs/op	     685 B/op	      78 allocs/op
+BenchmarkVMSWorkerSweep/n=64/cap/w=1/plan=single64-4           	     304	  11826573 ns/op	        64.00 inputs/op	     727 B/op	      78 allocs/op
+BenchmarkVMSWorkerSweep/n=64/cap/w=1/plan=single64-4           	     304	  11818598 ns/op	        64.00 inputs/op	     685 B/op	      78 allocs/op
+BenchmarkVMSWorkerSweep/n=64/cap/w=1/plan=single64-4           	     304	  11785451 ns/op	        64.00 inputs/op	     727 B/op	      78 allocs/op
+BenchmarkVMSWorkerSweep/n=64/cap/w=1/plan=single64-4           	     304	  11801158 ns/op	        64.00 inputs/op	     685 B/op	      78 allocs/op
+BenchmarkVMSWorkerSweep/n=64/cap/w=2/plan=32+32
+BenchmarkVMSWorkerSweep/n=64/cap/w=2/plan=32+32-4              	     448	   8126691 ns/op	        64.00 inputs/op	    1312 B/op	      90 allocs/op
+BenchmarkVMSWorkerSweep/n=64/cap/w=2/plan=32+32-4              	     445	   8069730 ns/op	        64.00 inputs/op	    1312 B/op	      90 allocs/op
+BenchmarkVMSWorkerSweep/n=64/cap/w=2/plan=32+32-4              	     441	   8135160 ns/op	        64.00 inputs/op	    1284 B/op	      90 allocs/op
+BenchmarkVMSWorkerSweep/n=64/cap/w=2/plan=32+32-4              	     436	   8164967 ns/op	        64.00 inputs/op	    1284 B/op	      90 allocs/op
+BenchmarkVMSWorkerSweep/n=64/cap/w=2/plan=32+32-4              	     441	   7981623 ns/op	        64.00 inputs/op	    1283 B/op	      90 allocs/op
+BenchmarkVMSWorkerSweep/n=64/cap/w=3/plan=24+24+16
+BenchmarkVMSWorkerSweep/n=64/cap/w=3/plan=24+24+16-4           	     476	   7546495 ns/op	        64.00 inputs/op	    1583 B/op	      96 allocs/op
+BenchmarkVMSWorkerSweep/n=64/cap/w=3/plan=24+24+16-4           	     476	   7614284 ns/op	        64.00 inputs/op	    1555 B/op	      96 allocs/op
+BenchmarkVMSWorkerSweep/n=64/cap/w=3/plan=24+24+16-4           	     476	   7540297 ns/op	        64.00 inputs/op	    1582 B/op	      96 allocs/op
+BenchmarkVMSWorkerSweep/n=64/cap/w=3/plan=24+24+16-4           	     476	   7541033 ns/op	        64.00 inputs/op	    1582 B/op	      96 allocs/op
+BenchmarkVMSWorkerSweep/n=64/cap/w=3/plan=24+24+16-4           	     475	   7643848 ns/op	        64.00 inputs/op	    1582 B/op	      96 allocs/op
+BenchmarkVMSWorkerSweep/n=96/default/w=4/plan=24+24+24+24
+BenchmarkVMSWorkerSweep/n=96/default/w=4/plan=24+24+24+24-4    	     400	   8951260 ns/op	        96.00 inputs/op	    2152 B/op	     136 allocs/op
+BenchmarkVMSWorkerSweep/n=96/default/w=4/plan=24+24+24+24-4    	     403	   8933815 ns/op	        96.00 inputs/op	    2151 B/op	     136 allocs/op
+BenchmarkVMSWorkerSweep/n=96/default/w=4/plan=24+24+24+24-4    	     404	   8967558 ns/op	        96.00 inputs/op	    2151 B/op	     136 allocs/op
+BenchmarkVMSWorkerSweep/n=96/default/w=4/plan=24+24+24+24-4    	     403	   8998533 ns/op	        96.00 inputs/op	    2151 B/op	     136 allocs/op
+BenchmarkVMSWorkerSweep/n=96/default/w=4/plan=24+24+24+24-4    	     404	   8951422 ns/op	        96.00 inputs/op	    2151 B/op	     136 allocs/op
+BenchmarkVMSWorkerSweep/n=96/cap/w=1/plan=single96
+BenchmarkVMSWorkerSweep/n=96/cap/w=1/plan=single96-4           	     202	  17645585 ns/op	        96.00 inputs/op	     975 B/op	     114 allocs/op
+BenchmarkVMSWorkerSweep/n=96/cap/w=1/plan=single96-4           	     204	  17619102 ns/op	        96.00 inputs/op	    1072 B/op	     114 allocs/op
+BenchmarkVMSWorkerSweep/n=96/cap/w=1/plan=single96-4           	     204	  17614791 ns/op	        96.00 inputs/op	     975 B/op	     114 allocs/op
+BenchmarkVMSWorkerSweep/n=96/cap/w=1/plan=single96-4           	     202	  17666682 ns/op	        96.00 inputs/op	    1073 B/op	     114 allocs/op
+BenchmarkVMSWorkerSweep/n=96/cap/w=1/plan=single96-4           	     202	  17655615 ns/op	        96.00 inputs/op	     975 B/op	     114 allocs/op
+BenchmarkVMSWorkerSweep/n=96/cap/w=2/plan=48+48
+BenchmarkVMSWorkerSweep/n=96/cap/w=2/plan=48+48-4              	     292	  11784124 ns/op	        96.00 inputs/op	    1642 B/op	     126 allocs/op
+BenchmarkVMSWorkerSweep/n=96/cap/w=2/plan=48+48-4              	     303	  11521450 ns/op	        96.00 inputs/op	    1638 B/op	     126 allocs/op
+BenchmarkVMSWorkerSweep/n=96/cap/w=2/plan=48+48-4              	     301	  11774661 ns/op	        96.00 inputs/op	    1576 B/op	     126 allocs/op
+BenchmarkVMSWorkerSweep/n=96/cap/w=2/plan=48+48-4              	     312	  11442450 ns/op	        96.00 inputs/op	    1638 B/op	     126 allocs/op
+BenchmarkVMSWorkerSweep/n=96/cap/w=2/plan=48+48-4              	     315	  11552459 ns/op	        96.00 inputs/op	    1575 B/op	     126 allocs/op
+BenchmarkVMSWorkerSweep/n=96/cap/w=3/plan=32+32+32
+BenchmarkVMSWorkerSweep/n=96/cap/w=3/plan=32+32+32-4           	     316	  11331960 ns/op	        96.00 inputs/op	    1907 B/op	     132 allocs/op
+BenchmarkVMSWorkerSweep/n=96/cap/w=3/plan=32+32+32-4           	     308	  11476814 ns/op	        96.00 inputs/op	    1976 B/op	     132 allocs/op
+BenchmarkVMSWorkerSweep/n=96/cap/w=3/plan=32+32+32-4           	     316	  11335607 ns/op	        96.00 inputs/op	    1845 B/op	     132 allocs/op
+BenchmarkVMSWorkerSweep/n=96/cap/w=3/plan=32+32+32-4           	     318	  11297713 ns/op	        96.00 inputs/op	    1908 B/op	     132 allocs/op
+BenchmarkVMSWorkerSweep/n=96/cap/w=3/plan=32+32+32-4           	     316	  11328320 ns/op	        96.00 inputs/op	    1907 B/op	     132 allocs/op
+BenchmarkVMSWorkerSweep/n=128/default/w=4/plan=32+32+32+32
+BenchmarkVMSWorkerSweep/n=128/default/w=4/plan=32+32+32+32-4   	     309	  11572192 ns/op	       128.0 inputs/op	    2482 B/op	     173 allocs/op
+BenchmarkVMSWorkerSweep/n=128/default/w=4/plan=32+32+32+32-4   	     307	  11599733 ns/op	       128.0 inputs/op	    2399 B/op	     173 allocs/op
+BenchmarkVMSWorkerSweep/n=128/default/w=4/plan=32+32+32+32-4   	     308	  11595428 ns/op	       128.0 inputs/op	    2500 B/op	     173 allocs/op
+BenchmarkVMSWorkerSweep/n=128/default/w=4/plan=32+32+32+32-4   	     307	  11607033 ns/op	       128.0 inputs/op	    2483 B/op	     173 allocs/op
+BenchmarkVMSWorkerSweep/n=128/default/w=4/plan=32+32+32+32-4   	     312	  11588146 ns/op	       128.0 inputs/op	    2481 B/op	     173 allocs/op
+BenchmarkVMSWorkerSweep/n=128/cap/w=1/plan=single128
+BenchmarkVMSWorkerSweep/n=128/cap/w=1/plan=single128-4         	     154	  23246585 ns/op	       128.0 inputs/op	    1440 B/op	     151 allocs/op
+BenchmarkVMSWorkerSweep/n=128/cap/w=1/plan=single128-4         	     154	  23183604 ns/op	       128.0 inputs/op	    1274 B/op	     151 allocs/op
+BenchmarkVMSWorkerSweep/n=128/cap/w=1/plan=single128-4         	     154	  23207468 ns/op	       128.0 inputs/op	    1440 B/op	     151 allocs/op
+BenchmarkVMSWorkerSweep/n=128/cap/w=1/plan=single128-4         	     154	  23237657 ns/op	       128.0 inputs/op	    1440 B/op	     151 allocs/op
+BenchmarkVMSWorkerSweep/n=128/cap/w=1/plan=single128-4         	     154	  23216012 ns/op	       128.0 inputs/op	    1440 B/op	     151 allocs/op
+BenchmarkVMSWorkerSweep/n=128/cap/w=2/plan=64+64
+BenchmarkVMSWorkerSweep/n=128/cap/w=2/plan=64+64-4             	     272	  13253183 ns/op	       128.0 inputs/op	    1963 B/op	     163 allocs/op
+BenchmarkVMSWorkerSweep/n=128/cap/w=2/plan=64+64-4             	     282	  12734152 ns/op	       128.0 inputs/op	    1959 B/op	     163 allocs/op
+BenchmarkVMSWorkerSweep/n=128/cap/w=2/plan=64+64-4             	     248	  13429507 ns/op	       128.0 inputs/op	    1973 B/op	     163 allocs/op
+BenchmarkVMSWorkerSweep/n=128/cap/w=2/plan=64+64-4             	     283	  13603788 ns/op	       128.0 inputs/op	    1959 B/op	     163 allocs/op
+BenchmarkVMSWorkerSweep/n=128/cap/w=2/plan=64+64-4             	     236	  13695596 ns/op	       128.0 inputs/op	    1870 B/op	     163 allocs/op
+BenchmarkVMSWorkerSweep/n=128/cap/w=3/plan=48+48+32
+BenchmarkVMSWorkerSweep/n=128/cap/w=3/plan=48+48+32-4          	     253	  14152218 ns/op	       128.0 inputs/op	    2142 B/op	     169 allocs/op
+BenchmarkVMSWorkerSweep/n=128/cap/w=3/plan=48+48+32-4          	     252	  14182373 ns/op	       128.0 inputs/op	    2243 B/op	     169 allocs/op
+BenchmarkVMSWorkerSweep/n=128/cap/w=3/plan=48+48+32-4          	     254	  14122160 ns/op	       128.0 inputs/op	    2243 B/op	     169 allocs/op
+BenchmarkVMSWorkerSweep/n=128/cap/w=3/plan=48+48+32-4          	     254	  14146080 ns/op	       128.0 inputs/op	    2142 B/op	     169 allocs/op
+BenchmarkVMSWorkerSweep/n=128/cap/w=3/plan=48+48+32-4          	     254	  14126990 ns/op	       128.0 inputs/op	    2243 B/op	     169 allocs/op
+PASS

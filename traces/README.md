@@ -1,8 +1,9 @@
 # Minimized mainnet-trace release
 
 The paper's trace-based values come from 14 raw JSONL trace files (2.54 GB) written by the opt-in BLS tracer
-(`code/library/integration/prysm/crypto/bls/trace/trace.go`). The raw files are withheld; this directory keeps every
-quantity the paper reports, in per-slot, per-batch, or per-episode form, plus the SHA-256 of each withheld file
+(`code/library/integration/prysm/crypto/bls/trace/trace.go`). The raw files are withheld; this directory keeps the
+quantities the paper reports, in per-slot, per-batch, or per-episode form (all except the BLS shares with overlapping
+calls counted once, Sec. 6.5, which need per-call times), plus the SHA-256 of each withheld file
 (`manifests/raw_sha256.txt`).
 
 ```

@@ -3,7 +3,8 @@
 This repository holds the code, scripts, and derived data behind every result of the paper *AVXPoS: Reducing
 Consensus Verification Cost in Ethereum Proof-of-Stake Clients*. All AVXPoS numbers in the paper come from one
 library version, the one in `code/library/`; `results/README.md` maps every table and figure to its files, and
-`traces/check_paper_values.py` recomputes every trace-based value of the paper and compares it with the printed one.
+`traces/check_paper_values.py` recomputes the trace-based values of the paper (all except the BLS shares without
+overlaps of Sec. 6.5) and compares them with the printed ones.
 
 ```
 code/library/        native AVX-512IFMA backend, kernel generators, measured schedules, tests, and the Prysm tree
@@ -86,5 +87,6 @@ pass on the released commit (`f8034b4`).
 
 The 14 raw trace files (2.54 GB) are not released: their per-call timestamps describe when one node received and
 verified gossip. `traces/` instead holds per-slot, per-batch, and per-episode data, the SHA-256 of every
-withheld file, and `check_paper_values.py`, which recomputes every trace-based value of the paper from these files.
+withheld file, and `check_paper_values.py`, which recomputes the trace-based values of the paper from these files, except the BLS
+shares without overlaps (Sec. 6.5), which need per-call times.
 The tracer and analyzers are released, so new traces can be collected on any node.

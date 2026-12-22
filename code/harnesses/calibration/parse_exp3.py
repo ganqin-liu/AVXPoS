@@ -1,10 +1,20 @@
 """Experiment 3 analysis: exhaustive sweep (ground truth), calibration quality over fresh processes, end-to-end policy.
-usage: parse_exp3.py <exp3 dir>  ->  <dir>/parsed/exp3.md and exp3.json"""
+usage: parse_exp3.py <exp3 dir> [sweep log] [--host TEXT] [--sweep-time SECONDS]  ->  <dir>/parsed/exp3.md and exp3.json
+--host names the host and settings in the title (default: the CPU named in the sweep log).
+Go appends #01, #02, ... to repeated sub-benchmark names; all repetitions of a name are pooled."""
 import glob, json, os, re, statistics as st, sys
 from collections import defaultdict
+def option(name, default):
+    if name not in sys.argv:
+        return default
+    i = sys.argv.index(name); v = sys.argv[i + 1]; del sys.argv[i:i + 2]
+    return v
+
+HOST = option('--host', None)
+SWEEP_TIME = option('--sweep-time', '3')
 D = sys.argv[1]; RAW = D + '/raw'; OUT = D + '/parsed'; os.makedirs(OUT, exist_ok=True)
 SWEEP = sys.argv[2] if len(sys.argv) > 2 else RAW + '/sweep-opt.log'
-LINE = re.compile(r'^(Benchmark\S+?)(?:-\d+)?\s+\d+\s+([\d.]+) ns/op')
+LINE = re.compile(r'^(Benchmark\S+?)(?:#\d+)?(?:-\d+)?\s+\d+\s+([\d.]+) ns/op')
 
 def bench(path):
     d = defaultdict(list)
@@ -90,8 +100,10 @@ for f in ('policy-opt.log', 'policy-blst.log'):
                 lab = 'blst' if m[1] == 'blst' else (m[3] or 'default')
                 pol.setdefault(int(m[2]), {})[lab] = dict(med=st.median(v), lo=min(v), hi=max(v))
 
-md = ['# Experiment 3: start-up worker calibration (i3, GOMAXPROCS=4, opt, turbo on)', '']
-md += ['## Exhaustive sweep (median of 5 x 3 s, us) and calibration choices over %d fresh processes' % len(calib), '',
+if HOST is None:
+    HOST = next((l.split(':', 1)[1].strip() for l in open(SWEEP, errors='replace') if l.startswith('cpu:')), 'unknown host')
+md = ['# Experiment 3: start-up worker calibration (%s)' % HOST, '']
+md += ['## Exhaustive sweep (median of 5 x %s s, us) and calibration choices over %d fresh processes' % (SWEEP_TIME, len(calib)), '',
        '| n | default plan | default us | best plan | best us | default regret | calib: chose best | calib max regret | calib choices |',
        '|---:|---|---:|---|---:|---:|---:|---:|---|']
 for r in rows:

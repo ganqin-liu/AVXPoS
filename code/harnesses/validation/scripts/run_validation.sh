@@ -1,12 +1,12 @@
 #!/bin/bash
 # Revision validation campaign (correctness only), on the i3, against a COPY of the revision library
-# (opt-lib/fi @ 36d61b9 -> validation-campaign/avxpos4). Protocol = earlier validation-campaign (run on Zen 5 then) as
+# (opt-lib/fi @ c7c0737 -> validation-campaign/avxpos4). Protocol = earlier validation-campaign (run on Zen 5 then) as
 # published in code/harnesses/validation (zen5_rerun.sh, zen5_campaign_build.sh, zen5_campaign_run.sh,
 # zen5_fuzz_coverage.sh), with i3 adaptations: compiler /opt/gcc-13.3 (build_prysm4.py's own), GOMAXPROCS=4 and
 # fuzz -parallel 4 (the i3 has 4 hardware threads; Zen 5 used 8), no nice. CPU heavy: never during a timed benchmark.
 set -o pipefail
 R=$WORK; W=$R/validation-campaign; A=$W/avxpos4; P=$A/integration/prysm; L=$W/logs; RES=$W/results
-AV=$WORK/earlier-package/earlier-package/code/harnesses/validation
+AV=${LIBRARY:?set LIBRARY to the code/library directory of this repository}/integration/prysm/crypto/bls/blst   # campaign tests
 export ARTIFACT=$ARTIFACT PATH=/usr/local/go/bin:/opt/gcc-13.3/bin:/usr/bin:/bin
 mkdir -p $L $RES
 step() { echo "=== $(date -u +%FT%TZ) $*"; }
@@ -34,7 +34,7 @@ python3 scripts/build_prysm4.py --skip-library --output-dir $A/build/prysm4-reru
 step "run production selection"
 PRYSM_BLS_BACKEND=opt GOMAXPROCS=4 $A/build/prysm4-rerun/prysm-blst-production.test '-test.run=^(TestBackendFinalRuntimeFallback|TestSelectBackend|TestAVXBackendAvailabilityMatchesRuntimeFeatures|TestSignVerify|TestAggregateVerify|TestAggregateVerify_CompressedSignatures|TestFastAggregateVerify|TestVerifyCompressed|TestVerifySingleSignature_InvalidSignature|TestVerifySingleSignature_ValidSignature|TestMultipleSignatureVerification|TestFastAggregateVerify_ReturnsFalseOnEmptyPubKeyList|TestEth2FastAggregateVerify|TestEth2FastAggregateVerify_ReturnsFalseOnEmptyPubKeyList|TestEth2FastAggregateVerify_ReturnsTrueOnG2PointAtInfinity|TestSignatureFromBytes|TestSignatureFromBytesNoValidation|TestMultipleSignatureFromBytes|TestCopy|TestPublicKeyFromBytes|TestPublicKey_Copy|TestPublicKey_Aggregate|TestPublicKey_Aggregation_NoCorruption|TestPublicKeysEmpty|TestMarshalUnmarshal|TestSecretKeyFromBytes|TestSerialize|TestZeroKey)$' -test.count=1 -test.v > $L/07-go-production.log 2>&1; echo rc=$?
 grep -c '^--- PASS' $L/07-go-production.log; grep -c '^--- SKIP' $L/07-go-production.log; grep -c '^--- FAIL' $L/07-go-production.log
-step "install campaign tests (published files) into the copy"
+step "install campaign tests (from the repository) into the copy"
 cp $AV/backend4_campaign_test.go $AV/backend4_campaign_fuzz_test.go $P/crypto/bls/blst/
 sha256sum $P/crypto/bls/blst/backend4_campaign_test.go $P/crypto/bls/blst/backend4_campaign_fuzz_test.go
 (cd $P && gofmt -l crypto/bls/blst/backend4_campaign_test.go crypto/bls/blst/backend4_campaign_fuzz_test.go)
