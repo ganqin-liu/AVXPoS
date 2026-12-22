@@ -1,0 +1,149 @@
+--- /dev/null
++++ b/code/library/integration/prysm/crypto/bls/blst/exp_aux.go
+@@ -0,0 +1,37 @@
++//go:build ((linux && amd64) || (linux && arm64) || (darwin && amd64) || (darwin && arm64) || (windows && amd64)) && !blst_disabled
++
++package blst
++
++import (
++	"os"
++	"time"
++
++	blstrace "github.com/OffchainLabs/prysm/v7/crypto/bls/trace"
++)
++
++// Experiment instrumentation (2026-12-22), not part of the released backend.
++// beginAuxCall times the BLS operations that run outside the four traced
++// verification APIs (aggregation of keys and signatures, decoding of a
++// signature with its subgroup check) and records each call as a "bls_aux"
++// trace event. With PRYSM_BLS_EXP_AUX_BLST=1 these operations use blst even
++// when the AVXPoS backend verifies signatures.
++var auxUsesBLST = os.Getenv("PRYSM_BLS_EXP_AUX_BLST") == "1"
++
++func noAuxTrace() {}
++
++func beginAuxCall(api string, items int) func() {
++	if !blstrace.Enabled() {
++		return noAuxTrace
++	}
++	started := time.Now()
++	return func() {
++		blstrace.Emit(blstrace.Event{
++			Kind:       "bls_aux",
++			API:        api,
++			Backend:    ActiveBackend(),
++			Source:     "client_call",
++			Items:      items,
++			DurationNS: time.Since(started).Nanoseconds(),
++		})
++	}
++}
+--- a/code/library/integration/prysm/crypto/bls/blst/aggregate_avx_enabled.go
++++ b/code/library/integration/prysm/crypto/bls/blst/aggregate_avx_enabled.go
+@@ -446,7 +446,7 @@
+ }
+ 
+ func aggregateP1PointersWithAVX(points []*blstPublicKey, groupcheck bool) (*blstPublicKey, bool) {
+-	if !useAVXBackend() || !avxbridge.Available() || len(points) == 0 {
++	if auxUsesBLST || !useAVXBackend() || !avxbridge.Available() || len(points) == 0 {
+ 		return nil, false
+ 	}
+ 
+@@ -502,7 +502,7 @@
+ }
+ 
+ func aggregateP2PointersWithAVX(points []*blstSignature, groupcheck bool) (*blstSignature, bool) {
+-	if !useAVXBackend() || !avxbridge.Available() || len(points) == 0 {
++	if auxUsesBLST || !useAVXBackend() || !avxbridge.Available() || len(points) == 0 {
+ 		return nil, false
+ 	}
+ 
+@@ -568,7 +568,7 @@
+ // length, a malformed encoding, is the point at infinity or lies outside the
+ // subgroup (the caller then reports the error through publicKeyFromBytes).
+ func uncompressP1MissesWithAVX(pubs [][]byte, misses []int, out []*blstPublicKey) (handled bool, ok bool) {
+-	if !useAVXBackend() || !avxbridge.Available() || len(misses) == 0 {
++	if auxUsesBLST || !useAVXBackend() || !avxbridge.Available() || len(misses) == 0 {
+ 		return false, false
+ 	}
+ 
+@@ -709,7 +709,7 @@
+ }
+ 
+ func aggregateCompressedP2WithAVX(points [][]byte, groupcheck bool) (*blstSignature, bool) {
+-	if !useAVXBackend() || !avxbridge.Available() || len(points) == 0 {
++	if auxUsesBLST || !useAVXBackend() || !avxbridge.Available() || len(points) == 0 {
+ 		return nil, false
+ 	}
+ 
+--- a/code/library/integration/prysm/crypto/bls/blst/public_key.go
++++ b/code/library/integration/prysm/crypto/bls/blst/public_key.go
+@@ -64,6 +64,7 @@
+ // are then summed with the AVX accumulator or blst's P1Aggregate; both give
+ // the same canonical affine result.
+ func AggregatePublicKeys(pubs [][]byte) (common.PublicKey, error) {
++	defer beginAuxCall("aggregate_public_keys", len(pubs))()
+ 	if len(pubs) == 0 {
+ 		return nil, errors.New("nil or empty public keys")
+ 	}
+@@ -129,6 +130,7 @@
+ 
+ // Aggregate two public keys.
+ func (p *PublicKey) Aggregate(p2 common.PublicKey) common.PublicKey {
++	defer beginAuxCall("public_key_aggregate", 2)()
+ 	raw := []*blstPublicKey{p.p, p2.(*PublicKey).p}
+ 	if agg, handled := aggregateP1PointersWithAVX(raw, false); handled && agg != nil {
+ 		p.p = agg
+@@ -146,6 +148,7 @@
+ 
+ // AggregateMultiplePubkeys aggregates the provided decompressed keys into a single key.
+ func AggregateMultiplePubkeys(pubkeys []common.PublicKey) common.PublicKey {
++	defer beginAuxCall("aggregate_multiple_pubkeys", len(pubkeys))()
+ 	mulP1 := make([]*blstPublicKey, 0, len(pubkeys))
+ 	for _, pubkey := range pubkeys {
+ 		mulP1 = append(mulP1, pubkey.(*PublicKey).p)
+--- a/code/library/integration/prysm/crypto/bls/blst/signature.go
++++ b/code/library/integration/prysm/crypto/bls/blst/signature.go
+@@ -49,6 +49,7 @@
+ 
+ // SignatureFromBytes creates a BLS signature from a LittleEndian byte slice.
+ func SignatureFromBytes(sig []byte) (common.Signature, error) {
++	defer beginAuxCall("signature_from_bytes", 1)()
+ 	signature, err := signatureFromBytesNoValidation(sig)
+ 	if err != nil {
+ 		return nil, errors.Wrap(err, "could not create signature from byte slice")
+@@ -63,6 +64,7 @@
+ 
+ // AggregateCompressedSignatures converts a list of compressed signatures into a single, aggregated sig.
+ func AggregateCompressedSignatures(multiSigs [][]byte) (common.Signature, error) {
++	defer beginAuxCall("aggregate_compressed_signatures", len(multiSigs))()
+ 	if agg, handled := aggregateCompressedP2WithAVX(multiSigs, true); handled {
+ 		if agg == nil {
+ 			return nil, errors.New("provided signatures fail the group check and cannot be compressed")
+@@ -80,6 +82,7 @@
+ 
+ // MultipleSignaturesFromBytes creates a group of BLS signatures from a LittleEndian 2d-byte slice.
+ func MultipleSignaturesFromBytes(multiSigs [][]byte) ([]common.Signature, error) {
++	defer beginAuxCall("multiple_signatures_from_bytes", len(multiSigs))()
+ 	if len(multiSigs) == 0 {
+ 		return nil, errors.New("0 signatures provided to the method")
+ 	}
+@@ -229,6 +232,7 @@
+ 
+ // AggregateSignatures converts a list of signatures into a single, aggregated sig.
+ func AggregateSignatures(sigs []common.Signature) common.Signature {
++	defer beginAuxCall("aggregate_signatures", len(sigs))()
+ 	if len(sigs) == 0 {
+ 		return nil
+ 	}
+--- a/code/library/integration/prysm/crypto/bls/blst/signature_avx_enabled.go
++++ b/code/library/integration/prysm/crypto/bls/blst/signature_avx_enabled.go
+@@ -317,7 +317,7 @@
+ // sigInGroup is SigValidate(false) for a decoded signature (infinity
+ // accepted). Under opt the subgroup check runs on opt.
+ func sigInGroup(s *blstSignature) bool {
+-	if activeBackend == backendOpt && avxbridge.Available() {
++	if !auxUsesBLST && activeBackend == backendOpt && avxbridge.Available() {
+ 		return avxbridge.P2SigInGroupOpt(unsafe.Pointer(s))
+ 	}
+ 	return s.SigValidate(false)

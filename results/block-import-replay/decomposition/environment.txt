@@ -1,0 +1,63 @@
+date=2026-12-22T11:49:30Z load=0.18 1.82 2.30 no_turbo=0 governor=powersave
+1a0c94c19b84c2c4465ed0e9a72a92975e38d7ac92547d31c78018a7650734d9  $WORK/replay-harness/build-replay/build/prysm-blockchain-replay.test
+2bab87cf30c8df8b41a2e72c221590d937b0d0a3cd48e3767ee2ffe6f71fdecb  $WORK/replay-harness/build-replay/inputs/window/manifest.json
+80da30ed4aa69472826fe97f01bb03392c43e8616abe94c58dc84a26dc1fb411  $WORK/replay-harness/build-replay/inputs/window/origin-state.ssz
+83e1e0fe4cdd228eaef6dd89ab8c8c8d133fcea73c550cd5c9d9cf00c91fe6fd  $WORK/replay-harness/build-replay/avxpos4/build/go/libavxpos4_vms8.a
+
+# Run order and checksums (driver log, local time UTC+8, through the end of the replay; the lines of another
+# experiment's builds are left out)
+2026-12-22 19:40:51 IDLE OK build waited=3667s
+2026-12-22 19:44:33 replay archive 83e1e0fe4cdd228eaef6dd89ab8c8c8d133fcea73c550cd5c9d9cf00c91fe6fd
+2026-12-22 19:46:49 builds done
+1a0c94c19b84c2c4465ed0e9a72a92975e38d7ac92547d31c78018a7650734d9  $WORK/replay-harness/build-replay/build/prysm-blockchain-replay.test
+2026-12-22 19:49:30 IDLE OK replay waited=160s
+2026-12-22 19:49:30 replay blst-a start
+2026-12-22 19:53:36 replay blst-a exit=0
+2026-12-22 19:53:36 replay opt-a start
+2026-12-22 19:57:05 replay opt-a exit=0
+2026-12-22 19:57:05 replay aux-a start
+2026-12-22 20:01:07 replay aux-a exit=0
+2026-12-22 20:01:07 replay aux-b start
+2026-12-22 20:05:08 replay aux-b exit=0
+2026-12-22 20:05:08 replay opt-b start
+2026-12-22 20:08:40 replay opt-b exit=0
+2026-12-22 20:08:40 replay blst-b start
+2026-12-22 20:12:48 replay blst-b exit=0
+2026-12-22 20:12:49 replay done
+
+# Host state (before the build, before the first run, after the last run)
+== idle build 2026-12-22 19:40:51
+ 19:40:51 up 70 days,  9:12,  3 users,  load average: 0.20, 1.75, 2.20
+no_turbo=0
+governor:  1 performance 3 powersave 
+epp:  4 performance 
+mhz: 3400 3400 1944 3399 
+competing: 
+== idle replay 2026-12-22 19:49:30
+ 19:49:30 up 70 days,  9:21,  3 users,  load average: 0.18, 1.82, 2.30
+no_turbo=0
+governor:  1 performance 3 powersave 
+epp:  4 performance 
+mhz: 1444 3400 3096 3400 
+competing: 
+== after replay 2026-12-22 20:12:48
+ 20:12:48 up 70 days,  9:44,  3 users,  load average: 1.95, 2.08, 2.14
+no_turbo=0
+governor:  1 performance 3 powersave 
+epp:  4 performance 
+mhz: 3400 3295 3400 1459 
+competing: 
+
+# Commands. SRC holds the files of code/harnesses/replay/src; REPLAY_ROOT/avxpos4 is the copy of code/library prepared
+# as in ../decomposition/README.md (replay hooks, harness, patch 0006). PRYSM_BLS_EXP_AUX_BLST is not recorded in
+# run.env; it was set per arm by the loop below.
+SRC=$WORK/replay-harness/src
+export REPLAY_ROOT=$WORK/replay-harness/build-replay
+export INPUT=$REPLAY_ROOT/inputs/window BIN=$REPLAY_ROOT/build/prysm-blockchain-replay.test
+nice -n 5 python3 $SRC/build_replay.py --avxpos4 $REPLAY_ROOT/avxpos4 --output-dir $REPLAY_ROOT/build
+for label in blst-a opt-a aux-a aux-b opt-b blst-b; do
+  case $label in blst-*) be=blst; aux=0;; opt-*) be=opt; aux=0;; aux-*) be=opt; aux=1;; esac
+  PRYSM_BLS_EXP_AUX_BLST=$aux GOMAXPROCS=4 NICE=0 bash $SRC/run_replay.sh $be 5 128 64 $label
+done
+python3 -I $SRC/analyze_replay.py --out $REPLAY_ROOT/analysis $(for l in blst-a opt-a aux-a aux-b opt-b blst-b; do echo --run $l=$REPLAY_ROOT/results/$l/records.jsonl:$REPLAY_ROOT/results/$l/trace.jsonl; done)
+python3 -I $SRC/replay_decomp.py $REPLAY_ROOT/decomp $(for l in blst-a opt-a aux-a aux-b opt-b blst-b; do echo $l=$REPLAY_ROOT/results/$l; done)
